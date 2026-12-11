@@ -68,6 +68,28 @@
  *   The measured bars are graphics whose count is always printed beside
  *   them, so colour is never the only carrier of a value. The raw walnut
  *   far-right bar is 2.70:1 on the ground; its printed count carries it.
+ *   v2 information graphics (design/spec-info-graphics.md), measured in
+ *   headless Chromium from the computed tokens through a canvas, 2026-12-11.
+ *   A plate is --color-plate composited over the worst picture behind it:
+ *   white (the brightest frame), black, and --o-stair-4 (mid grey).
+ *     --o-white  on plate:   10.78 over white / 14.66 over black / 13.01 over mid
+ *     --o-grey-2 on plate:    6.13 / 8.34 / 7.40
+ *     --o-chrome on plate:    7.29 / 9.91 / 8.80  (the dot, a graphic: 3:1)
+ *     --o-grey-3 on plate:    4.33 over white: FAILS for text, so no v2
+ *                             plate sets --o-grey-3 type; it is used only
+ *                             on the solid sea (5.72)
+ *     Locator, solid grounds:
+ *       --o-white  on --color-land 9.82, on --color-land-focus 6.54,
+ *                  on --color-sea 14.24, on a plate over land 13.93
+ *       --o-grey-2 on --color-land 5.58, on --color-sea 8.10
+ *       --o-grey-2 on --color-land-focus 3.72: FAILS for text, so a name
+ *                  on the focus country is set in --o-white
+ *       --o-grey-3 on --color-sea 5.72 (the source line sits on the sea)
+ *       --color-coast on --color-sea 3.52 (a 1.5 px line, graphics 3:1);
+ *       land on sea is 1.45 as an area, so the coastline, not the fill,
+ *       carries the edge; --color-land-focus on --color-land 1.50 likewise
+ *       carries no meaning alone (the country is also named in type)
+ *     --color-plate-rule over plate 1.98: a hairline, decorative edge only
  *   Re-measure after any change here (the Blueprint harness reads computed
  *   colours through a canvas; Edge serialises a relative hue of a
  *   low-chroma source as `none`, so low-chroma steps derive in oklab).
@@ -174,6 +196,31 @@
   --ease-flap: cubic-bezier(0.55, 0, 1, 0.45); /* gravity: accelerates into the stop */
   --spring-flap-settle: linear(0 0%, 1 70%, 0.97 80%, 1 100%); /* one small rebound on the stop */
   --ease-sweep: linear;         /* sweep: constant angular velocity */
+
+  /* ---- v2 information graphics (design/spec-info-graphics.md) ---------- */
+  /* Founder ruling 2026-12-10, "retro frame, modern information": the lower
+     third, SOT super, locator and brief strip take void news's house style.
+     The programme is always walnut, so these live on :root only. No new
+     hex: every value derives from a source token above. Measured pairs in
+     the v2 block of this file's header comment. */
+  --color-plate: oklab(from var(--o-black) l a b / 0.9);        /* the card under a super, over any picture */
+  --color-plate-rule: oklab(from var(--o-white) l a b / 0.24);  /* 1 px hairline closing a card's top edge */
+  --color-sea: var(--o-black);                                  /* locator: water */
+  --color-land: var(--o-stair-2);                               /* locator: land (Natural Earth 1:10m land) */
+  --color-land-focus: var(--o-stair-3);                         /* locator: the country the story names */
+  --color-coast: oklab(from var(--o-white) l a b / 0.42);       /* locator: coastline, 1.5 px */
+  --color-border: oklab(from var(--o-white) l a b / 0.2);       /* locator: land borders, 1 px dashed */
+  --radius-plate: 2px;                                          /* void news's --radius-md */
+
+  /* v2 broadcast type (px at 1920x1080) */
+  --bc2-place: 56px;      /* slate place, Playfair 600, sentence case, -0.015em */
+  --bc2-name: 44px;       /* SOT name, Inter 600, -0.01em */
+  --bc2-meta: 24px;       /* role and date lines, Barlow 600 caps +0.08em or Plex Mono */
+  --bc2-label: 22px;      /* dot label, Plex Mono lowercase +0.06em (2.0% of H, phone-legibility) */
+  --bc2-strip: 30px;      /* brief strip place, Barlow 600 caps */
+  --bc2-map-place: 44px;  /* locator hero place, Playfair 600 */
+  --bc2-map-country: 24px;/* locator country names, Barlow 600 caps +0.14em */
+  --bc2-source: 24px;     /* locator source line and scale, Plex Mono (2.2% of H) */
 }
 
 /* Walnut roles: the default, and the programme's picture anywhere. */
