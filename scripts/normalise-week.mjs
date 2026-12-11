@@ -23,6 +23,8 @@
 // (data/history/events/<slug>.yaml); --echo pending records it as not yet
 // picked. It is required except for week 32 at schema 1, which keeps its
 // recorded candidate (spanish-flu-1918, alternate black-death).
+// --echo-picked-late <YYYY-MM-DD> records an echo picked after the week was
+// known, outside the bank's advance pick (echo.picked), for the page to disclose.
 // --echo-horizon <YYYY-MM-DD> sets the echo's own as_of from the episode's
 // echo pick, and --echo-approved-by "<who, where>" records its approval.
 // --claim-terms Iran[,word] (schema 2) counts the claim's titled headlines
@@ -66,6 +68,7 @@ const out = await normaliseWeek(source, issueNo, {
   echo: arg("echo"),
   echoHorizon: arg("echo-horizon"),
   echoApprovedBy: arg("echo-approved-by"),
+  echoPickedLate: arg("echo-picked-late"),
   claimTerms: arg("claim-terms") ? arg("claim-terms").split(",") : [],
 });
 mkdirSync(path.join(repoRoot, "data"), { recursive: true });

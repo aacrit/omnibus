@@ -683,3 +683,194 @@ def brief_strip_spec(shot: dict) -> BriefStripSpec:
     if not place.strip() or not date.strip():
         raise ValueError(f"brief_strip: {lines[0]!r} needs a place and a date either side of the middle dot")
     return BriefStripSpec(place=place.strip(), date=date.strip())
+
+
+# ---- page (T9c): a primary document, typeset verbatim ------------------------
+
+PAGE_CUT = "[\u2026]"                # a marked cut inside a paragraph: "[…]"
+
+
+@dataclass(frozen=True)
+class PageSpec:
+    source_id: str                  # the record the words are set from (a rights-ledger, transcript or extract id)
+    title: tuple[str, ...]          # the document's own head lines, as it heads itself
+    body: tuple[str, ...]           # the record's words, verbatim, one paragraph each ("[…]" marks a cut)
+    source: str                     # the source line: whose record, where it is set from
+    echo: bool = False              # the Echo's umber register
+    # No party label (RELEASED BY ...) is set on a page: T5's decision keeps that label off screen until T6's
+    # screenplay lint `party-label` holds it to the rundown's parties (2026-11-21-t5-party-label-...).
+
+
+def page_spec(shot: dict) -> PageSpec:
+    """A v2 page names its document on the shot (``shot["page"]``, this ticket's convention):
+    ``{source_id, title: [line, ...], body: [paragraph, ...], source}``. The body must be there, and so must the id
+    of the record and its source line; ``page_record_problems`` then holds the body to that record. Nothing is
+    typeset from the narrator's words or from a guess."""
+    pg = shot.get("page")
+    sid = shot.get("id")
+    if not isinstance(pg, dict):
+        raise ValueError(f"page {sid}: the shot names its document (shot.page: {{source_id, title, body, source}})")
+    body = pg.get("body")
+    if not (isinstance(body, list) and body and all(isinstance(p, str) and p.strip() for p in body)):
+        raise ValueError(f"page {sid}: page.body holds the record's verbatim words (one paragraph a string)")
+    source_id = str(pg.get("source_id") or "").strip()
+    if not source_id:
+        raise ValueError(f"page {sid}: page.source_id names the record the words are set from")
+    source = str(pg.get("source") or "").strip()
+    if not source:
+        raise ValueError(f"page {sid}: page.source is the source line (whose record, where it is set from)")
+    title = pg.get("title") or []
+    if not (isinstance(title, list) and all(isinstance(t, str) and t.strip() for t in title)):
+        raise ValueError(f"page {sid}: page.title is a list of the document's own head lines")
+    return PageSpec(source_id=source_id, title=tuple(title), body=tuple(body), source=source,
+                    echo=shot.get("register") == "umber")
+
+
+@dataclass(frozen=True)
+class PageRecords:
+    """What a page's words may be held to (``page_records``): the record ids that exist, the texts recorded under
+    each id, and the extracts recorded under each id (their sha256 and their verbatim text, each only when the text
+    hashes to it)."""
+    ids: frozenset = frozenset()
+    texts: dict = field(default_factory=dict)           # id -> [recorded text, ...]
+    extract_hashes: dict = field(default_factory=dict)  # id -> {sha256 of an extract recorded under that id}
+    extract_texts: dict = field(default_factory=dict)   # id -> [an extract's verbatim text, ...]
+
+
+def _sha256_text(s: str) -> str:
+    import hashlib
+    return hashlib.sha256(s.encode("utf-8")).hexdigest()
+
+
+def page_records(rights: dict | None, *docs) -> PageRecords:
+    """The records a page can be set from (pure): the rights ledger's items and transcripts (a transcript's text is
+    recorded under its own id and its item's), and every dict with an ``id`` in ``docs`` (the rundown, the echo
+    pick). An extract (``quote_sha256`` with the ``quote`` or ``text`` that hashes to it) is recorded under its
+    nearest enclosing id only, never under another record's; one whose text does not hash to it is not recorded."""
+    ids, texts, hashes, ext = set(), {}, {}, {}
+    for item in (rights or {}).get("items") or []:
+        if isinstance(item, dict) and item.get("id"):
+            ids.add(str(item["id"]))
+    for t in (rights or {}).get("transcripts") or []:
+        if isinstance(t, dict) and isinstance(t.get("text"), str):
+            for k in (t.get("id"), t.get("item_id")):
+                if k:
+                    ids.add(str(k))
+                    texts.setdefault(str(k), []).append(t["text"])
+
+    def walk(x, owner):
+        if isinstance(x, list):
+            for v in x:
+                walk(v, owner)
+            return
+        if not isinstance(x, dict):
+            return
+        if x.get("id"):
+            owner = str(x["id"])
+            ids.add(owner)
+        q = x.get("quote") if isinstance(x.get("quote"), str) else x.get("text")
+        if owner and isinstance(q, str) and x.get("quote_sha256") == _sha256_text(q):
+            hashes.setdefault(owner, set()).add(x["quote_sha256"])
+            ext.setdefault(owner, []).append(q)
+        for v in x.values():
+            walk(v, owner)
+    for doc in docs:
+        walk(doc, None)
+    return PageRecords(frozenset(ids), texts, {k: frozenset(v) for k, v in hashes.items()}, ext)
+
+
+def _ws(s: str) -> str:
+    return " ".join(s.split())
+
+
+PAGE_RUN_MIN_WORDS = 3          # a run between cuts is at least this many words, so cuts cannot build a new sentence
+
+
+def page_fragments(paragraph: str) -> list[str]:
+    """A paragraph's verbatim runs: the text either side of each marked cut ("[…]"), whitespace kept to one space."""
+    return [_ws(f) for f in paragraph.split(PAGE_CUT) if _ws(f)]
+
+
+def _bounded_find(text: str, run: str, start: int) -> int:
+    """Where ``run`` stands in ``text`` at or after ``start`` as whole words: the character before and after it is
+    the text's start or end, whitespace or punctuation, never a letter or digit. -1 when it stands nowhere."""
+    i = text.find(run, start)
+    while i >= 0:
+        before = text[i - 1] if i > 0 else " "
+        after = text[i + len(run)] if i + len(run) < len(text) else " "
+        if not before.isalnum() and not after.isalnum():
+            return i
+        i = text.find(run, i + 1)
+    return -1
+
+
+# a cut may never remove a negation: what it drops could flip what the page says
+_NEGATION = re.compile(r"\b(?:not|no|never|nor|neither|none|deny|denies|denied|false|untrue)\b|n[\'\u2019]t\b",
+                       re.IGNORECASE)
+
+
+def _paragraphs(text: str) -> list[str]:
+    """A recorded text's paragraphs (split at line breaks), whitespace kept to one space."""
+    return [_ws(x) for x in re.split(r"\n", text) if _ws(x)]
+
+
+def _cut_problem(para: str, text_paras: list[str]) -> str | None:
+    """None when ``para``'s runs stand in one paragraph of the text as whole words, in order and without overlap,
+    each starting after the previous one ends; an edge with no marked cut is the paragraph's own edge; and nothing a
+    cut removes holds a negation. Otherwise why not."""
+    lead, trail = para.lstrip().startswith(PAGE_CUT), para.rstrip().endswith(PAGE_CUT)
+    frags = page_fragments(para)
+    why = "its runs between cuts do not stand as whole words, in order, in one paragraph recorded under the id"
+    for tp in text_paras:
+        at, spans, ok = 0, [], True
+        for f in frags:
+            i = _bounded_find(tp, f, at)
+            if i < 0:
+                ok = False
+                break
+            spans.append((i, i + len(f)))
+            at = i + len(f)
+        if not ok:
+            continue
+        if (not lead and spans[0][0] != 0) or (not trail and spans[-1][1] != len(tp)):
+            why = "it leaves out words at an edge with no marked cut there"
+            continue
+        removed = [tp[:spans[0][0]]] + [tp[a[1]:b[0]] for a, b in zip(spans, spans[1:])] + [tp[spans[-1][1]:]]
+        neg = next((m.group() for r in removed for m in [_NEGATION.search(r)] if m), None)
+        if neg:
+            why = f"a cut removes {neg!r}, a negation"
+            continue
+        return None
+    return why
+
+
+def page_record_problems(spec: PageSpec, records: PageRecords | None) -> list[str]:
+    """Why ``spec``'s words are not its record's, or []: the source id must name a record, and each paragraph must
+    be held to it. Uncut, the paragraph is an extract recorded under that same id (its hash, as a reader line's
+    quote_sha256 must be), or a whole text recorded under the id, or a whole paragraph of one; anything shorter
+    carries a visible cut. Cut, its runs stand in one paragraph of such a text as whole words, in order, without
+    overlap, each at least PAGE_RUN_MIN_WORDS words; an edge with no marked cut is the paragraph's own edge; and no
+    cut removes a negation."""
+    if records is None:
+        return [f"{spec.source_id}: no records were given to hold the page to"]
+    if spec.source_id not in records.ids:
+        return [f"{spec.source_id}: names no rights-ledger item, transcript or recorded extract"]
+    own_hashes = records.extract_hashes.get(spec.source_id, frozenset())
+    raw = records.texts.get(spec.source_id, []) + records.extract_texts.get(spec.source_id, [])
+    whole = {_ws(t) for t in raw} | {p for t in raw for p in _paragraphs(t)}
+    paras = [p for t in raw for p in _paragraphs(t)]
+    out = []
+    for k, para in enumerate(spec.body):
+        if PAGE_CUT not in para:
+            if _sha256_text(para) in own_hashes or _ws(para) in whole:
+                continue
+            out.append(f"{spec.source_id}: paragraph {k + 1} is not the record's words (uncut, it must be an extract "
+                       "recorded under the id, or a whole text or paragraph recorded under it; a part carries [\u2026])")
+            continue
+        if any(len(f.split()) < PAGE_RUN_MIN_WORDS for f in page_fragments(para)):
+            out.append(f"{spec.source_id}: paragraph {k + 1} has a run between cuts under {PAGE_RUN_MIN_WORDS} words")
+            continue
+        why = _cut_problem(para, paras) if page_fragments(para) else "it holds no words"
+        if why:
+            out.append(f"{spec.source_id}: paragraph {k + 1} is not the record's words ({why})")
+    return out

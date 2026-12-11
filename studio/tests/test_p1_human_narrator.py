@@ -904,3 +904,25 @@ def test_a_curly_possessive_in_founder_narration_passes():
     EP2.founder_read(play)
     EP2.line(play, "L-signoff").update(text="The council’s week ended on Friday.")
     assert "voice-scope" not in _failing(NL.checks(play, a, inputs=i))
+
+
+# --------------------------------------------------------------------------
+# Merged with #50: a founder-read v2 episode keeps v2's voicing rules
+# --------------------------------------------------------------------------
+
+def test_a_founder_read_v2_episode_never_voices_a_sot_and_keeps_narration_share_advisory():
+    play = _play()
+    play["parts"][0]["lines"].append({"id": "S1", "kind": "sot", "text": "We voted.", "start_s": 12.0,
+                                      "clip": "v-rail", "read_by": "v-narrator"})
+    man = _man(play)
+    assert "S1" not in {ln["id"] for ln in NVO.voiced_lines(play)}
+    assert NVO.human_problems(man, play, **OK) == []                  # no founder take is asked of a sound bite
+    assert "S1" not in NVO.human_timing(man, play)["lines"]
+    applied = {ln["id"]: ln for ln in NVO.apply(play, man)["parts"][0]["lines"]}
+    assert "wav" not in applied["S1"] and applied["N1"]["wav"] == _takes("37", "N1.wav")
+    full, a, i = EP2.episode()
+    EP2.founder_read(full)
+    res = NL.checks(full, a, inputs=i)
+    share = [c for c in res if c["rule"] == "narration-share"]
+    assert share and all(c["severity"] == "warn" for c in share)
+    assert not [c for c in res if c["rule"] == "narration-ceiling"]

@@ -106,6 +106,45 @@ checks:
       - "omnibus:week"
       - "core_success_event"
 
+  # Week 37, in sources: its schema 2 record, published as sources only.
+  - name: week 37 page status 200
+    type: status
+    path: /e/37
+    expect: 200
+
+  - name: week 37 page carries the framings board
+    type: contains
+    path: /e/37
+    text: 'class="board-row"'
+
+  - name: week 37 page loads nothing from a font CDN
+    type: forbidden
+    path: /e/37
+    strings:
+      - "fonts.googleapis.com"
+      - "fonts.gstatic.com"
+
+  - name: week 37 page carries the source ledger end marker
+    type: contains
+    path: /e/37
+    text: 'id="ledger-end"'
+
+  - name: week 37 page carries a build marker
+    type: meta
+    path: /e/37
+    meta_name: build
+
+  - name: week 37 page has no leftover placeholders
+    type: forbidden
+    path: /e/37
+    strings:
+      - "undefined"
+      - "NaN"
+      - "lorem"
+      - "TODO"
+      - "omnibus:week"
+      - "core_success_event"
+
   - name: week 32 page loads nothing from a font CDN
     type: forbidden
     path: /e/32

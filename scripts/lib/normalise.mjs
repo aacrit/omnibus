@@ -168,10 +168,13 @@ function percentile(values, p) {
  * schema 1, which keeps its recorded candidate and alternate.
  * options.echoHorizon (with a slug): the echo's own as_of date (YYYY-MM-DD),
  * as the episode's echo pick declares it; it replaces the history record's
- * date range as the horizon. options.echoApprovedBy (needs echoHorizon):
+ * date range as the horizon. options.echoPickedLate (with a slug): the
+ * YYYY-MM-DD the echo was picked after the week's stories were known, by a
+ * ruling outside the echo bank's advance pick; recorded as echo.picked
+ * { advance: false, on } so the page can disclose it. options.echoApprovedBy (needs echoHorizon):
  * who approved the pick, and where; the echo's status becomes "approved".
  */
-export async function normaliseWeek(source, issueNo, { schema = 1, echo: echoChoice, echoHorizon, echoApprovedBy, claimTerms = [] } = {}) {
+export async function normaliseWeek(source, issueNo, { schema = 1, echo: echoChoice, echoHorizon, echoApprovedBy, echoPickedLate, claimTerms = [] } = {}) {
   if (!SCHEMAS.has(schema)) throw new Error(`unknown record schema ${schema}; known: ${[...SCHEMAS].join(", ")}`);
   if (!Array.isArray(claimTerms) || claimTerms.some((w) => typeof w !== "string" || !/^[A-Za-z][A-Za-z'-]{0,39}$/.test(w))) {
     throw new Error("claimTerms must be a list of single words (letters, hyphen, apostrophe)");
@@ -185,6 +188,9 @@ export async function normaliseWeek(source, issueNo, { schema = 1, echo: echoCho
   }
   if (echoHorizon !== undefined && (echoChoice === undefined || echoChoice === "pending" || !isRealDate(echoHorizon))) {
     throw new Error(`--echo-horizon needs an echo slug and a YYYY-MM-DD date, not ${JSON.stringify(echoHorizon)}`);
+  }
+  if (echoPickedLate !== undefined && (echoChoice === undefined || echoChoice === "pending" || !isRealDate(echoPickedLate))) {
+    throw new Error(`--echo-picked-late needs an echo slug and a YYYY-MM-DD date, not ${JSON.stringify(echoPickedLate)}`);
   }
   if (echoApprovedBy !== undefined && (echoHorizon === undefined || typeof echoApprovedBy !== "string" || !echoApprovedBy.trim() || echoApprovedBy.length > 120)) {
     throw new Error("--echo-approved-by needs --echo-horizon and a short non-empty text");
@@ -314,9 +320,27 @@ export async function normaliseWeek(source, issueNo, { schema = 1, echo: echoCho
     const members = Array.isArray(printedRow?.members) ? printedRow.members : [];
     for (const m of members) take({ title: null, url: m.url, published_at: m.published_at ?? null, source: { name: m.source_name } });
     if (!dd && members.length === 0) excluded.push({ cluster_id: e.cluster_id, source_count: e.source_count });
-    // archive.json lists at most 60 members; fewer than member_count is a gap.
-    else if (printedRow && Number.isFinite(printedRow.member_count) && members.length < printedRow.member_count) {
-      excluded.push({ cluster_id: e.cluster_id, source_count: e.source_count, member_count: printedRow.member_count, members_read: members.length });
+    // archive.json lists at most 60 members, but the deep dive may hold the rest. The record is
+    // flagged when the links listed by both, together, differ from member_count (fewer or more),
+    // when an archive member is missing from the deep dive, or when a listed link was published
+    // after the horizon. links_read counts only the links taken into the lead's counts.
+    else if (printedRow && Number.isFinite(printedRow.member_count)) {
+      const ddUrls = new Set((dd?.rows ?? []).map((r) => r.article?.url).filter(Boolean));
+      const listed = new Set([...ddUrls, ...members.map((m) => m.url).filter(Boolean)]);
+      const linksRead = [...listed].filter((u) => articles.has(u)).length;
+      const notInDeepdive = dd ? members.filter((m) => m.url && !ddUrls.has(m.url)).length : 0;
+      if (listed.size !== printedRow.member_count || notInDeepdive > 0 || linksRead < listed.size) {
+        excluded.push({
+          cluster_id: e.cluster_id,
+          source_count: e.source_count,
+          member_count: printedRow.member_count,
+          members_read: members.length,
+          links_listed: listed.size,
+          links_read: linksRead,
+          after_horizon: listed.size - linksRead,
+          ...(dd ? { members_not_in_deepdive: notInDeepdive } : {}),
+        });
+      }
     }
     leadRecords.push({
       date: e.date_iso,
@@ -469,6 +493,7 @@ export async function normaliseWeek(source, issueNo, { schema = 1, echo: echoCho
       horizon: echoHorizon ?? field("date_display"),
       status: echoApprovedBy ? "approved" : "candidate",
       ...(echoApprovedBy ? { approved_by: echoApprovedBy, pick: `episodes/${issueNo}/echo-pick.json` } : {}),
+      ...(echoPickedLate ? { picked: { advance: false, on: echoPickedLate } } : {}),
       page: `https://news.voidvision.org/history/${slug}/`,
       record: echo.link,
       ...(echoChoice === undefined ? { alternate: DEFAULT_ECHO.alternate } : {}),
@@ -490,7 +515,8 @@ export async function normaliseWeek(source, issueNo, { schema = 1, echo: echoCho
     as_of: issue.created_at,
     edition: issue.edition,
     cover_headline: issue.cover_headline,
-    cover_numbers: issue.cover_numbers ?? [],
+    // Absent in the source stays null (the record holds no such field); [] means the weekly printed none.
+    cover_numbers: issue.cover_numbers ?? null,
     normalised_from: {
       repo: REPO_URL,
       origin_main: origin,
