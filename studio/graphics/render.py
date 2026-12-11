@@ -61,6 +61,7 @@ from studio.graphics import (  # noqa: E402
     typeset,
 )
 from studio.news import graphic as G  # noqa: E402
+from studio.news import title as TITLE  # noqa: E402
 
 FPS = motion.FPS
 ACTION_SAFE_RIGHT = 1920 - 96   # 16:9 action-safe (5%): a lower third sits over full-bleed picture
@@ -594,26 +595,23 @@ V2_NEEDS_CONTEXT = ("clock", "lower_third", "credits", "end_board", "page")
 TITLE_STRIKE_CPS = 74.3          # the v1 macro's strike rate (E6 review, 3.2)
 
 
-def title_spec(play: dict, rundown2: dict | None):
-    """(shot, TitleMacroSpec) for the title part's drawn macro, or None when the screenplay has none. This is the
-    interface ticket 7's recompositor replaces: (screenplay, rundown/2) in, (shot, TitleMacroSpec) out. Every story
-    line the shot prints must be its rundown story's own rank, place and slug (``{rank}  {place:<11}{slug}``, the
-    lead and the packages in slot order), and nothing follows them but, at most, the week line; anything else raises
-    (title-lines-from-rundown is T7's lint; this only refuses to draw a title the rundown does not print)."""
-    shot = next((s for p in play.get("parts") or [] if p.get("segment") == "title" for s in p.get("shots") or []
-                 if (s.get("shows") or {}).get("title_lines")), None)
+def title_spec(play: dict, rundown2: dict | None, echo: dict | None = None):
+    """(shot, TitleMacroSpec) for the title part's drawn macro, or None when the screenplay has none. Ticket 7:
+    the lines drawn are the recompositor's own (``studio.news.title.recompose(rundown2, echo)``: the packages in
+    rank order, the two segment lines, and the week line), the one source of title text. The screenplay's shot must
+    state exactly the same ``title_lines`` and ``week_line`` (``title.drawn_mismatches``, the comparison the
+    ``title-lines-from-rundown`` lint blocks on), so a stale screenplay is refused here as well as by the lint;
+    a rundown the title cannot be built from (a story with no slug or place yet) raises too."""
+    shot = TITLE.title_shot(TITLE.title_part(play))
     if shot is None:
         return None
-    lines = list(shot["shows"]["title_lines"])
-    stories = [st for st in (rundown2 or {}).get("stories") or []
-               if st.get("slot") == "lead" or str(st.get("slot", "")).startswith("package_")]
-    want = [f"{k}  {st['place']:<11}{st['slug']}" for k, st in enumerate(stories, start=1)]
-    if not want or lines[:len(want)] != want:
-        raise ValueError(f"{shot['id']}: the title's story lines {lines[:len(want)]} are not the rundown's {want}")
-    if lines[len(want):] not in ([], [shot["shows"].get("week_line")]):
-        raise ValueError(f"{shot['id']}: the title prints {lines[len(want):]} after the rundown's lines; only the "
-                         "week line may follow them")
-    return shot, data.TitleMacroSpec(lines=tuple(lines), week_line=shot["shows"]["week_line"],
+    want = TITLE.recompose(rundown2 or {}, echo)
+    bad = TITLE.drawn_mismatches(shot, want)
+    if bad:
+        raise ValueError(f"{shot.get('id')}: the title is not the rundown's: "
+                         + "; ".join(f"{field} is {got!r}, the recompositor's is {w!r}" for field, w, got in bad)
+                         + " (python -m studio.news.title <episode> --write rebuilds it)")
+    return shot, data.TitleMacroSpec(lines=tuple(want["title_lines"]), week_line=want["week_line"],
                                      rate_cps=layout.check_strike_rate(TITLE_STRIKE_CPS),
                                      print_window_s=float(shot.get("dur_s") or 0) or None)
 
@@ -622,6 +620,11 @@ def _render_title(run: "Run", shot: dict, tm, PH: dict) -> None:
     """The v1 typed-paper macro (3.2) from ``tm``: the same typesetting, measures and motion as week 33's."""
     gid = shot.get("asset") or shot["id"]
     rows = typeset.title_rows(tm)
+    # The DOM check below compares the page to these rows, so the rows themselves must be the title's lines: when
+    # no line needs wrapping, every row but the week line is a line, character for character (the segment lines'
+    # three-column indent included).
+    if all(len(ln) <= tm.columns for ln in tm.lines) and rows[:-1] != list(tm.lines):
+        raise ValueError(f"{gid}: title macro rows {rows[:-1]} are not the title's lines {list(tm.lines)}")
     t = typeset.title_macro_html(tm, **PH)
     with run.session(t, where=gid, check_bias=True) as page:
         if not page.evaluate("document.fonts.check('43px \"IBM Plex Mono\"')"):
@@ -689,7 +692,13 @@ def render_episode(rundown: dict, out_dir: Path, *, until_s: float | None = None
            "release": release or (v2_release(rundown) if rundown.get("news") else None),
            "records": records if records is not None else data.page_records(rights, rundown2, echo),
            "cited": cited_ids(rundown, rights)}
-    title = title_spec(rundown, rundown2) if rundown2 is not None else None
+    title = title_spec(rundown, rundown2, echo) if rundown2 is not None else None
+    if rundown2 is not None and TITLE.echo_bumpers(rundown):
+        # The Echo bumper's year is the title's (studio.news.title.echo_year), refused before any browser opens.
+        year = TITLE.echo_year(rundown2, echo)
+        bad = TITLE.echo_bumper_mismatches(rundown, year)
+        if bad:
+            raise ValueError(f"the Echo bumper draws {bad}, but the title's Echo year is {year}")
     groups: dict = {}
     for g in graphics_shots(rundown):
         subtype = g["shot"].get("subtype")

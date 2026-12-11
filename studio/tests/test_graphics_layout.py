@@ -104,6 +104,44 @@ def test_wrap_columns_breaks_on_whitespace_not_mid_word():
     assert rejoined_words == line.split()
 
 
+def test_wrap_columns_keeps_a_lines_leading_indent():
+    """PR #52 review: splitting on spaces dropped the title's three-column indent on its segment lines."""
+    assert layout.wrap_columns("   AROUND THE WORLD", columns=69) == ["   AROUND THE WORLD"]
+    assert layout.wrap_columns("   THE ECHO       1956", columns=69) == ["   THE ECHO       1956"]
+    assert layout.wrapped_rows(["1  KERCH      THE BRIDGE", "   AROUND THE WORLD"], 69) == \
+        ["1  KERCH      THE BRIDGE", "   AROUND THE WORLD"]
+
+
+def test_wrap_columns_refuses_to_wrap_an_indented_line():
+    with pytest.raises(ValueError, match="indented"):
+        layout.wrap_columns("   " + "WORD " * 20, columns=69)
+
+
+def _wrap_columns_before_pr52(line, columns=69):
+    """wrap_columns as it was before the indent fix, kept here to pin issue 33's rows unchanged."""
+    rows, current = [], ""
+    for word in line.split(" "):
+        candidate = word if not current else f"{current} {word}"
+        if len(candidate) <= columns:
+            current = candidate
+        else:
+            if current:
+                rows.append(current)
+            current = word
+    if current:
+        rows.append(current)
+    return rows or [""]
+
+
+def test_week33_rows_are_unchanged_by_the_indent_fix():
+    import json
+    from pathlib import Path
+    rundown = json.loads((Path(__file__).resolve().parents[2] / "episodes/33/rundown.json").read_text(encoding="utf-8"))
+    lines = next(p for p in rundown["parts"] if "title_lines" in p)["title_lines"]
+    for line in lines:
+        assert layout.wrap_columns(line, 69) == _wrap_columns_before_pr52(line, 69)
+
+
 def test_strike_frame_counts_scale_with_rate():
     rows = ["ABCDEFGHIJ"]  # 10 chars
     counts_slow = layout.strike_frame_counts(rows, rate_cps=10, fps=30)
