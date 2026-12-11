@@ -1346,6 +1346,24 @@ def quote_norm(text) -> str:
     return " " + " ".join(t.split()).casefold() + " "
 
 
+def extract_problems(inputs: dict | None) -> list[str]:
+    """news-inputs (PR #51 review): every extract the rundown or the echo pick records (a dict with a quote_sha256)
+    carries its words, a ``text`` or ``quote`` that hashes to it. An extract known by its hash alone could be read in
+    the founder's voice unchecked (voice-scope compares words, not hashes)."""
+    out = []
+    for name in ("rundown", "echo"):
+        for d in _iter_dicts((inputs or {}).get(name) or {}):
+            h = d.get("quote_sha256")
+            if not isinstance(h, str):
+                continue
+            words = [d[k] for k in ("text", "quote") if isinstance(d.get(k), str) and d[k].strip()]
+            if not words:
+                out.append(f"{name}: extract {h} has no text: an extract carries its words (text or quote)")
+            elif not any(sha256_text(w) == h for w in words):
+                out.append(f"{name}: extract {h}'s text does not hash to its quote_sha256")
+    return out
+
+
 def quote_texts(play: dict, inputs: dict | None) -> list[str]:
     """Every quotation the week holds, as text: the rundown's and the echo pick's extracts (a ``text`` or ``quote``
     beside a ``quote_sha256``), the record's headlines, and every reader line's text in the screenplay."""
@@ -1367,7 +1385,12 @@ def scope_checks(play: dict, inputs: dict | None = None) -> list[dict]:
       (engine human in any case, class human or clone) or is a narrator's voice is refused.
     - In a founder-read or clone-read episode, a narration line is refused when it carries a quote_sha256, holds any
       quotation mark, or contains (quote_norm, anywhere in it, whole words) any extract, headline or reader line the
-      week holds: a quote recast as narration, in any punctuation, case or reported speech."""
+      week holds: a quote recast as narration, in any punctuation, case or reported speech. An extract the week
+      records by its hash alone fails here too (and in news-inputs, for every episode): it cannot be checked.
+    Known limits (docs/decisions/2026-12-11-voice-scope-matches-words-not-hashes.md): an extract under QUOTE_MIN_WORDS
+    (3) words is not matched; and a founder narration line that contains a record headline of 3 or more words is
+    refused, even where the narrator meant only to name the story (a deliberate false positive: say it another
+    way, or show the headline as a graphic)."""
     voices = {v.get("id"): v for v in (play.get("cast") or {}).get("voices", []) if isinstance(v, dict)}
     narrators = narrator_voice_ids(play)
     found, n = [], 0
@@ -1384,6 +1407,13 @@ def scope_checks(play: dict, inputs: dict | None = None) -> list[dict]:
             found.append(_check("voice-scope", False, unit=ln.get("id"), evidence={
                 "read_by": vid, "why": why + ": cast the line to a computer reader voice"}))
     if any(is_founder_voice(voices.get(vid)) for vid in narrators):
+        for d in [d for name in ("rundown", "echo") for d in _iter_dicts((inputs or {}).get(name) or {})]:
+            if isinstance(d.get("quote_sha256"), str) and not any(
+                    isinstance(d.get(k), str) and d[k].strip() for k in ("text", "quote")):
+                n += 1
+                found.append(_check("voice-scope", False, unit=d["quote_sha256"][:12], evidence={
+                    "why": f"extract {d['quote_sha256']} has no text, so the founder's narration cannot be checked "
+                           "against it"}))
         quotes = [(q, quote_norm(q)) for q in quote_texts(play, inputs)]
         for p in play.get("parts") or []:
             for ln in p.get("lines") or []:
@@ -1608,6 +1638,8 @@ def checks(play: dict, assets: dict | None = None, *, film: Path | None = None, 
     problems = []
     if inputs is None:
         inputs, problems = load_inputs(play, film)
+    if inputs.get("rundown") is not None or inputs.get("echo") is not None:
+        problems = problems + extract_problems(inputs)
     out.append(_check("news-inputs", not problems, unit="news", evidence={"news": play.get("news"), "problems": problems}))
     if inputs.get("record") is None:
         return out + deferred_checks()

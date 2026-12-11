@@ -190,6 +190,9 @@ def disclosure_problems(voice: dict | None, role: str = "narrator") -> list[str]
             out.append(f"a {cls} voice's credit names the founder: only the founder's own read does ({raw!r})")
         if cls == "computer" and re.search(r"\bclone", credit):
             out.append(f"a computer voice's credit claims a clone: {raw!r}")
+        if role == "reader" and not READER_CREDIT.fullmatch(" ".join(raw.split())):
+            out.append("a reader voice's credit is \"Read by a computer voice\" (or \"Quotations read by\", "
+                       f"\"Documents read by\"), optionally \", Kokoro <voice>\", word for word: {raw!r}")
         if role == "narrator" and not machine_credit_allowed(raw, cls):
             out.append(f"a {cls} narrator's credit is one of the fixed machine credits ({', '.join(map(repr, CREDITS_FOR[cls]))}"
                        f", or \"Narrated by a synthesised voice, Kokoro <voice>\"), word for word: {raw!r}")
@@ -202,6 +205,9 @@ ISSUE33_STANDIN = re.compile(r"Narrated by a computer voice, Kokoro [a-z]{2}_[a-
                              r"synthesised voice")
 KOKORO_CREDIT = re.compile(r"Narrated by a (?:synthesised|computer) voice, Kokoro [a-z]{2}_[a-z]+")
 CREDITS_FOR = {"computer": (CREDIT,), "clone": (CLONE_CREDIT,)}
+# a reader voice's credit (issue 33's "Quotations read by a computer voice, Kokoro am_michael" among them), compared
+# with whitespace collapsed only
+READER_CREDIT = re.compile(r"(?:Read|Quotations read|Documents read) by a computer voice(?:, Kokoro [a-z]{2}_[a-z]+)?")
 
 
 def machine_credit_allowed(credit: str, cls: str) -> bool:

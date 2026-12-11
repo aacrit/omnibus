@@ -830,3 +830,77 @@ def test_probe4_the_fixed_machine_credits_pass():
                         ("computer", "Narrated  by a computer voice")):
         assert NR.machine_credit_allowed(credit, cls), credit
     assert not NR.machine_credit_allowed(NR.CLONE_CREDIT, "computer")
+
+
+# --------------------------------------------------------------------------
+# PR #51 re-review (probe 5): an extract known by its hash alone, and fixed reader credits
+# --------------------------------------------------------------------------
+
+SECRET = "The mayor will resign before the vote on Friday."
+
+
+def _hash_only_extract(text=None):
+    play, a, i = EP2.episode()
+    i = copy.deepcopy(i)
+    rec = {"id": "doc-secret", "date": "2026-03-05", "quote_sha256": NR.sha256_text(SECRET)}
+    if text is not None:
+        rec["text"] = text
+    next(s for s in i["rundown"]["stories"] if s["slug"] == "THE CONTRACT IS PUBLISHED")["primary_sources"].append(rec)
+    return play, a, i
+
+
+def test_probe5_h1_a_hash_only_extract_is_refused_and_the_founder_cannot_read_it():
+    play, a, i = _hash_only_extract()
+    EP2.founder_read(play)
+    EP2.line(play, "L-signoff").update(text=SECRET)
+    res = NL.checks(play, a, inputs=i)
+    assert {"news-inputs", "voice-scope"} <= _failing(res)
+    assert any("has no text, so the founder's narration cannot be checked against it" in c["evidence"]["why"]
+               for c in res if c["rule"] == "voice-scope" and not c["ok"])
+
+
+def test_probe5_a_hash_only_extract_fails_news_inputs_in_every_episode():
+    play, a, i = _hash_only_extract()
+    assert _failing(NL.checks(play, a, inputs=i)) == {"news-inputs"}
+    play, a, i = _hash_only_extract(text="Another text.")
+    assert "news-inputs" in _failing(NL.checks(play, a, inputs=i))       # words that do not hash to it
+
+
+def test_probe5_h1b_the_extract_with_its_words_is_refused_in_the_founders_voice():
+    play, a, i = _hash_only_extract(text=SECRET)
+    EP2.founder_read(play)
+    EP2.line(play, "L-signoff").update(text=SECRET)
+    assert _failing(NL.checks(play, a, inputs=i)) == {"voice-scope"}
+
+
+def test_issue_33s_extracts_all_carry_their_words():
+    inputs = {"rundown": json.loads((EPISODES / "33" / "rundown.json").read_text(encoding="utf-8")),
+              "echo": json.loads((EPISODES / "33" / "echo-pick.json").read_text(encoding="utf-8"))}
+    assert NL.extract_problems(inputs) == []
+    assert len([d for src in inputs.values() for d in NL._iter_dicts(src) if "quote_sha256" in d]) == 18
+
+
+@pytest.mark.parametrize("credit", [
+    "Read by a person, not a computer voice.",
+    "Read by void's fo​under, not a computer voice.",
+    "Read by a computer​ voice",
+    "Read by a cоmputer voice, Kokoro am_michael",
+    "Read by a computer voice, but not really",
+])
+def test_a_reader_credit_is_a_fixed_text(credit):
+    play, a, i = EP2.episode()
+    play["cast"]["voices"][1].update(credit=credit)
+    assert "voice-disclosed" in _failing(NL.checks(play, a, inputs=i))
+
+
+def test_the_reader_credits_in_use_pass():
+    for c in ("Read by a computer voice", "Documents read by a computer voice, Kokoro am_michael",
+              "Quotations read by a computer voice, Kokoro am_michael", "Read by a computer voice,  Kokoro am_michael"):
+        assert NR.READER_CREDIT.fullmatch(" ".join(c.split())), c
+
+
+def test_a_curly_possessive_in_founder_narration_passes():
+    play, a, i = EP2.episode()
+    EP2.founder_read(play)
+    EP2.line(play, "L-signoff").update(text="The council’s week ended on Friday.")
+    assert "voice-scope" not in _failing(NL.checks(play, a, inputs=i))

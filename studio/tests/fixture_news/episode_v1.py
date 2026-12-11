@@ -78,7 +78,7 @@ def rundown() -> dict:
 
 def echo_pick() -> dict:
     return {"issue": 33, "counts_on_screen": [{"what": "ward count", "values": {"Ayes": 312, "Noes": 288}}],
-            "period_documents": [{"id": "src-1952", "quote_sha256": h(READER_2)}]}
+            "period_documents": [{"id": "src-1952", "quote": READER_2, "quote_sha256": h(READER_2)}]}
 
 
 def _graphic_item(gid: str, content_date: str, frames: int = 180) -> dict:
