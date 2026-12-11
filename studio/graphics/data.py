@@ -729,11 +729,12 @@ def page_spec(shot: dict) -> PageSpec:
 @dataclass(frozen=True)
 class PageRecords:
     """What a page's words may be held to (``page_records``): the record ids that exist, the texts recorded under
-    each id, and the extracts (their sha256 and their verbatim text) the rundown and the echo pick record."""
+    each id, and the extracts recorded under each id (their sha256 and their verbatim text, each only when the text
+    hashes to it)."""
     ids: frozenset = frozenset()
-    texts: dict = field(default_factory=dict)          # id -> [recorded text, ...]
-    extract_hashes: frozenset = frozenset()
-    extract_texts: dict = field(default_factory=dict)  # id -> [an extract's verbatim text, ...]
+    texts: dict = field(default_factory=dict)           # id -> [recorded text, ...]
+    extract_hashes: dict = field(default_factory=dict)  # id -> {sha256 of an extract recorded under that id}
+    extract_texts: dict = field(default_factory=dict)   # id -> [an extract's verbatim text, ...]
 
 
 def _sha256_text(s: str) -> str:
@@ -741,21 +742,12 @@ def _sha256_text(s: str) -> str:
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
 
 
-def _dicts(x):
-    if isinstance(x, dict):
-        yield x
-        for v in x.values():
-            yield from _dicts(v)
-    elif isinstance(x, list):
-        for v in x:
-            yield from _dicts(v)
-
-
 def page_records(rights: dict | None, *docs) -> PageRecords:
     """The records a page can be set from (pure): the rights ledger's items and transcripts (a transcript's text is
     recorded under its own id and its item's), and every dict with an ``id`` in ``docs`` (the rundown, the echo
-    pick), whose extracts (``quote_sha256`` with the ``quote`` or ``text`` that hashes to it) are recorded under it."""
-    ids, texts, hashes, ext = set(), {}, set(), {}
+    pick). An extract (``quote_sha256`` with the ``quote`` or ``text`` that hashes to it) is recorded under its
+    nearest enclosing id only, never under another record's; one whose text does not hash to it is not recorded."""
+    ids, texts, hashes, ext = set(), {}, {}, {}
     for item in (rights or {}).get("items") or []:
         if isinstance(item, dict) and item.get("id"):
             ids.add(str(item["id"]))
@@ -765,22 +757,33 @@ def page_records(rights: dict | None, *docs) -> PageRecords:
                 if k:
                     ids.add(str(k))
                     texts.setdefault(str(k), []).append(t["text"])
+
+    def walk(x, owner):
+        if isinstance(x, list):
+            for v in x:
+                walk(v, owner)
+            return
+        if not isinstance(x, dict):
+            return
+        if x.get("id"):
+            owner = str(x["id"])
+            ids.add(owner)
+        q = x.get("quote") if isinstance(x.get("quote"), str) else x.get("text")
+        if owner and isinstance(q, str) and x.get("quote_sha256") == _sha256_text(q):
+            hashes.setdefault(owner, set()).add(x["quote_sha256"])
+            ext.setdefault(owner, []).append(q)
+        for v in x.values():
+            walk(v, owner)
     for doc in docs:
-        for d in _dicts(doc):
-            if isinstance(d.get("quote_sha256"), str):
-                hashes.add(d["quote_sha256"])
-            if not d.get("id"):
-                continue
-            ids.add(str(d["id"]))
-            for e in _dicts(d):
-                q = e.get("quote") if isinstance(e.get("quote"), str) else e.get("text")
-                if isinstance(q, str) and e.get("quote_sha256") == _sha256_text(q):
-                    ext.setdefault(str(d["id"]), []).append(q)
-    return PageRecords(frozenset(ids), texts, frozenset(hashes), ext)
+        walk(doc, None)
+    return PageRecords(frozenset(ids), texts, {k: frozenset(v) for k, v in hashes.items()}, ext)
 
 
 def _ws(s: str) -> str:
     return " ".join(s.split())
+
+
+PAGE_RUN_MIN_WORDS = 3          # a run between cuts is at least this many words, so cuts cannot build a new sentence
 
 
 def page_fragments(paragraph: str) -> list[str]:
@@ -788,22 +791,38 @@ def page_fragments(paragraph: str) -> list[str]:
     return [_ws(f) for f in paragraph.split(PAGE_CUT) if _ws(f)]
 
 
+def _runs_in_order(frags: list[str], text: str) -> bool:
+    """Every run inside ``text``, in the paragraph's order, each starting after the previous one ends."""
+    at = 0
+    for f in frags:
+        i = text.find(f, at)
+        if i < 0:
+            return False
+        at = i + len(f)
+    return True
+
+
 def page_record_problems(spec: PageSpec, records: PageRecords | None) -> list[str]:
     """Why ``spec``'s words are not its record's, or []: the source id must name a record, and each paragraph must
-    either hash to an extract the rundown or echo pick records (as a reader line's quote_sha256 must), or have every
-    run between its marked cuts inside one text recorded under that id (a transcript, or an extract's own text)."""
+    either hash to an extract recorded under that same id (as a reader line's quote_sha256 must be an extract), or
+    have its runs between marked cuts inside one text recorded under that id (a transcript, or an extract's own
+    text), in order and without overlap, each run at least PAGE_RUN_MIN_WORDS words when the paragraph is cut."""
     if records is None:
         return [f"{spec.source_id}: no records were given to hold the page to"]
     if spec.source_id not in records.ids:
         return [f"{spec.source_id}: names no rights-ledger item, transcript or recorded extract"]
+    own_hashes = records.extract_hashes.get(spec.source_id, frozenset())
     texts = [_ws(t) for t in records.texts.get(spec.source_id, []) + records.extract_texts.get(spec.source_id, [])]
     out = []
     for k, para in enumerate(spec.body):
-        if PAGE_CUT not in para and _sha256_text(para) in records.extract_hashes:
+        if PAGE_CUT not in para and _sha256_text(para) in own_hashes:
             continue
         frags = page_fragments(para)
-        if frags and any(all(f in t for f in frags) for t in texts):
+        if PAGE_CUT in para and any(len(f.split()) < PAGE_RUN_MIN_WORDS for f in frags):
+            out.append(f"{spec.source_id}: paragraph {k + 1} has a run between cuts under {PAGE_RUN_MIN_WORDS} words")
             continue
-        out.append(f"{spec.source_id}: paragraph {k + 1} is not the record's words (no extract hashes to it and no "
-                   "text recorded under the id holds it)")
+        if frags and any(_runs_in_order(frags, t) for t in texts):
+            continue
+        out.append(f"{spec.source_id}: paragraph {k + 1} is not the record's words (no extract recorded under the "
+                   "id hashes to it and no text recorded under the id holds its runs in order)")
     return out

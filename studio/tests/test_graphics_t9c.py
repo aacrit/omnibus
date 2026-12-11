@@ -120,6 +120,7 @@ def test_a_graphic_two_shots_share_is_drawn_once_for_its_longest_use(tmp_path, m
     assert [d[0] for d in drawn] == ["g-clock", "S-SLATE", "g-page"]
 
 
+KREMLIN = "We will never accept the annexation of our territory by anyone."
 WORDS = "The three heads of state reaffirmed that a nuclear war cannot be won and must never be fought."
 
 
@@ -133,8 +134,10 @@ def _records():
     from studio.graphics import data
     h = data._sha256_text(WORDS)
     rights = {"items": [{"id": "e900-declaration"}, {"id": "e900-presser"}],
-              "transcripts": [{"id": "t-presser", "item_id": "e900-presser", "text": "We met.  We spoke for 3 hours. We agreed."}]}
-    rundown = {"stories": [{"id": "doc-decl", "extracts": [{"quote": WORDS, "quote_sha256": h}]}]}
+              "transcripts": [{"id": "t-presser", "item_id": "e900-presser", "text": "We met today.  We spoke for 3 hours. We agreed on it."}]}
+    rundown = {"stories": [{"id": "e900-declaration", "extracts": [{"quote": WORDS, "quote_sha256": h}]},
+                           {"id": "story-kremlin", "extracts": [{"quote": KREMLIN, "quote_sha256": data._sha256_text(KREMLIN)},
+                                                                {"quote": "a forged line", "quote_sha256": h}]}]}
     return data.page_records(rights, rundown)
 
 
@@ -142,13 +145,13 @@ def test_a_page_is_held_to_its_record_and_a_paraphrase_is_refused():
     from studio.graphics import data
     recs = _records()
     assert data.page_record_problems(data.page_spec(_page_shot([WORDS])), recs) == []          # an extract's hash
-    cut = "We met. […] We agreed."
+    cut = "We met today. […] We agreed on it."
     assert data.page_record_problems(data.page_spec(_page_shot([cut], "e900-presser")), recs) == []   # runs in a text
     assert data.page_record_problems(data.page_spec(_page_shot([cut], "t-presser")), recs) == []
     paraphrase = "The three leaders agreed a nuclear war can never be won."
     probs = data.page_record_problems(data.page_spec(_page_shot([WORDS, paraphrase])), recs)
     assert len(probs) == 1 and "paragraph 2 is not the record's words" in probs[0]
-    assert data.page_record_problems(data.page_spec(_page_shot(["We met. […] We left."], "e900-presser")), recs)
+    assert data.page_record_problems(data.page_spec(_page_shot(["We met today. […] We left it."], "e900-presser")), recs)
     assert "names no rights-ledger item" in data.page_record_problems(
         data.page_spec(_page_shot([WORDS], "nowhere")), recs)[0]
     assert data.page_record_problems(data.page_spec(_page_shot([WORDS])), None)
@@ -291,3 +294,27 @@ def test_the_runner_lays_rights_media_where_each_screenplay_names_them(tmp_path)
     assert MR.rights_dir(ROOT / "episodes" / "33", env) == "/home/runner/omnibus-media/33/media/33"
     (ep / "screenplay.json").write_text(json.dumps({"ledgers": {"rights": "ledgers/rights.json"}}), encoding="utf-8")
     assert MR.rights_dir(ep, env) == (ep / "ledgers").as_posix()
+
+
+def test_a_quote_recorded_under_another_record_is_refused():
+    """A White House page whose words are an extract recorded under the Kremlin's story is refused."""
+    from studio.graphics import data
+    recs = _records()
+    wh = data.page_spec(_page_shot([KREMLIN], "e900-declaration"))
+    assert "paragraph 1 is not the record's words" in data.page_record_problems(wh, recs)[0]
+    assert data.page_record_problems(data.page_spec(_page_shot([KREMLIN], "story-kremlin")), recs) == []
+    assert WORDS not in recs.extract_texts["story-kremlin"]                     # a quote that does not hash is not kept
+
+
+def test_cut_runs_must_be_in_order_and_long_enough():
+    from studio.graphics import data
+    recs = data.page_records({"items": [{"id": "k"}], "transcripts": [
+        {"id": "t-k", "item_id": "k", "text": KREMLIN}]})
+    ok = "We will never accept [\u2026] of our territory by anyone."
+    assert data.page_record_problems(data.page_spec(_page_shot([ok], "k")), recs) == []
+    reordered = "the annexation of our territory [\u2026] We will never accept"
+    assert "not the record's words" in data.page_record_problems(data.page_spec(_page_shot([reordered], "k")), recs)[0]
+    short = "annexation. [\u2026] We will never"
+    assert "under 3 words" in data.page_record_problems(data.page_spec(_page_shot([short], "k")), recs)[0]
+    overlap = "We will never accept the [\u2026] accept the annexation of"
+    assert data.page_record_problems(data.page_spec(_page_shot([overlap], "k")), recs)
