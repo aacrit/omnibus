@@ -25,7 +25,7 @@
   "inputs": {
     "edit": {
       "path": "episodes/37/rundown-edit.json",
-      "sha256": "eeedd93788da9c73a36b1da5fe594d3e0821f5b6d55271c14417ef16db35452b"
+      "sha256": "815ea6510fd13edbbb5fe7ee79f7a70dc99f011c570a4aacd4dd09ce8111587c"
     },
     "rights_ledger": null,
     "capture_pool": null,
@@ -102,7 +102,7 @@
         "thread-e4f9ad9d",
         "thread-ee29c079"
       ],
-      "reason": "One place and one week of the ceasefire's next phase: Israel's approval of the stabilization force's pilot deployment (30 Nov), Israeli strikes the record ties to that plan (1 Dec), the storm that flooded the camps (3 Dec), the US general's statement on the deployment as the floods went on (4 Dec) and the strike on Hamas's military commander (6 Dec). Void news filed them in threads e4f9ad9d, 80f0d291, 412607e5 and ee29c079, and joined the Gaza strikes to Myanmar's airstrikes."
+      "reason": "One place and one week of the ceasefire's next phase: Israel's approval of the stabilization force's pilot deployment (30 Nov), Israeli strikes the record ties to that plan (1 Dec), the storm that flooded the camps (3 Dec), the US general's statement on the deployment as the floods went on (4 Dec) and the strike on Hamas's military commander (6 Dec). Void news filed them in threads e4f9ad9d, 80f0d291, 412607e5 and ee29c079, and joined the Gaza strikes to Myanmar's airstrikes. The founder ruled on 2026-12-11, through AskUserQuestion on PR #49, that this join stands: one package at rank 3, with India's delimitation bills a brief (docs/decisions/2026-12-11-issue-37-gaza-join-stands.md)."
     },
     {
       "op": "join",
@@ -315,7 +315,7 @@
         "e4f9ad9d-78f7-40d3-b54c-3846f59544fd",
         "ee29c079-2c44-49fb-aa2d-02e0a4e56d0e"
       ],
-      "thread_reason": "One place and one week of the ceasefire's next phase: Israel's approval of the stabilization force's pilot deployment (30 Nov), Israeli strikes the record ties to that plan (1 Dec), the storm that flooded the camps (3 Dec), the US general's statement on the deployment as the floods went on (4 Dec) and the strike on Hamas's military commander (6 Dec). Void news filed them in threads e4f9ad9d, 80f0d291, 412607e5 and ee29c079, and joined the Gaza strikes to Myanmar's airstrikes.",
+      "thread_reason": "One place and one week of the ceasefire's next phase: Israel's approval of the stabilization force's pilot deployment (30 Nov), Israeli strikes the record ties to that plan (1 Dec), the storm that flooded the camps (3 Dec), the US general's statement on the deployment as the floods went on (4 Dec) and the strike on Hamas's military commander (6 Dec). Void news filed them in threads e4f9ad9d, 80f0d291, 412607e5 and ee29c079, and joined the Gaza strikes to Myanmar's airstrikes. The founder ruled on 2026-12-11, through AskUserQuestion on PR #49, that this join stands: one package at rank 3, with India's delimitation bills a brief (docs/decisions/2026-12-11-issue-37-gaza-join-stands.md).",
       "weight": 0.737763,
       "rank": 3,
       "slot": "package_3",
@@ -2201,7 +2201,20 @@
     "gaza-stabilization-force",
     "thread-20885894"
   ],
-  "echo": null,
+  "echo": {
+    "id": "suez-crisis",
+    "source": "void history bank, not ledgers/echo-bank.json",
+    "history_record": "https://github.com/aacrit/void--news/blob/7401726f5fb1973f883a1ac1fcf131329498307f/data/history/events/suez-crisis.yaml",
+    "date_display": "July 26 - November 7, 1956",
+    "picked_on": "2026-12-11",
+    "story": "gaza-stabilization-force",
+    "reason": "Founder ruling: Suez 1956, the first UN force deployed after a ceasefire, paired with Gaza's stabilization force (package 3).",
+    "advance_pick": false,
+    "late_pick": "Founder ruling, 2026-12-11, through AskUserQuestion on PR #49: issue 37's Echo is Suez 1956, picked late and disclosed, from outside the five entries of ledgers/echo-bank.json, as issue 35's late pick was. It was picked after the week of 30 Nov to 6 Dec 2026 and its stories were known, so echo-advance-pick cannot pass; the sources page and the credits say so.",
+    "horizon": null,
+    "horizon_note": "Not set here. The screenplay ticket sets the Echo's own horizon inside the record's span (1956) when it writes episodes/37/echo-pick.json.",
+    "decision": "docs/decisions/2026-12-11-issue-37-echo-is-suez-picked-late.md"
+  },
   "briefs_order": [
     "scotus-ar15-bans",
     "thread-ef98ec4c",

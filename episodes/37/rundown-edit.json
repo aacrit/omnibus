@@ -32,7 +32,7 @@
       "op": "join",
       "key": "gaza-stabilization-force",
       "cluster_ids": ["46c3f2dd", "f5b0a0f4", "22a915c1", "27f74c42", "77dc992c"],
-      "reason": "One place and one week of the ceasefire's next phase: Israel's approval of the stabilization force's pilot deployment (30 Nov), Israeli strikes the record ties to that plan (1 Dec), the storm that flooded the camps (3 Dec), the US general's statement on the deployment as the floods went on (4 Dec) and the strike on Hamas's military commander (6 Dec). Void news filed them in threads e4f9ad9d, 80f0d291, 412607e5 and ee29c079, and joined the Gaza strikes to Myanmar's airstrikes."
+      "reason": "One place and one week of the ceasefire's next phase: Israel's approval of the stabilization force's pilot deployment (30 Nov), Israeli strikes the record ties to that plan (1 Dec), the storm that flooded the camps (3 Dec), the US general's statement on the deployment as the floods went on (4 Dec) and the strike on Hamas's military commander (6 Dec). Void news filed them in threads e4f9ad9d, 80f0d291, 412607e5 and ee29c079, and joined the Gaza strikes to Myanmar's airstrikes. The founder ruled on 2026-12-11, through AskUserQuestion on PR #49, that this join stands: one package at rank 3, with India's delimitation bills a brief (docs/decisions/2026-12-11-issue-37-gaza-join-stands.md)."
     },
     {
       "op": "join",
@@ -76,5 +76,19 @@
       "cluster_ids": ["e40dc7a3", "75e8c70f", "6678258e"],
       "reason": "One outbreak: the Democratic Republic of Congo's Bundibugyo Ebola outbreak, its death toll (30 Nov) and the vaccine trial begun against it (1 and 2 Dec). Void news split it across threads 0e9561d3 and 8a18b129."
     }
-  ]
+  ],
+  "echo": {
+    "id": "suez-crisis",
+    "source": "void history bank, not ledgers/echo-bank.json",
+    "history_record": "https://github.com/aacrit/void--news/blob/7401726f5fb1973f883a1ac1fcf131329498307f/data/history/events/suez-crisis.yaml",
+    "date_display": "July 26 - November 7, 1956",
+    "picked_on": "2026-12-11",
+    "story": "gaza-stabilization-force",
+    "reason": "Founder ruling: Suez 1956, the first UN force deployed after a ceasefire, paired with Gaza's stabilization force (package 3).",
+    "advance_pick": false,
+    "late_pick": "Founder ruling, 2026-12-11, through AskUserQuestion on PR #49: issue 37's Echo is Suez 1956, picked late and disclosed, from outside the five entries of ledgers/echo-bank.json, as issue 35's late pick was. It was picked after the week of 30 Nov to 6 Dec 2026 and its stories were known, so echo-advance-pick cannot pass; the sources page and the credits say so.",
+    "horizon": null,
+    "horizon_note": "Not set here. The screenplay ticket sets the Echo's own horizon inside the record's span (1956) when it writes episodes/37/echo-pick.json.",
+    "decision": "docs/decisions/2026-12-11-issue-37-echo-is-suez-picked-late.md"
+  }
 }

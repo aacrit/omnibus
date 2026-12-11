@@ -132,10 +132,23 @@ describe("week 37 page (schema 2, sources only)", () => {
     expect(page.split(esc(w37.normalised_from.archive!)).length - 1).toBe(1);
   });
 
-  it("says the echo is not picked, and prints no candidate fields it does not have", () => {
-    expect(w37.echo.status).toBe("pending");
-    expect(page).toContain("Not picked yet.");
+  it("names the founder's late pick, Suez, as a candidate with no alternate invented", () => {
+    expect(w37.echo.slug).toBe("suez-crisis");
+    expect(w37.echo.status).toBe("candidate");
+    expect(page).toContain(esc(w37.echo.title!));
+    expect(page).toContain("Status: candidate.");
+    expect(page).not.toContain("Alternate");
+    expect(page).not.toContain("Not picked yet.");
     expect(page).not.toMatch(/undefined|null|NaN|__/);
+  });
+
+  it("says a pending echo is not picked, and prints no candidate fields it does not have", () => {
+    const w = structuredClone(w37) as Week;
+    w.echo = { slug: null, status: "pending" };
+    const p = renderWeek(w, { status: "sources-only" });
+    expect(p).toContain("Not picked yet.");
+    expect(p).toContain("the echo (not picked yet)");
+    expect(p).not.toMatch(/undefined|null|NaN|__/);
   });
 
   it("says which of the lead's stories the archive lists only in part", () => {

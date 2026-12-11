@@ -2695,7 +2695,12 @@
     ]
   },
   "echo": {
-    "slug": null,
-    "status": "pending"
+    "slug": "suez-crisis",
+    "title": "The Suez Crisis",
+    "date_display": "July 26 - November 7, 1956",
+    "horizon": "July 26 - November 7, 1956",
+    "status": "candidate",
+    "page": "https://news.voidvision.org/history/suez-crisis/",
+    "record": "https://github.com/aacrit/void--news/blob/bb438244cc1266f4ffc1295aa348deefde3ebf5d/data/history/events/suez-crisis.yaml"
   }
 }
