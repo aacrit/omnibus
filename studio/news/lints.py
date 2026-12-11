@@ -1275,7 +1275,7 @@ def narrator_disclosure_problems(v: dict) -> list[str]:
     norm = NR.normalise_credit(credit)
     probs = list(NR.disclosure_problems(v))
     if cls == "human":
-        if norm != NR.normalise_credit(NR.HUMAN_CREDIT):
+        if " ".join(credit.split()) != NR.HUMAN_CREDIT:                  # exact (whitespace collapsed), never a variant
             probs.append(f"its credit is {NR.HUMAN_CREDIT!r}, word for word (the founder's ruling)")
         if HUMAN_CREDIT_REFUSED.search(norm):
             probs.append(f"a human narrator's credit never says synthesised or clone: {credit!r}")
@@ -1283,7 +1283,7 @@ def narrator_disclosure_problems(v: dict) -> list[str]:
         if not VOICE_CREDIT.search(norm):
             probs.append(f"its credit names the synthesised or computer voice (credits and sources page): {credit!r}")
     want = DOT_LABELS["human" if cls == "human" else "narrator"]
-    if NR.normalise_credit(v.get("dot_label")) != want:
+    if " ".join(str(v.get("dot_label") or "").split()) != want:
         probs.append(f"its dot_label is {want!r} for a {cls} narrator (bible g; founder ruling 2026-12-10)")
     return list(dict.fromkeys(probs))
 
@@ -1329,22 +1329,35 @@ def one_narrator_checks(play: dict) -> list[dict]:
     return [_check("one-narrator", not probs, unit="narrator", evidence={"narrators": ids, "problems": probs})]
 
 
-QUOTED = re.compile(r"[\"“”«»‘’]([^\"“”«»]{3,}?)[\"“”«»’]")
+QUOTE_MARKS = re.compile("[\"“”„‟«»‘‚‹›「」＂]")
+_QUOTE_FOLD = str.maketrans({c: "" for c in "'\"`´‘’‚‛“”„‟«»"
+                                             "‹›ʼ＇＂「」"})
+QUOTE_MIN_WORDS = 3                    # an extract this short is a phrase, not a quotation a narrator could read
 
 
-def _quote_hashes(inputs: dict | None) -> set[str]:
-    """Every quotation the week holds, by hash: the rundown's and the echo pick's extracts, and the record's
-    headlines."""
+def quote_norm(text) -> str:
+    """One normaliser for extracts, headlines and narration text (voice-scope; PR #51 review): NFKC, Unicode format
+    characters (Cf: zero-width and the like) removed, every apostrophe and quotation mark removed, every other mark of
+    punctuation a space, whitespace collapsed, casefolded; padded with a space each side, so containment is by whole
+    words. It is used to refuse, never to accept a variant."""
+    t = unicodedata.normalize("NFKC", str(text or ""))
+    t = "".join(ch for ch in t if unicodedata.category(ch) != "Cf").translate(_QUOTE_FOLD)
+    t = "".join(" " if unicodedata.category(ch).startswith("P") else ch for ch in t)
+    return " " + " ".join(t.split()).casefold() + " "
+
+
+def quote_texts(play: dict, inputs: dict | None) -> list[str]:
+    """Every quotation the week holds, as text: the rundown's and the echo pick's extracts (a ``text`` or ``quote``
+    beside a ``quote_sha256``), the record's headlines, and every reader line's text in the screenplay."""
     inputs = inputs or {}
-    return (_hashes_under(inputs.get("rundown")) | _hashes_under(inputs.get("echo")) | record_headline_hashes(inputs))
-
-
-def _quotes_in(text: str) -> list[str]:
-    """The text as a whole, stripped of quotation marks, and each quoted span in it."""
-    t = str(text or "").strip()
-    out = [t, t.strip("\"'“”‘’«» ")]
-    out += [m.group(1).strip() for m in QUOTED.finditer(t)]
-    return [x for x in dict.fromkeys(out) if x]
+    out = []
+    for src in (inputs.get("rundown"), inputs.get("echo")):
+        for d in _iter_dicts(src or {}):
+            if isinstance(d.get("quote_sha256"), str):
+                out += [d[k] for k in ("text", "quote") if isinstance(d.get(k), str)]
+    out += record_headlines(inputs)
+    out += [ln.get("text") for _, ln in SC.reader_lines(play) if isinstance(ln.get("text"), str)]
+    return [q for q in dict.fromkeys(out) if len(quote_norm(q).split()) >= QUOTE_MIN_WORDS]
 
 
 def scope_checks(play: dict, inputs: dict | None = None) -> list[dict]:
@@ -1352,8 +1365,9 @@ def scope_checks(play: dict, inputs: dict | None = None) -> list[dict]:
     cloned, never reads a quote, and a quotation is never read by the narrator's voice.
     - A reader line (a ``read``, or a testimony line that is not a clip's own sound) whose voice is the founder's
       (engine human in any case, class human or clone) or is a narrator's voice is refused.
-    - In a founder-read or clone-read episode, a narration line that carries a quote_sha256, or whose words (whole,
-      or any quoted span) hash to an extract or a record headline, is refused: a quote recast as narration."""
+    - In a founder-read or clone-read episode, a narration line is refused when it carries a quote_sha256, holds any
+      quotation mark, or contains (quote_norm, anywhere in it, whole words) any extract, headline or reader line the
+      week holds: a quote recast as narration, in any punctuation, case or reported speech."""
     voices = {v.get("id"): v for v in (play.get("cast") or {}).get("voices", []) if isinstance(v, dict)}
     narrators = narrator_voice_ids(play)
     found, n = [], 0
@@ -1370,15 +1384,21 @@ def scope_checks(play: dict, inputs: dict | None = None) -> list[dict]:
             found.append(_check("voice-scope", False, unit=ln.get("id"), evidence={
                 "read_by": vid, "why": why + ": cast the line to a computer reader voice"}))
     if any(is_founder_voice(voices.get(vid)) for vid in narrators):
-        quotes = _quote_hashes(inputs)
+        quotes = [(q, quote_norm(q)) for q in quote_texts(play, inputs)]
         for p in play.get("parts") or []:
             for ln in p.get("lines") or []:
                 if ln.get("kind") not in SC.NARRATOR_KINDS:
                     continue
                 n += 1
-                if ln.get("quote_sha256") or any(sha256_text(q) in quotes for q in _quotes_in(ln.get("text"))):
+                text = str(ln.get("text") or "")
+                norm = quote_norm(text)
+                hit = [q for q, qn in quotes if qn in norm]
+                why = ("it carries a quote_sha256" if ln.get("quote_sha256") else
+                       "it holds a quotation mark" if QUOTE_MARKS.search(text) else
+                       f"it contains a quotation the week holds ({hit[0][:60]!r})" if hit else None)
+                if why:
                     found.append(_check("voice-scope", False, unit=ln.get("id"), evidence={
-                        "read_by": ln.get("read_by") or "v-narrator",
+                        "read_by": ln.get("read_by") or "v-narrator", "problem": why,
                         "why": "a quotation recast as the founder's narration: a quote is read by a computer reader "
                                "voice as a read line, never by the founder's voice"}))
     return _summary("voice-scope", found, n) if n else [_check("voice-scope", True, evidence={"lines": 0})]
@@ -1410,10 +1430,10 @@ def disclosure_checks(play: dict) -> list[dict]:
             if is_founder_voice(v):
                 probs.append("a reader voice is a computer voice: the founder's voice, real or cloned, never reads a "
                              "quote")
-            probs += [x for x in NR.disclosure_problems(v) if x not in probs]
+            probs += [x for x in NR.disclosure_problems(v, role="reader") if x not in probs]
             if not VOICE_CREDIT.search(NR.normalise_credit(v.get("credit"))):
                 probs.append("its credit names the synthesised or computer voice (credits and sources page)")
-            if NR.normalise_credit(v.get("dot_label")) != DOT_LABELS[role]:
+            if " ".join(str(v.get("dot_label") or "").split()) != DOT_LABELS[role]:
                 probs.append(f"its dot_label is {DOT_LABELS[role]!r} (bible g)")
         found.append(_check("voice-disclosed", not probs, unit=vid, evidence={"role": role, "problems": probs}))
     return found or [_check("voice-disclosed", True, evidence={"voices": 0})]

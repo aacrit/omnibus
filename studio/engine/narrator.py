@@ -138,7 +138,7 @@ def voice_class(voice: dict | None) -> str:
     return "human" if isinstance(eng, str) and eng.strip().casefold() == "human" else "computer"
 
 
-def disclosure_problems(voice: dict | None) -> list[str]:
+def disclosure_problems(voice: dict | None, role: str = "narrator") -> list[str]:
     """voice-disclosed, three-state, on a narrator cast voice's credit (design section 7). Both directions:
     - human: the engine is ``human``; the credit says who reads it and never calls the narrator a machine (its first
       sentence holds no synthetic word), and it says the quoted words are read by a computer voice;
@@ -147,7 +147,9 @@ def disclosure_problems(voice: dict | None) -> list[str]:
     - computer: the credit's first sentence says "computer voice" (or "synthesised"), and it claims no clone.
     omnibus tweak: a clone's or computer voice's credit names no founder, except issue 33's "standing in for the
     founder's synthesised voice" and the clone credit's "cloned from its founder's own". Credits are judged
-    normalised (normalise_credit: curly apostrophes, doubled or no-break spaces and case change nothing).
+    normalised (normalise_credit) to refuse; ``role="narrator"`` also holds a machine credit to the fixed list
+    (machine_credit_allowed), compared with whitespace collapsed only. A reader voice (``role="reader"``) is held
+    to the class and engine agreement and the founder rules, not to the narrator's list.
     A computer or clone voice with no credit is left alone (sources.json then prints no narrator line); a human one
     needs its credit, since only the credit says the readings are still computer voices."""
     if not voice:
@@ -188,7 +190,25 @@ def disclosure_problems(voice: dict | None) -> list[str]:
             out.append(f"a {cls} voice's credit names the founder: only the founder's own read does ({raw!r})")
         if cls == "computer" and re.search(r"\bclone", credit):
             out.append(f"a computer voice's credit claims a clone: {raw!r}")
+        if role == "narrator" and not machine_credit_allowed(raw, cls):
+            out.append(f"a {cls} narrator's credit is one of the fixed machine credits ({', '.join(map(repr, CREDITS_FOR[cls]))}"
+                       f", or \"Narrated by a synthesised voice, Kokoro <voice>\"), word for word: {raw!r}")
     return out
+
+
+# omnibus tweak (PR #51 review): a machine narrator's credit is a fixed text, compared after collapsing whitespace
+# only, so a negation ("not a computer voice"), a zero-width character or a homoglyph never passes as a disclosure.
+ISSUE33_STANDIN = re.compile(r"Narrated by a computer voice, Kokoro [a-z]{2}_[a-z]+, standing in for the founder's "
+                             r"synthesised voice")
+KOKORO_CREDIT = re.compile(r"Narrated by a (?:synthesised|computer) voice, Kokoro [a-z]{2}_[a-z]+")
+CREDITS_FOR = {"computer": (CREDIT,), "clone": (CLONE_CREDIT,)}
+
+
+def machine_credit_allowed(credit: str, cls: str) -> bool:
+    c = " ".join(str(credit or "").split())
+    if c in CREDITS_FOR.get(cls, ()):
+        return True
+    return cls == "computer" and bool(ISSUE33_STANDIN.fullmatch(c) or KOKORO_CREDIT.fullmatch(c))
 
 
 THREADS = 2

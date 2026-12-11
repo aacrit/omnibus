@@ -47,7 +47,8 @@ def rundown() -> dict:
                 {"slug": "THE CONTRACT IS PUBLISHED", "place": "STRELSAU", "cluster_ids": ["c-2"], "weight": 0.72,
                  "rank": 2, "slot": "package_2", "shape": "document", "parties": ["the water ministry"],
                  "entities": [], "footage_cleared_s": 0.0, "mechanisms": [], "coi": False,
-                 "primary_sources": [{"id": "doc-contract", "date": "2026-03-04", "quote_sha256": h(READER_1)}]},
+                 "primary_sources": [{"id": "doc-contract", "date": "2026-03-04", "text": READER_1,
+                                      "quote_sha256": h(READER_1)}]},
                 {"slug": "THE WARDS ARE COUNTED", "place": "STRELSAU", "cluster_ids": ["c-3"], "weight": 0.55,
                  "rank": 3, "slot": "package_3", "shape": "full", "parties": [], "entities": [],
                  "primary_sources": [], "footage_cleared_s": 30.0, "mechanisms": [], "coi": False},
@@ -65,7 +66,8 @@ def rundown() -> dict:
 
 
 def echo_pick() -> dict:
-    return {"issue": ISSUE, "period_documents": [{"id": "src-1952", "date": "1952-11-04", "quote_sha256": h(READER_2)}],
+    return {"issue": ISSUE, "period_documents": [{"id": "src-1952", "date": "1952-11-04", "quote": READER_2,
+                                                  "quote_sha256": h(READER_2)}],
             "no_bridge": {"must_not_appear_in_echo_lines": ["Ruritania", "Strelsau", "Zenda", "Jane Doe", "Doe"]}}
 
 

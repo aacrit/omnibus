@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -106,15 +107,20 @@ def test_the_kokoro_and_clone_credits_in_use_still_pass():
         assert NL.narrator_disclosure_problems(v) == [], v
 
 
-def test_the_frozen_issues_still_pass_voice_disclosed():
-    root = Path(__file__).resolve().parents[2] / "episodes"
-    for issue in ("33", "35"):
-        f = root / issue / "screenplay.json"
-        if not f.exists():
-            continue
-        play = json.loads(f.read_text(encoding="utf-8"))
-        res = NL.disclosure_checks(play) + NL.scope_checks(play)
-        assert all(c["ok"] for c in res), (issue, [c for c in res if not c["ok"]])
+EPISODES = Path(__file__).resolve().parents[2] / "episodes"
+
+
+def test_issue_33_still_passes_voice_disclosed_scope_and_one_narrator():
+    """Only issue 33 has a screenplay on main; issue 35 has none yet (the next test says so, and fails once it lands,
+    so this coverage is extended to it rather than implied)."""
+    play = json.loads((EPISODES / "33" / "screenplay.json").read_text(encoding="utf-8"))
+    res = NL.disclosure_checks(play) + NL.scope_checks(play) + NL.one_narrator_checks(play)
+    assert all(c["ok"] for c in res), [c for c in res if not c["ok"]]
+
+
+def test_issue_35_has_no_screenplay_yet_so_it_is_not_covered_here():
+    assert not (EPISODES / "35" / "screenplay.json").exists(), (
+        "issue 35 now has a screenplay: add it to test_issue_33_still_passes_voice_disclosed_scope_and_one_narrator")
 
 
 def test_voice_scope_refuses_a_quote_cast_to_the_founder():
@@ -649,12 +655,23 @@ def test_probe5_a_kokoro_credit_never_claims_the_founders_read(credit):
 
 
 @pytest.mark.parametrize("credit", [
-    "Narrated by void's founder. Quoted words are read by a computer voice.",
-    "Narrated by void’s founder. Quoted words are read by a computer voice.",
-    "narrated by VOID'S founder.  Quoted words are read by a computer voice.",
+    "Narrated by void's founder.\u00a0Quoted words are read by a computer voice.",
+    "Narrated by void's founder.  Quoted words are read by a computer voice.",
 ])
-def test_probe5b_a_human_credit_is_judged_normalised(credit):
+def test_probe5b_a_human_credit_is_the_rulings_text_with_whitespace_collapsed(credit):
     assert NL.narrator_disclosure_problems(dict(NR.HUMAN_NARRATOR, credit=credit)) == []
+
+
+@pytest.mark.parametrize("credit,dot", [
+    ("Narrated by void\u2019s founder. Quoted words are read by a computer voice.", "founder's voice"),
+    (NR.HUMAN_CREDIT.upper(), "founder's voice"),
+    (NR.HUMAN_CREDIT, "FOUNDER\u2019S VOICE"),
+    (NR.HUMAN_CREDIT, "founder\u2019s voice"),
+    ("Narrated by void's fo\u200bunder. Quoted words are read by a computer voice.", "founder's voice"),
+])
+def test_a_human_credit_or_dot_label_variant_is_never_accepted(credit, dot):
+    """The normaliser refuses; it never accepts a variant that would then print (PR #51 re-review)."""
+    assert NL.narrator_disclosure_problems(dict(NR.HUMAN_NARRATOR, credit=credit, dot_label=dot))
 
 
 def test_probe3b_a_quote_recast_as_founder_narration_is_refused():
@@ -713,9 +730,9 @@ def test_probe2_custody_follows_a_junction_to_the_real_file(tmp_path, monkeypatc
         for n in ("N1.wav", "N2.wav"):
             (d / n).write_bytes(b"RIFF")
     links = [root / "37", root / "alias"]
-    _junction(links[0], repo / "audio")                     # under the root as text, inside a git working copy really
-    _junction(links[1], real)                               # a junction that stays under the root: accepted
     try:
+        _junction(links[0], repo / "audio")                 # under the root as text, inside a git working copy really
+        _junction(links[1], real)                           # a junction that stays under the root: accepted
         play = _play()
         check = dict(OK, exists=lambda p: Path(p).exists(), in_git=R.in_git_working_copy, resolve=R.resolve_take)
         assert not R.in_git_working_copy(links[0] / "N1.wav")    # the text alone passes: the gap the review found
@@ -726,7 +743,8 @@ def test_probe2_custody_follows_a_junction_to_the_real_file(tmp_path, monkeypatc
         assert NVO.human_problems(_man(play, media=links[0].as_posix()), play, **dict(check, resolve=None)) == []
     finally:
         for ln in links:
-            _unlink(ln)
+            if os.path.lexists(ln):
+                _unlink(ln)
     assert (repo / "audio" / "N1.wav").exists() and (real / "N1.wav").exists()
 
 
@@ -744,3 +762,71 @@ def test_a_waiver_never_covers_an_unmeasurable_take_or_a_session_to_re_record():
     unclean, _ = R.journal_take(j, dict(ln, voice_clean_waiver=WAIVER), short, draft=False)
     assert unclean and any("waiver not applied" in d["what"] for d in j.decisions)
     assert set(R.human_clean_verdict(rec["cleaned"], rec["level"])["reasons"]) <= R.WAIVABLE_CLEAN_REASONS
+
+
+# --------------------------------------------------------------------------
+# PR #51 re-review (probe 4): a quote in the founder's voice in any form, and fixed machine credits
+# --------------------------------------------------------------------------
+
+QUOTE = "The contract was signed without the council's vote."
+
+
+@pytest.mark.parametrize("text", [
+    'The council said: "The contract was signed without the council\'s vote."',
+    '"The contract was signed without the council\'s vote".',                         # British punctuation
+    "\u201cThe contract was signed without the council\u2019s vote.\u201d",              # curly quotes, apostrophe
+    "The contract was signed without the council's vote",                              # no final period
+    "the contract was signed without the council's vote.",                             # lower case
+    "They wrote that the contract was signed without the council's vote.",             # reported speech
+    "They wrote that the contract was signed without the council\u2019s vote, and left.",
+    "They wrote that the contract was sig\u200bned without the council's vote.",       # a zero-width space
+])
+def test_probe4_a_quote_in_the_founders_narration_is_refused_in_any_form(text):
+    play, a, i = EP2.episode()
+    EP2.founder_read(play)
+    ln = EP2.line(play, "R1")
+    ln.update(kind="vo", text=text)
+    ln.pop("read_by", None)
+    ln.pop("quote_sha256", None)
+    assert "voice-scope" in _failing(NL.checks(play, a, inputs=i))
+
+
+def test_probe4_any_quotation_mark_in_the_founders_narration_is_refused():
+    play, a, i = EP2.episode()
+    EP2.founder_read(play)
+    EP2.line(play, "L-signoff").update(text="That was the week the council said \u201cenough\u201d.")
+    assert [c["unit"] for c in NL.scope_checks(play, i) if not c["ok"]] == ["L-signoff"]
+
+
+def test_probe4_ordinary_founder_narration_still_passes():
+    play, a, i = EP2.episode()
+    EP2.founder_read(play)
+    EP2.line(play, "L-signoff").update(text="That was the week the council's contract was published.")
+    assert "voice-scope" not in _failing(NL.checks(play, a, inputs=i))
+    assert NL.quote_norm(QUOTE) == " the contract was signed without the councils vote "
+
+
+@pytest.mark.parametrize("credit", [
+    "Narrated by a person, not a computer voice.",
+    "Not a computer voice: narrated by a real person.",
+    "Narrated by a computer\u200b voice",                                    # a zero-width space
+    "Narrated by a c\u043emputer voice",                                     # a Cyrillic o
+    "Narrated by void's foun\u200bder, not a computer voice.",
+    "Narrated by void's f\u043eunder, a computer voice.",
+    "A synthesised voice? No: narrated by void's creator.",
+    "Narrated by a computer voice, Kokoro af_aoede, standing in for nobody",
+])
+def test_probe4_a_machine_narrator_credit_is_a_fixed_text(credit):
+    k = {"id": "v-narrator", "engine": "kokoro", "voice": "af_aoede", "speed": 0.88, "credit": credit,
+         "dot_label": "synthesised voice"}
+    assert NR.disclosure_problems(k) and NL.narrator_disclosure_problems(k)
+
+
+def test_probe4_the_fixed_machine_credits_pass():
+    for cls, credit in (("computer", NR.CREDIT), ("clone", NR.CLONE_CREDIT),
+                        ("computer", "Narrated by a synthesised voice, Kokoro af_aoede"),
+                        ("computer", "Narrated by a computer voice, Kokoro af_aoede, standing in for the founder's "
+                                     "synthesised voice"),
+                        ("computer", "Narrated  by a computer voice")):
+        assert NR.machine_credit_allowed(credit, cls), credit
+    assert not NR.machine_credit_allowed(NR.CLONE_CREDIT, "computer")
