@@ -1,6 +1,6 @@
-# void omnibus: information graphics v2 (spec for G2-lite sign-off)
+# void omnibus: information graphics v2 (signed off 2026-12-11)
 
-Studio designer, 2026-12-11. Answers the founder's ruling of 2026-12-10, "retro frame, modern information" (`docs/decisions/2026-12-10-look-retro-frame-modern-information.md`). Design only: no engine code changes with this spec. The restyle ticket that follows changes `studio/graphics/typeset.py`, `graphics.css` and `render.py` to match it, after the founder signs off the mocks.
+Studio designer, 2026-12-11. Answers the founder's ruling of 2026-12-10, "retro frame, modern information" (`docs/decisions/2026-12-10-look-retro-frame-modern-information.md`). Design only: no engine code changes with this spec. The restyle ticket that follows changes `studio/graphics/typeset.py`, `graphics.css` and `render.py` to match it. The founder signed off the mocks on 2026-12-11 through AskUserQuestion on PR #53 (`docs/decisions/2026-12-11-info-graphics-v2-signed-off.md`); section 8 records the rulings.
 
 **Scope.** Four graphics move to void news's house style: the lower third (the slate: place and date), the SOT super (a speaker's name and role), the locator map, and the brief strip. Everything else keeps `design/spec.md` unchanged: the airtime clock (3.9), the teleprinter title (3.2), the test-card bumpers and segment cards (3.3, 3.4), the split-flap board (3.6), the count card (3.7), credits and end board (3.11), and the page (T9c). This spec supersedes `design/spec.md` 3.5 (lower third), 3.8 (locator) and the ticket-4 styling of the SOT super and brief strip in `studio/graphics/graphics.css`. It keeps 3.5's provenance dot and its disclosure labels, at the end of the lower third.
 
@@ -63,7 +63,7 @@ Measured (tokens.css header, v2 block): cream on the plate holds 10.78:1 over a 
 
 **No lean colour on any of the four.** Nothing on a slate, super, locator or strip is a measurement of lean, so no `--bias-*`, `--spectrum-*` or `--rung-ink-*` token appears, and the engine's `check_bias` (bumper-no-bars) holds for all four. Lean stays where it is measured: the test cards' bars and the board.
 
-**No new hue.** void news's terracotta (`#D89A7C` on walnut) is its brand accent, used decoratively; Ink & Momentum bans decorative colour, and on this programme a coral beside the measured spectrum (center-right `#D05C48`) would read as a lean. So v2 adds no accent. The house style comes through the faces, the card and the hairline. (A founder choice: section 8, choice 2.)
+**No new hue.** void news's terracotta (`#D89A7C` on walnut) is its brand accent, used decoratively; Ink & Momentum bans decorative colour, and on this programme a coral beside the measured spectrum (center-right `#D05C48`) would read as a lean. So v2 adds no accent. The house style comes through the faces, the card and the hairline. (Decided: section 8, choice 2.)
 
 ### 2.3 Type (four faces, no fifth)
 
@@ -154,7 +154,7 @@ If the label would cross action-safe x 1824, it grows above the dot instead, rig
 - **Full bleed.** A map is a picture: it fills 16:9 and the `rostrum` pushes into it (spec 1.3, unchanged). It does not sit in the 4:3 field.
 - **Projection.** A regional plate carrée, centred between the places, with longitude scaled by cos(latitude) at the centre so land keeps its shape (v1 drew the whole world at 1152 px, which put Beijing and Pyongyang 27 px apart and showed no land; founder note 1 on issue 35). For the Kim visit: centre 121° E, 39.5° N; 36° of longitude across, 16° of latitude down.
 - **Ground.** Sea `--color-sea`; land `--color-land`; the country the story names `--color-land-focus`; coastline 1.5 px `--color-coast`; land borders 1 px `--color-border`, dashed 6 / 6. Natural Earth 1:10m land, coastline and admin-0 boundaries, public domain, from `studio/engine/maps.py`'s geodata (`naturalearth/ne_10m_admin_0_countries.geojson`). No relief, no globe, no 3D, no graticule.
-- **Natural Earth is not in this repo** (the engine reads it from the geodata directory outside git). The mock therefore draws a hand-traced placeholder outline, labelled on the frame `Placeholder land`, so the founder can judge the treatment, not the geography. The engine draws the real coastline.
+- **Natural Earth is not in this repo** (the engine reads it from the geodata directory outside git). The mock therefore draws a hand-traced placeholder outline, labelled on the frame `Placeholder land`, so the founder can judge the treatment, not the geography. **The build draws Natural Earth**, never the placeholder: 1:10m land, coastline and admin-0 boundaries from `studio/engine/maps.py`'s geodata. The hand-traced outline exists in the mock only and never enters an episode (`docs/decisions/2026-12-11-info-graphics-v2-signed-off.md`).
 - **The hero place.** A 10 px `--o-white` disc with a 3 px sea keyline, inside a 2 px `--o-chrome` ring of 48 px. A 1.5 px `--o-white` leader runs 64 px to a plate holding the name, Playfair Display 600 44 px, `--o-white`. One hero place per map.
 - **Context places.** A second place the story names is shown as its country, not as a second marker, when the record names the country and not the city. Country names: Barlow Condensed 600 caps 24 px, +0.14 em; `--o-grey-2` on land, `--o-white` on the focus country.
 - **Scale and source.** Bottom left on title-safe: a 4 px `--o-grey-2` bar true at the hero's latitude, labelled in Mono 24 px (`200 KM`). Bottom right, right-aligned to x 1728: the source line in Mono 24 px `--o-grey-2`, `NATURAL EARTH · GEONAMES`.
@@ -192,13 +192,15 @@ If the label would cross action-safe x 1824, it grows above the dot instead, rig
 
 The two grammars meet at one place only, the cut, and the house graphic waits 12 frames past it. Both use the same walnut and cream, the same four faces and the chrome dot, so the programme still reads as one station: the frame is the period set, the information is today's paper laid on it.
 
-## 8. Choices for the founder (G2-lite)
+## 8. Choices for the founder: decided 2026-12-11
 
-1. **Placement on 16:9 title-safe (x 192), not the 4:3 field (x 384).** The information graphics sit over full-bleed picture, so they move out to the 16:9 safe area and the plate's left edge no longer lines up with the test card's field. Confirm, or keep x 384 so every graphic aligns to the field.
-2. **No new accent.** The house style comes through faces, the card and the hairline; void news's terracotta stays off the programme because beside the lean spectrum it would read as a lean. Confirm, or ask for a terracotta kicker and accept that risk.
-3. **The place in Playfair, sentence case** (`Gaza`), where v1 set it in Barlow caps (`GAZA`). The slate reads as a void news headline. Confirm.
-4. **The dot label in Plex Mono lowercase** (`founder's voice`), after void news's On Air kicker, where v1 set it in Barlow caps. Confirm.
-5. **The brief's position on the strip** (`8 / 10`). It tells a viewer how many briefs remain; it is the one element on the four graphics that was not there before. Confirm, or drop it.
+The founder ruled on all five through AskUserQuestion on PR #53, and approved the direction for build: one dark card per graphic that rises in after the cut, and no void news terracotta on the programme (`docs/decisions/2026-12-11-info-graphics-v2-signed-off.md`).
+
+1. **Placement on 16:9 title-safe (x 192), not the 4:3 field (x 384).** Decided: x 192.
+2. **No new accent.** Decided: void news's terracotta stays off the programme; the house style comes through the faces, the card and the hairline.
+3. **The place in Playfair, sentence case** (`Gaza`), where v1 set it in Barlow caps. Decided: Playfair, sentence case.
+4. **The dot label in Plex Mono lowercase** (`founder's voice`), where v1 set it in Barlow caps. Decided: Plex Mono, lowercase.
+5. **The brief's position on the strip** (`8 / 10`). Decided: kept; the tease leaves it out.
 
 ## 9. Anti-slop checklist, per graphic
 
