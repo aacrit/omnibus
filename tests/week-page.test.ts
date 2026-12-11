@@ -3,12 +3,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import week32 from "../data/week-32.json";
+import week37 from "../data/week-37.json";
 import { LEAN_BASELINES, LEAN_LABEL_TEXT, leanToBucket } from "../web/src/lib/ladder.mjs";
 import { esc, renderWeek, type Week } from "../web/src/render/week";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const week = week32 as Week;
-const html = renderWeek(week);
+const html = renderWeek(week, { status: "rehearsal" });
 
 describe("the ladder (lifted from void news)", () => {
   it("places every outlet baseline on its own rung, and ties go toward the centre", () => {
@@ -106,5 +107,110 @@ describe("telemetry wiring", () => {
     expect(main).toMatch(/currentTime >= video\.duration - COMPLETION_WINDOW_S/);
     expect(main).toContain("COMPLETION_WINDOW_S = 30");
     expect([...main.matchAll(/reportCoreSuccess\(\)/g)]).toHaveLength(2); // definition + the player hook
+  });
+});
+
+// Week 37 is a schema 2 record (printed editions, the claim, an echo not yet picked) published as sources only.
+describe("week 37 page (schema 2, sources only)", () => {
+  const w37 = week37 as unknown as Week;
+  const page = renderWeek(w37, { status: "sources-only" });
+
+  it("says the week is published as its record, and never calls it a rehearsal", () => {
+    expect(page).toContain("This week is published as its record.");
+    expect(page).toContain("The video has not aired. If it airs later, it plays here, dated to its week. Everything it would show is below.");
+    expect(page).not.toMatch(/rehearsal/i);
+  });
+
+  it("shows seven printed days, each lead headline verbatim, and counts printed days rather than snapshots", () => {
+    for (const d of w37.days) expect(page).toContain(esc(d.lead!.title));
+    expect(page).toContain("printed days are in the record");
+    expect(page).not.toContain("daily snapshots");
+  });
+
+  it("quotes every board headline verbatim and links the printed archive once", () => {
+    for (const b of w37.lead.board) expect(page).toContain(esc(b.headline));
+    expect(page.split(esc(w37.normalised_from.archive!)).length - 1).toBe(1);
+  });
+
+  it("says the echo is not picked, and prints no candidate fields it does not have", () => {
+    expect(w37.echo.status).toBe("pending");
+    expect(page).toContain("Not picked yet.");
+    expect(page).not.toMatch(/undefined|null|NaN|__/);
+  });
+
+  it("says which of the lead's stories the archive lists only in part", () => {
+    expect(w37.lead.coverage_complete).toBe(false);
+    for (const x of w37.lead.excluded_clusters!) {
+      expect(page).toContain(`${x.members_read}</span> of <span class="num" data-numeral>${x.member_count}</span> articles`);
+    }
+  });
+
+  it("marks context records, names the margins' rank as headline rank, and shows every ledger row", () => {
+    expect(page.match(/record-role">Context</g)?.length).toBe(w37.lead.records.filter((r) => r.role === "context").length);
+    expect(page).toContain("headline rank at or above the week's 70th percentile");
+    expect(page.match(/<tr><td data-numeral>/g)?.length).toBe(w37.lead.ledger.length);
+  });
+
+  it("sets no inline style, and our own copy has no em dash", () => {
+    // A tag, not text: one record headline quotes markup with a style attribute, and is printed escaped.
+    expect(page).not.toMatch(/<[^>]*\sstyle=/);
+    expect(page).toContain("&lt;span style=&quot;");
+    let own = page;
+    const quoted = [
+      ...w37.days.flatMap((d) => [d.lead?.title ?? "", ...(d.next ?? []).map((n) => n.title)]),
+      ...w37.lead.ledger.map((a) => a.headline ?? ""),
+      ...w37.lead.board.map((b) => b.headline),
+      ...w37.lead.records.map((r) => r.title),
+      ...w37.margins.stories.map((m) => m.title),
+      w37.cover_headline,
+    ];
+    for (const q of quoted) if (q) own = own.split(esc(q)).join("");
+    expect(own).not.toContain("—");
+  });
+});
+
+describe("escaping in the week renderer", () => {
+  const XSS = '"><img src=x onerror=alert(1)>';
+  const w37 = week37 as unknown as Week;
+  const hostile = (): Week => {
+    const w = structuredClone(w37) as Week;
+    w.cover_headline = XSS;
+    w.days[0].lead!.title = XSS;
+    w.days[0].next![0].title = XSS;
+    w.days[1] = { date: w.days[1].date, available: false, archive_missing: XSS };
+    w.lead.records[0].title = XSS;
+    w.lead.board[0].headline = XSS;
+    w.lead.board[0].url = XSS;
+    w.lead.board[0].outlet = XSS;
+    w.lead.ledger[0] = { ...w.lead.ledger[0], outlet: XSS, url: XSS, headline: XSS };
+    w.lead.ledger[1] = { ...w.lead.ledger[1], headline: null, published_at: null };
+    w.margins.stories[0].title = XSS;
+    w.margins.stories[0].category = XSS;
+    w.normalised_from.weekly = XSS;
+    w.normalised_from.archive = XSS;
+    w.normalised_from.origin_main = XSS;
+    w.echo = { slug: "x", title: XSS, date_display: XSS, horizon: XSS, status: XSS, page: XSS, record: XSS, alternate: XSS };
+    return w;
+  };
+
+  for (const status of ["rehearsal", "sources-only"] as const) {
+    it(`escapes every record value in text and attributes (${status})`, () => {
+      const page = renderWeek(hostile(), { status });
+      expect(page).not.toContain("<img");
+      expect(page).not.toContain(XSS);
+      expect(page).toContain("&quot;&gt;&lt;img src=x onerror=alert(1)&gt;");
+    });
+  }
+
+  it("refuses a rung that is not on the ladder rather than printing it into a class", () => {
+    const w = structuredClone(w37) as Week;
+    (w.lead.board[0] as { rung: string }).rung = XSS;
+    expect(() => renderWeek(w, { status: "sources-only" })).toThrow(/rung/);
+  });
+
+  it("says a ledger row has no headline or time when the record holds none", () => {
+    const page = renderWeek(hostile(), { status: "sources-only" });
+    expect(page).toContain("No headline in the record");
+    expect(page).toContain("Not recorded");
   });
 });

@@ -7,12 +7,18 @@
 
 import { LEAN_BASELINES, LEAN_LABEL_TEXT, type LeanCategory } from "../lib/ladder.mjs";
 
+// Schema 1 (week 32) reads each day from a snapshot of the front page;
+// schema 2 (week 33 on) from void news's printed editions (archive.json),
+// with the claim, coverage gaps and an echo that may not be picked yet.
 export interface Day {
   date: string;
   available: boolean;
   printed_at?: string;
   printed_count?: number;
   snapshot?: string;
+  record?: string;
+  no_print?: string;
+  archive_missing?: string;
   lead?: { title: string; category: string; source_count: number; buckets: number[] };
   next?: { title: string; source_count: number }[];
 }
@@ -33,23 +39,38 @@ export interface Week {
   as_of: string;
   cover_headline: string;
   cover_numbers: { stat: string; context: string }[];
-  normalised_from: { repo: string; origin_main: string; weekly: string; sources: string };
+  schema?: number;
+  normalised_from: { repo: string; origin_main: string; weekly: string; sources: string; archive?: string };
   days: Day[];
   lead: {
-    records: { date: string; title: string; source_count: number; deepdive: string | null }[];
+    records: { date: string; title: string; source_count: number; deepdive: string | null; role?: string; cluster_id?: string }[];
+    coverage_complete?: boolean;
+    excluded_clusters?: { cluster_id: string; source_count: number; member_count?: number; members_read?: number }[];
     outlets: number;
     articles: number;
+    untitled_articles?: number;
     rung_counts: number[];
     unplaced: number;
     board: BoardRow[];
-    ledger: { outlet: string; rung: LeanCategory | null; headline: string; url: string; published_at: string }[];
+    board_untitled_outlets?: Partial<Record<LeanCategory, string[]>>;
+    ledger: { outlet: string; rung: LeanCategory | null; headline: string | null; url: string; published_at: string | null }[];
   };
   margins: {
-    p70_importance: number;
+    p70_importance?: number;
+    p70_headline_rank?: number;
     pool: number;
-    stories: { title: string; category: string; source_count: number; importance_score: number; printed_on: string; buckets: number[] }[];
+    stories: { title: string; category: string; source_count: number; importance_score?: number; headline_rank?: number; printed_on: string; buckets: number[] }[];
   };
-  echo: { slug: string; title: string; date_display: string; horizon: string; status: string; page: string; record: string; alternate: string };
+  echo: { slug: string | null; title?: string; date_display?: string; horizon?: string; status: string; page?: string; record?: string; alternate?: string };
+}
+
+/**
+ * How the page presents its week: week 32 is the dress rehearsal; a week
+ * whose episode has not aired is published as its record (design/spec.md
+ * 2.2, the sources-only degrade).
+ */
+export interface RenderOptions {
+  status: "rehearsal" | "sources-only";
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -75,6 +96,12 @@ export function timeLabel(iso: string): string {
   return `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")} UTC`;
 }
 
+/** A rung from the record, checked against the ladder before it names a class or a label. */
+function rungOf(r: string): LeanCategory {
+  if (!LEAN_BASELINES.some(([x]) => x === r)) throw new Error(`week record: ${JSON.stringify(r)} is not a rung on the ladder`);
+  return r as LeanCategory;
+}
+
 const num = (n: number | string) => `<span class="num" data-numeral>${esc(String(n))}</span>`;
 
 /** Seven measured bars, one per rung, widths proportional to the largest. SVG attributes, so the CSP needs no inline style. */
@@ -94,6 +121,7 @@ export function bars(counts: number[], label: string): string {
 
 /** The seven-rung ladder as fifteen hairline ticks, one rung marked. */
 function ladder(rung: LeanCategory): string {
+  rung = rungOf(rung);
   const at = LEAN_BASELINES.findIndex(([r]) => r === rung);
   const ticks = Array.from({ length: 15 }, (_, i) => {
     const x = (i / 14) * 100;
@@ -108,13 +136,21 @@ function link(href: string, text: string): string {
   return `<a href="${esc(href)}" rel="noopener noreferrer">${esc(text)}</a>`;
 }
 
-export function renderWeek(w: Week): string {
+export function renderWeek(w: Week, { status }: RenderOptions): string {
   const available = w.days.filter((d) => d.available).length;
+  const v2 = (w.schema ?? 1) >= 2;
+  const pending = w.echo.status === "pending" || !w.echo.slug;
+  const missingDay = (d: Day) =>
+    d.archive_missing
+      ? "The weekly issue lists this day, but its printed edition is not in void news's archive."
+      : v2
+        ? "No printed edition of this day is in void news's archive."
+        : "No snapshot of this day's printed edition is in the record.";
 
   const days = w.days
     .map((d) => {
       if (!d.available || !d.lead) {
-        return `<li class="day day--missing"><p class="slate">${esc(weekday(d.date))} ${num(dayLabel(d.date))}</p><p class="muted">No snapshot of this day's printed edition is in the record.</p></li>`;
+        return `<li class="day day--missing"><p class="slate">${esc(weekday(d.date))} ${num(dayLabel(d.date))}</p><p class="muted">${esc(missingDay(d))}</p></li>`;
       }
       const next = (d.next ?? []).map((n) => `<li>${esc(n.title)} <span class="count">${num(n.source_count)} sources</span></li>`).join("");
       return `<li class="day">
@@ -132,8 +168,32 @@ export function renderWeek(w: Week): string {
     .join("");
 
   const records = w.lead.records
-    .map((r) => `<li><span data-numeral>${esc(dayLabel(r.date))}</span> ${esc(r.title)} <span class="count">${num(r.source_count)} sources</span></li>`)
+    .map(
+      (r) =>
+        `<li><span data-numeral>${esc(dayLabel(r.date))}</span> ${esc(r.title)} <span class="count">${num(r.source_count)} sources</span>${r.role === "context" ? ` <span class="muted record-role">Context</span>` : ""}</li>`,
+    )
     .join("");
+  const contextNote = w.lead.records.some((r) => r.role === "context")
+    ? `<p class="muted">Records marked Context came before the first one void news printed as a day's lead; the board reads only the records from that one on.</p>`
+    : "";
+  const gaps = (w.lead.excluded_clusters ?? [])
+    .map((x) => {
+      const rec = w.lead.records.find((r) => r.cluster_id === x.cluster_id);
+      const when = rec ? `the record of ${num(dayLabel(rec.date))}` : "one record";
+      return x.member_count != null && x.members_read != null
+        ? `<li>For ${when}, void news's archive lists ${num(x.members_read)} of ${num(x.member_count)} articles; the rest are not in these counts.</li>`
+        : `<li>For ${when}, the record holds no list of articles; it is not in these counts.</li>`;
+    })
+    .join("");
+  const gapNote = gaps ? `<ul class="muted gaps">${gaps}</ul>` : "";
+  const untitled = w.lead.untitled_articles ?? 0;
+  const untitledNote = untitled > 0 ? ` ${num(untitled)} of the articles carry no headline in the record.` : "";
+  const untitledRungs = Object.entries(w.lead.board_untitled_outlets ?? {})
+    .map(([rung, names]) => `<li><span class="board-rung">${esc(LEAN_LABEL_TEXT[rungOf(rung)])}</span>: ${esc((names ?? []).join(", "))}</li>`)
+    .join("");
+  const untitledBoard = untitledRungs
+    ? `<p class="muted">Rungs with outlets on the lead but no headline in the record, so no board row:</p><ul class="muted">${untitledRungs}</ul>`
+    : "";
 
   const board = w.lead.board.length
     ? `<ol class="board">${w.lead.board
@@ -141,7 +201,7 @@ export function renderWeek(w: Week): string {
           (b) => `<li class="board-row">
   ${ladder(b.rung)}
   <blockquote class="board-headline" cite="${esc(b.url)}">${esc(b.headline)}</blockquote>
-  <p class="board-outlet"><span class="rung rung--${b.rung}">${esc(b.outlet)}</span> <span class="board-rung">${esc(LEAN_LABEL_TEXT[b.rung])}</span> <span class="count">${num(dayLabel(b.published_at))}</span></p>
+  <p class="board-outlet"><span class="rung rung--${rungOf(b.rung)}">${esc(b.outlet)}</span> <span class="board-rung">${esc(LEAN_LABEL_TEXT[rungOf(b.rung)])}</span> <span class="count">${num(dayLabel(b.published_at))}</span></p>
 </li>`,
         )
         .join("\n")}</ol>`
@@ -157,10 +217,13 @@ export function renderWeek(w: Week): string {
     )
     .join("\n");
 
-  const snapshots = w.days
-    .filter((d) => d.available)
-    .map((d) => `<li>${link(d.snapshot!, `Printed edition, ${dayLabel(d.date)}, ${timeLabel(d.printed_at!)}`)}</li>`)
-    .join("");
+  const snapshots =
+    v2 && w.normalised_from.archive
+      ? `<li>${link(w.normalised_from.archive, `Printed editions, ${dayLabel(w.week_start)} to ${dayLabel(w.week_end)}`)}</li>`
+      : w.days
+          .filter((d) => d.available && d.snapshot)
+          .map((d) => `<li>${link(d.snapshot!, `Printed edition, ${dayLabel(d.date)}, ${timeLabel(d.printed_at!)}`)}</li>`)
+          .join("");
   const deepdives = w.lead.records
     .filter((r) => r.deepdive)
     .map((r) => `<li>${link(r.deepdive!, `Lead coverage record, ${dayLabel(r.date)}`)}</li>`)
@@ -168,17 +231,17 @@ export function renderWeek(w: Week): string {
   const ledgerRows = w.lead.ledger
     .map(
       (a) =>
-        `<tr><td data-numeral>${esc(dayLabel(a.published_at))} ${esc(timeLabel(a.published_at))}</td><td>${esc(a.outlet)}</td><td>${a.rung ? `<span class="rung rung--${a.rung}">${esc(LEAN_LABEL_TEXT[a.rung])}</span>` : `<span class="muted">Unrated</span>`}</td><td>${link(a.url, a.headline)}</td></tr>`,
+        `<tr><td data-numeral>${a.published_at ? `${esc(dayLabel(a.published_at))} ${esc(timeLabel(a.published_at))}` : "Not recorded"}</td><td>${esc(a.outlet)}</td><td>${a.rung ? `<span class="rung rung--${rungOf(a.rung)}">${esc(LEAN_LABEL_TEXT[rungOf(a.rung)])}</span>` : `<span class="muted">Unrated</span>`}</td><td>${link(a.url, a.headline ?? "No headline in the record")}</td></tr>`,
     )
     .join("\n");
 
   return `
 <header class="masthead">
-  <p class="eyebrow">void omnibus · dress rehearsal · not aired</p>
+  <p class="eyebrow">${status === "rehearsal" ? "void omnibus · dress rehearsal · not aired" : "void omnibus · sources only"}</p>
   <h1>Week ${num(w.issue)}, in sources</h1>
   <p class="dates"><span data-numeral>${esc(dayLabel(w.week_start))}</span> to <span data-numeral>${esc(dayLabel(w.week_end))}</span></p>
   <p class="as-of">As of ${num(dayLabel(w.as_of))}, ${num(timeLabel(w.as_of))}, when void news generated weekly issue ${num(w.issue)}. Nothing printed after that enters this week.</p>
-  <p class="note">The programme's spine, before any video: the seven days as void news printed them, the lead weighed on the ladder, the echo candidate, the margins, and every source behind them. ${num(available)} of ${num(7)} daily snapshots are in the record.</p>
+${status === "sources-only" ? `  <p class="note">This week is published as its record. The video has not aired. If it airs later, it plays here, dated to its week. Everything it would show is below.</p>\n` : ""}  <p class="note">The programme's spine, before any video: the seven days as void news printed them, the lead weighed on the ladder, ${pending ? "the echo (not picked yet)" : "the echo candidate"}, the margins, and every source behind them. ${num(available)} of ${num(7)} ${v2 ? "printed days are in the record" : "daily snapshots are in the record"}.</p>
 </header>
 
 <section class="segment" aria-labelledby="the-week">
@@ -194,25 +257,32 @@ ${days}
   <p class="segment-line">The weekly edition's cover: <q>${esc(w.cover_headline)}</q></p>
   <ul class="heroes">${numbers}</ul>
   <ol class="records">${records}</ol>
-  <p class="count">${num(w.lead.articles)} articles from ${num(w.lead.outlets)} outlets in the lead's record; ${num(w.lead.outlets - w.lead.unplaced)} placed on the ladder, ${num(w.lead.unplaced)} unrated.</p>
+  ${contextNote}
+  <p class="count">${num(w.lead.articles)} articles from ${num(w.lead.outlets)} outlets in the lead's record; ${num(w.lead.outlets - w.lead.unplaced)} placed on the ladder, ${num(w.lead.unplaced)} unrated.${untitledNote}</p>
+  ${gapNote}
   ${bars(w.lead.rung_counts, "Outlets on the lead, by rung")}
   <h3 class="board-title">Framings board</h3>
   <p class="segment-line">One headline per occupied rung, verbatim, from the outlet the rung's rule picks: tier first, then article count in the record, then name.</p>
   ${board}
+  ${untitledBoard}
 </section>
 
 <section class="segment segment--echo" aria-labelledby="the-echo">
   <h2 id="the-echo" class="segment-word">The echo</h2>
-  <p class="segment-line">Candidate from the void history bank, with its own horizon.</p>
-  <p class="echo-year" data-numeral>${esc(w.echo.horizon)}</p>
-  <h3 class="headline headline--echo">${esc(w.echo.title)}</h3>
-  <p>${link(w.echo.page, "The event on void history")} · ${link(w.echo.record, "Its record")}</p>
-  <p class="muted">Status: ${esc(w.echo.status)}. Alternate: ${esc(w.echo.alternate)}.</p>
+${
+    pending
+      ? `  <p class="segment-line">Not picked yet.</p>`
+      : `  <p class="segment-line">Candidate from the void history bank, with its own horizon.</p>
+  <p class="echo-year" data-numeral>${esc(w.echo.horizon ?? "")}</p>
+  <h3 class="headline headline--echo">${esc(w.echo.title ?? "")}</h3>
+  <p>${link(w.echo.page ?? "", "The event on void history")} · ${link(w.echo.record ?? "", "Its record")}</p>
+  <p class="muted">Status: ${esc(w.echo.status)}.${w.echo.alternate ? ` Alternate: ${esc(w.echo.alternate)}.` : ""}</p>`
+  }
 </section>
 
 <section class="segment" aria-labelledby="the-margins">
   <h2 id="the-margins" class="segment-word">The margins</h2>
-  <p class="segment-line">Outside the lead and the day leads: importance at or above the week's 70th percentile (${num(w.margins.p70_importance)} across ${num(w.margins.pool)} printed stories), fewest sources first.</p>
+  <p class="segment-line">Outside the lead and the day leads: ${v2 ? "headline rank" : "importance"} at or above the week's 70th percentile (${num((v2 ? w.margins.p70_headline_rank : w.margins.p70_importance) ?? "")} across ${num(w.margins.pool)} printed stories), fewest sources first.</p>
   <ol class="margins">
 ${margins}
   </ol>
