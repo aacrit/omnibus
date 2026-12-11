@@ -61,41 +61,97 @@ body.macro, body.macro .frame { background: var(--o-paper); }
 .lt--compact .lt-date { font-size: calc(var(--bc-second) * 0.85); }
 
 /* ======================================================================
-   v2 (show bible v2, ticket 4): locator, sot_super, brief_strip. None of
-   these reads a --bias-* or --spectrum-* token (bumper-no-bars): the
-   locator's base field is a graticule, never the lean spectrum.
+   v2 information graphics (design/spec-info-graphics.md, signed off
+   2026-12-11): the slate, the SOT super, the brief strip and the locator
+   in void news's house style, one dark card rising in after the cut. The
+   engine's copy of design/mocks/broadcast/info-v2.css's rules, review-only
+   rules left out. Colours only through tokens.css. --o-chrome marks the
+   provenance dot and the locator's hero ring and nothing else; no
+   --bias-*, --spectrum-* or --rung-ink-* token (bumper-no-bars), no
+   paper token. 16:9 title-safe x 192 to 1728, y 108 to 972.
    ====================================================================== */
 
-/* Locator (section i): a plate-carree graticule, a chrome-ruled label per
-   place on a leader line, a Mono scale bar. No globe, no 3D, no relief. */
-.loc-grid { stroke: var(--color-grid); stroke-width: 1; fill: none; }
-.loc-leader { stroke: var(--o-chrome); stroke-width: 1.5; }
-.loc-dot { fill: var(--o-chrome); stroke: var(--o-black); stroke-width: 2; }
-.loc-label { position: absolute; transform: translateY(-50%); }
-.loc-label-text { display: inline-block; background: var(--color-bar); border: 2px solid var(--o-chrome); color: var(--o-white); padding: 6px 14px; font-size: 24px; white-space: nowrap; }
-.loc-scale { position: absolute; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-.loc-scale-label { font-size: 22px; color: var(--o-grey-2); letter-spacing: 0.04em; }
-.loc-scale-bar { display: block; height: 4px; background: var(--o-chrome); }
+/* The plate: void news's card laid on a picture. */
+.v2-plate { position: absolute; left: 192px; bottom: 108px; background: var(--color-plate);
+  border-top: 1px solid var(--color-plate-rule); border-radius: var(--radius-plate); padding: 22px 32px 24px;
+  min-width: 360px; white-space: nowrap; }
+.v2-place { display: block; font-family: var(--font-board); font-weight: 600; font-size: var(--bc2-place);
+  line-height: 1.05; letter-spacing: -0.015em; color: var(--o-white); }
+.v2-echo .v2-place { font-style: italic; }
+.v2-compact .v2-place { font-size: var(--bc2-map-place); }   /* 44 px: spec 3's long-place step */
+.v2-name { display: block; font-family: var(--font-structure); font-weight: 700; font-size: var(--bc2-name);
+  line-height: 1.1; letter-spacing: -0.01em; color: var(--o-white); }
+.v2-date { display: block; margin-top: 10px; font-family: var(--font-data); font-variant-numeric: tabular-nums;
+  font-size: var(--bc2-meta); line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; color: var(--o-grey-2); }
+.v2-role { display: block; margin-top: 8px; font-family: var(--font-caps); font-weight: 600; font-size: var(--bc2-meta);
+  line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; color: var(--o-grey-2); }
+.v2-third { display: block; margin: 12px -32px 0; padding: 12px 32px 0; border-top: 1px solid var(--color-plate-rule);
+  font-family: var(--font-caps); font-weight: 600; font-size: var(--bc2-meta); line-height: 1.2;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--o-grey-2); }
 
-/* SOT super (section i): the speaker lower third, up to three lines; the
-   third (a translation or party label) grows the bar, never replaces the
-   first two. Same overlay grammar as the Echo's lower third (`.lt`). */
-.ss { position: absolute; left: 312px; top: 790px; animation: wipe var(--dur-wipe) var(--ease-wipe) both; }
-.ss-rule { height: 4px; background: var(--o-chrome); }
-.ss-t1, .ss-t2, .ss-t3 { background: var(--color-bar); padding: 0 72px; display: inline-flex; align-items: center; white-space: nowrap; }
-.ss-t1 { height: 88px; }
-.ss-t2 { height: 58px; margin-top: 4px; }
-.ss-t3 { height: 44px; margin-top: 4px; }
-.ss-name { font-family: var(--font-structure); font-weight: 700; font-size: var(--bc-name); letter-spacing: -0.01em; color: var(--o-white); }
-.ss-role { font-size: var(--bc-second); color: var(--o-grey-2); }
-.ss-third { font-size: var(--bc-second); color: var(--o-white); }
-.ss-dot { position: absolute; top: -9px; width: 22px; height: 22px; border-radius: 50%; background: var(--o-chrome); box-shadow: 0 0 0 4px var(--o-black); }
+/* The provenance dot and its label (spec 2.5). A label that would cross
+   action-safe x 1824 grows above the dot, right-aligned to it (render.py
+   measures and sets .above). */
+.v2-dot { position: absolute; left: calc(100% + 16px); top: 44px; width: 20px; height: 20px; margin-top: -10px;
+  border-radius: var(--radius-pill); background: var(--o-chrome); box-shadow: 0 0 0 4px var(--o-black); }
+.v2-echo .v2-dot { background: var(--o-echo-accent); }
+.v2-dot-label { position: absolute; left: calc(100% + 48px); top: 44px; transform: translateY(-50%);
+  background: var(--color-plate); border-radius: var(--radius-plate); padding: 4px 12px;
+  font-family: var(--font-data); font-size: var(--bc2-label); line-height: 1.25; letter-spacing: 0.06em;
+  text-transform: lowercase; color: var(--o-grey-2); }
+.v2-dot-label.above { left: auto; right: -36px; top: 26px; transform: translateY(-100%); }
 
-/* Brief strip (section i): one line, place and date, Mono caps, the only
-   persistent super outside a story's own lower third. */
-.bstrip { position: absolute; left: 144px; top: 926px; }
-.bstrip-rule { height: 4px; background: var(--o-chrome); }
-.bstrip-line { background: var(--color-bar); padding: 0 24px; height: 40px; display: inline-flex; align-items: center; text-transform: uppercase; font-size: 26px; color: var(--o-white); letter-spacing: 0.04em; }
+/* Brief strip (spec 6): one line, never wraps. */
+.v2-strip { padding: 0 28px; height: 56px; display: flex; align-items: center; min-width: 0; }
+.v2-strip .v2-line { display: inline-flex; align-items: center; }
+.v2-strip-place { font-family: var(--font-caps); font-weight: 600; font-size: var(--bc2-strip); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--o-white); line-height: 1; }
+.v2-strip-sep { width: 1px; height: 24px; margin: 0 20px; background: var(--color-plate-rule); }
+.v2-strip-date, .v2-strip-pos { font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: var(--bc2-meta);
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--o-grey-2); line-height: 1; }
+.v2-strip-pos { margin-left: 40px; }
+
+/* Locator (spec 5): full bleed, Natural Earth land, one hero place. */
+.v2-map { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.v2-map .sea { fill: var(--color-sea); }
+.v2-map .land { fill: var(--color-land); stroke: var(--color-coast); stroke-width: 1.5; stroke-linejoin: round; fill-rule: evenodd; }
+.v2-map .land-focus { fill: var(--color-land-focus); stroke: var(--color-coast); stroke-width: 1.5; stroke-linejoin: round; fill-rule: evenodd; }
+.v2-map .border { fill: none; stroke: var(--color-border); stroke-width: 1; stroke-dasharray: 6 6; }
+.v2-map .ring { fill: none; stroke: var(--o-chrome); stroke-width: 2; }
+.v2-map .pin { fill: var(--o-white); stroke: var(--color-sea); stroke-width: 3; }
+.v2-map .leader { stroke: var(--o-white); stroke-width: 1.5; }
+.v2-map .country { font-family: var(--font-caps); font-weight: 600; font-size: var(--bc2-map-country); letter-spacing: 0.14em;
+  fill: var(--o-grey-2); }
+.v2-map .country.on-focus { fill: var(--o-white); }
+.v2-map-place { position: absolute; transform: translateY(-50%); background: var(--color-plate);
+  border-top: 1px solid var(--color-plate-rule); border-radius: var(--radius-plate); padding: 10px 22px 12px;
+  font-family: var(--font-board); font-weight: 600; font-size: var(--bc2-map-place); line-height: 1.05;
+  letter-spacing: -0.015em; color: var(--o-white); white-space: nowrap; }
+.v2-map-place.second { font-family: var(--font-caps); font-size: var(--bc2-map-country); letter-spacing: 0.08em;
+  text-transform: uppercase; line-height: 1.2; padding: 6px 14px 8px; }
+.v2-scale { position: absolute; left: 192px; bottom: 108px; display: flex; flex-direction: column; gap: 8px; }
+.v2-scale-bar { display: block; height: 4px; background: var(--o-grey-2); }
+.v2-scale-label, .v2-source { font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: var(--bc2-source);
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--o-grey-2); line-height: 1; }
+.v2-source { position: absolute; right: 192px; bottom: 108px; text-align: right; }
+
+/* Layer shots: render.py shoots a card's plate, each line and the label
+   apart (and the locator's base, ring, hero and country names apart), and
+   compose.py moves them. Visibility only: geometry never changes. */
+.layer-plate .v2-line, .layer-plate .v2-dot-label { visibility: hidden; }
+.layer-line .v2-plate { background: transparent; border-top-color: transparent; }
+.layer-line .v2-line:not(.on), .layer-line .v2-dot, .layer-line .v2-dot-label { visibility: hidden; }
+.layer-label .v2-plate { background: transparent; border-top-color: transparent; }
+.layer-label .v2-line, .layer-label .v2-dot { visibility: hidden; }
+.layer-map-base .mark, .layer-map-base .country, .layer-map-base .v2-scale, .layer-map-base .v2-source { visibility: hidden; }
+/* The scale and source stay put while the map pushes: on title-safe, and the bar true at the hero's latitude. */
+.layer-map-fixed .v2-map, .layer-map-fixed .v2-map-place { visibility: hidden; }
+.layer-map-ring .v2-map > :not(.mark-ring), .layer-map-ring .v2-map-place, .layer-map-ring .v2-scale,
+.layer-map-ring .v2-source { visibility: hidden; }
+.layer-map-hero .v2-map > :not(.hero), .layer-map-hero .v2-map-place:not(.hero), .layer-map-hero .v2-scale,
+.layer-map-hero .v2-source { visibility: hidden; }
+.layer-map-countries .v2-map > :not(.country), .layer-map-countries .v2-map-place, .layer-map-countries .v2-scale,
+.layer-map-countries .v2-source { visibility: hidden; }
 
 /* page (T9c): a primary document on the house paper, verbatim; the Echo's on the umber field */
 .pg-field { background: var(--o-black); }
@@ -109,7 +165,3 @@ body.macro, body.macro .frame { background: var(--o-paper); }
 .pg-para { margin: 0 0 0.6em; }
 .pg-source { font-family: var(--font-structure); font-size: 20px; line-height: 1.3; color: var(--o-ink);
   border-top: 1px solid var(--o-chrome-deep); padding-top: 10px; font-variant-numeric: tabular-nums; }
-
-@media (prefers-reduced-motion: reduce) {
-  .ss { animation: none; }
-}

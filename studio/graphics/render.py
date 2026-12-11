@@ -10,6 +10,7 @@ and `playwright install chromium`. Run it directly:
     python -m studio.graphics.render week<N> --out <dir>    # a v2 episode: episodes/<n>/screenplay.json
     python -m studio.graphics.render regression32 --out D:/omnibus-media/33/graphics/regression-32
     python -m studio.graphics.render framesheet --out <reports dir> [--issue <n>]
+    python -m studio.graphics.render infosheet --out <reports dir>    # issue 37's v2 info graphics as stills
 
 `week33` renders the production set from `episodes/33/rundown.json`,
 reading every number it checks back from `data/week-33.json`, and writes
@@ -57,8 +58,8 @@ PLACEHOLDERS = {k: f"@@{k.upper()}@@" for k in STYLESHEETS}
 sys.path.insert(0, str(ROOT))
 
 from studio.graphics import (  # noqa: E402
-    clean, compose, contrast, countsmatch, data, encode, expected, fixtures, framesheet, layout, ledger, motion, shoot,
-    typeset,
+    clean, compose, contrast, countsmatch, data, encode, expected, fixtures, framesheet, geodata, layout, ledger, motion,
+    shoot, typeset,
 )
 from studio.news import graphic as G  # noqa: E402
 
@@ -379,55 +380,224 @@ def _render_bumper(run: "Run", g: dict, PH: dict) -> None:
     t = typeset.bumper_html(spec, **PH)
     hold_s = float(shot.get("dur_s") or 1.8)
     with run.session(t, where=gid, check_bias=True) as page:
+        check_week_line(page, spec.week_line, where=gid)
         png = page.screenshot()
     run.emit(gid, "bumper", f"shows.lines[{g['segment']}]", t,
              compose.step_frames(compose.load_rgba(png), frames_for(hold_s)),
              extra={"segment": spec.segment, "word": spec.word})
 
 
-def _render_locator(run: "Run", g: dict, PH: dict) -> None:
+def check_week_line(page, week_line: str, *, where: str) -> None:
+    """The bumper's week line keeps its own spacing (``ISSUE 37   30 NOV TO 6 DEC 2026``): SVG collapses a run of
+    spaces unless the <text> preserves it, so the drawn line is measured, not just its DOM text."""
+    n = page.evaluate("document.querySelector('.tc-line').getNumberOfChars()")
+    if n != len(week_line):
+        raise ValueError(f"{where}: the bumper's week line draws {n} characters, not {len(week_line)} "
+                         f"({week_line!r}): its spacing collapsed")
+
+
+# ---- v2 information graphics (design/spec-info-graphics.md) ------------------------------------------------------
+
+TITLE_SAFE = (192, 108, 1728, 972)      # 16:9 title-safe (10%): x0, y0, x1, y1
+PLATE_LEFT, PLATE_BOTTOM = 192, 972
+
+
+def read_back(page, spec, *, where: str) -> None:
+    """Each v2 graphic's drawn text equals its spec (`typeset.v2_texts`), read from the real page, the way the
+    page renderer holds its paragraphs: a graphic that does not show the record's words is refused."""
+    bad = []
+    for sel, want in typeset.v2_texts(spec).items():
+        got = page.text(sel)
+        if got != want:
+            bad.append(f"{sel} shows {got!r}, not {want!r}")
+    if bad:
+        raise ValueError(f"{where}: " + "; ".join(bad))
+
+
+def _layer(page, body_cls: str, *, on: str | None = None):
+    """One layer of the settled page: `body_cls` (graphics.css's layer rules) set on <body>, `on` (a selector)
+    marked as the one element of its kind shown; every other pixel transparent."""
+    page.evaluate("""([cls, on]) => {
+        document.body.className = 'overlay ' + cls;
+        document.querySelectorAll('.on').forEach(e => e.classList.remove('on'));
+        if (on) document.querySelector(on).classList.add('on'); }""", [body_cls, on])
+    shoot._settle(page.page)
+    return compose.load_rgba(page.screenshot())
+
+
+def _card_hold_s(shot: dict, gid: str) -> float:
+    hold_s = float(shot["end_s"]) - float(shot["start_s"])
+    if hold_s <= 0:
+        raise ValueError(f"{gid}: end_s must be after start_s")
+    return hold_s
+
+
+def shoot_card(run: "Run", t: str, spec, *, gid: str, labelled: bool) -> dict:
+    """Typesets a card, reads its text back, holds its plate to 16:9 title-safe (x 192, bottom on y 972) and its
+    marks inside action-safe, and shoots its layers: the whole card (`static`), the plate with its dot, each
+    line, the label. Returns them with the label's box and the card's union box."""
+    with run.session(t, where=gid, transparent=True, check_bias=True) as page:
+        read_back(page, spec, where=gid)
+        px, py, pw, ph = page.box(".v2-plate")
+        if px != PLATE_LEFT or py + ph != PLATE_BOTTOM:
+            raise ValueError(f"{gid}: the plate sits at x {px}, bottom {py + ph}; spec 2.1 puts it at x "
+                             f"{PLATE_LEFT}, bottom {PLATE_BOTTOM}")
+        box = page.union_box(".v2-plate")
+        if box[0] + box[2] > ACTION_SAFE_RIGHT:
+            raise ValueError(f"{gid}: the card ends at x {box[0] + box[2]}, past action-safe {ACTION_SAFE_RIGHT}")
+        static = compose.load_rgba(page.screenshot())
+        n = page.count(".v2-line")
+        label_box = page.box(".v2-dot-label") if labelled else None
+        layers = {"plate": _layer(page, "layer-plate"),
+                  "lines": [_layer(page, "layer-line", on=f'.v2-line[data-line="{i}"]') for i in range(n)],
+                  "label": _layer(page, "layer-label") if labelled else None}
+    return dict(layers, static=static, box=box, label_box=label_box)
+
+
+def _emit_card(run: "Run", gid: str, subtype: str, t: str, card: dict, hold_s: float, *, extra: dict) -> None:
+    labelled = card["label"] is not None
+    frames = compose.card_frames(card["plate"], card["lines"], n_frames=frames_for(hold_s), label=card["label"],
+                                 label_box=card["label_box"], label_at_s=motion.LABEL_OPEN_S if labelled else None)
+    run.emit(gid, subtype, "shows.lines", t, frames,
+             extra=dict(extra, motion="rise, settle-out" + (", ink-reveal" if labelled else ""), box=list(card["box"])))
+
+
+def _render_lower_third(run: "Run", g: dict, PH: dict, ctx: dict) -> None:
+    """A v2 slate (``variant: slate`` or ``echo-slate``, spec 3): the place in Playfair sentence case and the date
+    from the shot's one ``shows.lines`` entry (``PLACE · DATE``), the dot labelled by the shot's ``dot_label``
+    (else ``drawn``). Spec 3's self-heals, each measured for real: the label grows above the dot, then the place
+    steps to 44 px; past that the shot is refused. A speaker lower third is not drawn here: it raises."""
     shot, gid = g["shot"], g["shot"]["id"]
-    spec = data.locator_spec(shot)
-    t = typeset.locator_html(spec, **PH)
-    hold_s = float(shot.get("dur_s") or 4.0)
-    push_start, push_end = spec.push_s
-    if push_end > hold_s:
-        raise ValueError(f"{gid}: the rostrum push ends at {push_end} s, past the shot's {hold_s} s hold")
-    with run.session(t, where=gid, check_bias=True) as page:
-        png = page.screenshot()
-    run.emit(gid, "locator", "shot.locator", t,
-             compose.rostrum_frames(compose.load_rgba(png), hold_s=hold_s, push_start_s=push_start,
-                                     push_end_s=push_end),
-             extra={"places": [p.name for p in spec.places], "scale_km": spec.scale_km, "push_s": list(spec.push_s)})
+    if shot.get("variant") not in ("slate", "echo-slate"):
+        raise NotImplementedError(f"{gid}: lower_third variant {shot.get('variant')!r} (only the slates are drawn)")
+    spec = data.slate_spec(shot)
+    hold_s = _card_hold_s(shot, gid)
+    last = None
+    for compact, above in ((False, False), (False, True), (True, True)):
+        t = typeset.slate_html(spec, compact=compact, label_above=above, **PH)
+        try:
+            card = shoot_card(run, t, spec, gid=gid, labelled=True)
+        except ValueError as e:
+            if "past action-safe" not in str(e):
+                raise
+            last = e
+            continue
+        _emit_card(run, gid, "lower_third", t, card, hold_s,
+                   extra={"compact": compact, "label_above": above, "dot_label": spec.dot_label})
+        return
+    raise ValueError(f"{last}; even at 44 px with the label above the dot. Shorten the place to the record's own "
+                     "shorter form (spec 3)")
 
 
 def _render_sot_super(run: "Run", g: dict, PH: dict) -> None:
     shot, gid = g["shot"], g["shot"]["id"]
     spec = data.sot_super_spec(shot)
     t = typeset.sot_super_html(spec, **PH)
-    hold_s = float(shot["end_s"]) - float(shot["start_s"])
-    if hold_s <= 0:
-        raise ValueError(f"{gid}: end_s must be after start_s")
-    with run.session(t, where=gid, transparent=True, check_bias=True) as page:
-        box = page.union_box(".ss")
-        static = compose.load_rgba(page.screenshot())
-    wipe = list(compose.wipe_frames(static, box))
-    hold_frames = max(frames_for(hold_s) - len(wipe), 1)
-    frames = (f for seq in (wipe, compose.step_frames(static, hold_frames)) for f in seq)
-    run.emit(gid, "sot_super", "shows.lines", t, frames, extra={"wipe_box": list(box)})
+    card = shoot_card(run, t, spec, gid=gid, labelled=False)
+    _emit_card(run, gid, "sot_super", t, card, _card_hold_s(shot, gid), extra={"role_only": spec.name is None})
 
 
 def _render_brief_strip(run: "Run", g: dict, PH: dict) -> None:
     shot, gid = g["shot"], g["shot"]["id"]
-    spec = data.brief_strip_spec(shot)
+    spec = data.brief_strip_spec(shot, position=g.get("position"))
     t = typeset.brief_strip_html(spec, **PH)
-    hold_s = float(shot["end_s"]) - float(shot["start_s"])
-    if hold_s <= 0:
-        raise ValueError(f"{gid}: end_s must be after start_s")
-    with run.session(t, where=gid, transparent=True, check_bias=True) as page:
-        png = page.screenshot()
-    run.emit(gid, "brief_strip", "shows.lines", t,
-             compose.step_frames(compose.load_rgba(png), frames_for(hold_s)))
+    card = shoot_card(run, t, spec, gid=gid, labelled=False)
+    _emit_card(run, gid, "brief_strip", t, card, _card_hold_s(shot, gid),
+               extra={"position": list(spec.position) if spec.position else None})
+
+
+def brief_positions(graphics: list[dict], rundown2: dict | None, desk: dict | None) -> dict:
+    """Each brief strip's position in the briefs' run (spec 6: ``8 / 10``), by shot id; a strip in the tease has
+    none. With the episode's rundown/2, a strip's brief is the one whose desk headline names the strip's place
+    (refused when no single brief does), its position that brief's place in ``briefs_order``; and with the desk,
+    the strip's date must be the printed row's that names the place and carries that headline, never the
+    thread's first day (`data.brief_strip_date`). Without a rundown/2 the strips are counted in order."""
+    strips = [g for g in graphics if g["shot"].get("subtype") == "brief_strip" and g.get("segment") == "briefs"]
+    out = {}
+    for k, g in enumerate(strips):
+        spec = data.brief_strip_spec(g["shot"])
+        gid = g["shot"].get("asset") or g["shot"].get("id")
+        if rundown2 is None:
+            out[gid] = (k + 1, len(strips))
+            continue
+        hit = data.brief_story(rundown2, spec.place)
+        if hit is None:
+            raise ValueError(f"{gid}: the strip's place {spec.place!r} names no single brief in the rundown's "
+                             "briefs_order; a strip is placed and dated by its brief, never by guess")
+        story, position = hit
+        out[gid] = position
+        if desk is not None:
+            want = data.brief_strip_date(data.desk_rows(desk, story["key"]), headline=story.get("desk_title") or "",
+                                         place=spec.place)
+            if " ".join(spec.date.upper().split()) != want:
+                raise ValueError(f"{gid}: the strip is dated {spec.date!r}; the printed row that names "
+                                 f"{spec.place!r} and carries the brief's headline is {want}")
+    return out
+
+
+LOCATOR_LAYERS = ("layer-map-ring", "layer-map-hero", "layer-map-countries", "layer-map-fixed")
+
+
+def pushed_box(box: tuple, *, zoom: float = motion.ROSTRUM_ZOOM, w: int = 1920, h: int = 1080) -> tuple:
+    """Where `box` lands once the rostrum has pushed to `zoom` about the frame's centre."""
+    x, y, bw, bh = box
+    return (round(w / 2 + (x - w / 2) * zoom), round(h / 2 + (y - h / 2) * zoom), round(bw * zoom), round(bh * zoom))
+
+
+def _boxes_problems(boxes: dict, *, where: str) -> list[str]:
+    """Every label inside 16:9 title-safe, and no two overlapping."""
+    out = []
+    for name, (x, y, w, h) in boxes.items():
+        if x < TITLE_SAFE[0] or y < TITLE_SAFE[1] or x + w > TITLE_SAFE[2] or y + h > TITLE_SAFE[3]:
+            out.append(f"{where}: the {name} label {(x, y, w, h)} leaves 16:9 title-safe {TITLE_SAFE}")
+    names = list(boxes)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            (ax, ay, aw, ah), (bx, by, bw, bh) = boxes[a], boxes[b]
+            if ax < bx + bw and bx < ax + aw and ay < by + bh and by < ay + ah:
+                out.append(f"{where}: the {a} and {b} labels overlap; place a country's name with "
+                           "locator.countries[].at")
+    return out
+
+
+def _render_locator(run: "Run", g: dict, PH: dict) -> None:
+    """Spec 5: the map with Natural Earth land, typeset whole and read back; its marks (ring, hero, country
+    names) shot apart from the base so `mark` can bring them in after the rostrum's push. Every label inside
+    title-safe, and no two overlap."""
+    shot, gid = g["shot"], g["shot"]["id"]
+    spec = data.locator_spec(shot)
+    t = typeset.locator_html(spec, **PH)
+    hold_s = float(shot.get("dur_s") or 4.0)
+    push_start, push_end = spec.push_s
+    if push_end + motion.MARK_S > hold_s:
+        raise ValueError(f"{gid}: the push ends at {push_end} s and the mark takes {motion.MARK_S:.2f} s, past the "
+                         f"shot's {hold_s} s hold")
+    with run.session(t, where=gid, check_bias=True) as page:
+        read_back(page, spec, where=gid)
+        boxes = {"hero": page.box(".v2-map-place.hero"), "scale": page.union_box(".v2-scale"),
+                 "source": page.box(".v2-source")}
+        for i, el in enumerate(page.page.query_selector_all(".country")):
+            b = el.bounding_box()
+            boxes[f"country {i}"] = (round(b["x"]), round(b["y"]), round(b["width"]), round(b["height"]))
+        if len(spec.places) > 1:
+            boxes["second"] = page.box(".v2-map-place.second")
+        # Every label but the scale and source rides the push: hold it where it lands on the settled frame.
+        boxes = {k: (v if k in ("scale", "source") else pushed_box(v)) for k, v in boxes.items()}
+        problems = _boxes_problems(boxes, where=gid)
+        if problems:
+            raise ValueError("; ".join(problems))
+        ring = page.box(".mark-ring .ring")
+        base = _layer(page, "layer-map-base")
+        page.transparent = True
+        marks = [_layer(page, cls) for cls in LOCATOR_LAYERS]
+        page.transparent = False
+    centre = (ring[0] + ring[2] / 2, ring[1] + ring[3] / 2)
+    run.emit(gid, "locator", "shot.locator; Natural Earth (geodata.VENDORED)", t,
+             compose.locator_frames(base, *marks, ring_centre=centre, hold_s=hold_s, push_start_s=push_start,
+                                    push_end_s=push_end),
+             extra={"places": [p.name for p in spec.places], "countries": [c.adm0 for c in spec.countries],
+                    "scale_km": spec.scale_km, "push_s": list(spec.push_s), "sources": list(spec.sources),
+                    "geodata": geodata.load()["provenance"]["commit"]})
 
 
 # ---------------------------------------------------------------------------
@@ -476,40 +646,6 @@ def _render_clock(run: "Run", g: dict, PH: dict, ctx: dict) -> None:
             yield d
     run.emit(gid, "clock", "release", layers["base"][0], frames(),
              extra={"release": clock.release, "release_nominal": clock.release_nominal, "airtime_frame": 180})
-
-
-def _render_lower_third(run: "Run", g: dict, PH: dict, ctx: dict) -> None:
-    """A v2 slate (``variant: slate`` or ``echo-slate``): the v1 lower third (3.5) with the place and date from the
-    shot's one ``shows.lines`` entry (``PLACE · DATE``) and no speaker. The dot names what the frame is (the shot's
-    ``dot_label``, else DRAWN). A speaker lower third is not drawn here: it raises."""
-    shot, gid = g["shot"], g["shot"]["id"]
-    if shot.get("variant") not in ("slate", "echo-slate"):
-        raise NotImplementedError(f"{gid}: lower_third variant {shot.get('variant')!r} (only the slates are drawn)")
-    lines = (shot.get("shows") or {}).get("lines") or []
-    if len(lines) != 1 or " · " not in lines[0]:
-        raise ValueError(f"{gid}: a slate shows one line, PLACE · DATE, not {lines!r}")
-    place, date = data._split_slate(lines[0])
-    lt = data.LowerThirdSpec(id=gid, place=place, date=date, speaker_name="", role="",
-                             dot_labels=(shot.get("dot_label") or "DRAWN",), echo=shot["variant"] == "echo-slate")
-    hold_s = float(shot["end_s"]) - float(shot["start_s"])
-    static = box = t = None
-    compact = False
-    for compact in (False, True):
-        t = typeset.lower_third_html(lt, compact=compact, **PH)
-        with run.session(t, where=gid, transparent=True, check_bias=True) as page:
-            box = page.union_box(".lt")
-            if box[0] + box[2] > ACTION_SAFE_RIGHT:
-                page.evaluate("document.querySelector('.lt-dot-label').classList.add('above')")
-                shoot._settle(page.page)
-                box = page.union_box(".lt")
-            if box[0] + box[2] <= ACTION_SAFE_RIGHT:
-                static = compose.load_rgba(page.screenshot())
-                break
-    if static is None:
-        raise ValueError(f"{gid}: the slate ends at x {box[0] + box[2]}, past action-safe {ACTION_SAFE_RIGHT}")
-    wipe = list(compose.wipe_frames(static, box))
-    frames = (f for seq in (wipe, compose.step_frames(static, max(frames_for(hold_s) - len(wipe), 1))) for f in seq)
-    run.emit(gid, "lower_third", "shows.lines", t, frames, extra={"wipe_box": list(box), "compact": compact})
 
 
 def _render_credits(run: "Run", g: dict, PH: dict, ctx: dict) -> None:
@@ -673,7 +809,7 @@ def cited_ids(play: dict, rights: dict | None) -> set:
 
 def render_episode(rundown: dict, out_dir: Path, *, until_s: float | None = None, rights: dict | None = None,
                    release: tuple[str, bool] | None = None, rundown2: dict | None = None, echo: dict | None = None,
-                   records: "data.PageRecords | None" = None) -> list[ledger.LedgerEntry]:
+                   records: "data.PageRecords | None" = None, desk: dict | None = None) -> list[ledger.LedgerEntry]:
     """Show bible v2, ticket 4: the generic driver, in place of a per-week function. Drives its graphics list
     straight from `rundown` (a v2 screenplay - episodes/<n>/screenplay.json - or anything shaped like one:
     `graphics_shots` just walks `parts`), typesets and shoots each with Chromium, applies its motion preset, and
@@ -682,7 +818,14 @@ def render_episode(rundown: dict, out_dir: Path, *, until_s: float | None = None
 
     T9c: a graphic's ledger id is its shot's ``asset`` (the graphics plan's item, which the screenplay cites), else
     its shot id; a graphic two shots share is drawn once, for the longest of them (so its frames cover every use).
-    ``until_s`` (a check slice) draws only the graphics whose first use starts before it. The title's drawn macro is drawn when ``rundown2`` (the episode's rundown/2) is given."""
+    ``until_s`` (a check slice) draws only the graphics whose first use starts before it. The title's drawn macro is drawn when ``rundown2`` (the episode's rundown/2) is given.
+
+    The v2 cards (design/spec-info-graphics.md): a screenplay whose cards sit within 12 frames of a cut is refused
+    before any browser work (`motion.overlay_timing_problems`), and each brief strip is placed (and, with the
+    desk, dated) by its brief (`brief_positions`)."""
+    problems = motion.overlay_timing_problems(rundown)
+    if problems:
+        raise ValueError("v2 graphics too close to a cut (spec 1): " + "; ".join(problems))
     out_dir.mkdir(parents=True, exist_ok=True)
     PH = PLACEHOLDERS
     ctx = {"rights": rights, "issue": rundown.get("issue"), "as_of": rundown.get("as_of") or "",
@@ -691,7 +834,9 @@ def render_episode(rundown: dict, out_dir: Path, *, until_s: float | None = None
            "cited": cited_ids(rundown, rights)}
     title = title_spec(rundown, rundown2) if rundown2 is not None else None
     groups: dict = {}
-    for g in graphics_shots(rundown):
+    every = graphics_shots(rundown)
+    positions = brief_positions(every, rundown2, desk)
+    for g in every:
         subtype = g["shot"].get("subtype")
         if subtype not in V2_RENDERERS:
             raise NotImplementedError(
@@ -705,7 +850,7 @@ def render_episode(rundown: dict, out_dir: Path, *, until_s: float | None = None
         if until_s is not None and min(float(u["shot"].get("start_s") or 0.0) for u in uses) >= until_s:
             continue
         g = max(uses, key=lambda u: _shot_len(u["shot"]))       # the first of the longest, when they tie
-        todo.append(dict(g, shot=dict(g["shot"], id=gid)))
+        todo.append(dict(g, shot=dict(g["shot"], id=gid), position=positions.get(gid)))
     with shoot.chromium() as browser:
         run = Run(browser, out_dir)
         for g in todo:
@@ -782,6 +927,118 @@ def render_framesheet(ledger_path: Path, out_dir: Path, *, per_page: int = 3) ->
     return pages
 
 
+# ---- the v2 information graphics' frame sheet: issue 37's own words, through the real renderers ----------------
+
+def _desk_row(desk: dict, title: str) -> dict:
+    for t in desk.get("threads") or []:
+        for r in t.get("rows") or []:
+            if r.get("title") == title:
+                return r
+    raise KeyError(f"desk.json prints no row {title!r}")
+
+
+def issue37_info_graphics() -> list[dict]:
+    """Issue 37's v2 graphics, as `design/spec-info-graphics.md` sets them, every word and date read from
+    `episodes/37/desk.json` and `episodes/37/rundown.json` (graphics_shots-shaped, for the real renderers)."""
+    ep = ROOT / "episodes" / "37"
+    desk = json.loads((ep / "desk.json").read_text(encoding="utf-8"))
+    rundown2 = json.loads((ep / "rundown.json").read_text(encoding="utf-8"))
+    week = json.loads((ROOT / "data" / "week-37.json").read_text(encoding="utf-8"))
+    gaza = data.day_line(_desk_row(desk, "Winter Storm Floods Thousands of Tents Housing Displaced Palestinians in "
+                                          "Gaza")["printed_on"])
+    ws, we = week["week_start"], week["week_end"]
+    week_line = (f"ISSUE {week['issue']}   {int(ws[8:10])} {data.MONTHS[int(ws[5:7]) - 1]} TO "
+                 f"{int(we[8:10])} {data.MONTHS[int(we[5:7]) - 1]} {we[:4]}")
+    story, _ = data.brief_story(rundown2, "Reko Diq, Balochistan")
+    reko = data.brief_strip_date(data.desk_rows(desk, story["key"]), headline=story["desk_title"],
+                                 place="Reko Diq, Balochistan")
+    card = {"kind": "graphic", "start_s": 0.0, "end_s": 4.16}
+    shots = [
+        ("briefs", {"id": "bumper-briefs", "kind": "graphic", "subtype": "bumper", "dur_s": 1.8,
+                    "shows": {"lines": ["AROUND THE WORLD", week_line]}}),
+        ("package", dict(card, id="slate-gaza", subtype="lower_third", variant="slate",
+                         shows={"lines": [f"GAZA · {gaza}"]}, dot_label="founder's voice")),
+        ("echo", dict(card, id="slate-echo-suez", subtype="lower_third", variant="echo-slate",
+                      shows={"lines": ["SUEZ · {HORIZON DATE}"]}, dot_label="founder's voice")),
+        ("package", dict(card, id="sot-role-only", subtype="sot_super", shows={"lines": ["US general"]})),
+        ("package", dict(card, id="sot-named", subtype="sot_super",
+                         shows={"lines": ["Gadi Eisenkot", "Israeli opposition leader"]})),
+        ("package", dict(card, id="sot-third", subtype="sot_super",
+                         shows={"lines": ["Gadi Eisenkot", "Israeli opposition leader", "TRANSLATION · {SOURCE}"]})),
+        ("package", {"id": "locator-beijing", "kind": "graphic", "subtype": "locator", "dur_s": 4.0,
+                     "locator": {"places": [{"name": "Beijing", "lat": 39.9075, "lon": 116.39723,
+                                             "geonameid": 1816670}],
+                                 "countries": [{"adm0": "PRK", "focus": True}, {"adm0": "CHN", "at": [112.0, 36.2]}],
+                                 "centre": [121.0, 39.5], "span_deg": 36, "scale_km": 200, "push_s": [1.0, 2.5]},
+                     "shows": {"lines": ["Beijing"]}}),
+        ("briefs", dict(card, id="strip-reko-diq", subtype="brief_strip",
+                        shows={"lines": [f"Reko Diq, Balochistan · {reko}"]})),
+    ]
+    graphics = [{"shot": s, "part_id": f"p-{seg}", "segment": seg, "overlay": s["subtype"] != "bumper"
+                 and s["subtype"] != "locator", "first": s["subtype"] == "bumper"} for seg, s in shots]
+    positions = brief_positions(graphics, rundown2, desk)
+    for g in graphics:
+        g["position"] = positions.get(g["shot"]["id"])
+    return graphics
+
+
+class SheetRun(Run):
+    """A Run that keeps stills instead of encoding: the hold frame of each graphic (and, for a card, a frame mid
+    rise and one mid settle-out; for the locator, the frame before its mark), over the picture slot when it is an
+    overlay. For looking at, never for an episode."""
+
+    def __init__(self, browser, out_dir: Path, slot):
+        super().__init__(browser, out_dir)
+        self.slot = slot
+        self.saved: list[Path] = []
+
+    def emit(self, gid, subtype, data_ref, template, frames, *, extra=None):
+        frames = list(frames)
+        n = len(frames)
+        if subtype == "locator":
+            push_end = (extra or {}).get("push_s", [0, 2.5])[1]
+            picks = {"before-mark": max(0, frames_for(push_end) - 1), "hold": n - 1}
+        elif subtype == "bumper":
+            picks = {"hold": 0}
+        else:
+            picks = {"rising": 5, "hold": min(n - 1, 45), "settling": n - 3}
+        for name, i in picks.items():
+            img = frames[i]
+            if subtype in ("lower_third", "sot_super", "brief_strip"):
+                bg = self.slot.copy()
+                bg.alpha_composite(img)
+                img = bg
+            path = self.out_dir / (f"{gid}.png" if name == "hold" else f"{gid}-{name}-f{i:03d}.png")
+            img.convert("RGB").save(path)
+            self.saved.append(path)
+        print(f"  {gid:18s} {subtype:12s} {n:5d} frames -> {len(picks)} stills", flush=True)
+
+
+SLOT_PAGE = ('<div class="frame"><div class="slot" aria-label="Footage slot"><div class="slot-frame"></div></div>'
+             '</div>\n')
+
+
+def render_info_sheet(out_dir: Path) -> list[Path]:
+    """Issue 37's v2 information graphics drawn by the engine's own renderers (typeset, read back, layered and
+    moved exactly as an episode's are) and kept as 1920x1080 stills in `out_dir`, to set beside the signed-off
+    mocks."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    PH = PLACEHOLDERS
+    graphics = issue37_info_graphics()
+    with shoot.chromium() as browser:
+        slot_html = typeset._head("Footage slot", **PH) + SLOT_PAGE + typeset._TAIL
+        slot = compose.load_rgba(shoot.shoot_html(browser, inject(slot_html), transparent=False))
+        run = SheetRun(browser, out_dir, slot)
+        ctx = {"release": None}
+        for g in graphics:
+            subtype = g["shot"]["subtype"]
+            if subtype in V2_NEEDS_CONTEXT:
+                V2_RENDERERS[subtype](run, g, PH, ctx)
+            else:
+                V2_RENDERERS[subtype](run, g, PH)
+    return run.saved
+
+
 WEEK_RE = re.compile(r"^week(\d+)$")
 PLAN_FIELDS = ("content_date", "content_basis")
 
@@ -800,6 +1057,9 @@ def v2_inputs(ep: Path, play: dict) -> dict:
     ec = (play.get("news") or {}).get("echo_pick")
     if ec and (ep / ec).is_file():
         out["echo"] = json.loads((ep / ec).read_text(encoding="utf-8"))
+    dk = (play.get("news") or {}).get("desk") or "desk.json"
+    if (ep / dk).is_file():
+        out["desk"] = json.loads((ep / dk).read_text(encoding="utf-8"))
     return out
 
 
@@ -869,8 +1129,11 @@ def main() -> int:
     elif args.mode == "framesheet":
         for p in render_framesheet(_ledger_path_for(args.issue), out_dir):
             print(p)
+    elif args.mode == "infosheet":
+        for p in render_info_sheet(out_dir):
+            print(p)
     else:
-        ap.error(f"unknown mode {args.mode!r} (week<N>, regression32, framesheet)")
+        ap.error(f"unknown mode {args.mode!r} (week<N>, regression32, framesheet, infosheet)")
     return 0
 
 

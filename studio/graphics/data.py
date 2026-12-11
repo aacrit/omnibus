@@ -598,28 +598,63 @@ def bumper_spec(shot: dict, *, segment: str) -> BumperSpec:
     return BumperSpec(segment=segment, word=word, week_line=str(lines[1]), year=year)
 
 
-# ---- locator (section i: exercised for the first time) -------------------
+# ---- locator (design/spec-info-graphics.md section 5) ----------------------
 
 @dataclass(frozen=True)
 class LocatorPlace:
     name: str
     lat: float
     lon: float
+    geonameid: int | None = None     # set when the place's position is GeoNames' (CC BY 4.0: credited on the frame)
+
+
+@dataclass(frozen=True)
+class LocatorCountry:
+    adm0: str                        # Natural Earth ADM0_A3
+    name: str                        # as shown (Natural Earth's NAME, upper case, unless the shot names it)
+    focus: bool = False              # the country the story names: --color-land-focus, its name in cream
+    at: tuple[float, float] | None = None   # (lon, lat) for the name; else Natural Earth's LABEL_X / LABEL_Y
 
 
 @dataclass(frozen=True)
 class LocatorSpec:
-    places: tuple[LocatorPlace, ...]            # one, or two when the story has two places
+    places: tuple[LocatorPlace, ...]            # the hero place first; a second place is drawn as a plain pin
     scale_km: float
     push_s: tuple[float, float] = (1.0, 2.5)     # the rostrum push window, seconds into the shot (section i)
+    countries: tuple[LocatorCountry, ...] = ()  # countries the story names (spec 5: shown as a country, not a pin)
+    centre: tuple[float, float] | None = None   # (lon, lat) of the frame's centre; else between the named things
+    span_deg: float | None = None               # degrees of longitude across the frame; else from their spread
+
+    @property
+    def hero(self) -> LocatorPlace:
+        return self.places[0]
+
+    @property
+    def sources(self) -> tuple[str, ...]:
+        """The frame's source line, in order: Natural Earth (the land, always), GeoNames when a position is its."""
+        return ("Natural Earth",) + (("GeoNames",) if any(p.geonameid for p in self.places) else ())
+
+
+ADM0 = re.compile(r"^[A-Z0-9]{3}$")
+
+
+def _lonlat(v, where: str) -> tuple[float, float]:
+    try:
+        lon, lat = float(v[0]), float(v[1])
+    except (TypeError, ValueError, IndexError, KeyError) as e:
+        raise ValueError(f"locator: {where} is [lon, lat]") from e
+    if not (-180 <= lon <= 180 and -85 <= lat <= 85) or len(v) != 2:
+        raise ValueError(f"locator: {where} is [lon, lat] inside -180..180, -85..85")
+    return lon, lat
 
 
 def locator_spec(shot: dict) -> LocatorSpec:
-    """A locator names its places directly on the shot (`shot["locator"]`: no schema field for this yet, since
-    ticket 1's schema spine only named the subtype; this ticket's own convention,
-    docs/decisions/2026-11-21-t4-locator-shot-fields.md): `{places: [{name, lat, lon}, ...], scale_km, push_s}`.
-    `shows.lines` names each place in the same order, so the subtitle track and the screen agree without a
-    second, hand-kept copy."""
+    """A locator names its places directly on the shot (`shot["locator"]`, docs/decisions/2026-11-21-t4-locator-
+    shot-fields.md): `{places: [{name, lat, lon, geonameid?}, ...], scale_km, push_s, countries?, centre?,
+    span_deg?}`. `countries` names the countries the story names, by Natural Earth ADM0_A3 (`{adm0, focus?,
+    name?, at?}`): spec 5 shows a place the record names only as a country as that country, never as a guessed
+    city. `shows.lines` names each place in the same order, so the subtitle track and the screen agree without
+    a second, hand-kept copy."""
     loc = shot.get("locator")
     if not isinstance(loc, dict):
         raise ValueError("locator: the shot names its places (shot.locator: {places, scale_km})")
@@ -634,55 +669,185 @@ def locator_spec(shot: dict) -> LocatorSpec:
             lat, lon = float(p["lat"]), float(p["lon"])
         except (KeyError, TypeError, ValueError) as e:
             raise ValueError(f"locator: place {p.get('name')!r} needs numeric lat and lon") from e
-        places.append(LocatorPlace(name=str(p["name"]), lat=lat, lon=lon))
+        gid = p.get("geonameid")
+        if gid is not None and (not isinstance(gid, int) or isinstance(gid, bool) or gid <= 0):
+            raise ValueError(f"locator: place {p.get('name')!r} geonameid is a positive integer")
+        places.append(LocatorPlace(name=str(p["name"]), lat=lat, lon=lon, geonameid=gid))
     scale_km = loc.get("scale_km")
     if not isinstance(scale_km, (int, float)) or isinstance(scale_km, bool) or scale_km <= 0:
         raise ValueError("locator: scale_km must be a positive number")
     push = tuple(loc.get("push_s") or (1.0, 2.5))
     if len(push) != 2 or not 0.0 <= push[0] < push[1] <= 2.5 + 1e-9:
         raise ValueError("locator: push_s is [start, end] within 0.0 to 2.5 s (section i's rostrum push)")
+    countries = []
+    for c in loc.get("countries") or []:
+        if not isinstance(c, dict) or not ADM0.match(str(c.get("adm0") or "")):
+            raise ValueError("locator: each country is {adm0: a Natural Earth ADM0_A3 code, focus?, name?, at?}")
+        name = str(c.get("name") or "").strip()
+        countries.append(LocatorCountry(adm0=str(c["adm0"]), name=name, focus=bool(c.get("focus")),
+                                        at=_lonlat(c["at"], f"countries[{c['adm0']}].at") if c.get("at") else None))
+    if sum(c.focus for c in countries) > 1:
+        raise ValueError("locator: one focus country at most")
+    centre = _lonlat(loc["centre"], "centre") if loc.get("centre") is not None else None
+    span = loc.get("span_deg")
+    if span is not None and (not isinstance(span, (int, float)) or isinstance(span, bool) or not 2 <= span <= 120):
+        raise ValueError("locator: span_deg is 2 to 120 degrees of longitude")
     lines = _shows_lines(shot)
     want = [p.name for p in places]
     if lines != want:
         raise ValueError(f"locator: shows.lines must name each place in order {want}, not {lines}")
-    return LocatorSpec(places=tuple(places), scale_km=float(scale_km), push_s=(float(push[0]), float(push[1])))
+    return LocatorSpec(places=tuple(places), scale_km=float(scale_km), push_s=(float(push[0]), float(push[1])),
+                       countries=tuple(countries), centre=centre, span_deg=float(span) if span is not None else None)
 
 
-# ---- sot_super (section i: new) -------------------------------------------
+# ---- sot_super (design/spec-info-graphics.md section 4) ---------------------
 
 @dataclass(frozen=True)
 class SotSuperSpec:
-    name: str
+    name: str | None                # None: the record names no one, and the role stands in line 1 (spec 4)
     role: str
-    third_line: str | None = None   # a translation or party label (graphic.SOT_SUPER_LABELS)
+    third_line: str | None = None   # a translation or transcript credit (graphic.SOT_SUPER_LABELS), never a party
+
+
+SOT_THIRD_ON_SCREEN = ("TRANSLATION · ", "OUR TRANSLATION")   # spec 2.5 and 4: no RELEASED BY until T6
 
 
 def sot_super_spec(shot: dict) -> SotSuperSpec:
+    """`shows.lines` is `[name, role]`, `[name, role, third]`, or `[role]` alone when the record names no one
+    (spec 4, "role only": the slot is never filled with a guess). A third line is a translation or a transcript
+    credit; a `RELEASED BY` party label is refused on screen until T6's party-label lint holds it (spec 2.5)."""
     lines = _shows_lines(shot)
-    if not 2 <= len(lines) <= 3 or not all(isinstance(v, str) and v.strip() for v in lines):
-        raise ValueError("sot_super: shows.lines needs the speaker's name and role, and an optional third line")
+    if not 1 <= len(lines) <= 3 or not all(isinstance(v, str) and v.strip() for v in lines):
+        raise ValueError("sot_super: shows.lines is [name, role], [name, role, third line], or [role] alone")
+    if len(lines) == 1:
+        return SotSuperSpec(name=None, role=lines[0])
     third = lines[2] if len(lines) == 3 else None
     if third and not third.startswith(G.SOT_SUPER_LABELS):
         raise ValueError(f"sot_super: the third line must start with one of {G.SOT_SUPER_LABELS}, not {third!r}")
+    if third and not third.startswith(SOT_THIRD_ON_SCREEN):
+        raise ValueError(f"sot_super: {third!r} is a party label; none is set on screen until T6's party-label lint "
+                         "holds it to the rundown's parties (design/spec-info-graphics.md 2.5)")
     return SotSuperSpec(name=lines[0], role=lines[1], third_line=third)
 
 
-# ---- brief_strip (section i: new) ------------------------------------------
+# ---- brief_strip (design/spec-info-graphics.md section 6) --------------------
 
 @dataclass(frozen=True)
 class BriefStripSpec:
     place: str
     date: str
+    position: tuple[int, int] | None = None   # (n, of m) in the briefs' run; None in the tease (spec 8's note)
 
 
-def brief_strip_spec(shot: dict) -> BriefStripSpec:
+def brief_strip_spec(shot: dict, *, position: tuple[int, int] | None = None) -> BriefStripSpec:
     lines = _shows_lines(shot)
     if len(lines) != 1 or not isinstance(lines[0], str) or "·" not in lines[0]:
         raise ValueError("brief_strip: shows.lines is one line, 'PLACE · DATE' (the middle dot, section i)")
     place, _, date = lines[0].partition("·")
     if not place.strip() or not date.strip():
         raise ValueError(f"brief_strip: {lines[0]!r} needs a place and a date either side of the middle dot")
-    return BriefStripSpec(place=place.strip(), date=date.strip())
+    if position is not None and not (isinstance(position, tuple) and len(position) == 2
+                                     and 1 <= position[0] <= position[1]):
+        raise ValueError(f"brief_strip: position {position!r} is (n, m) with 1 <= n <= m")
+    return BriefStripSpec(place=place.strip(), date=date.strip(), position=position)
+
+
+def day_line(iso_date: str) -> str:
+    """``2026-12-06`` as the strip and slate print it: ``SUN 06 DEC 2026``."""
+    d = datetime.strptime(iso_date[:10], "%Y-%m-%d")
+    return f"{WEEKDAYS[d.weekday()]} {d.day:02d} {MONTHS[d.month - 1]} {d.year}"
+
+
+def _fold(text: str) -> str:
+    return " ".join(str(text).casefold().split())
+
+
+def _place_key(place: str) -> str:
+    """The part of a strip's place a printed headline must name: its first comma part (``Reko Diq`` of ``Reko
+    Diq, Balochistan``), the place itself rather than its region."""
+    return _fold(place.split(",")[0])
+
+
+def brief_strip_date(rows: list[dict], *, headline: str, place: str) -> str:
+    """Spec 6: a brief strip is dated from the printed row that names the strip's place and carries the headline
+    the brief reads, never from the thread's first day (a thread can open on another event: issue 37's Reko Diq
+    thread opens on 2 Dec with an ambush elsewhere in Balochistan). `rows` are the desk thread's printed rows
+    (`printed_on`, `title`); the earliest row whose title is the headline, verbatim, and names the place. Refused
+    when no row does: the strip is never dated by guess."""
+    key = _place_key(place)
+    hits = sorted(str(r["printed_on"])[:10] for r in rows
+                  if isinstance(r, dict) and r.get("printed_on") and str(r.get("title") or "") == headline
+                  and key in _fold(r.get("title") or ""))
+    if not key or not hits:
+        raise ValueError(f"brief_strip: no printed row carries {headline!r} and names {place!r}; the strip's date "
+                         "is that row's, never the thread's first day")
+    return day_line(hits[0])
+
+
+def brief_story(rundown2: dict | None, place: str) -> tuple[dict, tuple[int, int]] | None:
+    """The rundown/2 brief (a story in `briefs_order`) whose desk headline names the strip's place, with its
+    position in the run (n, of m), or None when none or more than one does (never picked by guess)."""
+    if not rundown2:
+        return None
+    key = _place_key(place)
+    order = list(rundown2.get("briefs_order") or [])
+    stories = {s.get("key"): s for s in rundown2.get("stories") or [] if isinstance(s, dict)}
+    hits = [k for k in order if key and key in _fold((stories.get(k) or {}).get("desk_title") or "")]
+    return (stories[hits[0]], (order.index(hits[0]) + 1, len(order))) if len(hits) == 1 else None
+
+
+def desk_rows(desk: dict | None, key: str) -> list[dict]:
+    """A desk thread's printed rows, by its rundown key."""
+    for t in (desk or {}).get("threads") or []:
+        if isinstance(t, dict) and t.get("key") == key:
+            return list(t.get("rows") or [])
+    return []
+
+
+# ---- slate (design/spec-info-graphics.md section 3): the v2 lower third -------
+
+@dataclass(frozen=True)
+class SlateSpec:
+    place: str          # as set: sentence case (spec 3: a place keeps its own capitals)
+    date: str           # THU 03 DEC 2026, or the Echo's horizon slot
+    dot_label: str      # the provenance dot's label (spec 2.5), set lowercase
+    echo: bool = False
+
+
+_KEEP_LOWER = {"of", "the", "and", "on", "in", "upon", "de", "del", "la", "le", "du", "des", "da"}
+
+
+def place_case(place: str) -> str:
+    """Spec 3: the slate's place in sentence case, as the screenplay's PLACE field is written. A place with any
+    lower-case letter already keeps its own capitals. An all-caps shot line (``GAZA``, ``REKO DIQ,
+    BALOCHISTAN``) is title-cased word by word; a joining word (of, the, de...) stays lower inside the name, and
+    a standalone word of one or two letters (``US``, ``DC``) keeps its capitals."""
+    s = str(place).strip()
+    if any(ch.islower() for ch in s):
+        return s
+    out = []
+    for i, word in enumerate(s.split(" ")):
+        bare = word.strip(",.;:()")
+        if i and bare.lower() in _KEEP_LOWER:
+            out.append(word.lower())
+        elif bare.isalpha() and len(bare) <= 2:
+            out.append(word)
+        else:
+            out.append("-".join(p[:1].upper() + p[1:].lower() for p in word.split("-")))
+    return " ".join(out)
+
+
+def slate_spec(shot: dict) -> SlateSpec:
+    """A v2 slate (``variant: slate`` or ``echo-slate``): one ``shows.lines`` entry, ``PLACE · DATE``; the dot
+    names what the frame is (the shot's ``dot_label``, else ``drawn``)."""
+    lines = _shows_lines(shot)
+    if len(lines) != 1 or not isinstance(lines[0], str) or " · " not in lines[0]:
+        raise ValueError(f"{shot.get('id')}: a slate shows one line, PLACE · DATE, not {lines!r}")
+    place, date = _split_slate(lines[0])
+    if not place or not date:
+        raise ValueError(f"{shot.get('id')}: {lines[0]!r} needs a place and a date either side of the middle dot")
+    return SlateSpec(place=place_case(place), date=date, dot_label=str(shot.get("dot_label") or "drawn"),
+                     echo=shot.get("variant") == "echo-slate")
 
 
 # ---- page (T9c): a primary document, typeset verbatim ------------------------

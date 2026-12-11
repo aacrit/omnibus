@@ -169,6 +169,100 @@ def rostrum_frames(static: Image.Image, *, hold_s: float, push_start_s: float, p
         yield static.resize((w, h), Image.LANCZOS, box=(x0, y0, x0 + cw, y0 + ch))
 
 
+# ---- v2 cards: rise, hold, settle-out (design/spec-info-graphics.md 2.4) ----
+
+def _with_alpha(layer: Image.Image, alpha: float) -> Image.Image:
+    if alpha >= 1.0:
+        return layer
+    a = layer.getchannel("A").point(lambda v: round(v * max(0.0, alpha)))
+    out = layer.copy()
+    out.putalpha(a)
+    return out
+
+
+def _shifted(layer: Image.Image, dy: float) -> Image.Image:
+    """`layer` moved down `dy` pixels (whole pixels: a card's lift is 12 px, so a step a frame reads as motion,
+    and no resample softens the type)."""
+    d = round(dy)
+    if d == 0:
+        return layer
+    out = blank_like(layer)
+    out.paste(layer, (0, d))
+    return out
+
+
+def card_frames(plate: Image.Image, lines: list[Image.Image], *, n_frames: int, label: Image.Image | None = None,
+                label_box: Box | None = None, label_at_s: float | None = None,
+                fps: int = motion.FPS) -> Iterator[Image.Image]:
+    """A v2 card from its layers (each a full transparent frame, shot apart by render.py): the plate (with the
+    dot), each line in order, and the dot label. Per frame, `motion.card_state` gives the plate's and each
+    line's opacity and lift and how far the label is open; the label opens left to right across `label_box`
+    (the ink reveal). The last frame is clear."""
+    if label is not None and (label_box is None or label_at_s is None):
+        raise ValueError("a labelled card needs the label's box and the time it opens")
+    for f in range(n_frames):
+        st = motion.card_state(f, n_frames, len(lines), label_at_s=label_at_s if label is not None else None,
+                               fps=fps)
+        frame = blank_like(plate)
+        if st.plate_alpha > 0:
+            frame.alpha_composite(_shifted(_with_alpha(plate, st.plate_alpha), st.plate_dy))
+        for layer, (alpha, dy) in zip(lines, st.lines):
+            if alpha > 0:
+                frame.alpha_composite(_shifted(_with_alpha(layer, alpha), dy))
+        if label is not None and st.label_open > 0 and st.plate_alpha > 0:
+            x, y, w, h = label_box
+            right = x + round(w * st.label_open)
+            if right > x:
+                part = blank_like(label)
+                part.paste(label.crop((x, 0, right, label.height)), (x, 0))
+                frame.alpha_composite(_with_alpha(part, st.plate_alpha))
+        yield frame
+
+
+# ---- v2 locator: the rostrum push, then the mark ---------------------------
+
+def locator_frames(base: Image.Image, ring: Image.Image, hero: Image.Image, countries: Image.Image,
+                   fixed: Image.Image, *, ring_centre: tuple[float, float], hold_s: float, push_start_s: float,
+                   push_end_s: float, zoom_to: float = motion.ROSTRUM_ZOOM,
+                   fps: int = motion.FPS) -> Iterator[Image.Image]:
+    """The locator (spec 5): the map cuts in and the rostrum pushes (centred crop, `rostrum_frames`' math); once
+    the push has settled, `mark` (`motion.mark_state`): the ring scales in about the hero, the hero's name
+    rises, the country names fade in. The marks are laid on the map before the crop, so they ride the push.
+    `fixed` (the scale bar and source line) is laid on after the crop, with the country names: it stays on
+    title-safe, and the bar (typeset for the pushed frame) is only shown once it is true."""
+    if push_end_s > hold_s:
+        raise ValueError(f"the push ends at {push_end_s} s, past the shot's {hold_s} s hold")
+    n = motion.rostrum_frame_count(hold_s, fps)
+    w, h = base.size
+    cx, cy = ring_centre
+    for i in range(n):
+        t = i / fps
+        m = motion.mark_state(t, mark_at_s=push_end_s)
+        frame = base.copy()
+        if m.countries_alpha > 0:
+            frame.alpha_composite(_with_alpha(countries, m.countries_alpha))
+        if m.ring_alpha > 0:
+            if m.ring_scale >= 0.999:
+                frame.alpha_composite(ring)
+            else:
+                r = 40
+                x0, y0 = round(cx) - r, round(cy) - r
+                patch = ring.crop((x0, y0, x0 + 2 * r, y0 + 2 * r))
+                size = max(1, round(2 * r * m.ring_scale))
+                small = patch.resize((size, size), Image.LANCZOS)
+                frame.alpha_composite(small, (round(cx - size / 2), round(cy - size / 2)))
+        if m.label_alpha > 0:
+            frame.alpha_composite(_shifted(_with_alpha(hero, m.label_alpha), m.label_dy))
+        scale = motion.rostrum_scale(t, push_start_s=push_start_s, push_end_s=push_end_s, zoom_to=zoom_to)
+        if scale > 1.0:
+            cw, ch = w / scale, h / scale
+            x0, y0 = (w - cw) / 2, (h - ch) / 2
+            frame = frame.resize((w, h), Image.LANCZOS, box=(x0, y0, x0 + cw, y0 + ch))
+        if m.countries_alpha > 0:
+            frame.alpha_composite(_with_alpha(fixed, m.countries_alpha))
+        yield frame
+
+
 # ---- credits roll: integer crop, 3 px a frame ---------------------------
 
 def credits_roll_frames(strip: Image.Image, viewport_height: int, *, px_per_frame: int = 3) -> Iterator[Image.Image]:
