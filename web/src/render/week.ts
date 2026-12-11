@@ -45,7 +45,7 @@ export interface Week {
   lead: {
     records: { date: string; title: string; source_count: number; deepdive: string | null; role?: string; cluster_id?: string }[];
     coverage_complete?: boolean;
-    excluded_clusters?: { cluster_id: string; source_count: number; member_count?: number; members_read?: number }[];
+    excluded_clusters?: { cluster_id: string; source_count: number; member_count?: number; members_read?: number; links_read?: number }[];
     outlets: number;
     articles: number;
     untitled_articles?: number;
@@ -61,7 +61,19 @@ export interface Week {
     pool: number;
     stories: { title: string; category: string; source_count: number; importance_score?: number; headline_rank?: number; printed_on: string; buckets: number[] }[];
   };
-  echo: { slug: string | null; title?: string; date_display?: string; horizon?: string; status: string; page?: string; record?: string; alternate?: string };
+  echo: {
+    slug: string | null;
+    title?: string;
+    date_display?: string;
+    horizon?: string;
+    status: string;
+    approved_by?: string;
+    pick?: string;
+    page?: string;
+    record?: string;
+    alternate?: string;
+    picked?: { advance: boolean; on: string };
+  };
 }
 
 /**
@@ -163,9 +175,11 @@ export function renderWeek(w: Week, { status }: RenderOptions): string {
     })
     .join("\n");
 
-  const numbers = w.cover_numbers
-    .map((n) => `<li><span class="hero" data-numeral>${esc(n.stat)}</span><span class="hero-context">${esc(n.context)}</span></li>`)
-    .join("");
+  const numbers = w.cover_numbers.length
+    ? `<ul class="heroes">${w.cover_numbers
+        .map((n) => `<li><span class="hero" data-numeral>${esc(n.stat)}</span><span class="hero-context">${esc(n.context)}</span></li>`)
+        .join("")}</ul>`
+    : `<p class="muted">The weekly edition printed no numbers with its cover.</p>`;
 
   const records = w.lead.records
     .map(
@@ -180,7 +194,9 @@ export function renderWeek(w: Week, { status }: RenderOptions): string {
     .map((x) => {
       const rec = w.lead.records.find((r) => r.cluster_id === x.cluster_id);
       const when = rec ? `the record of ${num(dayLabel(rec.date))}` : "one record";
-      return x.member_count != null && x.members_read != null
+      return x.member_count != null && x.links_read != null
+        ? `<li>For ${when}, void news's archive and coverage record together list ${num(x.links_read)} of ${num(x.member_count)} articles; the rest are not in these counts.</li>`
+        : x.member_count != null && x.members_read != null
         ? `<li>For ${when}, void news's archive lists ${num(x.members_read)} of ${num(x.member_count)} articles; the rest are not in these counts.</li>`
         : `<li>For ${when}, the record holds no list of articles; it is not in these counts.</li>`;
     })
@@ -224,9 +240,15 @@ export function renderWeek(w: Week, { status }: RenderOptions): string {
           .filter((d) => d.available && d.snapshot)
           .map((d) => `<li>${link(d.snapshot!, `Printed edition, ${dayLabel(d.date)}, ${timeLabel(d.printed_at!)}`)}</li>`)
           .join("");
-  const deepdives = w.lead.records
-    .filter((r) => r.deepdive)
-    .map((r) => `<li>${link(r.deepdive!, `Lead coverage record, ${dayLabel(r.date)}`)}</li>`)
+  // Two records on one date would share a label; the record's title tells them apart.
+  const withDeepdive = w.lead.records.filter((r) => r.deepdive);
+  const ddLabel = (r: (typeof withDeepdive)[number]) => `Lead coverage record, ${dayLabel(r.date)}`;
+  const deepdives = withDeepdive
+    .map((r) => {
+      const label = ddLabel(r);
+      const shared = withDeepdive.filter((x) => ddLabel(x) === label).length > 1;
+      return `<li>${link(r.deepdive!, shared ? `${label}: ${r.title}` : label)}</li>`;
+    })
     .join("");
   const ledgerRows = w.lead.ledger
     .map(
@@ -255,7 +277,7 @@ ${days}
 <section class="segment" aria-labelledby="the-weight">
   <h2 id="the-weight" class="segment-word">The weight</h2>
   <p class="segment-line">The weekly edition's cover: <q>${esc(w.cover_headline)}</q></p>
-  <ul class="heroes">${numbers}</ul>
+  ${numbers}
   <ol class="records">${records}</ol>
   ${contextNote}
   <p class="count">${num(w.lead.articles)} articles from ${num(w.lead.outlets)} outlets in the lead's record; ${num(w.lead.outlets - w.lead.unplaced)} placed on the ladder, ${num(w.lead.unplaced)} unrated.${untitledNote}</p>
@@ -272,8 +294,12 @@ ${days}
 ${
     pending
       ? `  <p class="segment-line">Not picked yet.</p>`
-      : `  <p class="segment-line">Candidate from the void history bank, with its own horizon.</p>
-  <p class="echo-year" data-numeral>${esc(w.echo.horizon ?? "")}</p>
+      : `${
+          w.echo.picked && !w.echo.picked.advance
+            ? `  <p class="segment-line">Picked on ${num(dayLabel(w.echo.picked.on))}, after this week's stories were known, from outside the programme's echo bank.</p>`
+            : `  <p class="segment-line">Candidate from the void history bank, with its own horizon.</p>`
+        }
+${w.echo.picked && w.echo.horizon === w.echo.date_display ? `  <p class="muted echo-span">The record's span</p>\n` : ""}  <p class="echo-year" data-numeral>${esc(w.echo.horizon ?? "")}</p>
   <h3 class="headline headline--echo">${esc(w.echo.title ?? "")}</h3>
   <p>${link(w.echo.page ?? "", "The event on void history")} · ${link(w.echo.record ?? "", "Its record")}</p>
   <p class="muted">Status: ${esc(w.echo.status)}.${w.echo.alternate ? ` Alternate: ${esc(w.echo.alternate)}.` : ""}</p>`

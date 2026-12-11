@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import week32 from "../data/week-32.json";
 import week37 from "../data/week-37.json";
 import { LEAN_BASELINES, LEAN_LABEL_TEXT, leanToBucket } from "../web/src/lib/ladder.mjs";
-import { esc, renderWeek, type Week } from "../web/src/render/week";
+import { dayLabel, esc, renderWeek, type Week } from "../web/src/render/week";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const week = week32 as Week;
@@ -112,7 +112,7 @@ describe("telemetry wiring", () => {
 
 // Week 37 is a schema 2 record (printed editions, the claim, an echo not yet picked) published as sources only.
 describe("week 37 page (schema 2, sources only)", () => {
-  const w37 = week37 as unknown as Week;
+  const w37 = week37 as Week;
   const page = renderWeek(w37, { status: "sources-only" });
 
   it("says the week is published as its record, and never calls it a rehearsal", () => {
@@ -132,9 +132,15 @@ describe("week 37 page (schema 2, sources only)", () => {
     expect(page.split(esc(w37.normalised_from.archive!)).length - 1).toBe(1);
   });
 
-  it("names the founder's late pick, Suez, as a candidate with no alternate invented", () => {
+  it("names the founder's late pick, Suez, discloses it was picked late, and labels the span as the record's", () => {
     expect(w37.echo.slug).toBe("suez-crisis");
     expect(w37.echo.status).toBe("candidate");
+    expect(w37.echo.picked).toEqual({ advance: false, on: "2026-12-11" });
+    expect(page).toContain(
+      'Picked on <span class="num" data-numeral>11 Dec 2026</span>, after this week\'s stories were known, from outside the programme\'s echo bank.',
+    );
+    expect(page).toContain(`<p class="muted echo-span">The record's span</p>\n  <p class="echo-year" data-numeral>${esc(w37.echo.date_display!)}</p>`);
+    expect(page).not.toContain("with its own horizon");
     expect(page).toContain(esc(w37.echo.title!));
     expect(page).toContain("Status: candidate.");
     expect(page).not.toContain("Alternate");
@@ -151,11 +157,32 @@ describe("week 37 page (schema 2, sources only)", () => {
     expect(p).not.toMatch(/undefined|null|NaN|__/);
   });
 
-  it("says which of the lead's stories the archive lists only in part", () => {
-    expect(w37.lead.coverage_complete).toBe(false);
-    for (const x of w37.lead.excluded_clusters!) {
-      expect(page).toContain(`${x.members_read}</span> of <span class="num" data-numeral>${x.member_count}</span> articles`);
-    }
+  it("claims no coverage gap: the deep dives hold every article the archive leaves out", () => {
+    expect(w37.lead.coverage_complete).toBe(true);
+    expect(w37.lead.excluded_clusters).toBeUndefined();
+    expect(page).not.toContain("the rest are not in these counts");
+  });
+
+  it("states a coverage gap with the links read from the archive and coverage record together", () => {
+    const w = structuredClone(w37) as Week;
+    const rec = w.lead.records[3];
+    w.lead.excluded_clusters = [{ cluster_id: rec.cluster_id!, source_count: rec.source_count, member_count: 90, members_read: 60, links_read: 81 }];
+    const p = renderWeek(w, { status: "sources-only" });
+    expect(p).toContain(
+      `For the record of <span class="num" data-numeral>${dayLabel(rec.date)}</span>, void news's archive and coverage record together list <span class="num" data-numeral>81</span> of <span class="num" data-numeral>90</span> articles; the rest are not in these counts.`,
+    );
+  });
+
+  it("says plainly that the weekly edition printed no numbers, instead of an empty list", () => {
+    expect(w37.cover_numbers).toEqual([]);
+    expect(page).toContain("The weekly edition printed no numbers with its cover.");
+    expect(page).not.toContain('<ul class="heroes"></ul>');
+  });
+
+  it("tells apart coverage record links that share a date by the record's title", () => {
+    const labels = [...page.matchAll(/>(Lead coverage record, [^<]*)<\/a>/g)].map((m) => m[1]);
+    expect(labels.length).toBe(w37.lead.records.filter((r) => r.deepdive).length);
+    expect(new Set(labels).size).toBe(labels.length);
   });
 
   it("marks context records, names the margins' rank as headline rank, and shows every ledger row", () => {
@@ -184,7 +211,7 @@ describe("week 37 page (schema 2, sources only)", () => {
 
 describe("escaping in the week renderer", () => {
   const XSS = '"><img src=x onerror=alert(1)>';
-  const w37 = week37 as unknown as Week;
+  const w37 = week37 as Week;
   const hostile = (): Week => {
     const w = structuredClone(w37) as Week;
     w.cover_headline = XSS;

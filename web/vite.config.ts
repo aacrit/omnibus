@@ -14,7 +14,7 @@ import { renderWeek, type RenderOptions, type Week } from "./src/render/week";
 // page is the record alone (design/spec.md 2.2, sources only).
 const WEEKS: Record<string, { week: Week; options: RenderOptions }> = {
   "32": { week: week32 as Week, options: { status: "rehearsal" } },
-  "37": { week: week37 as unknown as Week, options: { status: "sources-only" } },
+  "37": { week: week37 as Week, options: { status: "sources-only" } },
 };
 const MARKER = "<!--omnibus:week-->";
 

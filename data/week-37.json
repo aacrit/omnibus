@@ -384,21 +384,7 @@
         }
       }
     ],
-    "coverage_complete": false,
-    "excluded_clusters": [
-      {
-        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
-        "source_count": 66,
-        "member_count": 81,
-        "members_read": 60
-      },
-      {
-        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
-        "source_count": 74,
-        "member_count": 106,
-        "members_read": 60
-      }
-    ],
+    "coverage_complete": true,
     "outlets": 131,
     "articles": 254,
     "untitled_articles": 0,
@@ -2700,6 +2686,10 @@
     "date_display": "July 26 - November 7, 1956",
     "horizon": "July 26 - November 7, 1956",
     "status": "candidate",
+    "picked": {
+      "advance": false,
+      "on": "2026-12-11"
+    },
     "page": "https://news.voidvision.org/history/suez-crisis/",
     "record": "https://github.com/aacrit/void--news/blob/bb438244cc1266f4ffc1295aa348deefde3ebf5d/data/history/events/suez-crisis.yaml"
   }

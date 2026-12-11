@@ -80,7 +80,7 @@
   "echo": {
     "id": "suez-crisis",
     "source": "void history bank, not ledgers/echo-bank.json",
-    "history_record": "https://github.com/aacrit/void--news/blob/7401726f5fb1973f883a1ac1fcf131329498307f/data/history/events/suez-crisis.yaml",
+    "history_record": "https://github.com/aacrit/void--news/blob/bb438244cc1266f4ffc1295aa348deefde3ebf5d/data/history/events/suez-crisis.yaml",
     "date_display": "July 26 - November 7, 1956",
     "picked_on": "2026-12-11",
     "story": "gaza-stabilization-force",

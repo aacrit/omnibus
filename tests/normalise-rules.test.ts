@@ -238,7 +238,26 @@ describe("normaliseWeek, schema 2 (printed editions)", () => {
     src.archive = () => ({ rows, link: "archive" });
     const out = await normaliseWeek(src, 99, V2);
     expect(out.lead.coverage_complete).toBe(false);
-    expect(out.lead.excluded_clusters).toEqual([{ cluster_id: CID, source_count: 9, member_count: 75, members_read: 3 }]);
+    expect(out.lead.excluded_clusters).toEqual([{ cluster_id: CID, source_count: 9, member_count: 75, members_read: 3, links_read: 3 }]);
+  });
+
+  it("counts a gap only when the deep dive and the archive together read fewer links than member_count", async () => {
+    // The archive lists 3 members; the deep dive adds one link the archive does not list.
+    const extra = { article: { title: "Extra", url: "https://www.foxnews.com/extra", published_at: "2026-11-02T07:00:00Z", source: { name: "Fox News" } } };
+    const withCount = (n: number) => {
+      const src = fakeSource({});
+      const dd = src.deepdive();
+      src.deepdive = () => ({ rows: [...dd!.rows, extra], link: "dd" }) as ReturnType<typeof src.deepdive>;
+      const rows = src.archive().rows.map((r) => (r.source_cluster_id === CID ? { ...r, member_count: n } : r));
+      src.archive = () => ({ rows, link: "archive" });
+      return normaliseWeek(src, 99, V2);
+    };
+    const complete = await withCount(4); // 3 archive members + 1 deep dive link = 4 links read
+    expect(complete.lead.coverage_complete).toBe(true);
+    expect(complete.lead.excluded_clusters).toBeUndefined();
+    const short = await withCount(5);
+    expect(short.lead.coverage_complete).toBe(false);
+    expect(short.lead.excluded_clusters).toEqual([{ cluster_id: CID, source_count: 9, member_count: 5, members_read: 3, links_read: 4 }]);
   });
 
   it("the claim starts at the first timeline entry printed as a day lead; boards, counts and terms come only from it", async () => {
@@ -332,6 +351,16 @@ describe("normaliseWeek echo option", () => {
     await expect(normaliseWeek(fakeSource({}), 99, { schema: 2, echo: "pending", echoHorizon: "1952-11-04" })).rejects.toThrow(/echo-horizon/);
     await expect(normaliseWeek(fakeSource({}), 99, { schema: 2, echo: "korean-war", echoHorizon: "1952" })).rejects.toThrow(/echo-horizon/);
     await expect(normaliseWeek(fakeSource({}), 99, { schema: 2, echo: "korean-war", echoApprovedBy: "x" })).rejects.toThrow(/echo-approved-by/);
+  });
+
+  it("--echo-picked-late records the late pick's date for the page to disclose, and needs a slug and a real day", async () => {
+    const out = await normaliseWeek(fakeSource({ "data/history/events/korean-war.yaml": KOREA }), 99, { ...V2, echo: "korean-war", echoPickedLate: "2026-12-11" });
+    expect(out.echo.picked).toEqual({ advance: false, on: "2026-12-11" });
+    expect(out.echo.status).toBe("candidate");
+    await expect(normaliseWeek(fakeSource({}), 99, { ...V2, echoPickedLate: "2026-12-11" })).rejects.toThrow(/echo-picked-late/);
+    await expect(normaliseWeek(fakeSource({ "data/history/events/korean-war.yaml": KOREA }), 99, { ...V2, echo: "korean-war", echoPickedLate: "2026-02-30" })).rejects.toThrow(/echo-picked-late/);
+    const plain = await normaliseWeek(fakeSource({ "data/history/events/korean-war.yaml": KOREA }), 99, { ...V2, echo: "korean-war" });
+    expect(plain.echo.picked).toBeUndefined();
   });
 
   it("refuses a horizon that names no real day, or falls outside the record's span", async () => {
