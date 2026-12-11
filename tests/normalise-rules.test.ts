@@ -232,32 +232,71 @@ describe("normaliseWeek, schema 2 (printed editions)", () => {
     expect(row).toMatchObject({ outlet: "Fox News", headline: "Fox headline", cluster_id: CID, record_date: "2026-11-02" });
   });
 
-  it("counts fewer members read than archive.json's member_count as a coverage gap", async () => {
+  it("flags a record whose listed links fall short of member_count, and counts only the links taken", async () => {
+    // The fake archive lists 3 members (one published after the horizon); the deep dive holds only the Google News one.
     const src = fakeSource({});
     const rows = src.archive().rows.map((r) => (r.source_cluster_id === CID ? { ...r, member_count: 75 } : r));
     src.archive = () => ({ rows, link: "archive" });
     const out = await normaliseWeek(src, 99, V2);
     expect(out.lead.coverage_complete).toBe(false);
-    expect(out.lead.excluded_clusters).toEqual([{ cluster_id: CID, source_count: 9, member_count: 75, members_read: 3, links_read: 3 }]);
+    expect(out.lead.excluded_clusters).toEqual([
+      { cluster_id: CID, source_count: 9, member_count: 75, members_read: 3, links_listed: 3, links_read: 2, after_horizon: 1, members_not_in_deepdive: 2 },
+    ]);
   });
 
-  it("counts a gap only when the deep dive and the archive together read fewer links than member_count", async () => {
-    // The archive lists 3 members; the deep dive adds one link the archive does not list.
-    const extra = { article: { title: "Extra", url: "https://www.foxnews.com/extra", published_at: "2026-11-02T07:00:00Z", source: { name: "Fox News" } } };
-    const withCount = (n: number) => {
+  it("keeps a weekly with no cover_numbers field (null) apart from one that printed none ([])", async () => {
+    const withNumbers = async (v: unknown) => {
       const src = fakeSource({});
-      const dd = src.deepdive();
-      src.deepdive = () => ({ rows: [...dd!.rows, extra], link: "dd" }) as ReturnType<typeof src.deepdive>;
-      const rows = src.archive().rows.map((r) => (r.source_cluster_id === CID ? { ...r, member_count: n } : r));
+      const w = src.weekly();
+      const issue: Record<string, unknown> = { ...w.issue };
+      if (v === undefined) delete issue.cover_numbers;
+      else issue.cover_numbers = v;
+      src.weekly = () => ({ ...w, issue }) as ReturnType<typeof src.weekly>;
+      return (await normaliseWeek(src, 99, V2)).cover_numbers;
+    };
+    expect(await withNumbers([])).toEqual([]);
+    expect(await withNumbers(undefined)).toBeNull();
+    expect(await withNumbers(null)).toBeNull();
+  });
+
+  describe("the coverage check over the deep dive and the archive together", () => {
+    const FOX_A = "https://www.foxnews.com/a";
+    const EXTRA = "https://www.foxnews.com/extra";
+    const member = (url: string) => ({ source_name: "Fox News", url, published_at: "2026-11-02T08:00:00Z" });
+    const ddRow = (url: string) => ({ article: { title: `T ${url}`, url, published_at: "2026-11-02T08:00:00Z", source: { name: "Fox News" } } });
+    const run = (members: string[], dd: string[], count: number) => {
+      const src = fakeSource({});
+      const rows = src.archive().rows.map((r) => (r.source_cluster_id === CID ? { ...r, members: members.map(member), member_count: count } : r));
       src.archive = () => ({ rows, link: "archive" });
+      src.deepdive = () => ({ rows: dd.map(ddRow), link: "dd" }) as ReturnType<typeof src.deepdive>;
       return normaliseWeek(src, 99, V2);
     };
-    const complete = await withCount(4); // 3 archive members + 1 deep dive link = 4 links read
-    expect(complete.lead.coverage_complete).toBe(true);
-    expect(complete.lead.excluded_clusters).toBeUndefined();
-    const short = await withCount(5);
-    expect(short.lead.coverage_complete).toBe(false);
-    expect(short.lead.excluded_clusters).toEqual([{ cluster_id: CID, source_count: 9, member_count: 5, members_read: 3, links_read: 4 }]);
+
+    it("is complete when the same links sit in both and their union equals member_count", async () => {
+      // GN and FOX_A are in both; the deep dive adds EXTRA: 3 links for 3 members.
+      const out = await run([GN, FOX_A], [GN, FOX_A, EXTRA], 3);
+      expect(out.lead.coverage_complete).toBe(true);
+      expect(out.lead.excluded_clusters).toBeUndefined();
+    });
+
+    it("flags a union shorter than member_count", async () => {
+      const out = await run([GN, FOX_A], [GN, FOX_A, EXTRA], 4);
+      expect(out.lead.excluded_clusters).toEqual([
+        { cluster_id: CID, source_count: 9, member_count: 4, members_read: 2, links_listed: 3, links_read: 3, after_horizon: 0, members_not_in_deepdive: 0 },
+      ]);
+    });
+
+    it("flags a union larger than member_count", async () => {
+      const out = await run([GN, FOX_A], [GN, FOX_A, EXTRA], 2);
+      expect(out.lead.coverage_complete).toBe(false);
+      expect(out.lead.excluded_clusters?.[0]).toMatchObject({ member_count: 2, links_listed: 3, links_read: 3 });
+    });
+
+    it("flags archive members missing from the deep dive, even when the union equals member_count", async () => {
+      const out = await run([GN, FOX_A], [GN, EXTRA], 3);
+      expect(out.lead.coverage_complete).toBe(false);
+      expect(out.lead.excluded_clusters?.[0]).toMatchObject({ member_count: 3, links_listed: 3, links_read: 3, members_not_in_deepdive: 1 });
+    });
   });
 
   it("the claim starts at the first timeline entry printed as a day lead; boards, counts and terms come only from it", async () => {

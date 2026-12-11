@@ -163,13 +163,23 @@ describe("week 37 page (schema 2, sources only)", () => {
     expect(page).not.toContain("the rest are not in these counts");
   });
 
-  it("states a coverage gap with the links read from the archive and coverage record together", () => {
+  it("states a coverage gap only with counts the record holds: taken, listed, after the horizon, missing from the deep dive", () => {
     const w = structuredClone(w37) as Week;
     const rec = w.lead.records[3];
-    w.lead.excluded_clusters = [{ cluster_id: rec.cluster_id!, source_count: rec.source_count, member_count: 90, members_read: 60, links_read: 81 }];
-    const p = renderWeek(w, { status: "sources-only" });
-    expect(p).toContain(
-      `For the record of <span class="num" data-numeral>${dayLabel(rec.date)}</span>, void news's archive and coverage record together list <span class="num" data-numeral>81</span> of <span class="num" data-numeral>90</span> articles; the rest are not in these counts.`,
+    const N = (n: number) => `<span class="num" data-numeral>${n}</span>`;
+    const at = `For the record of ${N(0).replace("0", dayLabel(rec.date))}, `;
+    w.lead.excluded_clusters = [
+      { cluster_id: rec.cluster_id!, source_count: rec.source_count, member_count: 90, members_read: 60, links_listed: 84, links_read: 81, after_horizon: 3, members_not_in_deepdive: 2 },
+    ];
+    expect(renderWeek(w, { status: "sources-only" })).toContain(
+      `${at}void news counts ${N(90)} articles, and ${N(81)} of them are in these counts; its archive and coverage record together list ${N(84)} links; ${N(3)} listed links were published after the horizon and are left out; ${N(2)} archive links are missing from its coverage record.</li>`,
+    );
+    // A union equal to member_count names no listed total, and zeros name nothing.
+    w.lead.excluded_clusters = [
+      { cluster_id: rec.cluster_id!, source_count: rec.source_count, member_count: 5, members_read: 5, links_listed: 5, links_read: 5, after_horizon: 0, members_not_in_deepdive: 1 },
+    ];
+    expect(renderWeek(w, { status: "sources-only" })).toContain(
+      `${at}void news counts ${N(5)} articles, and ${N(5)} of them are in these counts; ${N(1)} archive links are missing from its coverage record.</li>`,
     );
   });
 
@@ -177,6 +187,14 @@ describe("week 37 page (schema 2, sources only)", () => {
     expect(w37.cover_numbers).toEqual([]);
     expect(page).toContain("The weekly edition printed no numbers with its cover.");
     expect(page).not.toContain('<ul class="heroes"></ul>');
+  });
+
+  it("says the record has no cover numbers field when it is missing, apart from an empty list", () => {
+    const w = structuredClone(w37) as Week;
+    w.cover_numbers = null;
+    const p = renderWeek(w, { status: "sources-only" });
+    expect(p).toContain("The record holds no cover numbers field for this weekly edition.");
+    expect(p).not.toContain("printed no numbers");
   });
 
   it("tells apart coverage record links that share a date by the record's title", () => {

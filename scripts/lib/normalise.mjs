@@ -320,12 +320,26 @@ export async function normaliseWeek(source, issueNo, { schema = 1, echo: echoCho
     const members = Array.isArray(printedRow?.members) ? printedRow.members : [];
     for (const m of members) take({ title: null, url: m.url, published_at: m.published_at ?? null, source: { name: m.source_name } });
     if (!dd && members.length === 0) excluded.push({ cluster_id: e.cluster_id, source_count: e.source_count });
-    // archive.json lists at most 60 members, but the deep dive may hold the rest: a gap is only
-    // when the links read from both, together, number fewer than member_count.
+    // archive.json lists at most 60 members, but the deep dive may hold the rest. The record is
+    // flagged when the links listed by both, together, differ from member_count (fewer or more),
+    // when an archive member is missing from the deep dive, or when a listed link was published
+    // after the horizon. links_read counts only the links taken into the lead's counts.
     else if (printedRow && Number.isFinite(printedRow.member_count)) {
-      const read = new Set([...(dd?.rows ?? []).map((r) => r.article?.url), ...members.map((m) => m.url)].filter(Boolean));
-      if (read.size < printedRow.member_count) {
-        excluded.push({ cluster_id: e.cluster_id, source_count: e.source_count, member_count: printedRow.member_count, members_read: members.length, links_read: read.size });
+      const ddUrls = new Set((dd?.rows ?? []).map((r) => r.article?.url).filter(Boolean));
+      const listed = new Set([...ddUrls, ...members.map((m) => m.url).filter(Boolean)]);
+      const linksRead = [...listed].filter((u) => articles.has(u)).length;
+      const notInDeepdive = dd ? members.filter((m) => m.url && !ddUrls.has(m.url)).length : 0;
+      if (listed.size !== printedRow.member_count || notInDeepdive > 0 || linksRead < listed.size) {
+        excluded.push({
+          cluster_id: e.cluster_id,
+          source_count: e.source_count,
+          member_count: printedRow.member_count,
+          members_read: members.length,
+          links_listed: listed.size,
+          links_read: linksRead,
+          after_horizon: listed.size - linksRead,
+          ...(dd ? { members_not_in_deepdive: notInDeepdive } : {}),
+        });
       }
     }
     leadRecords.push({
@@ -501,7 +515,8 @@ export async function normaliseWeek(source, issueNo, { schema = 1, echo: echoCho
     as_of: issue.created_at,
     edition: issue.edition,
     cover_headline: issue.cover_headline,
-    cover_numbers: issue.cover_numbers ?? [],
+    // Absent in the source stays null (the record holds no such field); [] means the weekly printed none.
+    cover_numbers: issue.cover_numbers ?? null,
     normalised_from: {
       repo: REPO_URL,
       origin_main: origin,

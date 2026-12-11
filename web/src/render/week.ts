@@ -38,14 +38,14 @@ export interface Week {
   week_end: string;
   as_of: string;
   cover_headline: string;
-  cover_numbers: { stat: string; context: string }[];
+  cover_numbers: { stat: string; context: string }[] | null;
   schema?: number;
   normalised_from: { repo: string; origin_main: string; weekly: string; sources: string; archive?: string };
   days: Day[];
   lead: {
     records: { date: string; title: string; source_count: number; deepdive: string | null; role?: string; cluster_id?: string }[];
     coverage_complete?: boolean;
-    excluded_clusters?: { cluster_id: string; source_count: number; member_count?: number; members_read?: number; links_read?: number }[];
+    excluded_clusters?: { cluster_id: string; source_count: number; member_count?: number; members_read?: number; links_listed?: number; links_read?: number; after_horizon?: number; members_not_in_deepdive?: number }[];
     outlets: number;
     articles: number;
     untitled_articles?: number;
@@ -175,7 +175,9 @@ export function renderWeek(w: Week, { status }: RenderOptions): string {
     })
     .join("\n");
 
-  const numbers = w.cover_numbers.length
+  const numbers = w.cover_numbers == null
+    ? `<p class="muted">The record holds no cover numbers field for this weekly edition.</p>`
+    : w.cover_numbers.length
     ? `<ul class="heroes">${w.cover_numbers
         .map((n) => `<li><span class="hero" data-numeral>${esc(n.stat)}</span><span class="hero-context">${esc(n.context)}</span></li>`)
         .join("")}</ul>`
@@ -194,9 +196,15 @@ export function renderWeek(w: Week, { status }: RenderOptions): string {
     .map((x) => {
       const rec = w.lead.records.find((r) => r.cluster_id === x.cluster_id);
       const when = rec ? `the record of ${num(dayLabel(rec.date))}` : "one record";
-      return x.member_count != null && x.links_read != null
-        ? `<li>For ${when}, void news's archive and coverage record together list ${num(x.links_read)} of ${num(x.member_count)} articles; the rest are not in these counts.</li>`
-        : x.member_count != null && x.members_read != null
+      if (x.member_count != null && x.links_read != null && x.links_listed != null) {
+        // Each clause states one count the record holds; none claims more than it.
+        const parts = [`void news counts ${num(x.member_count)} articles, and ${num(x.links_read)} of them are in these counts`];
+        if (x.links_listed !== x.member_count) parts.push(`its archive and coverage record together list ${num(x.links_listed)} links`);
+        if (x.after_horizon) parts.push(`${num(x.after_horizon)} listed links were published after the horizon and are left out`);
+        if (x.members_not_in_deepdive) parts.push(`${num(x.members_not_in_deepdive)} archive links are missing from its coverage record`);
+        return `<li>For ${when}, ${parts.join("; ")}.</li>`;
+      }
+      return x.member_count != null && x.members_read != null
         ? `<li>For ${when}, void news's archive lists ${num(x.members_read)} of ${num(x.member_count)} articles; the rest are not in these counts.</li>`
         : `<li>For ${when}, the record holds no list of articles; it is not in these counts.</li>`;
     })

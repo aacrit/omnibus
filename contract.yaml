@@ -112,6 +112,18 @@ checks:
     path: /e/37
     expect: 200
 
+  - name: week 37 page carries the framings board
+    type: contains
+    path: /e/37
+    text: 'class="board-row"'
+
+  - name: week 37 page loads nothing from a font CDN
+    type: forbidden
+    path: /e/37
+    strings:
+      - "fonts.googleapis.com"
+      - "fonts.gstatic.com"
+
   - name: week 37 page carries the source ledger end marker
     type: contains
     path: /e/37
