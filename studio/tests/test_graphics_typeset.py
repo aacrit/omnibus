@@ -310,34 +310,38 @@ def test_bumper_html_escapes_a_hostile_word():
     _assert_inert(html)
 
 
-def test_locator_html_one_place_has_a_dot_a_leader_and_a_scale_bar():
+def test_locator_html_one_place_has_a_ring_a_leader_a_hero_plate_and_a_scale_bar():
     spec = data.LocatorSpec(places=(data.LocatorPlace(name="Shenzhen", lat=22.54, lon=114.06),), scale_km=500.0)
     html = typeset.locator_html(spec, **CSS)
-    assert html.count('class="loc-dot"') == 1
-    assert html.count('class="loc-leader"') == 1
-    assert ">Shenzhen<" in html
-    assert "500 KM" in html
+    assert html.count('class="ring"') == 1
+    assert html.count('class="leader"') == 1
+    assert '<div class="v2-map-place hero mark"' in html and ">Shenzhen<" in html
+    assert ">500 km<" in html
     assert clean.find_spectrum_tokens(html) == []
 
 
-def test_locator_html_two_places_has_two_dots_and_labels():
+def test_locator_html_two_places_marks_the_hero_and_pins_the_second():
     spec = data.LocatorSpec(places=(data.LocatorPlace(name="Kerch Strait", lat=45.36, lon=36.47),
                                      data.LocatorPlace(name="Kyiv", lat=50.45, lon=30.52)), scale_km=200.0)
     html = typeset.locator_html(spec, **CSS)
-    assert html.count('class="loc-dot"') == 2
+    assert html.count('class="ring"') == 1 and html.count('class="pin"') == 2
     assert ">Kerch Strait<" in html and ">Kyiv<" in html
 
 
-def test_locator_html_graticule_has_no_coastline_and_no_globe_markup():
+def test_locator_html_draws_natural_earth_land_and_no_graticule_or_globe():
     spec = data.LocatorSpec(places=(data.LocatorPlace(name="Shenzhen", lat=22.54, lon=114.06),), scale_km=500.0)
     html = typeset.locator_html(spec, **CSS)
-    assert "loc-grid" in html
+    land = re.search(r'<path class="land" d="([^"]*)"', html).group(1)
+    assert land.count("M") > 5 and len(land) > 2000        # real coastline, not a placeholder shape
+    assert "loc-grid" not in html and "Placeholder" not in html
     for banned in ("globe", "sphere", "relief", "3d"):
         assert banned not in html.lower()
 
 
 def test_locator_html_escapes_a_hostile_place_name():
-    spec = data.LocatorSpec(places=(data.LocatorPlace(name=XSS, lat=0.0, lon=0.0),), scale_km=500.0)
+    spec = data.LocatorSpec(places=(data.LocatorPlace(name=XSS, lat=0.0, lon=0.0),
+                                     data.LocatorPlace(name=XSS, lat=1.0, lon=1.0)), scale_km=500.0,
+                            countries=(data.LocatorCountry(adm0="GHA", name=XSS),))
     html = typeset.locator_html(spec, **CSS)
     _assert_inert(html)
 
@@ -347,30 +351,42 @@ def test_sot_super_html_two_lines_is_an_overlay_with_no_third_line():
     html = typeset.sot_super_html(spec, **CSS)
     assert '<body class="overlay">' in html
     assert ">Donald Trump<" in html and ">President of the United States<" in html
-    assert "ss-t3" not in html
-    assert 'class="ss-dot"' in html
+    assert "v2-third" not in html
+    assert 'class="v2-dot"' in html and "v2-dot-label" not in html     # a SOT's dot carries no label
 
 
-def test_sot_super_html_third_line_grows_the_bar():
+def test_sot_super_html_third_line_grows_the_plate():
     spec = data.SotSuperSpec(name="Vladimir Putin", role="President of Russia",
                               third_line="TRANSLATION · KREMLIN TRANSCRIPT")
     html = typeset.sot_super_html(spec, **CSS)
-    assert "ss-t3" in html
+    assert 'class="v2-line v2-third" data-line="2"' in html
     assert ">TRANSLATION · KREMLIN TRANSCRIPT<" in html
 
 
+def test_sot_super_html_role_only_sets_the_role_in_line_one():
+    html = typeset.sot_super_html(data.SotSuperSpec(name=None, role="US general"), **CSS)
+    assert '<span class="v2-line v2-name" data-line="0">US general</span>' in html
+    assert "v2-role" not in html
+
+
 def test_sot_super_html_escapes_a_hostile_name():
-    spec = data.SotSuperSpec(name=XSS, role=XSS, third_line="RELEASED BY " + XSS)
+    spec = data.SotSuperSpec(name=XSS, role=XSS, third_line="TRANSLATION · " + XSS)
     html = typeset.sot_super_html(spec, **CSS)
     _assert_inert(html)
 
 
-def test_brief_strip_html_one_line_mono_caps_middle_dot():
-    spec = data.BriefStripSpec(place="Kerch Strait", date="Tue 17 Nov")
+def test_brief_strip_html_one_line_place_date_and_position():
+    spec = data.BriefStripSpec(place="Reko Diq, Balochistan", date="SUN 06 DEC 2026", position=(8, 10))
     html = typeset.brief_strip_html(spec, **CSS)
     assert '<body class="overlay">' in html
-    assert ">KERCH STRAIT · TUE 17 NOV<" in html
-    assert "—" not in html  # no em dash: the separator is the middle dot
+    assert ">Reko Diq, Balochistan<" in html and ">SUN 06 DEC 2026<" in html and ">8 / 10<" in html
+    assert "v2-dot" not in html                                         # the strip names no voice
+    assert "\u2014" not in html
+
+
+def test_brief_strip_html_in_the_tease_has_no_position():
+    html = typeset.brief_strip_html(data.BriefStripSpec(place="Shenzhen", date="THU 19 NOV"), **CSS)
+    assert "v2-strip-pos" not in html
 
 
 def test_brief_strip_html_escapes_a_hostile_place():

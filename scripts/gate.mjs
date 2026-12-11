@@ -93,6 +93,8 @@ const STEPS = [
           "studio/tests/test_graphics_render_episode.py",
           // T9c (#45): clock, slates, credits, end board, page and title from a v2 screenplay, pure (<1 s)
           "studio/tests/test_graphics_t9c.py",
+          // P1: the v2 info graphics (slate, SOT super, brief strip, locator on Natural Earth), pure (<2 s)
+          "studio/tests/test_graphics_v2_info.py",
           "-q", "-p", "no:cacheprovider",
         ],
         { cwd: repoRoot, stdio: "inherit", shell: false },

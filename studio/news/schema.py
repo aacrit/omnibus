@@ -315,9 +315,10 @@ def graphic_problems(x: dict, item: dict | None, *, overlay: bool, sp: Spine = V
             elif not lines or str(lines[0]) != word:
                 out.append(f"a bumper in {segment} shows its segment's word {word!r} as its first line (shows.lines)")
         if sub == "sot_super":
-            if not 2 <= len(lines) <= 3 or not all(isinstance(v, str) and v.strip() for v in lines):
-                out.append("an SOT super shows the speaker's name and role, and an optional third line (shows.lines: "
-                           "two or three lines)")
+            if not 1 <= len(lines) <= 3 or not all(isinstance(v, str) and v.strip() for v in lines):
+                out.append("an SOT super shows the speaker's name and role, and an optional third line, or the role "
+                           "alone when the record names no one (shows.lines: one to three lines; "
+                           "design/spec-info-graphics.md 4)")
             elif len(lines) == 3 and not str(lines[2]).startswith(G.SOT_SUPER_LABELS):
                 out.append(f"an SOT super's third line is a translation or party label, starting one of "
                            f"{list(G.SOT_SUPER_LABELS)}, not {lines[2]!r}")

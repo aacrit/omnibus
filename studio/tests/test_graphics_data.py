@@ -380,7 +380,7 @@ def test_sot_super_spec_three_lines_translation():
     assert spec.third_line == "TRANSLATION · KREMLIN TRANSCRIPT"
 
 
-@pytest.mark.parametrize("third", ["OUR TRANSLATION", "RELEASED BY THE KREMLIN"])
+@pytest.mark.parametrize("third", ["OUR TRANSLATION", "TRANSLATION · KREMLIN TRANSCRIPT"])
 def test_sot_super_spec_accepts_every_third_line_label(third):
     spec = data.sot_super_spec({"shows": {"lines": ["A", "B", third]}})
     assert spec.third_line == third
@@ -391,9 +391,16 @@ def test_sot_super_spec_rejects_an_unlabelled_third_line():
         data.sot_super_spec({"shows": {"lines": ["A", "B", "not a recognised label"]}})
 
 
-def test_sot_super_spec_rejects_a_single_line():
-    with pytest.raises(ValueError):
-        data.sot_super_spec({"shows": {"lines": ["Only one"]}})
+def test_sot_super_spec_one_line_is_the_role_standing_in_for_an_unnamed_speaker():
+    # spec-info-graphics 4: when the record names no one, the role stands in line 1; never a guessed name
+    spec = data.sot_super_spec({"shows": {"lines": ["US general"]}})
+    assert spec.name is None and spec.role == "US general"
+
+
+def test_sot_super_spec_refuses_a_party_label_on_screen():
+    # spec-info-graphics 2.5: no RELEASED BY line until T6's party-label lint holds it
+    with pytest.raises(ValueError, match="party label"):
+        data.sot_super_spec({"shows": {"lines": ["A", "B", "RELEASED BY THE KREMLIN"]}})
 
 
 def test_brief_strip_spec_splits_place_and_date():
