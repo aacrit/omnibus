@@ -34,6 +34,7 @@ import argparse
 import datetime as dt
 import json
 import re
+import sys
 from pathlib import Path
 
 RUNDOWN_V2 = "omnibus.rundown/2"
@@ -45,6 +46,7 @@ MAX_LINE_CHARS = 48                              # bible d: at most 48 character
 PACKAGE_SLOT_RE = re.compile(r"^package_[1-9]\d*$")
 CUTOFF_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?Z$")
 ECHO_YEAR_RE = re.compile(r"-(\d{4})$")
+YEAR_IN_TEXT_RE = re.compile(r"(?<!\d)(\d{4})(?!\d)")
 
 BRIEFS_WORD = "AROUND THE WORLD"                 # graphic.BUMPER_WORDS["briefs"]; the segment line carries no rank
 ECHO_WORD = "THE ECHO"                           # graphic.BUMPER_WORDS["echo"]
@@ -109,23 +111,73 @@ def packages_in_rank_order(rundown: dict) -> list[dict]:
                 if s.get(key) in (None, ""):
                     raise ValueError(f"story in slot {slot!r} has no {key}")
             out.append(s)
-    return sorted(out, key=lambda s: s["rank"])
+    out.sort(key=lambda s: s["rank"])
+    ranks = [s["rank"] for s in out]
+    if ranks != list(range(1, len(out) + 1)):
+        # The printed rank is the story's rank field and its place in the title at once: a gap (a story dropped
+        # without the rundown being renormalised) or a repeat would print a number the order does not hold.
+        raise ValueError(f"the packages' ranks are {ranks}, not 1 to {len(out)}: renormalise the rundown before "
+                         "the title is recomposited")
+    return out
+
+
+def _year_of(value, what: str) -> str | None:
+    """The one four-digit year ``value`` states (an int, an ISO date or time, or a display span such as
+    ``July 26 - November 7, 1956``); None when it states none. Raises when it states two different years: a span
+    across a new year has no single year to print, and choosing one is the echo pick's call, never this module's."""
+    if value is None or value == "":
+        return None
+    if isinstance(value, int) and not isinstance(value, bool):
+        return str(value)
+    years = sorted(set(YEAR_IN_TEXT_RE.findall(str(value))))
+    if len(years) > 1:
+        raise ValueError(f"{what} {value!r} states {len(years)} years ({', '.join(years)}); the echo pick names one")
+    return years[0] if years else None
+
+
+def _pick_id(echo_pick: dict) -> str | None:
+    """The bank or history id an echo pick is for: ``chosen.slug`` (echo-pick.json, issues 33 and 35), else a
+    top-level ``id``."""
+    chosen = echo_pick.get("chosen") if isinstance(echo_pick.get("chosen"), dict) else {}
+    return chosen.get("slug") or echo_pick.get("id") or None
 
 
 def echo_year(rundown: dict, echo_pick: dict | None = None) -> str:
-    """The Echo's year, as printed (bible d): the echo pick's own ``year`` (echo-pick.json, the record a
-    screenplay names in ``news.echo_pick``) first, then the rundown's own ``echo.year`` when a screenplay
-    carries no echo pick, then the trailing ``-<year>`` of the bank id (``yalta-conference-1945``) as a last
-    resort, for a bank entry whose id states one. Raises when none of the three does."""
-    if isinstance(echo_pick, dict) and echo_pick.get("year") is not None:
-        return str(int(echo_pick["year"]))
+    """The Echo's year, as printed (bible d). The rundown's ``echo`` is the pick of record: the normaliser copies
+    it from ``rundown-edit.json``, where a late pick (issue 35's Yalta, issue 37's Suez) is written. In order:
+
+    1. the echo pick (echo-pick.json, named by the screenplay's ``news.echo_pick``): its ``year``, else the year
+       of its ``chosen.as_of`` horizon. It counts only when it is for the rundown's echo: a pick whose id is not
+       ``rundown.echo.id`` is stale (written before a later pick in rundown-edit replaced it) and raises;
+    2. the rundown's own ``echo.year``;
+    3. the year of the rundown's ``echo.horizon``, once the screenplay ticket sets it;
+    4. the one year the history record's ``echo.date_display`` states (a late pick from void's history bank,
+       ``July 26 - November 7, 1956``); two different years there raise;
+    5. the bank id's trailing ``-YYYY`` (``yalta-conference-1945``).
+
+    Raises when none states a year: a title with a wrong year is worse than a lint that names the gap."""
     echo = rundown.get("echo") if isinstance(rundown.get("echo"), dict) else {}
-    if echo.get("year") is not None:
-        return str(int(echo["year"]))
+    if isinstance(echo_pick, dict):
+        pick_id, rundown_id = _pick_id(echo_pick), echo.get("id")
+        if pick_id and rundown_id and pick_id != rundown_id:
+            raise ValueError(f"the echo pick is for {pick_id!r} but the rundown's echo is {rundown_id!r}: the pick "
+                             "is stale; rewrite echo-pick.json for the rundown's echo")
+        chosen = echo_pick.get("chosen") if isinstance(echo_pick.get("chosen"), dict) else {}
+        year = (_year_of(echo_pick.get("year"), "the echo pick's year")
+                or _year_of(str(chosen["as_of"])[:4] if chosen.get("as_of") else None, "the echo pick's chosen.as_of"))
+        if year:
+            return str(int(year))
+    for value, what in ((echo.get("year"), "rundown.echo.year"),
+                        (str(echo["horizon"])[:4] if echo.get("horizon") else None, "rundown.echo.horizon"),
+                        (echo.get("date_display"), "rundown.echo.date_display")):
+        year = _year_of(value, what)
+        if year:
+            return str(int(year))
     m = ECHO_YEAR_RE.search(str(echo.get("id") or ""))
     if m:
         return m.group(1)
-    raise ValueError("the Echo's year is not in the echo pick, the rundown's echo.year, or its bank id's -YYYY suffix")
+    raise ValueError("the Echo's year is not in the echo pick, the rundown's echo (year, horizon, date_display), "
+                     "or its bank id's -YYYY suffix")
 
 
 def title_lines(rundown: dict, echo_pick: dict | None = None) -> list[str]:
@@ -203,30 +255,54 @@ def recompose(rundown: dict, echo_pick: dict | None = None) -> dict:
 
 
 # --------------------------------------------------------------------------
-# CLI: read an episode's rundown (and, where named, its echo pick) and a screenplay's title part; show, check
-# or write the recomposited content. No part of this module's own functions touch a file.
+# The screenplay's title part, as the lint (studio/news/lints.py), the renderer (studio/graphics/render.py) and
+# the CLI below all read it: one reading, so the three never disagree about which shot or line is the title.
 # --------------------------------------------------------------------------
 
 
-def _title_part(play: dict) -> dict | None:
+def title_part(play: dict) -> dict | None:
+    """The screenplay's title part (``segment: "title"``), or None."""
     for p in play.get("parts") or []:
         if isinstance(p, dict) and p.get("segment") == "title":
             return p
     return None
 
 
-def _title_shot(part: dict) -> dict | None:
-    for s in part.get("shots") or []:
+def title_shot(part: dict | None) -> dict | None:
+    """The title part's drawn shot: the first whose ``shows`` states ``title_lines``, or None."""
+    for s in (part or {}).get("shots") or []:
         if isinstance(s, dict) and isinstance(s.get("shows"), dict) and s["shows"].get("title_lines") is not None:
             return s
     return None
 
 
-def _signon_line_obj(part: dict) -> dict | None:
-    for ln in part.get("lines") or []:
+def signon_line_obj(part: dict | None) -> dict | None:
+    """The title part's ``signon`` line, or None."""
+    for ln in (part or {}).get("lines") or []:
         if isinstance(ln, dict) and ln.get("kind") == "signon":
             return ln
     return None
+
+
+def drawn_mismatches(shot: dict, want: dict) -> list[tuple[str, object, object]]:
+    """(field, want, got) for each of the drawn shot's two printed fields that is not ``want``'s, character for
+    character. ``title_lines`` holds the package lines and the two segment lines only: the week line is its own
+    field (``typeset.title_rows`` prints it after the lines), so a week line inside ``title_lines`` would print
+    twice and is a mismatch like any other extra line."""
+    shows = shot.get("shows") or {}
+    got_lines = shows.get("title_lines")
+    out = []
+    if not isinstance(got_lines, list) or got_lines != want["title_lines"]:
+        out.append(("title_lines", want["title_lines"], got_lines))
+    if shows.get("week_line") != want["week_line"]:
+        out.append(("week_line", want["week_line"], shows.get("week_line")))
+    return out
+
+
+# --------------------------------------------------------------------------
+# CLI: read an episode's rundown (and, where named, its echo pick) and a screenplay's title part; show, check
+# or write the recomposited content. No other function in this module touches a file.
+# --------------------------------------------------------------------------
 
 
 def _load(path: Path) -> dict:
@@ -236,38 +312,45 @@ def _load(path: Path) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m studio.news.title",
                                 description="the recompositor: rebuild the title's lines from the rundown")
-    ap.add_argument("episode", type=Path, help="the episode folder (its rundown.json, screenplay.json)")
+    ap.add_argument("episode", type=Path, help="the episode folder (its screenplay.json, rundown, echo pick)")
     ap.add_argument("--check", action="store_true", help="exit 1 if the screenplay's title part disagrees")
     ap.add_argument("--write", action="store_true", help="rewrite the screenplay's title part in place")
     a = ap.parse_args(argv)
 
-    rundown = _load(a.episode / "rundown.json")
-    if rundown.get("schema") != RUNDOWN_V2:
-        print(f"{a.episode}: rundown.json is not {RUNDOWN_V2}; nothing to recompose", file=__import__("sys").stderr)
-        return 2
-    echo_pick_path = a.episode / "echo-pick.json"
-    echo_pick = _load(echo_pick_path) if echo_pick_path.is_file() else None
-    want = recompose(rundown, echo_pick)
-
+    # The screenplay names its rundown and echo pick (news.rundown, news.echo_pick), as the lint reads them; with
+    # no screenplay yet, the episode's own rundown.json and echo-pick.json are shown.
     screenplay_path = a.episode / "screenplay.json"
-    play = _load(screenplay_path)
-    part = _title_part(play)
-    if part is None:
-        print(f"{a.episode}: screenplay.json has no title part", file=__import__("sys").stderr)
+    play = _load(screenplay_path) if screenplay_path.is_file() else {}
+    news = play.get("news") if isinstance(play.get("news"), dict) else {}
+    rundown = _load(a.episode / (news.get("rundown") or "rundown.json"))
+    if rundown.get("schema") != RUNDOWN_V2:
+        print(f"{a.episode}: the rundown is not {RUNDOWN_V2}; nothing to recompose", file=sys.stderr)
         return 2
-    shot = _title_shot(part)
-    signon = _signon_line_obj(part)
+    echo_pick_path = a.episode / (news.get("echo_pick") or "echo-pick.json")
+    echo_pick = _load(echo_pick_path) if echo_pick_path.is_file() else None
+    try:
+        want = recompose(rundown, echo_pick)
+    except ValueError as e:
+        print(f"{a.episode}: the title cannot be recomposited yet: {e}", file=sys.stderr)
+        return 2
+
+    part = title_part(play)
+    if part is None:
+        print(json.dumps({"want": want}, indent=2, ensure_ascii=False))
+        print(f"{a.episode}: no screenplay title part to check or write", file=sys.stderr)
+        return 2 if (a.check or a.write) else 0
+    shot, signon = title_shot(part), signon_line_obj(part)
 
     if a.write:
         if shot is None or signon is None:
             print(f"{a.episode}: nothing to rewrite (no title shot with shows.title_lines, or no signon line)",
-                  file=__import__("sys").stderr)
+                  file=sys.stderr)
             return 2
         shot["shows"]["title_lines"] = want["title_lines"]
         shot["shows"]["week_line"] = want["week_line"]
         signon["text"] = want["signon"]
         screenplay_path.write_text(json.dumps(play, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"{a.episode}: screenplay.json's title part recomposited from rundown.json")
+        print(f"{a.episode}: screenplay.json's title part recomposited from the rundown")
         return 0
 
     got = {

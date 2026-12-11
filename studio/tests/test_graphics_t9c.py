@@ -20,14 +20,21 @@ ROOT = Path(__file__).resolve().parents[2]
 WEEK33_SOURCE_SHA256 = "59e332b79050ac0467c19d523a194758fb7d027a605d2b2d9b72bcfb85f8e27e"
 
 STORIES = [
-    {"slot": "lead", "place": "KERCH", "slug": "THE BRIDGE IS STRUCK THREE TIMES"},
-    {"slot": "package_2", "place": "SHENZHEN", "slug": "THREE LEADERS MEET"},
-    {"slot": "brief_3", "place": "OSLO", "slug": "A BRIEF IS NOT ON THE TITLE"},
+    {"slot": "lead", "rank": 1, "place": "KERCH", "slug": "THE BRIDGE IS STRUCK THREE TIMES"},
+    {"slot": "package_2", "rank": 2, "place": "SHENZHEN", "slug": "THREE LEADERS MEET"},
+    {"slot": "brief_1", "rank": 3, "place": "OSLO", "slug": "A BRIEF IS NOT ON THE TITLE"},
 ]
-TITLE_LINES = ["1  KERCH      THE BRIDGE IS STRUCK THREE TIMES", "2  SHENZHEN   THREE LEADERS MEET"]
+RUNDOWN2 = {"schema": "omnibus.rundown/2",
+            "edition": {"issue": 900, "cutoff_utc": "2026-11-21T14:17:37Z",
+                        "window": {"from": "2026-11-16", "to": "2026-11-21"}},
+            "stories": STORIES, "echo": {"id": "yalta-conference-1945"}}
+# Ticket 7 (bible d S2, o): the packages in rank order, then the two segment lines; the week line is its own field.
+TITLE_LINES = ["1  KERCH      THE BRIDGE IS STRUCK THREE TIMES", "2  SHENZHEN   THREE LEADERS MEET",
+               "   AROUND THE WORLD", "   THE ECHO       1945"]
+WEEK_LINE = "ISSUE 900   16 TO 21 NOV 2026   CLOSED SAT 21 NOV 14:17 UTC"
 
 
-def _play(title_lines=None):
+def _play(title_lines=None, week_line=WEEK_LINE):
     """A v2 screenplay naming every subtype render_episode draws, plus the title's drawn macro."""
     return {
         "issue": 900, "as_of": "2026-11-21T14:17:37Z",
@@ -38,7 +45,7 @@ def _play(title_lines=None):
             {"id": "p-title", "segment": "title", "shots": [
                 {"id": "T-MACRO", "kind": "archive_video", "start_s": 6, "dur_s": 8,
                  "shows": {"title_lines": list(title_lines or TITLE_LINES),
-                           "week_line": "ISSUE 900   16 TO 21 NOV 2026"}}]},
+                           "week_line": week_line}}]},
             {"id": "p-lead", "segment": "lead", "shots": [
                 {"id": "S-SLATE", "kind": "graphic", "subtype": "lower_third", "variant": "slate", "start_s": 14,
                  "end_s": 18, "shows": {"lines": ["KERCH · TUE 17 NOV"]}},
@@ -66,21 +73,35 @@ def test_the_v2_release_is_the_monday_21_utc_after_the_cutoff_and_nominal():
 
 
 def test_the_title_prints_the_rundowns_own_slugs():
-    shot, tm = render.title_spec(_play(), {"stories": STORIES})
-    assert shot["id"] == "T-MACRO" and list(tm.lines) == TITLE_LINES     # the lead and packages only, in slot order
-    assert tm.week_line.startswith("ISSUE 900") and tm.print_window_s == 8.0
+    shot, tm = render.title_spec(_play(), RUNDOWN2)
+    assert shot["id"] == "T-MACRO" and list(tm.lines) == TITLE_LINES     # packages in rank order, then the segments
+    assert tm.week_line == WEEK_LINE and tm.print_window_s == 8.0
 
 
 def test_a_title_line_the_rundown_does_not_print_is_refused():
-    stories = [dict(STORIES[0], slug="SOMETHING ELSE"), *STORIES[1:]]
+    rundown = dict(RUNDOWN2, stories=[dict(STORIES[0], slug="SOMETHING ELSE"), *STORIES[1:]])
     with pytest.raises(ValueError, match="not the rundown's"):
-        render.title_spec(_play(), {"stories": stories})
+        render.title_spec(_play(), rundown)
+
+
+def test_a_week_line_the_rundown_does_not_print_is_refused():
+    with pytest.raises(ValueError, match="week_line"):
+        render.title_spec(_play(week_line="ISSUE 900   16 TO 21 NOV 2026"), RUNDOWN2)
+
+
+def test_the_title_draws_the_echo_picks_year_and_refuses_a_stale_pick():
+    rundown = dict(RUNDOWN2, echo={"id": "suez-crisis", "date_display": "July 26 - November 7, 1956"})
+    lines = TITLE_LINES[:3] + ["   THE ECHO       1956"]
+    _, tm = render.title_spec(_play(lines), rundown, {"chosen": {"slug": "suez-crisis"}})
+    assert tm.lines[-1] == "   THE ECHO       1956"
+    with pytest.raises(ValueError, match="stale"):
+        render.title_spec(_play(lines), rundown, {"year": 1945, "chosen": {"slug": "yalta-conference-1945"}})
 
 
 def test_no_title_shot_draws_no_title():
     play = _play()
     play["parts"] = [p for p in play["parts"] if p["segment"] != "title"]
-    assert render.title_spec(play, {"stories": STORIES}) is None
+    assert render.title_spec(play, RUNDOWN2) is None
 
 
 @pytest.mark.parametrize("subtype", ["count"])
@@ -241,10 +262,15 @@ def test_a_page_without_its_words_or_its_source_is_refused(drop, why):
         data.page_spec({"id": "g-p"})
 
 
-def test_a_title_with_a_line_past_the_rundowns_is_refused_unless_it_is_the_week_line():
-    shot, _ = render.title_spec(_play(TITLE_LINES + ["ISSUE 900   16 TO 21 NOV 2026"]), {"stories": STORIES})
-    with pytest.raises(ValueError, match="only the week line"):
-        render.title_spec(_play(TITLE_LINES + ["3  OSLO       A BRIEF IS NOT ON THE TITLE"]), {"stories": STORIES})
+@pytest.mark.parametrize("lines", [
+    TITLE_LINES + [WEEK_LINE],                                     # typeset.title_rows prints it: it would print twice
+    TITLE_LINES[:2] + ["3  OSLO       A BRIEF IS NOT ON THE TITLE"] + TITLE_LINES[2:],   # a brief is never a line
+    TITLE_LINES[:2],                                               # bible d: the two segment lines are printed too
+    TITLE_LINES[:2] + [WEEK_LINE],                                 # #50's accepted shape, refused since ticket 7
+])
+def test_a_title_with_any_line_but_the_recompositors_is_refused(lines):
+    with pytest.raises(ValueError, match="title_lines"):
+        render.title_spec(_play(lines), RUNDOWN2)
 
 
 def test_credits_carry_only_the_disclosures_of_items_the_screenplay_cites():

@@ -10,6 +10,7 @@ never silently drift from this module)."""
 from __future__ import annotations
 
 import copy
+import json
 import sys
 from pathlib import Path
 
@@ -139,6 +140,129 @@ def test_echo_year_raises_with_none_of_the_three():
     rundown["echo"] = {"id": "cuban-missile-crisis"}      # no -YYYY suffix, no year field
     with pytest.raises(ValueError, match="year"):
         TITLE.echo_year(rundown, None)
+
+
+def test_echo_year_reads_issue_35s_real_pick_shape():
+    """Issue 35's echo-pick.json names its entry in chosen.slug and states year and chosen.as_of."""
+    pick = {"year": 1945, "chosen": {"slug": "yalta-conference-1945", "as_of": "1945-03-01T23:59:00-04:00"}}
+    assert TITLE.echo_year(ISSUE_35_RUNDOWN, pick) == "1945"
+    assert TITLE.echo_year(ISSUE_35_RUNDOWN, {"chosen": pick["chosen"]}) == "1945"     # the horizon's year
+
+
+def test_echo_year_horizon_then_date_display_then_the_id():
+    rundown = copy.deepcopy(ISSUE_35_RUNDOWN)
+    rundown["echo"] = {"id": "x-1940", "date_display": "February 4 to 11, 1945", "horizon": "1944-12-31"}
+    assert TITLE.echo_year(rundown, None) == "1944"
+    del rundown["echo"]["horizon"]
+    assert TITLE.echo_year(rundown, None) == "1945"
+    del rundown["echo"]["date_display"]
+    assert TITLE.echo_year(rundown, None) == "1940"
+
+
+def test_echo_year_refuses_a_span_with_two_years():
+    rundown = copy.deepcopy(ISSUE_35_RUNDOWN)
+    rundown["echo"] = {"id": "berlin-airlift", "date_display": "June 24, 1948 - May 12, 1949"}
+    with pytest.raises(ValueError, match="2 years"):
+        TITLE.echo_year(rundown, None)
+
+
+def test_packages_with_a_rank_gap_are_refused():
+    rundown = copy.deepcopy(ISSUE_35_RUNDOWN)
+    del rundown["stories"][2]                               # rank 3 dropped, the rest not renumbered
+    with pytest.raises(ValueError, match="renormalise"):
+        TITLE.packages_in_rank_order(rundown)
+
+
+# --------------------------------------------------------------------------
+# Issue 37 (episodes/37/rundown.json, #49): a late Echo from void's history bank, picked in rundown-edit.json
+# (docs/decisions/2026-12-11-issue-37-echo-is-suez-picked-late.md), and stories whose slug and place the
+# screenplay ticket has not written yet.
+# --------------------------------------------------------------------------
+
+ISSUE_37 = Path(__file__).resolve().parents[2] / "episodes" / "37"
+
+
+def _issue_37(name="rundown.json"):
+    return json.loads((ISSUE_37 / name).read_text(encoding="utf-8"))
+
+
+def test_issue_37_week_line_and_signon():
+    rundown = _issue_37()
+    assert TITLE.week_line(rundown) == "ISSUE 37   30 NOV TO 6 DEC 2026   CLOSED SUN 6 DEC 09:06 UTC"
+    assert TITLE.signon_line(rundown) == "This is void omnibus. The week of thirty November, on the record."
+
+
+def test_issue_37_echo_is_suez_1956_from_the_late_pick():
+    rundown, edit = _issue_37(), _issue_37("rundown-edit.json")
+    assert rundown["echo"] == edit["echo"]                 # the normaliser carried rundown-edit's late pick as written
+    assert rundown["echo"]["id"] == "suez-crisis" and rundown["echo"]["advance_pick"] is False
+    assert "year" not in rundown["echo"] and rundown["echo"]["horizon"] is None
+    assert TITLE.echo_year(rundown, None) == "1956"        # no echo pick yet: the history record's span states 1956
+    assert TITLE.echo_line(TITLE.echo_year(rundown)) == "   THE ECHO       1956"
+    # When the screenplay ticket writes echo-pick.json for Suez, its year and horizon lead; a pick still naming
+    # another entry (written before the late pick replaced it) is stale and refused, never printed.
+    assert TITLE.echo_year(rundown, {"chosen": {"slug": "suez-crisis", "as_of": "1956-11-06T23:59:00Z"}}) == "1956"
+    with pytest.raises(ValueError, match="stale"):
+        TITLE.echo_year(rundown, {"year": 1945, "chosen": {"slug": "yalta-conference-1945"}})
+
+
+def test_issue_37_title_waits_for_slug_and_place():
+    """No story in the committed rundown has its slug or place yet: the title never prints invented text, so it
+    cannot be recomposited until rundown-edit.json writes them, and says which field is missing."""
+    rundown = _issue_37()
+    assert all(s.get("slug") is None and s.get("place") is None for s in rundown["stories"])
+    with pytest.raises(ValueError, match="slot 'lead' has no (slug|place)"):
+        TITLE.recompose(rundown)
+
+
+def test_issue_37_title_once_slugs_are_written(tmp_path):
+    """With a slug and place on each package (written here, in memory only, as rundown-edit.json's stories will
+    write them), issue 37's title is its four packages in rank order, the briefs line, and Suez's 1956; the
+    renderer draws exactly that, and the CLI rebuilds a stale screenplay from it."""
+    from studio.graphics import render
+    rundown = _issue_37()
+    for s in rundown["stories"]:
+        s["place"], s["slug"] = f"PLACE {s['rank']}", f"SLUG OF RANK {s['rank']}"
+    want = TITLE.recompose(rundown)
+    assert want["title_lines"] == [
+        "1  PLACE 1    SLUG OF RANK 1",
+        "2  PLACE 2    SLUG OF RANK 2",
+        "3  PLACE 3    SLUG OF RANK 3",
+        "4  PLACE 4    SLUG OF RANK 4",
+        "   AROUND THE WORLD",
+        "   THE ECHO       1956",
+    ]
+    play = {"news": {"rundown": "rundown.json"}, "parts": [{"id": "p-title", "segment": "title", "shots": [
+        {"id": "T-MACRO", "kind": "drawn", "dur_s": 15.4,
+         "shows": {"title_lines": want["title_lines"][:4], "week_line": want["week_line"]}}],
+        "lines": [{"id": "L1", "kind": "signon", "text": "stale"}]}]}
+    with pytest.raises(ValueError, match="title_lines"):
+        render.title_spec(play, rundown)
+    (tmp_path / "rundown.json").write_text(json.dumps(rundown), encoding="utf-8")
+    (tmp_path / "screenplay.json").write_text(json.dumps(play), encoding="utf-8")
+    assert TITLE.main([str(tmp_path), "--check"]) == 1
+    assert TITLE.main([str(tmp_path), "--write"]) == 0
+    assert TITLE.main([str(tmp_path), "--check"]) == 0
+    fixed = json.loads((tmp_path / "screenplay.json").read_text(encoding="utf-8"))
+    _, tm = render.title_spec(fixed, rundown)
+    assert list(tm.lines) == want["title_lines"] and tm.week_line == want["week_line"]
+
+
+def test_the_cli_says_why_issue_37_cannot_be_recomposited_yet(capsys):
+    assert TITLE.main([str(ISSUE_37)]) == 2
+    assert "cannot be recomposited yet" in capsys.readouterr().err
+
+
+def test_render_episode_passes_the_echo_pick_to_the_title(tmp_path, monkeypatch):
+    """render_episode refuses a stale echo pick for the title before any browser opens."""
+    from studio.graphics import render
+    monkeypatch.setattr(render.shoot, "chromium", lambda: (_ for _ in ()).throw(AssertionError("a browser opened")))
+    rundown = copy.deepcopy(ISSUE_35_RUNDOWN)
+    want = TITLE.recompose(rundown, ISSUE_35_ECHO_PICK)
+    play = {"parts": [{"id": "p-title", "segment": "title", "shots": [
+        {"id": "T-MACRO", "kind": "drawn", "shows": {"title_lines": want["title_lines"], "week_line": want["week_line"]}}]}]}
+    with pytest.raises(ValueError, match="stale"):
+        render.render_episode(play, tmp_path, rundown2=rundown, echo={"chosen": {"slug": "suez-crisis"}})
 
 
 def test_signon_line_is_a_cardinal_day_and_month_ending_on_the_tagline():

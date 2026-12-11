@@ -1462,13 +1462,6 @@ def tour_checks(play: dict, assets: dict, inputs: dict) -> list[dict]:
 TITLE_LINES_FROM_RUNDOWN = "title-lines-from-rundown"
 
 
-def _title_part(play: dict) -> dict | None:
-    for p in play.get("parts") or []:
-        if isinstance(p, dict) and p.get("segment") == "title":
-            return p
-    return None
-
-
 def title_lines_checks(play: dict, inputs: dict) -> list[dict]:
     """``title-lines-from-rundown`` (bible d, o; ticket 7, replacing ``title-lines-verbatim``): the title
     part's drawn shot (``shows.title_lines``, ``shows.week_line``) and its ``signon`` line equal
@@ -1478,29 +1471,23 @@ def title_lines_checks(play: dict, inputs: dict) -> list[dict]:
     rundown = inputs.get("rundown")
     if not isinstance(rundown, dict) or rundown.get("schema") != TITLE.RUNDOWN_V2:
         return []
-    part = _title_part(play)
+    part = TITLE.title_part(play)
     if part is None:
         return []
     want = TITLE.recompose(rundown, inputs.get("echo"))
     unit = f"part {part.get('id')}"
-    shot = next((s for s in part.get("shots") or []
-                 if isinstance(s, dict) and isinstance(s.get("shows"), dict) and s["shows"].get("title_lines") is not None),
-                None)
-    signon = next((ln for ln in part.get("lines") or [] if isinstance(ln, dict) and ln.get("kind") == "signon"), None)
+    shot, signon = TITLE.title_shot(part), TITLE.signon_line_obj(part)
     out = []
     if shot is None:
         out.append(_check(TITLE_LINES_FROM_RUNDOWN, False, unit=unit, evidence={
             "why": "the title part has no drawn shot with shows.title_lines",
             "fix": "the title's drawn shot states shows.title_lines and shows.week_line (bible d)"}))
     else:
-        got_lines = shot["shows"].get("title_lines")
-        out.append(_check(TITLE_LINES_FROM_RUNDOWN, list(got_lines or []) == want["title_lines"],
-                          unit=f"{unit}.{shot.get('id')}.title_lines",
-                          evidence={"want": want["title_lines"], "got": got_lines}))
-        got_week = shot["shows"].get("week_line")
-        out.append(_check(TITLE_LINES_FROM_RUNDOWN, got_week == want["week_line"],
-                          unit=f"{unit}.{shot.get('id')}.week_line",
-                          evidence={"want": want["week_line"], "got": got_week}))
+        # The same comparison render.title_spec refuses to draw on (studio.news.title.drawn_mismatches).
+        bad = {field: got for field, _, got in TITLE.drawn_mismatches(shot, want)}
+        for field in ("title_lines", "week_line"):
+            out.append(_check(TITLE_LINES_FROM_RUNDOWN, field not in bad, unit=f"{unit}.{shot.get('id')}.{field}",
+                              evidence={"want": want[field], "got": shot["shows"].get(field)}))
     if signon is None:
         out.append(_check(TITLE_LINES_FROM_RUNDOWN, False, unit=f"{unit}.signon", evidence={
             "why": "the title part has no signon line",
