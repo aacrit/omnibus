@@ -253,6 +253,17 @@ jobs:
           if gh release view "pd-sources-$ISSUE" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
             pd_list="$(node scripts/episode-draft.mjs pd-files "$ISSUE")"
             assets="$(gh release view "pd-sources-$ISSUE" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')"
+            # the release may hold only the ledger's pd-us-federal files: anything else fails the job, by name
+            stray=0
+            if [ -n "$assets" ]; then
+              while IFS= read -r a; do
+                if ! printf '%s\n' "$pd_list" | grep -qxF "$a"; then
+                  echo "::error::pd-sources-$ISSUE holds $a, which is no pd-us-federal file of the ledger"
+                  stray=1
+                fi
+              done <<< "$assets"
+            fi
+            if [ "$stray" -ne 0 ]; then exit 1; fi
             pats=()
             if [ -n "$pd_list" ]; then
               while IFS= read -r f; do
@@ -323,7 +334,10 @@ jobs:
           # <root>/33/media/33; issue 35: <root>/35), read through this machine's media root (T9c)
           rights_dir="$(python -m studio.engine.mediaroot rights-dir "episodes/$ISSUE")"
           mkdir -p "$rights_dir"
-          mv "$dl/stage-sources-$ISSUE/media/$ISSUE/"* "$rights_dir/"
+          # an issue whose ledger airs no file stages none: nothing to move then, never a failed glob
+          if [ -d "$dl/stage-sources-$ISSUE/media/$ISSUE" ]; then
+            find "$dl/stage-sources-$ISSUE/media/$ISSUE" -mindepth 1 -maxdepth 1 -exec mv -t "$rights_dir/" {} +
+          fi
           cp "$dl/stage-graphics-$ISSUE/graphics-ledger.json" "episodes/$ISSUE/graphics-ledger.json"
           cp "$dl/stage-narration-$ISSUE/voice.json" "episodes/$ISSUE/audio/voice.json"
           # a v2 screenplay names its graphics plan until they are drawn: this run's checkout reads the drawn ledger (T9c)

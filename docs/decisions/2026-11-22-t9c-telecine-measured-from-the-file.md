@@ -11,3 +11,5 @@ The decision rule:
 - Anything else, or fewer than 30 frames, decides nothing and writes nothing.
 
 The arrival video measured 600 of 600 frames progressive with no repeated field, over 45 to 65 s. It is not telecined. Both fields are in the ledger schema. Because the ledger's sha256 changed, `rundown.json`'s input pin was rebuilt by `normalise-rundown.mjs` at the edition's own archive commit. Nothing else in it changed.
+
+**On main (2026-12-11, #50).** Issue 35's own content (`episodes/35/**` and the decisions about it) is parked on #40, #43 and #45; this decision came to main with the generic code in #50. The command and the rule above are generic; the arrival video's measure is issue 35's. The tests run on issue 33's ledger in a scratch root.

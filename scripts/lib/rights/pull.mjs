@@ -77,6 +77,28 @@ export async function pdVerified({ ledger, mediaDir, hash = hashLocal }) {
   return { ok, refused };
 }
 
+/**
+ * The laptop's publish side of pd-sources-<issue>: uploads exactly pdVerified's ok list, and nothing at all when any
+ * pd-us-federal item is refused (missing, mismatched or not a bare name). `gh` runs a gh CLI command (args) and
+ * returns { status, stderr }; the release is created as a prerelease when it does not exist. Returns
+ * { uploaded: [paths], refused: [{id, why}] }; throws when a gh command fails.
+ */
+export async function pdUpload({ ledger, mediaDir, issue, gh, hash = hashLocal }) {
+  const { ok, refused } = await pdVerified({ ledger, mediaDir, hash });
+  if (refused.length || !ok.length) return { uploaded: [], refused };
+  const tag = pdRelease(issue);
+  const must = (args) => {
+    const r = gh(args);
+    if (r.status !== 0) throw new Error(`gh ${args.slice(0, 2).join(" ")} failed: ${String(r.stderr ?? "").slice(-300)}`);
+  };
+  if (gh(["release", "view", tag]).status !== 0) {
+    must(["release", "create", tag, "--prerelease", "--title", tag,
+      "--notes", "US federal works (pd-us-federal) whose bytes hash to the issue's rights ledger (T9c). Nothing else."]);
+  }
+  must(["release", "upload", tag, ...ok, "--clobber"]);
+  return { uploaded: ok, refused };
+}
+
 /** `discard`: delete a mismatched download instead of keeping it as <file>.mismatch (default on GitHub Actions, where no person looks at it and every artifact is public). */
 export async function pullLedger({ ledger, mediaDir, http, hash = hashLocal, log = console.log, discard = process.env.GITHUB_ACTIONS === "true" }) {
   mkdirSync(mediaDir, { recursive: true });

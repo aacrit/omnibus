@@ -17,6 +17,9 @@
 //   node scripts/episode-draft.mjs pd-verified <issue> --media <dir>
 //       (the laptop) the paths of those files under <dir> that hash to the ledger, one a line: what may be uploaded
 //       to pd-sources-<issue>; exits 1 naming any that is missing or does not hash.
+//   node scripts/episode-draft.mjs pd-upload <issue> --media <dir>
+//       (the laptop) uploads exactly those files to the pd-sources-<issue> prerelease (created when absent), and
+//       nothing when any pd-us-federal file is refused; exits 1 naming each refusal.
 //   node scripts/episode-draft.mjs unusable <sources report.json> --issue <n>
 //       the ledger items the sources job could not use, one line each, also to $GITHUB_STEP_SUMMARY; exits 1 when the
 //       screenplay or the studio ledger cites any of them.
@@ -30,7 +33,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
 import { MANIFEST, buildManifest, citedIn, episodeDocs, listFiles, outputsRoute, r2CapProblem } from "./lib/draft-outputs.mjs";
-import { ownFiles, pdFiles, pdVerified } from "./lib/rights/pull.mjs";
+import { spawnSync } from "node:child_process";
+import { ownFiles, pdFiles, pdUpload, pdVerified } from "./lib/rights/pull.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -84,7 +88,7 @@ async function main(argv) {
     for (const f of ownFiles(ledger)) console.log(f);
     return 0;
   }
-  if (cmd === "pd-files" || cmd === "pd-verified") {
+  if (cmd === "pd-files" || cmd === "pd-verified" || cmd === "pd-upload") {
     const issue = issueOf(arg);
     const ledger = JSON.parse(readFileSync(path.join(repoRoot, "episodes", String(issue), "rights-ledger.json"), "utf8"));
     if (cmd === "pd-files") {
@@ -92,7 +96,15 @@ async function main(argv) {
       return 0;
     }
     const media = flag("media");
-    if (!media) throw new Error("pd-verified needs --media <dir> (the issue's media folder)");
+    if (!media) throw new Error(`${cmd} needs --media <dir> (the issue's media folder)`);
+    if (cmd === "pd-upload") {
+      const gh = (args) => spawnSync("gh", args, { encoding: "utf8", windowsHide: true });
+      const { uploaded, refused } = await pdUpload({ ledger, mediaDir: path.resolve(media), issue, gh });
+      for (const p of uploaded) console.log(`uploaded ${p}`);
+      for (const r of refused) console.error(`episode-draft: refused: ${r.id}: ${r.why}`);
+      if (refused.length) console.error("episode-draft: nothing uploaded: every pd-us-federal file must hash to the ledger first");
+      return refused.length ? 1 : 0;
+    }
     const { ok, refused } = await pdVerified({ ledger, mediaDir: path.resolve(media) });
     for (const p of ok) console.log(p);
     for (const r of refused) console.error(`episode-draft: refused: ${r.id}: ${r.why}`);

@@ -7,3 +7,5 @@ Two fixes the v2 kinds exposed: the manifest's `identity` was the first voice vo
 One latent bug found on the way: a take's length and its last word's end were rounded to the millisecond separately, so a last word ending on the take's last sample could round 1 ms past the take and the manifest refused it. Word times are now capped at the rounded length.
 
 An sot line's clip audio in the engine (its `shot_ref` read as the engine's archival span) is not wired: issue 35 has no sot line. That is T6's, with `sot-raw-source`.
+
+**On main (2026-12-11, #50).** Issue 35's own content (`episodes/35/**` and the decisions about it) is parked on #40, #43 and #45; this decision came to main with the generic code in #50. The narrator voices named here are the Kokoro stand-in. From issue 37 the narration is the founder's read (`2026-12-10-charter-founder-read-and-resolve-weekly.md`, `2026-12-10-issue-37-is-the-first-founder-read-episode.md`, `2026-12-10-founder-read-credit.md`), and a reader line is never read by the narrator's voice. The kind mapping here (what is narration, what is a reading, that sot is never voiced) holds for either narrator.

@@ -515,3 +515,20 @@ def test_the_narration_ceiling_binds_the_frozen_issue_only_and_v2_advises_the_na
     assert not [c for c in res if c["rule"] == "narration-ceiling"]
     assert {c["rule"] for c in run(*EP.episode())} >= {"narration-ceiling"} and not [
         c for c in run(*EP.episode()) if c["rule"] == "narration-share"]
+
+
+def test_narration_share_counts_the_narrators_own_lines_only():
+    """Readings and sound bites over 62% of the runtime, with the narrator's own lines short, advise nothing."""
+    play, assets, inputs = EP2.episode()
+    play = copy.deepcopy(play)
+    for p in play["parts"]:
+        for ln in p.get("lines") or []:
+            if ln["kind"] in ("read", "sot"):
+                ln["dur_s"] = 60.0
+            elif ln["kind"] in SC.NARRATOR_KINDS:
+                ln["dur_s"] = 0.5
+    readings = NL._union(sorted((v["start"], v["end"]) for v in NL.voiced(play, None)
+                                if v["kind"] not in SC.NARRATOR_KINDS))
+    assert readings / NL.runtime(play) > NL.NARRATION_SHARE_MAX                 # the readings alone are over 62%
+    share = [c for c in run(play, assets, inputs) if c["rule"] == "narration-share"]
+    assert len(share) == 1 and share[0]["ok"], share

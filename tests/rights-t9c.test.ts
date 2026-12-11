@@ -92,7 +92,7 @@ describe("rights.mjs telecine: written only when the file is the ledger's and th
   });
 });
 
-import { pdFiles, pdVerified } from "../scripts/lib/rights/pull.mjs";
+import { pdFiles, pdUpload, pdVerified } from "../scripts/lib/rights/pull.mjs";
 
 describe("pd-sources: only pd-us-federal files, and only bytes that hash to the ledger", () => {
   const ledger = { items: [
@@ -115,3 +115,32 @@ describe("pd-sources: only pd-us-federal files, and only bytes that hash to the 
     expect(r.refused.map((x: { id: string }) => x.id)).toEqual(["d", "e"]);
   });
 });
+
+describe("pd-upload: the release gets exactly the verified federal files, or nothing", () => {
+  const ledger = { items: [
+    { id: "a", licence: "pd-us-federal", file: "a.html", sha256: "1".repeat(64) },
+    { id: "b", licence: "cc-by-4.0", file: "b.mp4", sha256: "2".repeat(64) },
+  ] };
+  const fake = (viewStatus = 0) => {
+    const calls: string[][] = [];
+    return { calls, gh: (args: string[]) => { calls.push(args); return { status: args[1] === "view" ? viewStatus : 0, stderr: "" }; } };
+  };
+  it("uploads only pdVerified's ok list, creating the prerelease when absent", async () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), "t9c-up-"));
+    writeFileSync(path.join(dir, "a.html"), "x");
+    writeFileSync(path.join(dir, "b.mp4"), "x");
+    const { calls, gh } = fake(1);
+    const r = await pdUpload({ ledger, mediaDir: dir, issue: 37, gh, hash: async () => ({ sha256: "1".repeat(64) }) });
+    expect(r.uploaded).toEqual([path.join(dir, "a.html")]);
+    expect(calls.map((c) => c.slice(0, 3))).toEqual([["release", "view", "pd-sources-37"], ["release", "create", "pd-sources-37"], ["release", "upload", "pd-sources-37"]]);
+    expect(calls[2]).toEqual(["release", "upload", "pd-sources-37", path.join(dir, "a.html"), "--clobber"]);
+  });
+  it("uploads nothing and calls no gh command when any federal file is refused", async () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), "t9c-up-"));
+    writeFileSync(path.join(dir, "a.html"), "x");
+    const { calls, gh } = fake();
+    const r = await pdUpload({ ledger, mediaDir: dir, issue: 37, gh, hash: async () => ({ sha256: "9".repeat(64) }) });
+    expect(r.uploaded).toEqual([]);
+    expect(r.refused.map((x: { id: string }) => x.id)).toEqual(["a"]);
+    expect(calls).toEqual([]);
+  });});
