@@ -1,0 +1,2227 @@
+{
+  "schema": "omnibus.rundown/2",
+  "edition": {
+    "issue": 37,
+    "cutoff_utc": "2026-12-06T09:06:29Z",
+    "archive_commit": "7401726f5fb1973f883a1ac1fcf131329498307f",
+    "weekly_edition_seen": false,
+    "window": {
+      "from": "2026-11-30",
+      "to": "2026-12-06"
+    },
+    "days_present": [
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-06"
+    ],
+    "pin_rule": "the first commit whose frontend/build-data/archive.json holds the 2026-12-06 print",
+    "last_print_utc": "2026-12-06T08:53:20Z",
+    "repo": "https://github.com/aacrit/void--news"
+  },
+  "inputs": {
+    "edit": {
+      "path": "episodes/37/rundown-edit.json",
+      "sha256": "eeedd93788da9c73a36b1da5fe594d3e0821f5b6d55271c14417ef16db35452b"
+    },
+    "rights_ledger": null,
+    "capture_pool": null,
+    "desk_sha256": "b7bd2d289415a371d7fa05390fb4c41bf34bbe5ba7167f1ce68cf700062aced0"
+  },
+  "thread_checks": [
+    {
+      "op": "split",
+      "key": "canada-major-projects-bill",
+      "cluster_ids": [
+        "a3a6903d-99a5-4c27-8751-5504c4978d5a"
+      ],
+      "from": [
+        "thread-46caebd2"
+      ],
+      "reason": "The House of Commons passing Canada's Bill C-39 is not the US Congress's permitting act; void news filed both in thread 46caebd2 on the words infrastructure bill."
+    },
+    {
+      "op": "split",
+      "key": "epstein-files-act",
+      "cluster_ids": [
+        "744d383c-9270-4638-98b3-50aa50c18fc4"
+      ],
+      "from": [
+        "thread-46caebd2"
+      ],
+      "reason": "Congress passing the Epstein Files Transparency Act II is not the permitting act; void news filed it in thread 46caebd2 on the words Congress passes."
+    },
+    {
+      "op": "join",
+      "key": "us-permitting-act",
+      "cluster_ids": [
+        "cd325781-99d5-4ee6-8a8c-89d36ec8166d",
+        "d5bf238d-472d-41f4-94ad-c03134ffbc28",
+        "d7dd1ed3-b0cf-4b2a-a299-23c8db884255",
+        "f9a2f6bc-1103-4f9e-9307-c05ee1f88a71"
+      ],
+      "from": [
+        "thread-46caebd2",
+        "thread-f327761e"
+      ],
+      "reason": "One bill: the Bipartisan American Affordability and Jobs Act, from the House Rules Committee (1 Dec) and the House vote (2 and 3 Dec) to Trump's signature (4 Dec). Void news split it across threads 46caebd2 and f327761e."
+    },
+    {
+      "op": "join",
+      "key": "israel-coalition",
+      "cluster_ids": [
+        "3c811200-59ee-475f-adb6-dc855b08095a",
+        "622cfa2e-2d23-4faf-ba3f-4edf007c9934",
+        "85be2d55-5733-47c8-ac41-af7390b4015b",
+        "acfd53e8-98fe-4a77-ae58-1bf0eb062918",
+        "bcc77386-f302-4595-ad3e-b0473c193c6a",
+        "c664e22e-c717-4f7c-bfe8-e15902d2bf12"
+      ],
+      "from": [
+        "thread-3807f398",
+        "thread-9d658030"
+      ],
+      "reason": "One story: Eisenkot's attempt to form a government, from the halted unity talks with Netanyahu (30 Nov) to his rejection of Netanyahu's offer (5 Dec); the six members of Bennett's faction who left to negotiate with Eisenkot (3 Dec) are part of it. Void news filed the defection in thread 9d658030."
+    },
+    {
+      "op": "join",
+      "key": "gaza-stabilization-force",
+      "cluster_ids": [
+        "22a915c1-f193-4d80-936e-58053ef78161",
+        "27f74c42-e1e2-46ca-ae91-68bd432db6a4",
+        "46c3f2dd-ca46-45bc-a2ad-a7790e4fc972",
+        "77dc992c-5723-4318-9c3c-c22b52eb54fe",
+        "f5b0a0f4-9ead-4d42-bf9e-892366ebd875"
+      ],
+      "from": [
+        "thread-412607e5",
+        "thread-80f0d291",
+        "thread-e4f9ad9d",
+        "thread-ee29c079"
+      ],
+      "reason": "One place and one week of the ceasefire's next phase: Israel's approval of the stabilization force's pilot deployment (30 Nov), Israeli strikes the record ties to that plan (1 Dec), the storm that flooded the camps (3 Dec), the US general's statement on the deployment as the floods went on (4 Dec) and the strike on Hamas's military commander (6 Dec). Void news filed them in threads e4f9ad9d, 80f0d291, 412607e5 and ee29c079, and joined the Gaza strikes to Myanmar's airstrikes."
+    },
+    {
+      "op": "join",
+      "key": "california-storm",
+      "cluster_ids": [
+        "b5f5e672-fb48-4ed3-a588-8f5b510535d1",
+        "c40546d4-184e-4c2d-9508-cfcdf432ee1a"
+      ],
+      "from": [
+        "thread-412607e5",
+        "thread-dfc884a7"
+      ],
+      "reason": "One storm in Southern California: Los Angeles's emergency before it (1 Dec) and the floods it brought (2 Dec). Void news filed the floods in thread 412607e5 with the storm in Gaza, a different place."
+    },
+    {
+      "op": "split",
+      "key": "mi6-chief-doha",
+      "cluster_ids": [
+        "f34c0a1c-9452-4dbd-842b-dcaff5f2df5c"
+      ],
+      "from": [
+        "thread-00390fdc"
+      ],
+      "reason": "The MI6 chief's address at the Doha Forum is not Canada's government cyberattack; void news filed both in thread 00390fdc on the words artificial intelligence."
+    },
+    {
+      "op": "join",
+      "key": "scotus-ar15-bans",
+      "cluster_ids": [
+        "1f6c5716-d5ce-4fd2-b380-c1ce96a3177c",
+        "5d53f7cb-d4cf-4f36-af6b-07589cb21413",
+        "5f15a53a-3e08-4397-973f-efeaed298898",
+        "a4f4fd8e-220a-4c13-a38a-7447ed2e7adc"
+      ],
+      "from": [
+        "thread-91135bcc",
+        "thread-cc82035a",
+        "thread-d33e661e"
+      ],
+      "reason": "One case: the Supreme Court's hearing on Connecticut's and Cook County's AR-15 bans, from Blumenthal's warning before it (1 Dec) to the arguments (2 to 4 Dec). Void news split it across threads cc82035a, d33e661e and 91135bcc, and filed the Alaska bush pilot's case in d33e661e with it."
+    },
+    {
+      "op": "split",
+      "key": "kennedy-center-closure",
+      "cluster_ids": [
+        "4b3b88a0-f127-47a8-857c-c9f1c5c2193d"
+      ],
+      "from": [
+        "thread-a66399f4"
+      ],
+      "reason": "A judge permitting the Kennedy Center's closure is not the injunction against the memorial arch near Arlington; void news filed both in thread a66399f4 on the words federal judge."
+    },
+    {
+      "op": "split",
+      "key": "bream-ai-pronunciation",
+      "cluster_ids": [
+        "b905ec98-2a0c-4e0b-a8c8-9c93a3a5323f"
+      ],
+      "from": [
+        "thread-b1206893"
+      ],
+      "reason": "Shannon Bream's reply to Trump's post is not Billie Holiday's posthumous pardon; void news filed both in thread b1206893 on Trump's name."
+    },
+    {
+      "op": "join",
+      "key": "spain-election",
+      "cluster_ids": [
+        "21d18991-19f2-4562-8238-425bddace531",
+        "447cf61d-a416-473a-a2f4-08d270153548",
+        "70c296b4-358b-47df-bad4-cdd6386d1515"
+      ],
+      "from": [
+        "thread-1c413d13",
+        "thread-df388a85"
+      ],
+      "reason": "One election: Spain's snap general election of 29 Nov, its result and Sanchez's concession. Void news split it across threads df388a85 and 1c413d13."
+    },
+    {
+      "op": "join",
+      "key": "drc-ebola",
+      "cluster_ids": [
+        "6678258e-163d-4024-9bcb-89dde1e2fbf3",
+        "75e8c70f-3c6b-4d55-a7ee-37b7e895e40c",
+        "e40dc7a3-7e17-4695-a5db-d5e41b6b277f"
+      ],
+      "from": [
+        "thread-0e9561d3",
+        "thread-8a18b129"
+      ],
+      "reason": "One outbreak: the Democratic Republic of Congo's Bundibugyo Ebola outbreak, its death toll (30 Nov) and the vaccine trial begun against it (1 and 2 Dec). Void news split it across threads 0e9561d3 and 8a18b129."
+    }
+  ],
+  "stories": [
+    {
+      "key": "thread-6a8aac34",
+      "slug": null,
+      "place": null,
+      "cluster_ids": [
+        "32f61823-a59d-44ae-a704-299801017862",
+        "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "6d928c7a-ce16-4c23-ab89-c542599e43b3",
+        "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2",
+        "b5d182e9-aba3-4f9f-9542-b36ead3193ec"
+      ],
+      "thread_ids": [
+        "6a8aac34-c782-443c-bd4d-90f465519154"
+      ],
+      "weight": 1,
+      "rank": 1,
+      "slot": "lead",
+      "shape": "document",
+      "category": "conflict",
+      "days": [
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "signals": {
+        "daily_appearances": 6,
+        "cumulative_sources": 274,
+        "brief_mentions": 4,
+        "peak_rank": 94.18,
+        "edition_spread": 1,
+        "total_divergence": 188.88
+      },
+      "desk_title": "Military Executes Fort Hood Shooter Nidal Hasan by Firing Squad",
+      "parties": [],
+      "entities": [],
+      "primary_sources": [],
+      "footage_cleared_s": 0,
+      "footage": {
+        "items": [],
+        "refused": [],
+        "unconfirmed": [],
+        "no_duration": []
+      },
+      "mechanisms": [],
+      "coi": false
+    },
+    {
+      "key": "israel-coalition",
+      "slug": null,
+      "place": null,
+      "cluster_ids": [
+        "3c811200-59ee-475f-adb6-dc855b08095a",
+        "622cfa2e-2d23-4faf-ba3f-4edf007c9934",
+        "85be2d55-5733-47c8-ac41-af7390b4015b",
+        "acfd53e8-98fe-4a77-ae58-1bf0eb062918",
+        "bcc77386-f302-4595-ad3e-b0473c193c6a",
+        "c664e22e-c717-4f7c-bfe8-e15902d2bf12"
+      ],
+      "thread_ids": [
+        "3807f398-fd98-48cd-be7f-820264a79c76",
+        "9d658030-46fa-4f09-91b5-829c14c99676"
+      ],
+      "thread_reason": "One story: Eisenkot's attempt to form a government, from the halted unity talks with Netanyahu (30 Nov) to his rejection of Netanyahu's offer (5 Dec); the six members of Bennett's faction who left to negotiate with Eisenkot (3 Dec) are part of it. Void news filed the defection in thread 9d658030.",
+      "weight": 0.854461,
+      "rank": 2,
+      "slot": "package_2",
+      "shape": "document",
+      "category": "general",
+      "days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05"
+      ],
+      "signals": {
+        "daily_appearances": 6,
+        "cumulative_sources": 206,
+        "brief_mentions": 3,
+        "peak_rank": 73.22,
+        "edition_spread": 1,
+        "total_divergence": 165.23
+      },
+      "desk_title": "Israeli Opposition Leader Gadi Eisenkot Nears Coalition Government Deal",
+      "parties": [],
+      "entities": [],
+      "primary_sources": [],
+      "footage_cleared_s": 0,
+      "footage": {
+        "items": [],
+        "refused": [],
+        "unconfirmed": [],
+        "no_duration": []
+      },
+      "mechanisms": [],
+      "coi": false
+    },
+    {
+      "key": "gaza-stabilization-force",
+      "slug": null,
+      "place": null,
+      "cluster_ids": [
+        "22a915c1-f193-4d80-936e-58053ef78161",
+        "27f74c42-e1e2-46ca-ae91-68bd432db6a4",
+        "46c3f2dd-ca46-45bc-a2ad-a7790e4fc972",
+        "77dc992c-5723-4318-9c3c-c22b52eb54fe",
+        "f5b0a0f4-9ead-4d42-bf9e-892366ebd875"
+      ],
+      "thread_ids": [
+        "412607e5-a6be-476c-8ace-ef505fa7422f",
+        "80f0d291-1c27-4a74-9ba6-94eebdf0e408",
+        "e4f9ad9d-78f7-40d3-b54c-3846f59544fd",
+        "ee29c079-2c44-49fb-aa2d-02e0a4e56d0e"
+      ],
+      "thread_reason": "One place and one week of the ceasefire's next phase: Israel's approval of the stabilization force's pilot deployment (30 Nov), Israeli strikes the record ties to that plan (1 Dec), the storm that flooded the camps (3 Dec), the US general's statement on the deployment as the floods went on (4 Dec) and the strike on Hamas's military commander (6 Dec). Void news filed them in threads e4f9ad9d, 80f0d291, 412607e5 and ee29c079, and joined the Gaza strikes to Myanmar's airstrikes.",
+      "weight": 0.737763,
+      "rank": 3,
+      "slot": "package_3",
+      "shape": "document",
+      "category": "environment",
+      "days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-06"
+      ],
+      "signals": {
+        "daily_appearances": 5,
+        "cumulative_sources": 121,
+        "brief_mentions": 3,
+        "peak_rank": 76.71,
+        "edition_spread": 1,
+        "total_divergence": 130.2
+      },
+      "desk_title": "US General Warns Gaza Deployment Is Risky as Winter Floods Deepen Crisis",
+      "parties": [],
+      "entities": [],
+      "primary_sources": [],
+      "footage_cleared_s": 0,
+      "footage": {
+        "items": [],
+        "refused": [],
+        "unconfirmed": [],
+        "no_duration": []
+      },
+      "mechanisms": [],
+      "coi": false
+    },
+    {
+      "key": "thread-20885894",
+      "slug": null,
+      "place": null,
+      "cluster_ids": [
+        "676b4ba2-ac61-4f65-bb46-61cb690f69f3",
+        "b5df4cd0-1135-4735-ac97-92fb0801d259",
+        "dfba6861-bfd2-45e5-a627-a9a3d8d71a9e",
+        "e589f854-b94e-457b-a123-bd5e9873ae8b"
+      ],
+      "thread_ids": [
+        "20885894-85f4-49f2-a956-5f2fc60d0406"
+      ],
+      "weight": 0.731066,
+      "rank": 4,
+      "slot": "package_4",
+      "shape": "document",
+      "category": "general",
+      "days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "signals": {
+        "daily_appearances": 4,
+        "cumulative_sources": 241,
+        "brief_mentions": 2,
+        "peak_rank": 76.57,
+        "edition_spread": 1,
+        "total_divergence": 125.67
+      },
+      "desk_title": "North Korean Leader Kim Jong Un Concludes Rare State Visit to China",
+      "parties": [],
+      "entities": [],
+      "primary_sources": [],
+      "footage_cleared_s": 0,
+      "footage": {
+        "items": [],
+        "refused": [],
+        "unconfirmed": [],
+        "no_duration": []
+      },
+      "mechanisms": [],
+      "coi": false
+    },
+    {
+      "key": "scotus-ar15-bans",
+      "slug": null,
+      "place": null,
+      "cluster_ids": [
+        "1f6c5716-d5ce-4fd2-b380-c1ce96a3177c",
+        "5d53f7cb-d4cf-4f36-af6b-07589cb21413",
+        "5f15a53a-3e08-4397-973f-efeaed298898",
+        "a4f4fd8e-220a-4c13-a38a-7447ed2e7adc"
+      ],
+      "thread_ids": [
+        "91135bcc-687d-47f5-a890-b0d9b73fe509",
+        "cc82035a-d837-4d83-8490-de9106f5dcde",
+        "d33e661e-915a-4aac-b7f6-a0bde8ef6887"
+      ],
+      "thread_reason": "One case: the Supreme Court's hearing on Connecticut's and Cook County's AR-15 bans, from Blumenthal's warning before it (1 Dec) to the arguments (2 to 4 Dec). Void news split it across threads cc82035a, d33e661e and 91135bcc, and filed the Alaska bush pilot's case in d33e661e with it.",
+      "weight": 0.620326,
+      "rank": 5,
+      "slot": "brief_1",
+      "shape": "brief",
+      "category": "politics",
+      "days": [
+        "2026-12-01",
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "signals": {
+        "daily_appearances": 3,
+        "cumulative_sources": 79,
+        "brief_mentions": 3,
+        "peak_rank": 77.86,
+        "edition_spread": 1,
+        "total_divergence": 120.23
+      },
+      "desk_title": "Supreme Court Justices Question Constitutionality of Bans on AR 15 Rifles",
+      "parties": [],
+      "entities": [],
+      "primary_sources": [],
+      "footage_cleared_s": 0,
+      "footage": {
+        "items": [],
+        "refused": [],
+        "unconfirmed": [],
+        "no_duration": []
+      },
+      "mechanisms": [],
+      "coi": false
+    },
+    {
+      "key": "thread-ef98ec4c",
+      "slug": null,
+      "place": null,
+      "cluster_ids": [
+        "2e8eb669-93b8-4de6-a973-554b8b5d9311",
+        "76f9053f-dbb9-4eff-acda-7f472da175f9",
+        "c28b12f9-be8f-41aa-b684-1a6d4c88a1fb",
+        "f7ccd2f1-265a-4d60-8bd1-34280edecad2"
+      ],
+      "thread_ids": [
+        "ef98ec4c-a4e0-4b77-a31a-76c7d54e4275"
+      ],
+      "weight": 0.594336,
+      "rank": 6,
+      "slot": "brief_2",
+      "shape": "brief",
+      "category": "politics",
+      "days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "signals": {
+        "daily_appearances": 4,
+        "cumulative_sources": 79,
+        "brief_mentions": 2,
+        "peak_rank": 68.22,
+        "edition_spread": 1,
+        "total_divergence": 115.88
+      },
+      "desk_title": "Indian Parliament Passes Three Delimitation Bills and Women Reservation Package",
+      "parties": [],
+      "entities": [],
+      "primary_sources": [],
+      "footage_cleared_s": 0,
+      "footage": {
+        "items": [],
+        "refused": [],
+        "unconfirmed": [],
+        "no_duration": []
+      },
+      "mechanisms": [],
+      "coi": false
+    },
+    {
+      "key": "thread-12df5baf",
+      "slug": null,
+      "place": null,
+      "cluster_ids": [
+        "233c48a6-a01f-4a6f-b0cd-28531c946a78",
+        "c398ca94-3a75-433d-a3eb-b9a3594f2128",
+        "e8f3505d-1ba1-455c-8574-d3645289ab52"
+      ],
+      "thread_ids": [
+        "12df5baf-a0f1-4de8-9f0d-d6477ee132a7"
+      ],
+      "weight": 0.575169,
+      "rank": 7,
+      "slot": "brief_3",
+      "shape": "brief",
+      "category": "general",
+      "days": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-06"
+      ],
+      "signals": {
+        "daily_appearances": 3,
+        "cumulative_sources": 80,
+        "brief_mentions": 2,
+        "peak_rank": 83.93,
+        "edition_spread": 1,
+        "total_divergence": 109.74
+      },
+      "desk_title": "Donald Trump Renames California Forest and Peak Honoring John Wayne",
+      "parties": [],
+      "entities": [],
+      "primary_sources": [],
+      "footage_cleared_s": 0,
+      "footage": {
+        "items": [],
+        "refused": [],
+        "unconfirmed": [],
+        "no_duration": []
+      },
+      "mechanisms": [],
+      "coi": false
+    },
+    {
+      "key": "thread-606091dd",
+      "slug": null,
+      "place": null,
+      "cluster_ids": [
+        "6535043f-1dcf-4952-9abc-5a4e8ee9cfb6",
+        "ad4aca48-facf-4242-9ba8-d24ba2e2fee5",
+        "fc42fbd4-3c35-49e9-a2b8-ec2684a16f76"
+      ],
+      "thread_ids": [
+        "606091dd-f890-47b0-bf40-c50cb52988ff"
+      ],
+      "weight": 0.541748,
+      "rank": 8,
+      "slot": "brief_4",
+      "shape": "brief",
+      "category": "conflict",
+      "days": [
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "signals": {
+        "daily_appearances": 3,
+        "cumulative_sources": 81,
+        "brief_mentions": 2,
+        "peak_rank": 66.49,
+        "edition_spread": 1,
+        "total_divergence": 97.7
+      },
+      "desk_title": "Israeli Settlers Attack Churches and Monastery Across the West Bank",
+      "parties": [],
+      "entities": [],
+      "primary_sources": [],
+      "footage_cleared_s": 0,
+      "footage": {
+        "items": [],
+        "refused": [],
+        "unconfirmed": [],
+        "no_duration": []
+      },
+      "mechanisms": [],
+      "coi": false
+    },
+    {
+      "key": "drc-ebola",
+      "slug": null,
+      "place": null,
+      "cluster_ids": [
+        "6678258e-163d-4024-9bcb-89dde1e2fbf3",
+        "75e8c70f-3c6b-4d55-a7ee-37b7e895e40c",
+        "e40dc7a3-7e17-4695-a5db-d5e41b6b277f"
+      ],
+      "thread_ids": [
+        "0e9561d3-c183-465e-baaa-1a84285b92c1",
+        "8a18b129-1239-45c5-9ba0-20b3a2262514"
+      ],
+      "thread_reason": "One outbreak: the Democratic Republic of Congo's Bundibugyo Ebola outbreak, its death toll (30 Nov) and the vaccine trial begun against it (1 and 2 Dec). Void news split it across threads 0e9561d3 and 8a18b129.",
+      "weight": 0.54059,
+      "rank": 9,
+      "slot": "brief_5",
+      "shape": "brief",
+      "category": "health",
+      "days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02"
+      ],
+      "signals": {
+        "daily_appearances": 3,
+        "cumulative_sources": 52,
+        "brief_mentions": 2,
+        "peak_rank": 69.35,
+        "edition_spread": 1,
+        "total_divergence": 126.89
+      },
+      "desk_title": "Ebola Outbreak Death Toll Exceeds 6000 in Democratic Republic of Congo",
+      "parties": [],
+      "entities": [],
+      "primary_sources": [],
+      "footage_cleared_s": 0,
+      "footage": {
+        "items": [],
+        "refused": [],
+        "unconfirmed": [],
+        "no_duration": []
+      },
+      "mechanisms": [],
+      "coi": false
+    },
+    {
+      "key": "thread-1746d5f2",
+      "slug": null,
+      "place": null,
+      "cluster_ids": [
+        "7f2d2525-c022-45dc-acf8-995d72309a87",
+        "966958fc-31b3-45fb-b890-50c58a156a51",
+        "f2a8d2ce-1cdb-4cf7-9785-90d0a33f4b2e"
+      ],
+      "thread_ids": [
+        "1746d5f2-aa59-4271-9e1c-53de94dcdd84"
+      ],
+      "weight": 0.531591,
+      "rank": 10,
+      "slot": "brief_6",
+      "shape": "brief",
+      "category": "politics",
+      "days": [
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "signals": {
+        "daily_appearances": 3,
+        "cumulative_sources": 128,
+        "brief_mentions": 1,
+        "peak_rank": 76.92,
+        "edition_spread": 1,
+        "total_divergence": 76.78
+      },
+      "desk_title": "Former National Security Adviser John Bolton Receives Six Months in Prison",
+      "parties": [],
+      "entities": [],
+      "primary_sources": [],
+      "footage_cleared_s": 0,
+      "footage": {
+        "items": [],
+        "refused": [],
+        "unconfirmed": [],
+        "no_duration": []
+      },
+      "mechanisms": [],
+      "coi": false
+    },
+    {
+      "key": "us-permitting-act",
+      "slug": null,
+      "place": null,
+      "cluster_ids": [
+        "cd325781-99d5-4ee6-8a8c-89d36ec8166d",
+        "d5bf238d-472d-41f4-94ad-c03134ffbc28",
+        "d7dd1ed3-b0cf-4b2a-a299-23c8db884255",
+        "f9a2f6bc-1103-4f9e-9307-c05ee1f88a71"
+      ],
+      "thread_ids": [
+        "46caebd2-764b-44c3-993b-2f03483cfed1",
+        "f327761e-9673-4f1a-886a-fb697aafab7a"
+      ],
+      "thread_reason": "One bill: the Bipartisan American Affordability and Jobs Act, from the House Rules Committee (1 Dec) and the House vote (2 and 3 Dec) to Trump's signature (4 Dec). Void news split it across threads 46caebd2 and f327761e.",
+      "weight": 0.517656,
+      "rank": 11,
+      "slot": "brief_7",
+      "shape": "brief",
+      "category": "politics",
+      "days": [
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "signals": {
+        "daily_appearances": 4,
+        "cumulative_sources": 69,
+        "brief_mentions": 1,
+        "peak_rank": 61.4,
+        "edition_spread": 1,
+        "total_divergence": 99.79
+      },
+      "desk_title": "Congress Passes Bipartisan Permitting Reform Bill to Accelerate Energy Infrastructure",
+      "parties": [],
+      "entities": [],
+      "primary_sources": [],
+      "footage_cleared_s": 0,
+      "footage": {
+        "items": [],
+        "refused": [],
+        "unconfirmed": [],
+        "no_duration": []
+      },
+      "mechanisms": [],
+      "coi": false
+    },
+    {
+      "key": "thread-132b2d3e",
+      "slug": null,
+      "place": null,
+      "cluster_ids": [
+        "14a74b54-709b-4d78-8795-3499939c6ac1",
+        "d4fc763e-b8c0-451e-9470-d05c14462310",
+        "fb14b441-3a6f-422d-a261-dc35d5d8be6a"
+      ],
+      "thread_ids": [
+        "132b2d3e-591a-4ef5-811c-fadbdd45c423"
+      ],
+      "weight": 0.508708,
+      "rank": 12,
+      "slot": "brief_8",
+      "shape": "brief",
+      "category": "conflict",
+      "days": [
+        "2026-12-02",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "signals": {
+        "daily_appearances": 3,
+        "cumulative_sources": 64,
+        "brief_mentions": 1,
+        "peak_rank": 89.51,
+        "edition_spread": 1,
+        "total_divergence": 83.92
+      },
+      "desk_title": "Militants Attack Reko Diq Mining Camp in Balochistan Leaving Eight Dead",
+      "parties": [],
+      "entities": [],
+      "primary_sources": [],
+      "footage_cleared_s": 0,
+      "footage": {
+        "items": [],
+        "refused": [],
+        "unconfirmed": [],
+        "no_duration": []
+      },
+      "mechanisms": [],
+      "coi": false
+    },
+    {
+      "key": "thread-f7a0b136",
+      "slug": null,
+      "place": null,
+      "cluster_ids": [
+        "17006503-00e8-42a4-a73e-77a4fa9c7009",
+        "620ac341-e48e-4acb-9033-e29542f591bd",
+        "d5ee867e-9225-4024-b39c-8d1a2c87885b",
+        "eb755fc4-4d61-4dd4-8b36-3205f16ecb9d"
+      ],
+      "thread_ids": [
+        "f7a0b136-89ad-4bb1-887f-ffd97f8ecace"
+      ],
+      "weight": 0.50786,
+      "rank": 13,
+      "slot": "brief_9",
+      "shape": "brief",
+      "category": "conflict",
+      "days": [
+        "2026-11-30",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "signals": {
+        "daily_appearances": 3,
+        "cumulative_sources": 63,
+        "brief_mentions": 1,
+        "peak_rank": 83.11,
+        "edition_spread": 1,
+        "total_divergence": 102.95
+      },
+      "desk_title": "Saudi Coalition Intercepts Houthi Drones Targeting Riyadh After Escalation",
+      "parties": [],
+      "entities": [],
+      "primary_sources": [],
+      "footage_cleared_s": 0,
+      "footage": {
+        "items": [],
+        "refused": [],
+        "unconfirmed": [],
+        "no_duration": []
+      },
+      "mechanisms": [],
+      "coi": false
+    },
+    {
+      "key": "thread-865da3a7",
+      "slug": null,
+      "place": null,
+      "cluster_ids": [
+        "3bccb645-0eaf-4592-830a-b97d189777e1",
+        "f46cfdbb-a1dc-4a2a-b42d-0c52d5e3da79"
+      ],
+      "thread_ids": [
+        "865da3a7-e111-4eda-9144-d3ab66ca6de6"
+      ],
+      "weight": 0.497245,
+      "rank": 14,
+      "slot": "brief_10",
+      "shape": "brief",
+      "category": "conflict",
+      "days": [
+        "2026-12-04",
+        "2026-12-05"
+      ],
+      "signals": {
+        "daily_appearances": 2,
+        "cumulative_sources": 114,
+        "brief_mentions": 2,
+        "peak_rank": 66.03,
+        "edition_spread": 1,
+        "total_divergence": 48.23
+      },
+      "desk_title": "Five Workers Die in Gunpowder Explosion at Russian Nuclear Center",
+      "parties": [],
+      "entities": [],
+      "primary_sources": [],
+      "footage_cleared_s": 0,
+      "footage": {
+        "items": [],
+        "refused": [],
+        "unconfirmed": [],
+        "no_duration": []
+      },
+      "mechanisms": [],
+      "coi": false
+    }
+  ],
+  "not_covered": [
+    {
+      "key": "thread-5e4aff50",
+      "rank": 15,
+      "weight": 0.486603,
+      "category": "politics",
+      "cluster_ids": [
+        "9fe96950-3021-40d2-bff6-92e9e19276d6",
+        "e600086d-f2b7-467c-adbf-280bdef7fb9a"
+      ],
+      "desk_title": "Donald Trump Selects United Nations Ambassador Mike Waltz as Press Secretary",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-9361e382",
+      "rank": 16,
+      "weight": 0.484552,
+      "category": "general",
+      "cluster_ids": [
+        "cbffe7aa-e679-46b0-9c1c-f32b2933d3b2",
+        "eaa85e20-7f2a-4a02-a244-9e06f3ad1701"
+      ],
+      "desk_title": "Small Aircraft Drops Anti Communist Leaflets Over Havana Airspace",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-11cf9f6b",
+      "rank": 17,
+      "weight": 0.481151,
+      "category": "science",
+      "cluster_ids": [
+        "3132e074-97c0-41bc-8fe1-bdc7fc527f60",
+        "33fbc96a-fbe8-4968-9c14-787083010cc7",
+        "6f57f7d3-5952-46bf-89bb-29b1f52d1333"
+      ],
+      "desk_title": "Admiral Samuel Paparo Confirms China Tested Orbital Space Weapon",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-b599d664",
+      "rank": 18,
+      "weight": 0.46872,
+      "category": "economy",
+      "cluster_ids": [
+        "c2ed377e-694f-40cc-a24e-f6184e0f61c2",
+        "d6a1001c-36d9-4ee7-9c40-c53071961150"
+      ],
+      "desk_title": "United States Employers Shed 6,000 Jobs in November as Unemployment Falls",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-b474fba4",
+      "rank": 19,
+      "weight": 0.466028,
+      "category": "conflict",
+      "cluster_ids": [
+        "18faa747-6d6e-4c18-bba0-10ac8aadd505",
+        "a7b93cf6-2fbb-4d77-934a-eaed6e05cce0",
+        "b09fadea-76f0-40cd-8c34-0ec52476188b"
+      ],
+      "desk_title": "Russian Strikes Hit Kyiv Shopping Mall and Kill Four People",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "spain-election",
+      "rank": 20,
+      "weight": 0.456751,
+      "category": "general",
+      "cluster_ids": [
+        "21d18991-19f2-4562-8238-425bddace531",
+        "447cf61d-a416-473a-a2f4-08d270153548",
+        "70c296b4-358b-47df-bad4-cdd6386d1515"
+      ],
+      "desk_title": "Conservative and Far-Right Parties Win Parliamentary Majority in Spanish Election",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-a4bf0055",
+      "rank": 21,
+      "weight": 0.453199,
+      "category": "politics",
+      "cluster_ids": [
+        "51b1280d-d8a2-442b-8e5b-86f546be8c61",
+        "701f848f-766b-4925-b84c-37a3a7680dd2"
+      ],
+      "desk_title": "Over 100 Migrants Die After Boat Capsizes Off Mauritania",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-07a5bed7",
+      "rank": 22,
+      "weight": 0.447922,
+      "category": "general",
+      "cluster_ids": [
+        "174ec88c-b32a-4d64-b1ca-563a155d1c50",
+        "d2ea9f29-3bc0-4305-9fec-3459c4414ede"
+      ],
+      "desk_title": "Expressway Tunnel Fire in Fujian Province Kills 26 People",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-8a8285b4",
+      "rank": 23,
+      "weight": 0.445537,
+      "category": "economy",
+      "cluster_ids": [
+        "b1ea4a68-d117-4a17-ba0a-ffb04cd7966c",
+        "ee047953-de9c-4a50-a6ea-83795381f3ce"
+      ],
+      "desk_title": "Christine Lagarde Elected as Next Chair of World Economic Forum",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-6d4832e5",
+      "rank": 24,
+      "weight": 0.432925,
+      "category": "conflict",
+      "cluster_ids": [
+        "15e23438-53bb-4539-811b-33c21224ae6a",
+        "bca69a68-2031-4790-832f-b9de7c1c20eb"
+      ],
+      "desk_title": "Thousands March Across Brooklyn Bridge After Chef Jacky Liang Dies",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-92c9d7d5",
+      "rank": 25,
+      "weight": 0.415648,
+      "category": "conflict",
+      "cluster_ids": [
+        "2ed98c63-4aa8-471b-8106-7920e5d0157d",
+        "8386faa8-abf4-4674-9ecb-b77170c2355f",
+        "d01c29f3-fb68-40c0-b40a-a4213a0f35dc"
+      ],
+      "desk_title": "Bodies of Syrian Officers Return to Damascus After Fatal Saudi Incident",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-4096455e",
+      "rank": 26,
+      "weight": 0.412253,
+      "category": "general",
+      "cluster_ids": [
+        "56c6dfd8-d7a8-4311-955a-fc234128d414",
+        "e4c2c415-bcc3-48c7-bb2d-e38e5007950f"
+      ],
+      "desk_title": "United Nations Report Accuses Israel of War Crimes in Lebanon",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-f33cc238",
+      "rank": 27,
+      "weight": 0.410486,
+      "category": "general",
+      "cluster_ids": [
+        "234d9416-68d0-4a1e-8f5b-b9562a1aee88",
+        "54a4b1c5-92c8-4bb4-a375-1e3414fd5c89",
+        "96707324-b4bd-4690-ada7-197f6f9c4218"
+      ],
+      "desk_title": "Bangladesh and India Remain Divided Over Sheikh Hasina Extradition Request",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-8a9efaa3",
+      "rank": 28,
+      "weight": 0.407116,
+      "category": "general",
+      "cluster_ids": [
+        "1000647d-9dcc-4c8d-b67a-c4f0db8007a1"
+      ],
+      "desk_title": "Russia Summons Envoys Over Faked Macron Burnham Phone Transcript",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-618d111a",
+      "rank": 29,
+      "weight": 0.405731,
+      "category": "general",
+      "cluster_ids": [
+        "2f418450-7e4d-4887-8a7d-a45cfa0df020",
+        "c66da0db-d88e-424d-a39f-d1d6fddaef45"
+      ],
+      "desk_title": "Vice President JD Vance Delivers Economic Populist Speech Outlining Party Strategy",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "california-storm",
+      "rank": 30,
+      "weight": 0.405157,
+      "category": "general",
+      "cluster_ids": [
+        "b5f5e672-fb48-4ed3-a588-8f5b510535d1",
+        "c40546d4-184e-4c2d-9508-cfcdf432ee1a"
+      ],
+      "desk_title": "Massive Winter Storm Unleashes Flooding Across Southern California",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-ab7a0105",
+      "rank": 31,
+      "weight": 0.390681,
+      "category": "general",
+      "cluster_ids": [
+        "90af58b7-8d86-412c-961f-960c891d5263",
+        "9ee61b5d-35fd-44d3-9b3e-a95f403af8d2"
+      ],
+      "desk_title": "Norway Governing Labour Party Removes Nobel Peace Prize Committee President",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-da747e9a",
+      "rank": 32,
+      "weight": 0.388997,
+      "category": "politics",
+      "cluster_ids": [
+        "2a7c9e80-2c5e-4230-ae21-c6356dd40ead",
+        "4ca0af7f-f482-4700-a32d-cc4a410c15a0",
+        "97a5cb67-ee24-465d-ae8b-e23cdbe583bd"
+      ],
+      "desk_title": "Prime Minister Andy Burnham Considers Streaming Levy to Fund British Broadcasting Corporation",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-40365fbe",
+      "rank": 33,
+      "weight": 0.377332,
+      "category": "politics",
+      "cluster_ids": [
+        "3845414c-51d5-4c84-a7e0-e9a67ea8b5fd",
+        "ed24f436-ca58-4a4f-a8d3-71167757c847"
+      ],
+      "desk_title": "State Department Counselor Dan Holler Resigns Following Eight Years Advising Marco Rubio",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-b1206893",
+      "rank": 34,
+      "weight": 0.376828,
+      "category": "general",
+      "cluster_ids": [
+        "5c1ff758-204d-4f03-ad2e-810448bb2e0c",
+        "6b59e3c2-629c-4878-bf2e-086d19c4bdbb"
+      ],
+      "desk_title": "Donald Trump Issues Posthumous Clemency for Jazz Singer Billie Holiday",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "mi6-chief-doha",
+      "rank": 35,
+      "weight": 0.37281,
+      "category": "conflict",
+      "cluster_ids": [
+        "f34c0a1c-9452-4dbd-842b-dcaff5f2df5c"
+      ],
+      "desk_title": "MI6 Chief Warns of Artificial Intelligence Risks and Russian Casualties",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-86d11ef6",
+      "rank": 36,
+      "weight": 0.370879,
+      "category": "general",
+      "cluster_ids": [
+        "5291ad49-1679-4b6c-83fb-0952483f8a28",
+        "aa8d98c7-4cd7-4159-acde-5999fcae197c"
+      ],
+      "desk_title": "Bus Crash Into Ravine in Central Myanmar Kills 24",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-cdd37fea",
+      "rank": 37,
+      "weight": 0.362816,
+      "category": "conflict",
+      "cluster_ids": [
+        "59e39eeb-abe7-4470-b58f-8402c5e0c713"
+      ],
+      "desk_title": "US Military Probes Potential Friendly Fire After F-16 Crashes Near Hormuz",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-b9f86721",
+      "rank": 38,
+      "weight": 0.362432,
+      "category": "conflict",
+      "cluster_ids": [
+        "e6ff9ef7-993b-41a4-8a84-7434247be23f"
+      ],
+      "desk_title": "Manchester United Defeats Coventry City After Fan Bus Blockade",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-2d47e85b",
+      "rank": 39,
+      "weight": 0.357153,
+      "category": "science",
+      "cluster_ids": [
+        "53ac6b23-653b-4cde-88a4-0366ef3bff01",
+        "80a3b351-b0d1-4b5b-8034-3a37335faf31"
+      ],
+      "desk_title": "Bitcoin Plunges Below $42,000 Amid Artificial Intelligence and Quantum Encryption Fears",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-b6d7c1bb",
+      "rank": 40,
+      "weight": 0.3557,
+      "category": "conflict",
+      "cluster_ids": [
+        "266c3ced-78fa-4b17-97b2-4c4523a9ac7a",
+        "d86e7a08-71d1-428a-ad69-100395e365da"
+      ],
+      "desk_title": "United States and European Officials Hold Consultations on Ukraine Negotiations",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-82c2a903",
+      "rank": 41,
+      "weight": 0.354138,
+      "category": "general",
+      "cluster_ids": [
+        "57b6d72e-3406-4ffa-a429-9475a36bf4c8",
+        "d455c0f8-55d9-4148-a1f1-0a40d86041e0"
+      ],
+      "desk_title": "Iran Revolutionary Guard Claims Five Oil Tankers Exploded in Hormuz Strait",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-0c1a4706",
+      "rank": 42,
+      "weight": 0.352624,
+      "category": "environment",
+      "cluster_ids": [
+        "661f4156-db86-4202-ae5a-d26f36278d59"
+      ],
+      "desk_title": "Nepal Declares Thousands of Missing Flood Victims Dead Following August Disaster",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-c66d38ed",
+      "rank": 43,
+      "weight": 0.350278,
+      "category": "conflict",
+      "cluster_ids": [
+        "105119c9-7675-4c57-adde-53c1eb3a87d4"
+      ],
+      "desk_title": "Shark Kills Surfer Phillip Davies Off Eastern Australian Coast",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-a93e4ef2",
+      "rank": 44,
+      "weight": 0.344659,
+      "category": "science",
+      "cluster_ids": [
+        "114934dc-24a4-4206-8422-51da951b6921",
+        "37f75be9-4919-4ce8-93ee-5f149fe5d34f"
+      ],
+      "desk_title": "Nvidia CEO Jensen Huang Faces Combative Congressional Hearing Over National Security Risks",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-61b33f60",
+      "rank": 45,
+      "weight": 0.342911,
+      "category": "environment",
+      "cluster_ids": [
+        "f5c98cf8-48cc-40ed-9c49-55930b52b96f"
+      ],
+      "desk_title": "Tsunami Warning Issued and Lifted After Powerful Magnitude Earthquake in Alaska",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-8b6f3c67",
+      "rank": 46,
+      "weight": 0.33753,
+      "category": "conflict",
+      "cluster_ids": [
+        "33579614-7bc1-417a-bc9b-d0a32034f5f0"
+      ],
+      "desk_title": "SpaceX Strongly Denies Washington Post Report Regarding Starlink Use",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-80f0d291",
+      "rank": 47,
+      "weight": 0.335641,
+      "category": "conflict",
+      "cluster_ids": [
+        "a061304f-155e-4006-967d-95b50f12c457"
+      ],
+      "desk_title": "Myanmar Military Airstrikes and Artillery Fire Kill Dozens in Weekend Attacks",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-883f0981",
+      "rank": 48,
+      "weight": 0.331917,
+      "category": "politics",
+      "cluster_ids": [
+        "4ebcdfe9-259b-417c-8b91-3989eb981885"
+      ],
+      "desk_title": "Donald Trump Says Vladimir Putin Will Skip Miami G20 Summit",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "kennedy-center-closure",
+      "rank": 49,
+      "weight": 0.330935,
+      "category": "general",
+      "cluster_ids": [
+        "4b3b88a0-f127-47a8-857c-c9f1c5c2193d"
+      ],
+      "desk_title": "Federal Judge Permits Kennedy Center Closure for Renovations Under Trump Board",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-48208658",
+      "rank": 50,
+      "weight": 0.32626,
+      "category": "politics",
+      "cluster_ids": [
+        "68c084bb-2b4f-486a-a39f-d0660eef905d",
+        "bc067d68-63cf-4e08-9dcf-ff4f5bf6b207"
+      ],
+      "desk_title": "Representative Ayanna Pressley Discharged From Hospital After Acute Severe Hypertension Episode",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-935fae00",
+      "rank": 51,
+      "weight": 0.32501,
+      "category": "general",
+      "cluster_ids": [
+        "a5a425ec-deb5-4368-a777-11244715ecbd"
+      ],
+      "desk_title": "Prince Harry Denied State Funded Police Protection After Return to United Kingdom",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-d46ce72b",
+      "rank": 52,
+      "weight": 0.3249,
+      "category": "general",
+      "cluster_ids": [
+        "dc23de27-8770-44aa-8281-3b9f1a4486a5"
+      ],
+      "desk_title": "Deadly Unrest Linked to Papua Independence Movement Kills Dozens",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-13a1c96b",
+      "rank": 53,
+      "weight": 0.323378,
+      "category": "general",
+      "cluster_ids": [
+        "b4a5a27b-a35c-4c95-b6ce-664cc2d4900d"
+      ],
+      "desk_title": "California Sues Prediction Market Platform Kalshi Over Illegal Sports Gambling",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "canada-major-projects-bill",
+      "rank": 54,
+      "weight": 0.322831,
+      "category": "general",
+      "cluster_ids": [
+        "a3a6903d-99a5-4c27-8751-5504c4978d5a"
+      ],
+      "desk_title": "House of Commons Passes Mark Carney Infrastructure Bill in Final Vote",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-a66399f4",
+      "rank": 55,
+      "weight": 0.32134,
+      "category": "general",
+      "cluster_ids": [
+        "7c2adba2-0fc7-4313-a76c-3bd3d17ead2c"
+      ],
+      "desk_title": "Federal Judge Issues Preliminary Injunction Blocking Construction of Trump Memorial Arch",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-10ae6f9c",
+      "rank": 56,
+      "weight": 0.320937,
+      "category": "environment",
+      "cluster_ids": [
+        "646651e2-d477-4b66-a5b2-fc3713431422"
+      ],
+      "desk_title": "Myanmar Junta Escalates Chin State Airstrikes Amid Peace Talks Push",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-9d2f73ba",
+      "rank": 57,
+      "weight": 0.320298,
+      "category": "general",
+      "cluster_ids": [
+        "150f8a93-839d-4899-9fca-ad84d722e641",
+        "aca7b960-460c-4c74-97ba-229c9c7b9175"
+      ],
+      "desk_title": "Pantone Names Vibrant Blue-Green Aqua Splash Color of 2027",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-10aa3b64",
+      "rank": 58,
+      "weight": 0.313919,
+      "category": "general",
+      "cluster_ids": [
+        "501108b2-da07-43d9-98c2-97d2401a0429"
+      ],
+      "desk_title": "Vice President Vance and Senator Elect Abdul El Sayed Meet in Capitol",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-a4dc022b",
+      "rank": 59,
+      "weight": 0.312707,
+      "category": "politics",
+      "cluster_ids": [
+        "effe0e99-2b0d-4f27-a185-469e95680d1c"
+      ],
+      "desk_title": "Estonia Closes Road Border Crossings With Russia Amid Sabotage Fears",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-c8bcf6c2",
+      "rank": 60,
+      "weight": 0.311142,
+      "category": "conflict",
+      "cluster_ids": [
+        "0ab0a99e-b607-4904-81d2-854df4d68b87",
+        "ec37bc6e-f365-4b90-a993-11c5a0c2bb34"
+      ],
+      "desk_title": "US Military Strike in Caribbean Sea Kills Six People on Alleged Drug Boat",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-a47efa5c",
+      "rank": 61,
+      "weight": 0.307607,
+      "category": "politics",
+      "cluster_ids": [
+        "7946f1ce-d6ec-4755-b260-60d072c7c7dd"
+      ],
+      "desk_title": "Senate Democrats Propose Cutting Pentagon Funds for Offensive Iran Operations",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-00390fdc",
+      "rank": 62,
+      "weight": 0.306418,
+      "category": "science",
+      "cluster_ids": [
+        "84b3a781-3259-4f1c-bad2-7eb29030ba2a",
+        "8e77b7c2-7a04-4d4e-abaf-3bc66c2283b5"
+      ],
+      "desk_title": "Prime Minister Carney Confirms Compromised Data in Canadian Cyberattack",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-35c5685f",
+      "rank": 63,
+      "weight": 0.303525,
+      "category": "conflict",
+      "cluster_ids": [
+        "617347d2-e666-4c41-90f8-29f2c4a9e657"
+      ],
+      "desk_title": "U.S. Air Force Pilot Rescued After F-16 Crashes Near Oman",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-342fe289",
+      "rank": 64,
+      "weight": 0.299117,
+      "category": "environment",
+      "cluster_ids": [
+        "200e4802-998a-4c99-8d7c-db529ed79bb2",
+        "8adc3a46-47af-44df-9749-0db4eaaa771e"
+      ],
+      "desk_title": "France Deports Swedish Climate Academic Andreas Malm Over October Comments",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-d33e661e",
+      "rank": 65,
+      "weight": 0.297687,
+      "category": "politics",
+      "cluster_ids": [
+        "421b857f-c818-4679-a214-aa8c9a631fb0"
+      ],
+      "desk_title": "Supreme Court Justices Divided Over Seizure of Bush Pilot Airplane",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-c74c9ac1",
+      "rank": 66,
+      "weight": 0.286927,
+      "category": "conflict",
+      "cluster_ids": [
+        "1fbb12dd-8718-4d8c-8f20-171ffb971565"
+      ],
+      "desk_title": "Pakistan Army Deploys Troops to Saudi Arabia to Bolster Defenses",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-65684b03",
+      "rank": 67,
+      "weight": 0.286852,
+      "category": "general",
+      "cluster_ids": [
+        "00036eda-e38c-40c1-a2a9-676d9bc43c8c"
+      ],
+      "desk_title": "Legendary Investor Warren Buffett Dies at Age 96",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-898aa148",
+      "rank": 68,
+      "weight": 0.285421,
+      "category": "science",
+      "cluster_ids": [
+        "229c9b18-e2b9-402f-9e28-e994a5ee2e2f"
+      ],
+      "desk_title": "Anthropic and OpenAI Accelerate Cryptography Upgrades Following Weakness Discoveries",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-aa4c8fa9",
+      "rank": 69,
+      "weight": 0.280682,
+      "category": "general",
+      "cluster_ids": [
+        "bbcf57a1-81cc-4d40-9db7-c85c992167ad"
+      ],
+      "desk_title": "India and United Kingdom Work to Resolve Bulk Scotch Whisky Tariffs",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-73aa551a",
+      "rank": 70,
+      "weight": 0.279453,
+      "category": "general",
+      "cluster_ids": [
+        "5b3a7fa1-d8e1-4a51-aa65-c04b35f8db92"
+      ],
+      "desk_title": "Warren Buffett Laid to Rest in Private Omaha Funeral Ceremony",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-575d6182",
+      "rank": 71,
+      "weight": 0.277656,
+      "category": "science",
+      "cluster_ids": [
+        "45e98bad-3569-4455-8484-0100e2f87a44"
+      ],
+      "desk_title": "Anthropic AI Models Find Theoretical Flaws in Post Quantum Encryption",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-b1ce75e2",
+      "rank": 72,
+      "weight": 0.276031,
+      "category": "general",
+      "cluster_ids": [
+        "8309bc84-c429-4db9-8e1c-40fd1a62e11d"
+      ],
+      "desk_title": "Critics Accuse NBC of Muting Christopher Columbus in Holiday Cartoon Broadcast",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-1ea5f5df",
+      "rank": 73,
+      "weight": 0.273987,
+      "category": "general",
+      "cluster_ids": [
+        "8f8fecfd-e149-4f8f-9260-7630c8dafc5f"
+      ],
+      "desk_title": "World Diplomats Convene in Qatar for Twenty-Fourth Annual Doha Forum",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-ec790a82",
+      "rank": 74,
+      "weight": 0.272143,
+      "category": "politics",
+      "cluster_ids": [
+        "2351a5c9-0460-4467-a58b-27fdf549e443",
+        "c93f2b8d-e4de-4b66-913e-d7f8e9a4acec"
+      ],
+      "desk_title": "International Criminal Court Member States Meet Under U S Sanctions Threat",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-f07d4c0c",
+      "rank": 75,
+      "weight": 0.271547,
+      "category": "general",
+      "cluster_ids": [
+        "564d68e5-793d-4ed5-bad6-c1cd972a7185"
+      ],
+      "desk_title": "Amanda Seyfried Mocks Elizabeth Holmes During Saturday Night Live Monologue",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-9917be16",
+      "rank": 76,
+      "weight": 0.270616,
+      "category": "conflict",
+      "cluster_ids": [
+        "5659b52f-32b8-43da-b4f1-672aa42d1bd8"
+      ],
+      "desk_title": "Minnesota Police Chief Craig Bell Fatally Shot Confronting Suspects in Minneapolis",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-050680fb",
+      "rank": 77,
+      "weight": 0.269258,
+      "category": "general",
+      "cluster_ids": [
+        "ba049fb3-4545-4624-9c69-77bbe241544d"
+      ],
+      "desk_title": "China Coast Guard Fires Water Cannon at Philippine Patrol Ship",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-242e91e9",
+      "rank": 78,
+      "weight": 0.268323,
+      "category": "culture",
+      "cluster_ids": [
+        "efaf61ac-a889-49de-a4db-53e77bfaf5fa"
+      ],
+      "desk_title": "United Arab Emirates Withdraws From US Led Quad Group on Sudan Conflict",
+      "reason": "category culture: sport and entertainment never hold a package (bible f)"
+    },
+    {
+      "key": "thread-e27c4839",
+      "rank": 79,
+      "weight": 0.265341,
+      "category": "general",
+      "cluster_ids": [
+        "1e6eb1a3-25b2-480a-bb49-aa5d0860d32f"
+      ],
+      "desk_title": "Iran Reports Two Oil Tankers Explode After Striking Sea Mines",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-89d48896",
+      "rank": 80,
+      "weight": 0.263804,
+      "category": "general",
+      "cluster_ids": [
+        "9f4375ea-9533-4bf9-bfd8-7068c6168696"
+      ],
+      "desk_title": "Unrest Across Indonesia's Papua Region Leaves Over 60 Dead and Thousands Displaced",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-79fcdf66",
+      "rank": 81,
+      "weight": 0.263141,
+      "category": "politics",
+      "cluster_ids": [
+        "9b058e02-5765-4f28-9396-4018804409f1"
+      ],
+      "desk_title": "British Man Enters Not Guilty Pleas to Murder and Terror Charges",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-609058d5",
+      "rank": 82,
+      "weight": 0.262499,
+      "category": "conflict",
+      "cluster_ids": [
+        "d501709a-eb9a-49de-8b07-3f88e96cedf3"
+      ],
+      "desk_title": "Pakistan and Afghan Taliban Trade Accusations Over Cross-Border Militancy",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-be22690d",
+      "rank": 83,
+      "weight": 0.257768,
+      "category": "politics",
+      "cluster_ids": [
+        "3b35968a-c84a-4e28-a192-d8ab9f8f5cbf"
+      ],
+      "desk_title": "Foreign Minister Sergey Lavrov Will Lead Russian Delegation at Florida G20",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-9ee360c1",
+      "rank": 84,
+      "weight": 0.255819,
+      "category": "politics",
+      "cluster_ids": [
+        "5e0afd01-99e8-4152-acba-f7fc7b8ae044"
+      ],
+      "desk_title": "Senate Democrats Reelect Chuck Schumer as Majority Leader Over Van Hollen",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-18a1e7dd",
+      "rank": 85,
+      "weight": 0.255817,
+      "category": "economy",
+      "cluster_ids": [
+        "5cc65b73-4feb-4d2f-9c89-d2901d7340e0"
+      ],
+      "desk_title": "Federal Treasurer Jim Chalmers Prepares Budget Cuts Following Victorian Election Defeat",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-5c796038",
+      "rank": 86,
+      "weight": 0.255742,
+      "category": "conflict",
+      "cluster_ids": [
+        "11ff878d-2ed3-4e5c-90a1-af834427fced"
+      ],
+      "desk_title": "Donald Trump Dismisses Reports That He Is Considering Replacing Pete Hegseth",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-aee68afc",
+      "rank": 87,
+      "weight": 0.255679,
+      "category": "politics",
+      "cluster_ids": [
+        "8a66ae3d-8540-4ea3-b540-2149e07ab7f2"
+      ],
+      "desk_title": "Trump Library Foundation Offers to Purchase Historic Red Cross Headquarters in Washington",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-12c49d72",
+      "rank": 88,
+      "weight": 0.255253,
+      "category": "economy",
+      "cluster_ids": [
+        "2aa1b6ee-ef1e-478e-9967-be51a7111530"
+      ],
+      "desk_title": "Trump Family Backed Crypto Token Plunges 50 Percent in Sell Off",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-e67085dc",
+      "rank": 89,
+      "weight": 0.255185,
+      "category": "general",
+      "cluster_ids": [
+        "494d0802-afc1-4802-9780-e0501685840b"
+      ],
+      "desk_title": "Flock Safety Lays Off 28 Percent of Staff Amid Backlash and Surveillance Scrutiny",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-2439d1a7",
+      "rank": 90,
+      "weight": 0.254943,
+      "category": "politics",
+      "cluster_ids": [
+        "8764cba7-5a67-4820-b572-fbab012bb7b9"
+      ],
+      "desk_title": "Brookings Study Projects First United States Population Decline Since 1918",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-72600421",
+      "rank": 91,
+      "weight": 0.254931,
+      "category": "general",
+      "cluster_ids": [
+        "2ae72a38-69d1-4122-a009-7764108168b4"
+      ],
+      "desk_title": "Papua New Guinea Parliament Rejects Bougainville Independence Result",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-d7cc2703",
+      "rank": 92,
+      "weight": 0.254488,
+      "category": "general",
+      "cluster_ids": [
+        "eb5eaa6e-8975-456e-81f1-45f469eb17d1"
+      ],
+      "desk_title": "Starbucks Returns Bearista Cold Cup for December Holiday Season",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-7d297de2",
+      "rank": 93,
+      "weight": 0.253782,
+      "category": "politics",
+      "cluster_ids": [
+        "22213332-55d6-42a5-8a91-f10950b22ccc"
+      ],
+      "desk_title": "RJD Party Leadership Faces Internal Crisis Over Lok Sabha Delimitation Cross-Voting",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-961b2a1a",
+      "rank": 94,
+      "weight": 0.252409,
+      "category": "general",
+      "cluster_ids": [
+        "86c6fbc7-ce33-4ef1-ad43-d7d60d941309"
+      ],
+      "desk_title": "Trump Administration Releases USAID Files as Critics Debate Foreign Aid Cuts",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-d98a0b2a",
+      "rank": 95,
+      "weight": 0.251947,
+      "category": "politics",
+      "cluster_ids": [
+        "9953282d-0cf1-4723-bb0e-1420c93a0a98"
+      ],
+      "desk_title": "Federal Aviation Administration Head Testifies Following Nationwide Ground Stop",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-1b995856",
+      "rank": 96,
+      "weight": 0.251623,
+      "category": "economy",
+      "cluster_ids": [
+        "edebb76e-8906-467d-a8c3-0afe34355b07"
+      ],
+      "desk_title": "Swiss Voters Narrowly Approve Referendum Loosening Arms Export Restrictions",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-8085ce7e",
+      "rank": 97,
+      "weight": 0.25126,
+      "category": "politics",
+      "cluster_ids": [
+        "91e75812-41ef-4519-b80b-672de086186e"
+      ],
+      "desk_title": "L3Harris Attributes November FAA Ground Stop to Router Incompatibility",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-4ff249be",
+      "rank": 98,
+      "weight": 0.250132,
+      "category": "conflict",
+      "cluster_ids": [
+        "81a31216-db2f-40ca-b73f-451f538a127f"
+      ],
+      "desk_title": "Man Pleads Not Guilty to Murdering Ann Widdecombe and Farage Plot",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-f564cd47",
+      "rank": 99,
+      "weight": 0.25,
+      "category": "general",
+      "cluster_ids": [
+        "de170f0a-46e3-4d2e-a14e-44c73427e57d"
+      ],
+      "desk_title": "Botswana Investigates Deaths of More Than 40 Elephants From Thirst",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-eab7ea39",
+      "rank": 100,
+      "weight": 0.249488,
+      "category": "politics",
+      "cluster_ids": [
+        "cf6f3446-ebd0-48b5-abe8-4efdd38fc803"
+      ],
+      "desk_title": "Two Texas Mosques Damaged in Fires as Investigators Probe Arson",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-3ed8d0c4",
+      "rank": 101,
+      "weight": 0.248878,
+      "category": "science",
+      "cluster_ids": [
+        "ffb4b567-835f-4597-a6f3-30d545b18c49"
+      ],
+      "desk_title": "Pakistani Astronaut Muhammad Zeeshan Ali Returns to Earth From Tiangong Space Station",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-9a0afbd9",
+      "rank": 102,
+      "weight": 0.247828,
+      "category": "health",
+      "cluster_ids": [
+        "443141f4-a432-4d9a-b8e7-6fc6cc33ebad"
+      ],
+      "desk_title": "Health Officials Monitor New Covid-19 Variant PJ.2.1 Worldwide",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-d07ed298",
+      "rank": 103,
+      "weight": 0.247795,
+      "category": "general",
+      "cluster_ids": [
+        "4d1afe97-a994-467e-8e24-e4bb3c12ed7a"
+      ],
+      "desk_title": "Federal Appeals Court Rejects British Broadcasting Corporation Bid to Dismiss Lawsuit",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-7c175c38",
+      "rank": 104,
+      "weight": 0.247538,
+      "category": "general",
+      "cluster_ids": [
+        "02a13d33-d8f0-4e74-8101-2710608d5f9d"
+      ],
+      "desk_title": "Trump Renews Pipeline Push Following Energy Project Bill Signing",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "epstein-files-act",
+      "rank": 105,
+      "weight": 0.247401,
+      "category": "politics",
+      "cluster_ids": [
+        "744d383c-9270-4638-98b3-50aa50c18fc4"
+      ],
+      "desk_title": "Congress Passes Epstein Files Bill While Awaiting Presidential Action",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-44c45ab0",
+      "rank": 106,
+      "weight": 0.247163,
+      "category": "conflict",
+      "cluster_ids": [
+        "90fa63a2-32b0-4f50-8f79-8f4c5bf8393e"
+      ],
+      "desk_title": "Army Investigation Finds No Command Fault in Deadly Kuwait Drone Strike",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-40990bb2",
+      "rank": 107,
+      "weight": 0.246621,
+      "category": "politics",
+      "cluster_ids": [
+        "91322821-6ab8-4c9f-85c3-97561e420342"
+      ],
+      "desk_title": "Clashes Erupt in Tirana as Protesters Demand Albanian Prime Minister Resignation",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-a08f3873",
+      "rank": 108,
+      "weight": 0.2466,
+      "category": "general",
+      "cluster_ids": [
+        "16956aa8-93a4-48cb-9ea3-d23a925eb08a"
+      ],
+      "desk_title": "Ford to Cease Vehicle Production at Historic Cologne Plant in 2028",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-68cc1521",
+      "rank": 109,
+      "weight": 0.246017,
+      "category": "general",
+      "cluster_ids": [
+        "4b0b0e57-1dcd-42bd-9127-912d3c30df9e"
+      ],
+      "desk_title": "TSMC Breaks Ground on Fifth Phoenix Chip Plant as Trump Attends",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-4844dea6",
+      "rank": 110,
+      "weight": 0.245793,
+      "category": "general",
+      "cluster_ids": [
+        "cc21167e-8ee6-48ad-a3c8-4dcd0259f12b"
+      ],
+      "desk_title": "SpiceJet Suspends Scheduled Flight Operations for Six Days Over Fuel Costs",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-d34814ac",
+      "rank": 111,
+      "weight": 0.245519,
+      "category": "conflict",
+      "cluster_ids": [
+        "6a8466f6-b936-420d-9c6b-00d03c8b698d"
+      ],
+      "desk_title": "British Ambassador Residence in Kyiv Damaged by Shrapnel From Russian Attack",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-10be5d85",
+      "rank": 112,
+      "weight": 0.245467,
+      "category": "conflict",
+      "cluster_ids": [
+        "969d883f-8316-4ec0-b7ef-3c548938a1ee"
+      ],
+      "desk_title": "Tens of Thousands of Iraqis Rally in Baghdad to Support Government",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-de5957ad",
+      "rank": 113,
+      "weight": 0.24526,
+      "category": "economy",
+      "cluster_ids": [
+        "2c55880c-51ef-461d-9790-570f31312eb8"
+      ],
+      "desk_title": "OECD Upgrades 2026 Global Growth Forecast Despite Energy Pressures",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-41fbfcde",
+      "rank": 114,
+      "weight": 0.245028,
+      "category": "conflict",
+      "cluster_ids": [
+        "11d3c47e-21f3-4113-8964-3bd8bc28a19a"
+      ],
+      "desk_title": "Gunmen Abduct and Kill 11 Coal Miners in Balochistan Kohlu District",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-28e5c00a",
+      "rank": 115,
+      "weight": 0.243711,
+      "category": "general",
+      "cluster_ids": [
+        "5c25a47e-c1a3-4d15-9a29-02dc0d908827"
+      ],
+      "desk_title": "King Charles and Tech Leaders Unveil Dumfries House Principles for Human Centered AI",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-91e0094c",
+      "rank": 116,
+      "weight": 0.243673,
+      "category": "general",
+      "cluster_ids": [
+        "2a448b51-6e41-4ea4-b823-8c80091836a9"
+      ],
+      "desk_title": "Lebanese Government Refers Hezbollah Explosides Case to Supreme Judicial Council",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-f7d29ef7",
+      "rank": 117,
+      "weight": 0.242647,
+      "category": "politics",
+      "cluster_ids": [
+        "f3648e89-be68-4c44-b92e-0953a297b999"
+      ],
+      "desk_title": "China Extends Unilateral VisaFree Entry Policy for 49 Countries Until 2028",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-8643e8b8",
+      "rank": 118,
+      "weight": 0.242268,
+      "category": "economy",
+      "cluster_ids": [
+        "9c9161fe-530a-4319-8cb0-cbc89b83209f"
+      ],
+      "desk_title": "World Health Organization Agency Classifies Cannabis Smoking as Probable Carcinogenic Risk",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-533150df",
+      "rank": 119,
+      "weight": 0.241104,
+      "category": "conflict",
+      "cluster_ids": [
+        "8280e5ab-0337-4a9f-b155-71429c1802a6"
+      ],
+      "desk_title": "Israeli Forces Kill Six Armed Men Near Southern Syria Buffer Zone",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-d5b4383f",
+      "rank": 120,
+      "weight": 0.240009,
+      "category": "conflict",
+      "cluster_ids": [
+        "2d94d1cc-c397-4fe9-a8a5-bd860e0e7e62"
+      ],
+      "desk_title": "Zelensky Discusses Concrete Security Guarantees With Top NATO Commander",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-6ef1d17f",
+      "rank": 121,
+      "weight": 0.239661,
+      "category": "general",
+      "cluster_ids": [
+        "38d6115e-6fde-416a-80ab-5242f72d1507"
+      ],
+      "desk_title": "Death Toll From Karachi Building Collapse Rises to 16 as Search Continues",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-c7ec5c90",
+      "rank": 122,
+      "weight": 0.238182,
+      "category": "conflict",
+      "cluster_ids": [
+        "4614eea9-5766-42d8-b578-e07812be715c"
+      ],
+      "desk_title": "Somali American Uber Driver Dies Following Minneapolis Assault",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-f3a18a95",
+      "rank": 123,
+      "weight": 0.237753,
+      "category": "general",
+      "cluster_ids": [
+        "29d94cb9-ec47-4e7e-927b-086854724058"
+      ],
+      "desk_title": "Baghdad and Erbil Reach Partial Agreement on Three Disputed Issues",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-81bd558e",
+      "rank": 124,
+      "weight": 0.237422,
+      "category": "politics",
+      "cluster_ids": [
+        "0ecb6958-abab-4da3-a566-0d96e9b3f843"
+      ],
+      "desk_title": "France Returns Remains of Six Indigenous People Exhibited in Paris Human Zoos",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-d9a607e4",
+      "rank": 125,
+      "weight": 0.235746,
+      "category": "general",
+      "cluster_ids": [
+        "c9b6e42d-7289-4780-8846-9afbf9e1b25d"
+      ],
+      "desk_title": "French National Rally Leader Marine Le Pen Schedules Rome Meeting With Giorgia Meloni",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-8a15f640",
+      "rank": 126,
+      "weight": 0.235265,
+      "category": "conflict",
+      "cluster_ids": [
+        "e901d421-43eb-441d-9be3-84b4aee152ba"
+      ],
+      "desk_title": "Iran Rejects IAEA Nuclear Inspections Without Prior Condemnation of Strikes",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-128337ca",
+      "rank": 127,
+      "weight": 0.23443,
+      "category": "politics",
+      "cluster_ids": [
+        "8cd06bc8-59fd-4b7f-a31a-4939ff5de059"
+      ],
+      "desk_title": "San Diego Padres Sign Reliever Mason Miller to Six Year Contract Extension",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-08b83a77",
+      "rank": 128,
+      "weight": 0.234128,
+      "category": "general",
+      "cluster_ids": [
+        "13000fb1-ee40-41b4-816d-f35ad3fe4c28"
+      ],
+      "desk_title": "Medical Examiner Reveals Kyle Kennedy Died From Blunt Force Injuries",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-4fe43184",
+      "rank": 129,
+      "weight": 0.232324,
+      "category": "conflict",
+      "cluster_ids": [
+        "a5efe5a0-77e0-4033-aa20-b4638c443327"
+      ],
+      "desk_title": "Iran Supreme Leader Orders Major Overhaul of Intelligence Ministry Apparatus",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-b3b33d0b",
+      "rank": 130,
+      "weight": 0.232181,
+      "category": "conflict",
+      "cluster_ids": [
+        "0697782a-13d7-494e-b814-5b166e63b9e5"
+      ],
+      "desk_title": "Volodymyr Zelenskyy Signs Decree Restricting Reporting on Critical Infrastructure",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-2961e911",
+      "rank": 131,
+      "weight": 0.230483,
+      "category": "conflict",
+      "cluster_ids": [
+        "2ed6ab8c-c3d0-447e-bd19-6ddbec80316f"
+      ],
+      "desk_title": "School Explosion in Eastern Afghanistan Kills 10 and Wounds 110",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "bream-ai-pronunciation",
+      "rank": 132,
+      "weight": 0.230083,
+      "category": "general",
+      "cluster_ids": [
+        "b905ec98-2a0c-4e0b-a8c8-9c93a3a5323f"
+      ],
+      "desk_title": "Shannon Bream Defends AI Pronunciation After President Donald Trump Online Criticism",
+      "reason": "below the brief run by weight"
+    },
+    {
+      "key": "thread-f7713a70",
+      "rank": 133,
+      "weight": 0.22725,
+      "category": "politics",
+      "cluster_ids": [
+        "2fe87821-897d-4543-9103-6eda66e90c3c"
+      ],
+      "desk_title": "Colorado Governor Jared Polis Urges Parents to Claim Federal Trump Accounts",
+      "reason": "below the brief run by weight"
+    }
+  ],
+  "tease": [
+    "thread-6a8aac34",
+    "israel-coalition",
+    "gaza-stabilization-force",
+    "thread-20885894"
+  ],
+  "echo": null,
+  "briefs_order": [
+    "scotus-ar15-bans",
+    "thread-ef98ec4c",
+    "thread-12df5baf",
+    "thread-606091dd",
+    "drc-ebola",
+    "thread-1746d5f2",
+    "us-permitting-act",
+    "thread-132b2d3e",
+    "thread-f7a0b136",
+    "thread-865da3a7"
+  ],
+  "weekly_crosscheck": {
+    "weekly_edition_seen": false
+  },
+  "notes": [
+    "lead thread-6a8aac34: 0 s of cleared moving picture, under the 30 s cap; a document package at its rank",
+    "package_2 israel-coalition: 0 s of cleared moving picture, under the 30 s cap; a document package at its rank",
+    "package_3 gaza-stabilization-force: 0 s of cleared moving picture, under the 30 s cap; a document package at its rank",
+    "package_4 thread-20885894: 0 s of cleared moving picture, under the 30 s cap; a document package at its rank",
+    "no rights ledger yet: footage_cleared_s is 0 for every story until scripts/rights.mjs writes one"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "omnibus.weekly-crosscheck/1",
+  "issue": 37,
+  "read_at": "5e6b6d19dcddf740763772fe7f59206cbaf113d0",
+  "archive_commit": "7401726f5fb1973f883a1ac1fcf131329498307f",
+  "weekly_edition_seen": true,
+  "week": {
+    "start": "2026-11-30",
+    "end": "2026-12-06"
+  },
+  "window_end_matches": true,
+  "created_at": "2026-12-07T00:19:45.774437+00:00",
+  "covers": [
+    {
+      "cluster_ids": [
+        "32f61823-a59d-44ae-a704-299801017862",
+        "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "6d928c7a-ce16-4c23-ab89-c542599e43b3",
+        "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2",
+        "b5d182e9-aba3-4f9f-9542-b36ead3193ec"
+      ],
+      "our_rank": 1,
+      "our_key": "thread-6a8aac34"
+    }
+  ],
+  "ours": [
+    "thread-6a8aac34"
+  ],
+  "agree": true
+}

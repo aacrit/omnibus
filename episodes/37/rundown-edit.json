@@ -1,0 +1,80 @@
+{
+  "schema": "omnibus.rundown-edit/1",
+  "issue": 37,
+  "written": "2026-12-10",
+  "by": "Forge builder, ticket P1 week 37: the hand check of the desk's threads (bible k), over the top 30 threads of episodes/37/desk.json and the threads below them that print the same events",
+  "threads": [
+    {
+      "op": "split",
+      "key": "canada-major-projects-bill",
+      "cluster_ids": ["a3a6903d"],
+      "reason": "The House of Commons passing Canada's Bill C-39 is not the US Congress's permitting act; void news filed both in thread 46caebd2 on the words infrastructure bill."
+    },
+    {
+      "op": "split",
+      "key": "epstein-files-act",
+      "cluster_ids": ["744d383c"],
+      "reason": "Congress passing the Epstein Files Transparency Act II is not the permitting act; void news filed it in thread 46caebd2 on the words Congress passes."
+    },
+    {
+      "op": "join",
+      "key": "us-permitting-act",
+      "cluster_ids": ["d5bf238d", "f9a2f6bc", "d7dd1ed3", "cd325781"],
+      "reason": "One bill: the Bipartisan American Affordability and Jobs Act, from the House Rules Committee (1 Dec) and the House vote (2 and 3 Dec) to Trump's signature (4 Dec). Void news split it across threads 46caebd2 and f327761e."
+    },
+    {
+      "op": "join",
+      "key": "israel-coalition",
+      "cluster_ids": ["3c811200", "622cfa2e", "c664e22e", "85be2d55", "acfd53e8", "bcc77386"],
+      "reason": "One story: Eisenkot's attempt to form a government, from the halted unity talks with Netanyahu (30 Nov) to his rejection of Netanyahu's offer (5 Dec); the six members of Bennett's faction who left to negotiate with Eisenkot (3 Dec) are part of it. Void news filed the defection in thread 9d658030."
+    },
+    {
+      "op": "join",
+      "key": "gaza-stabilization-force",
+      "cluster_ids": ["46c3f2dd", "f5b0a0f4", "22a915c1", "27f74c42", "77dc992c"],
+      "reason": "One place and one week of the ceasefire's next phase: Israel's approval of the stabilization force's pilot deployment (30 Nov), Israeli strikes the record ties to that plan (1 Dec), the storm that flooded the camps (3 Dec), the US general's statement on the deployment as the floods went on (4 Dec) and the strike on Hamas's military commander (6 Dec). Void news filed them in threads e4f9ad9d, 80f0d291, 412607e5 and ee29c079, and joined the Gaza strikes to Myanmar's airstrikes."
+    },
+    {
+      "op": "join",
+      "key": "california-storm",
+      "cluster_ids": ["c40546d4", "b5f5e672"],
+      "reason": "One storm in Southern California: Los Angeles's emergency before it (1 Dec) and the floods it brought (2 Dec). Void news filed the floods in thread 412607e5 with the storm in Gaza, a different place."
+    },
+    {
+      "op": "split",
+      "key": "mi6-chief-doha",
+      "cluster_ids": ["f34c0a1c"],
+      "reason": "The MI6 chief's address at the Doha Forum is not Canada's government cyberattack; void news filed both in thread 00390fdc on the words artificial intelligence."
+    },
+    {
+      "op": "join",
+      "key": "scotus-ar15-bans",
+      "cluster_ids": ["a4f4fd8e", "5d53f7cb", "5f15a53a", "1f6c5716"],
+      "reason": "One case: the Supreme Court's hearing on Connecticut's and Cook County's AR-15 bans, from Blumenthal's warning before it (1 Dec) to the arguments (2 to 4 Dec). Void news split it across threads cc82035a, d33e661e and 91135bcc, and filed the Alaska bush pilot's case in d33e661e with it."
+    },
+    {
+      "op": "split",
+      "key": "kennedy-center-closure",
+      "cluster_ids": ["4b3b88a0"],
+      "reason": "A judge permitting the Kennedy Center's closure is not the injunction against the memorial arch near Arlington; void news filed both in thread a66399f4 on the words federal judge."
+    },
+    {
+      "op": "split",
+      "key": "bream-ai-pronunciation",
+      "cluster_ids": ["b905ec98"],
+      "reason": "Shannon Bream's reply to Trump's post is not Billie Holiday's posthumous pardon; void news filed both in thread b1206893 on Trump's name."
+    },
+    {
+      "op": "join",
+      "key": "spain-election",
+      "cluster_ids": ["21d18991", "447cf61d", "70c296b4"],
+      "reason": "One election: Spain's snap general election of 29 Nov, its result and Sanchez's concession. Void news split it across threads df388a85 and 1c413d13."
+    },
+    {
+      "op": "join",
+      "key": "drc-ebola",
+      "cluster_ids": ["e40dc7a3", "75e8c70f", "6678258e"],
+      "reason": "One outbreak: the Democratic Republic of Congo's Bundibugyo Ebola outbreak, its death toll (30 Nov) and the vaccine trial begun against it (1 and 2 Dec). Void news split it across threads 0e9561d3 and 8a18b129."
+    }
+  ]
+}

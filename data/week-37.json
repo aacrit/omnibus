@@ -1,0 +1,2701 @@
+{
+  "issue": 37,
+  "schema": 2,
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "as_of": "2026-12-07T00:19:45.774437+00:00",
+  "edition": "world",
+  "cover_headline": "Military Firing Squad Executes Fort Hood Shooter Nidal Hasan",
+  "cover_numbers": [],
+  "normalised_from": {
+    "repo": "https://github.com/aacrit/void--news",
+    "origin_main": "bb438244cc1266f4ffc1295aa348deefde3ebf5d",
+    "weekly": "https://github.com/aacrit/void--news/blob/bb438244cc1266f4ffc1295aa348deefde3ebf5d/frontend/build-data/weekly-issues.json",
+    "sources": "https://github.com/aacrit/void--news/blob/bb438244cc1266f4ffc1295aa348deefde3ebf5d/data/sources.json",
+    "archive": "https://github.com/aacrit/void--news/blob/bb438244cc1266f4ffc1295aa348deefde3ebf5d/frontend/build-data/archive.json"
+  },
+  "days": [
+    {
+      "date": "2026-11-30",
+      "available": true,
+      "printed_at": "2026-11-30T09:16:25.510107+00:00",
+      "printed_count": 30,
+      "record": "https://github.com/aacrit/void--news/blob/bb438244cc1266f4ffc1295aa348deefde3ebf5d/frontend/build-data/archive.json",
+      "lead": {
+        "cluster_id": "a061304f-155e-4006-967d-95b50f12c457",
+        "edition_position": 1,
+        "title": "Myanmar Military Airstrikes and Artillery Fire Kill Dozens in Weekend Attacks",
+        "category": "conflict",
+        "source_count": 22,
+        "buckets": [
+          0,
+          0,
+          2,
+          4,
+          2,
+          1,
+          0
+        ]
+      },
+      "next": [
+        {
+          "title": "Conservative and Far-Right Parties Win Parliamentary Majority in Spanish Election",
+          "source_count": 34
+        },
+        {
+          "title": "Ebola Outbreak Death Toll Exceeds 6000 in Democratic Republic of Congo",
+          "source_count": 19
+        },
+        {
+          "title": "Israel Approves Pilot Deployment of International Stabilization Force in Gaza",
+          "source_count": 30
+        },
+        {
+          "title": "Israeli Prime Minister Netanyahu and Opposition Rival Eisenkot Halt Unity Talks",
+          "source_count": 64
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "available": true,
+      "printed_at": "2026-12-01T17:37:20.071037+00:00",
+      "printed_count": 30,
+      "record": "https://github.com/aacrit/void--news/blob/bb438244cc1266f4ffc1295aa348deefde3ebf5d/frontend/build-data/archive.json",
+      "lead": {
+        "cluster_id": "51b1280d-d8a2-442b-8e5b-86f546be8c61",
+        "edition_position": 1,
+        "title": "Over 100 Migrants Die After Boat Capsizes Off Mauritania",
+        "category": "politics",
+        "source_count": 20,
+        "buckets": [
+          0,
+          0,
+          3,
+          3,
+          0,
+          3,
+          1
+        ]
+      },
+      "next": [
+        {
+          "title": "Israeli Settlers Attack Churches and Monastery Across the West Bank",
+          "source_count": 48
+        },
+        {
+          "title": "Israeli Opposition Leader Eisenkot Secures Coalition Deals While Talking With Trump",
+          "source_count": 35
+        },
+        {
+          "title": "Supreme Court Hears Arguments on State and Local AR-15 Bans",
+          "source_count": 14
+        },
+        {
+          "title": "Senator Blumenthal Threatens Supreme Court Over Pending Gun Control Ruling",
+          "source_count": 18
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "available": true,
+      "printed_at": "2026-12-02T08:55:01.248771+00:00",
+      "printed_count": 30,
+      "record": "https://github.com/aacrit/void--news/blob/bb438244cc1266f4ffc1295aa348deefde3ebf5d/frontend/build-data/archive.json",
+      "lead": {
+        "cluster_id": "701f848f-766b-4925-b84c-37a3a7680dd2",
+        "edition_position": 1,
+        "title": "Over 100 Migrants Die After Boat Capsizes Off Mauritania",
+        "category": "politics",
+        "source_count": 22,
+        "buckets": [
+          1,
+          0,
+          3,
+          4,
+          1,
+          3,
+          1
+        ]
+      },
+      "next": [
+        {
+          "title": "Israeli Opposition Leader Gadi Eisenkot Nears Coalition Government Deal",
+          "source_count": 45
+        },
+        {
+          "title": "Orange County Board Votes to Rename John Wayne Airport",
+          "source_count": 25
+        },
+        {
+          "title": "Federal Judge Pauses Execution of Fort Hood Shooter Nidal Hasan Ahead of Firing Squad",
+          "source_count": 37
+        },
+        {
+          "title": "Lok Sabha Passes Delimitation and Women Reservation Bills With Two Thirds Majority",
+          "source_count": 19
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "available": true,
+      "printed_at": "2026-12-03T13:35:47.468147+00:00",
+      "printed_count": 30,
+      "record": "https://github.com/aacrit/void--news/blob/bb438244cc1266f4ffc1295aa348deefde3ebf5d/frontend/build-data/archive.json",
+      "lead": {
+        "cluster_id": "5f15a53a-3e08-4397-973f-efeaed298898",
+        "edition_position": 1,
+        "title": "Supreme Court Justices Question Constitutionality of Bans on AR 15 Rifles",
+        "category": "politics",
+        "source_count": 34,
+        "buckets": [
+          1,
+          1,
+          7,
+          4,
+          3,
+          13,
+          2
+        ]
+      },
+      "next": [
+        {
+          "title": "Nepal Declares Thousands of Missing Flood Victims Dead Following August Disaster",
+          "source_count": 22
+        },
+        {
+          "title": "North Korean Leader Kim Jong Un Concludes Rare State Visit to China",
+          "source_count": 40
+        },
+        {
+          "title": "Supreme Court Weighs Emergency Appeal in Fort Hood Firing Squad Execution",
+          "source_count": 41
+        },
+        {
+          "title": "Russian Strikes Hit Kyiv Shopping Mall and Kill Four People",
+          "source_count": 27
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "available": true,
+      "printed_at": "2026-12-04T20:09:01.151122+00:00",
+      "printed_count": 30,
+      "record": "https://github.com/aacrit/void--news/blob/bb438244cc1266f4ffc1295aa348deefde3ebf5d/frontend/build-data/archive.json",
+      "lead": {
+        "cluster_id": "27f74c42-e1e2-46ca-ae91-68bd432db6a4",
+        "edition_position": 1,
+        "title": "US General Warns Gaza Deployment Is Risky as Winter Floods Deepen Crisis",
+        "category": "environment",
+        "source_count": 37,
+        "buckets": [
+          2,
+          0,
+          7,
+          8,
+          5,
+          1,
+          1
+        ]
+      },
+      "next": [
+        {
+          "title": "United States Employers Shed 6,000 Jobs in November as Unemployment Falls",
+          "source_count": 37
+        },
+        {
+          "title": "Former National Security Adviser John Bolton Sentenced to Six Months in Prison",
+          "source_count": 13
+        },
+        {
+          "title": "Five Workers Die in Gunpowder Explosion at Russian Nuclear Center",
+          "source_count": 50
+        },
+        {
+          "title": "Planes Drop Anti-Government Leaflets Over Havana Amid Escalating Tensions",
+          "source_count": 21
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "available": true,
+      "printed_at": "2026-12-05T09:04:11.321558+00:00",
+      "printed_count": 30,
+      "record": "https://github.com/aacrit/void--news/blob/bb438244cc1266f4ffc1295aa348deefde3ebf5d/frontend/build-data/archive.json",
+      "lead": {
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "edition_position": 1,
+        "title": "Supreme Court Clears Way for Military Execution of Fort Hood Gunman",
+        "category": "politics",
+        "source_count": 66,
+        "buckets": [
+          0,
+          3,
+          13,
+          22,
+          4,
+          13,
+          3
+        ]
+      },
+      "next": [
+        {
+          "title": "US Economy Sheds 6,000 Jobs in November as Unemployment Falls",
+          "source_count": 24
+        },
+        {
+          "title": "Donald Trump Says Vladimir Putin Will Skip Miami G20 Summit",
+          "source_count": 28
+        },
+        {
+          "title": "Highway Tunnel Fire in Southeastern China Kills 26 People",
+          "source_count": 26
+        },
+        {
+          "title": "Federal Judge Permits Kennedy Center Closure for Renovations Under Trump Board",
+          "source_count": 35
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "available": true,
+      "printed_at": "2026-12-06T08:53:20.161788+00:00",
+      "printed_count": 30,
+      "record": "https://github.com/aacrit/void--news/blob/bb438244cc1266f4ffc1295aa348deefde3ebf5d/frontend/build-data/archive.json",
+      "lead": {
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "edition_position": 1,
+        "title": "Military Executes Fort Hood Shooter Nidal Hasan by Firing Squad",
+        "category": "conflict",
+        "source_count": 74,
+        "buckets": [
+          0,
+          2,
+          16,
+          25,
+          8,
+          9,
+          2
+        ]
+      },
+      "next": [
+        {
+          "title": "US Military Probes Potential Friendly Fire After F-16 Crashes Near Hormuz",
+          "source_count": 20
+        },
+        {
+          "title": "Militants Attack Reko Diq Mining Camp in Balochistan Leaving Eight Dead",
+          "source_count": 43
+        },
+        {
+          "title": "Expressway Tunnel Fire in Fujian Province Kills 26 People",
+          "source_count": 39
+        },
+        {
+          "title": "Small Aircraft Drops Anti Communist Leaflets Over Havana Airspace",
+          "source_count": 24
+        }
+      ]
+    }
+  ],
+  "lead": {
+    "records": [
+      {
+        "date": "2026-11-30",
+        "role": "context",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862",
+        "title": "Federal Judge Pauses Execution of Fort Hood Shooter Nidal Hasan Ahead of Firing Squad",
+        "source_count": 37,
+        "deepdive": "https://github.com/aacrit/void--news/blob/a4a8e15dfcbbe3f231e9bd82c433ab4fb713a95b/frontend/public/data/deepdive/32f61823-a59d-44ae-a704-299801017862.json",
+        "archive": {
+          "printed_on": "2026-12-02",
+          "members": 37,
+          "record": "https://github.com/aacrit/void--news/blob/bb438244cc1266f4ffc1295aa348deefde3ebf5d/frontend/build-data/archive.json"
+        }
+      },
+      {
+        "date": "2026-11-30",
+        "role": "context",
+        "cluster_id": "b5d182e9-aba3-4f9f-9542-b36ead3193ec",
+        "title": "Federal Judge Pauses Execution of Convicted Fort Hood Shooter Nidal Hasan",
+        "source_count": 36,
+        "deepdive": "https://github.com/aacrit/void--news/blob/a3ec399eaca63b12a3f2cae12f6ed64f65929b1d/frontend/public/data/deepdive/b5d182e9-aba3-4f9f-9542-b36ead3193ec.json",
+        "archive": {
+          "printed_on": "2026-12-01",
+          "members": 36,
+          "record": "https://github.com/aacrit/void--news/blob/bb438244cc1266f4ffc1295aa348deefde3ebf5d/frontend/build-data/archive.json"
+        }
+      },
+      {
+        "date": "2026-12-02",
+        "role": "context",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2",
+        "title": "Supreme Court Weighs Emergency Appeal in Fort Hood Firing Squad Execution",
+        "source_count": 41,
+        "deepdive": "https://github.com/aacrit/void--news/blob/9a396481b365092435638be2391a5ba15725b387/frontend/public/data/deepdive/75128e2c-ead1-413d-a0bc-6d7b1e0eebd2.json",
+        "archive": {
+          "printed_on": "2026-12-03",
+          "members": 44,
+          "record": "https://github.com/aacrit/void--news/blob/bb438244cc1266f4ffc1295aa348deefde3ebf5d/frontend/build-data/archive.json"
+        }
+      },
+      {
+        "date": "2026-12-03",
+        "role": "claim",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "title": "Supreme Court Clears Way for Military Execution of Fort Hood Gunman",
+        "source_count": 66,
+        "deepdive": "https://github.com/aacrit/void--news/blob/797a6cf8ba23f15c8e5f9c7c126573e3c82ee0a1/frontend/public/data/deepdive/6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc.json",
+        "archive": {
+          "printed_on": "2026-12-05",
+          "members": 60,
+          "record": "https://github.com/aacrit/void--news/blob/bb438244cc1266f4ffc1295aa348deefde3ebf5d/frontend/build-data/archive.json"
+        }
+      },
+      {
+        "date": "2026-12-03",
+        "role": "claim",
+        "cluster_id": "6d928c7a-ce16-4c23-ab89-c542599e43b3",
+        "title": "Supreme Court Weighs Emergency Appeal in Fort Hood Shooter Execution Case",
+        "source_count": 20,
+        "deepdive": "https://github.com/aacrit/void--news/blob/153e6c8caf90bbdd745bae04b2f5c490ec747b45/frontend/public/data/deepdive/6d928c7a-ce16-4c23-ab89-c542599e43b3.json",
+        "archive": {
+          "printed_on": "2026-12-04",
+          "members": 20,
+          "record": "https://github.com/aacrit/void--news/blob/bb438244cc1266f4ffc1295aa348deefde3ebf5d/frontend/build-data/archive.json"
+        }
+      },
+      {
+        "date": "2026-12-04",
+        "role": "claim",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "title": "Military Executes Fort Hood Shooter Nidal Hasan by Firing Squad",
+        "source_count": 74,
+        "deepdive": "https://github.com/aacrit/void--news/blob/7401726f5fb1973f883a1ac1fcf131329498307f/frontend/public/data/deepdive/4bb4b308-cc71-4e4b-86a6-cd8596463e07.json",
+        "archive": {
+          "printed_on": "2026-12-06",
+          "members": 60,
+          "record": "https://github.com/aacrit/void--news/blob/bb438244cc1266f4ffc1295aa348deefde3ebf5d/frontend/build-data/archive.json"
+        }
+      }
+    ],
+    "coverage_complete": false,
+    "excluded_clusters": [
+      {
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "source_count": 66,
+        "member_count": 81,
+        "members_read": 60
+      },
+      {
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "source_count": 74,
+        "member_count": 106,
+        "members_read": 60
+      }
+    ],
+    "outlets": 131,
+    "articles": 254,
+    "untitled_articles": 0,
+    "after_horizon": 0,
+    "rung_counts": [
+      2,
+      4,
+      27,
+      48,
+      14,
+      18,
+      4
+    ],
+    "unplaced": 14,
+    "claim": {
+      "from_record": 3,
+      "clusters": [
+        "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "6d928c7a-ce16-4c23-ab89-c542599e43b3",
+        "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      ],
+      "outlets": 109,
+      "articles": 169,
+      "rung_counts": [
+        0,
+        3,
+        24,
+        38,
+        10,
+        17,
+        3
+      ],
+      "unplaced": 14,
+      "titled": 169,
+      "titled_by_rung": [
+        0,
+        6,
+        37,
+        54,
+        16,
+        32,
+        5
+      ],
+      "titled_unplaced": 19
+    },
+    "board": [
+      {
+        "rung": "left",
+        "outlet": "CNN",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "record_date": "2026-12-03",
+        "headline": "‘I want to stare him down’: Survivors of Fort Hood shooting prepare to face gunman at his firing squad execution",
+        "headline_raw": "‘I want to stare him down’: Survivors of Fort Hood shooting prepare to face gunman at his firing squad execution - CNN",
+        "stripped_suffix": " - CNN",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBsU0pZRi0ya3N2WmZjenMxN2N3M2xSTm8yVHhQVGVIZmhkUU5LR2RjeDhvZjRzWXNSalJEdzBoNnhYT1pmLXRmUmlOWDRnT2w5d3NOcFhLampXUnlnQnF6V0RabDY2LVZYMV9aSk1BUkk0MTU3ak9wRHZpOXA?oc=5",
+        "published_at": "2026-12-04T09:00:17+00:00",
+        "sha256": "d598884cd358039d5c7a5ca3d468783ff24ec6ab5ac16ddea4668107ca72f734",
+        "headline_sha256": "5c06f3c38bf6e4b5115a7b94cfd9d80953c8f1536c7bff72c094eaa77a182780"
+      },
+      {
+        "rung": "center-left",
+        "outlet": "CBS News",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "record_date": "2026-12-03",
+        "headline": "Soldier who was shot 7 times by Fort Hood shooter speaks out ahead of execution",
+        "url": "https://www.cbsnews.com/video/soldier-who-was-shot-7-times-by-fort-hood-shooter-speaks-out-ahead-of-execution/",
+        "published_at": "2026-12-05T01:43:38+00:00",
+        "sha256": "8c1f14068e385168c814a3722e05a7d66e7fc2e33230856473e381d6cda88d9c",
+        "headline_sha256": "8c1f14068e385168c814a3722e05a7d66e7fc2e33230856473e381d6cda88d9c"
+      },
+      {
+        "rung": "center",
+        "outlet": "Reuters",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "record_date": "2026-12-03",
+        "headline": "What to know about Fort Hood shooter Nidal Hasan's execution in US",
+        "headline_raw": "What to know about Fort Hood shooter Nidal Hasan's execution in US - Reuters",
+        "stripped_suffix": " - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNOGFzMVEzQTE5NUNESl81NVl0a0RFTk1sMmtvQVVPWFBTdTVPazBkWjJfTUFKUXpLT3N0dm1LMUZXS0I2bjRZdFJyU0RXWXBHYWJuMWVxYUx4YVBGLU44cmJjUWhqN1lVbXpPZmJKWWFmRGFIWVB0Y08xZnE4RkxBaDYtTUlGYlVzcU5qTVVncUxLenFOLUFRUk9JZ2VoQmlaTllF?oc=5",
+        "published_at": "2026-12-04T20:05:33+00:00",
+        "sha256": "e74fe7e9af513c23599a907c0ea80daa5e624116686c4173ad6cc59d99b9d270",
+        "headline_sha256": "852e6013c57886092fd4c0c5aa2a746a3ede11e28250cde0267e7e99c7e3e427"
+      },
+      {
+        "rung": "center-right",
+        "outlet": "The Australian",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "record_date": "2026-12-03",
+        "headline": "Victim’s daughter says Fort Hood shooter’s execution won’t bring father back",
+        "headline_raw": "Victim’s daughter says Fort Hood shooter’s execution won’t bring father back - The Australian",
+        "stripped_suffix": " - The Australian",
+        "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNeENhYmNyRm5fUFNaRWNISDZjMU1lei1yaGl3TTJLUWh4VHZlbi1MWTQ2d3NMekl2b3JJN1dUVUd5Mmw1d1JjenVVYTR6ZmZrVm1kbXhDNXpVV0NJMHFSb19KTERjVU5qMEpTc3RkUV90OHVwQ3Y0WnRSTm5YNTBhTlZxZERXNU9RTHBKMHBTa2p2XzQ4eW51eUhvTF9nTjJ5YzcxWWFrREU5QWViREZqZkt4aklmZ3VPYS1jdGIzWUJPb0ZrS1B2SlRpNHkxLUFWdlI2NWQycmFoTnFWMXlFQ0NGeVI?oc=5",
+        "published_at": "2026-12-05T04:08:24+00:00",
+        "sha256": "48192aa15dcdbfa40dd940ff898b25be67fa737fded8031d4a7fc4e0ee251508",
+        "headline_sha256": "2540f3baf17e36eb9ead659569822fad167d4e83bc58d365d001c27df800763b"
+      },
+      {
+        "rung": "right",
+        "outlet": "The Daily Wire",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "record_date": "2026-12-03",
+        "headline": "SCOTUS Rules On Last-Minute Bid To Spare Fort Hood Terrorist From Firing Squad",
+        "url": "https://www.dailywire.com/news/scotus-rules-on-last-minute-bid-to-spare-fort-hood-terrorist-from-firing-squad",
+        "published_at": "2026-12-04T14:32:43+00:00",
+        "sha256": "ce0dce0eb55c096fce71176f934bb2868aa78ebd6aea4585313c65ca275c2b39",
+        "headline_sha256": "ce0dce0eb55c096fce71176f934bb2868aa78ebd6aea4585313c65ca275c2b39"
+      },
+      {
+        "rung": "far-right",
+        "outlet": "Newsmax",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "record_date": "2026-12-03",
+        "headline": "Supreme Court Rejects Fort Hood Gunman's Bid for Stay of Execution",
+        "headline_raw": "Supreme Court Rejects Fort Hood Gunman's Bid for Stay of Execution - Newsmax",
+        "stripped_suffix": " - Newsmax",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOMmFIOWhMWmRWTUxRVnZyaTFkWW5YMFh1VURqUjZsYTZ4blk5angtYVlMTkk5X0ZJM0dnTUFPVmNsZ0p4NEZrdkZlZ2VsMXgzNW91M0JmdDlTYUw5SkdVT3JRUmY3Rm1FOVFTN1U1aFBMLUdfV2h1YW1iZVc2RW5rNTl4Z0dYa1ZaSDE2bGp6VHlybnQ0?oc=5",
+        "published_at": "2026-12-04T19:37:10+00:00",
+        "sha256": "aed5fa12c0534173d8b298bc7fe6f8f09d0ca8e47176d2b093335b9cab0b883d",
+        "headline_sha256": "60eeb9790e4f477e3e2d5a5289bb54f8d96518894c2e7c3aa03f30217f4c4ace"
+      }
+    ],
+    "ledger": [
+      {
+        "outlet": "The Boston Globe",
+        "rung": "center-left",
+        "headline": "Fort Hood gunman goes to court in a last-minute bid to stop US military’s first execution in decade",
+        "url": "https://www.bostonglobe.com/2026/11/30/nation/fort-hood-gunman-execution-court/",
+        "published_at": "2026-11-30T05:17:55+00:00",
+        "cluster_id": "b5d182e9-aba3-4f9f-9542-b36ead3193ec"
+      },
+      {
+        "outlet": "The Kansas City Star",
+        "rung": "center",
+        "headline": "Why did the Fort Hood shooter appear in a KCK courtroom today? Here’s what to know - Kansas City Star",
+        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE92RFpYbnFCRElvc0JLbWU5alZyMXRFMUU4Q1I2LUptdkxyZTNuenZrRnk5RVo5NUR4R2dMVGJ4aTFTYXFXUTRVZm15WTRVaG10OGtQRkFuMGo5QThUYWxhUmVTdF9rOU5NYjhWUFdoSTl1Wl9xclBRZFdCa3JsUdIBfkFVX3lxTFBBMDZqNkxuQ0c0YnFPRjhVSWJlZU5odlh1SWh2Y0pkc3dKdGt5dzNFVTNqSVA2bmcwemNka0RUOXFrbjFQWFBySmI3WGladmYwS0RIN0N3OGdSV3AzWElpZ3oyZndqX3hCdl9XZ2hpbmV3WEcwb1FvaHpXLS03QQ?oc=5",
+        "published_at": "2026-11-30T17:30:00+00:00",
+        "cluster_id": "b5d182e9-aba3-4f9f-9542-b36ead3193ec",
+        "headline_shown": "Why did the Fort Hood shooter appear in a KCK courtroom today? Here’s what to know"
+      },
+      {
+        "outlet": "The Wichita Eagle",
+        "rung": "center",
+        "headline": "Fort Hood shooter Nidal Hasan fights execution. Judge in Kansas eyes stay - Wichita Eagle",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE01Q2xnWk1KWVFzaGswZ05iNmE1LW9sWWNsRmFiYTBfbHdTOHZhd2F1QTBlTTRvM0xYemlMN2pVNl9BUERLQ09CUWtlWm9ndmZ6VGE4VW9oODNlS3N5Zm5IUG9TQmt2QQ?oc=5",
+        "published_at": "2026-11-30T18:29:00+00:00",
+        "cluster_id": "b5d182e9-aba3-4f9f-9542-b36ead3193ec",
+        "headline_shown": "Fort Hood shooter Nidal Hasan fights execution. Judge in Kansas eyes stay"
+      },
+      {
+        "outlet": "Stars and Stripes",
+        "rung": "center",
+        "headline": "Judge pauses Fort Hood shooter’s firing-squad execution - Stars and Stripes",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWXpaNkROU3MxS0ZGMm1MdTVQVzFEWmw4aEdvYTV1RW55VnVsVmExWWRHc0V2eGt6M1g5QTAzLUNTYWk5LURoZVcwblBzcDBtN1NPVXlKZTNuUkJHX3RHUm1JMV9DYVlodG1HMk9SUXc1YkNXazcwTlRWQjY1SmxfUTFnUngyYWlIb2dTMV9xRTRXVVNt?oc=5",
+        "published_at": "2026-11-30T18:49:46+00:00",
+        "cluster_id": "b5d182e9-aba3-4f9f-9542-b36ead3193ec",
+        "headline_shown": "Judge pauses Fort Hood shooter’s firing-squad execution"
+      },
+      {
+        "outlet": "Anchorage Daily News",
+        "rung": "center",
+        "headline": "Federal judge pauses military execution for Fort Hood gunman days before it was scheduled",
+        "url": "https://www.adn.com/nation-world/2026/11/30/judge-says-ruling-coming-soon-as-fort-hood-gunman-seeks-to-halt-military-execution/",
+        "published_at": "2026-11-30T19:26:02+00:00",
+        "cluster_id": "b5d182e9-aba3-4f9f-9542-b36ead3193ec"
+      },
+      {
+        "outlet": "The Spokesman-Review",
+        "rung": "center",
+        "headline": "Judge halts firing-squad execution of Fort Hood shooter - The Spokesman-Review",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQMmdocV90Y1lOM3lBekwzUmtTS3lndWZDNVJJT0NhOUdKaHUxRVg4eU4wRllWbnlIYUFTTXdHaEpqT1VKUWQtZVQ4S2F2SHVPWDM2X0MzVWtzcVRFZEx4X1k2cUtKb2RwRkZ6dkpEZk11QmxUMXlzLVFpQ1ZUdDdnQzlDQkZYUHVDSG5wZVI3Mk1DaklySjdoeEdLdGhYUQ?oc=5",
+        "published_at": "2026-11-30T22:22:00+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862",
+        "headline_shown": "Judge halts firing-squad execution of Fort Hood shooter"
+      },
+      {
+        "outlet": "Newsmax",
+        "rung": "far-right",
+        "headline": "Judge Stops Fort Hood Shooter's Execution This Week - Newsmax",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxON0hhdjZPRE8ySlR4enZBS3MyTmY2RGhiazJGdS13ZE5TQm5yR3ZLVlY4WHlOMWxJSGdJWHJZNHJYTmVSdDlLNGxKa2hhNEJCREs3Q1hsc1hZajhURW5seVFDQnpvMkVzU1NtaTB2eGVyb0pVTkFxaktLM3Z1WXlhWXVR?oc=5",
+        "published_at": "2026-11-30T22:25:39+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862",
+        "headline_shown": "Judge Stops Fort Hood Shooter's Execution This Week"
+      },
+      {
+        "outlet": "HuffPost",
+        "rung": "left",
+        "headline": "Judge Pauses Execution Of Man Who Killed 13 At Texas' Fort Hood - HuffPost",
+        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPQ0VFOThDb05WSmc3b3U4Z0VWcUQ5R29fZVBNam9BYWRMbGNCd0lxZU0tSEhpZVBHZjFRYWc1UFU4bFdkYXpSM29keHk3Y0Zid2xBZnFaRXAtWFV3NnRnVjlYa2RpZVZIRWItd3RIQnZSQ2ZMbkZtcURJR3k5NDJHM2RIQndSbnZvM1NXaU1lLWlLbnJMQ3Nz?oc=5",
+        "published_at": "2026-11-30T22:30:35+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862",
+        "headline_shown": "Judge Pauses Execution Of Man Who Killed 13 At Texas' Fort Hood"
+      },
+      {
+        "outlet": "NAMPA (Namibia Press Agency)",
+        "rung": "center",
+        "headline": "Washington, United States, Nov 30, 2026 (AFP) - Judge temporarily halts execution of US military base shooter - nampa.org",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE80bGFyMnF3em85c2QxeHBIdURQNUhGRm53RU9BRHBNU3htUXRuYXFCN2QxdjRRYzZBcUdvdWdobkhoa3JkbTdISEdnOA?oc=5",
+        "published_at": "2026-11-30T22:38:44+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "RedState",
+        "rung": "right",
+        "headline": "Judge Slams the Brakes on Army’s Firing Squad Execution of Nidal Hasan",
+        "url": "https://redstate.com/kyle-becker/2026/11/30/judge-slams-the-brakes-on-armys-firing-squad-execution-of-nidal-hasan-n2209969",
+        "published_at": "2026-11-30T22:45:44+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "Townhall",
+        "rung": "right",
+        "headline": "Judge Blocks Nidal Hasan's Execution; <span style=\"color: rgb(201, 1, 16);\">UPDATE</span>: Trump DOJ Appeals Ruling",
+        "url": "https://townhall.com/news/mattvespa/2026/11/30/nidal-hasans-execution-delayed-six-months-n2687248",
+        "published_at": "2026-11-30T23:00:37+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "Military Times",
+        "rung": "center",
+        "headline": "US judge delays execution of Fort Hood shooter Nidal Hasan",
+        "url": "https://www.militarytimes.com/news/your-military/2026/11/30/us-judge-delays-execution-of-fort-hood-shooter-nidal-hasan/",
+        "published_at": "2026-11-30T23:08:20+00:00",
+        "cluster_id": "b5d182e9-aba3-4f9f-9542-b36ead3193ec"
+      },
+      {
+        "outlet": "Topeka Capital-Journal",
+        "rung": "center",
+        "headline": "Kansas judge decides to stay execution request for Fort Hood shooter - The Topeka Capital-Journal",
+        "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOZVpELVM5b0t1czJ5OG5KS2xrenVjS3puUHVrbjlPX1R2UWoyTXhPUU5Bd2tQWjBjYW9RMkdjclBoOEozWTRZZWt6WjBTMV9pV2o2MG1tY2w2RG1GSWwxcEtDeFpUR001TjJaOHlQUlZmQnJvRldUVzROQ2xOOTJBZXYtUXZIbGZKdi1PTVdRMUNBSG1WT2pzWU1nQ09keHQ0Z1RvdmNWZHktQ2N1RTlDM3hoMWZ0NFBmMnRncVpzV3REWVNVZ3dMeFhUNkp2bGRGbS0zS0VUTkJQdFQzSTU0?oc=5",
+        "published_at": "2026-11-30T23:18:00+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862",
+        "headline_shown": "Kansas judge decides to stay execution request for Fort Hood shooter"
+      },
+      {
+        "outlet": "Border Report",
+        "rung": "center",
+        "headline": "Fort Hood shooter's firing squad execution delayed by federal judge",
+        "url": "https://www.borderreport.com/news/military/fort-hood-shooters-firing-squad-execution-delayed-by-federal-judge/",
+        "published_at": "2026-11-30T23:28:21+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "The Epoch Times",
+        "rung": "far-right",
+        "headline": "Judge Pauses Execution of Fort Hood Shooter Nidal Hasan - The Epoch Times",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQT28xRF9RQTRzQndTeXR6M014T180ODJUMlFvRW5Hald6VEVSZlR6RVVHeW9vMm54U2ZjQmJ4WlZ0bE41WGlaRUhmWkVLdzJvVHduR3RPVGhmUG5XRGQ0cGxEdHJfcEh0c0pnQWJVZnNMUjd3TWtZNTh2UU9WYXRkN2ZYbFZQRWpiSS14bWRHVzRuN1pWc1A5dHU3TzZCWEtWQlVpdW5Ca3Y?oc=5",
+        "published_at": "2026-11-30T23:37:45+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862",
+        "headline_shown": "Judge Pauses Execution of Fort Hood Shooter Nidal Hasan"
+      },
+      {
+        "outlet": "New York Sun",
+        "rung": "center-right",
+        "headline": "Judge Pauses Execution of Fort Hood Mass Shooter Set To Be First Military Execution in Decades - The New York Sun",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPX1JVTm11TW5ZS01ka1BiMUhueGpnTmdDTkpSQTZnaHFuLUFqdTF5b3VwRWRqcXE5el9JNEVQUWZuckF3Z0MwLTBGZU5sWjR2TE9qajhVVU9ORjFhYWJhOEVQdUZoalJMbjhoV3ZqdGdxMGVHUmI3bFJObHotNkRBbzVEUDExRlRPTWI1c3JENTJjNEp4UGhMR1JPMTAwLWdqVENncjNMTG5VUHlILTZGSjI1VUV4TGcyRmU0RmE4eXl0Zw?oc=5",
+        "published_at": "2026-11-30T23:58:35+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862",
+        "headline_shown": "Judge Pauses Execution of Fort Hood Mass Shooter Set To Be First Military Execution in Decades"
+      },
+      {
+        "outlet": "The Economist",
+        "rung": "center-right",
+        "headline": "US in Brief: Fort Hood shooter gets a reprieve - The Economist",
+        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQbDFlYWtwZFdVbG1IcTBHeXFlVEJPZGR2U01Gckg2UURuZ2lpR0RzX2VsWVlwQjhyaHJwaS1FSVNfMEFYSUJ3NVlkYmUzYTJZUEl1TmZhMjA1dU1kWm1sdTdNUUNBOC1mZ1pQLVhyRW1KMGVEQ3AzVldoOEY2cUt0WTRvWFFISlRHcUFGbWFiUjhtdExFSGkw?oc=5",
+        "published_at": "2026-12-01T00:00:00+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862",
+        "headline_shown": "US in Brief: Fort Hood shooter gets a reprieve"
+      },
+      {
+        "outlet": "RTE News",
+        "rung": "center",
+        "headline": "US judge pauses execution of military base shooter Hasan",
+        "url": "https://www.rte.ie/news/world/2026/1201/1601228-nidal-hasan-execution/",
+        "published_at": "2026-12-01T00:00:05+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "Common Dreams",
+        "rung": "far-left",
+        "headline": "'Rule of Law Must Be Jealously Guarded': Judge Halts Fort Hood Shooter Nidal Hasan's Execution by Firing Squad",
+        "url": "https://www.commondreams.org/news/judge-pauses-nidal-hasan-execution",
+        "published_at": "2026-12-01T00:04:52+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "The Daily Caller",
+        "rung": "far-right",
+        "headline": "Federal Judge Temporarily Halts Nidal Hasan’s Execution Slated For Thursday",
+        "url": "https://dailycaller.com/2026/11/30/fort-hood-nidal-hasan-execution-stay-doj-appeal/",
+        "published_at": "2026-12-01T00:16:23+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "NBC News",
+        "rung": "center-left",
+        "headline": "Judge halts execution of Fort Hood shooter days before firing squad",
+        "url": "https://www.nbcnews.com/nightly-news/video/judge-halts-execution-of-fort-hood-shooter-days-before-firing-squad-274392133996",
+        "published_at": "2026-12-01T00:31:06+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "The Dallas Morning News",
+        "rung": "center",
+        "headline": "Federal judge halts Nidal Hasan’s firing squad execution in Texas - Dallas News",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNUGwyeC1sX1MxdHlFS0o3YjVndWVRdHJQSm43Wi1VdG5KNFljYmJLOTdxbHJlYUlUcEtBaUY1dEtaOWZkSG9HMW5XZ015aFdOYlRRQnFrcmx4S1oySTNxOFF6SDRmLUJKaUdDT29hSERFQTdPN3B3eHJrSHJXbmZwUm8wNkJOWV8zNFVZSGZEeDFJUQ?oc=5",
+        "published_at": "2026-12-01T00:36:40+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862",
+        "headline_shown": "Federal judge halts Nidal Hasan’s firing squad execution in Texas"
+      },
+      {
+        "outlet": "San Antonio Express-News",
+        "rung": "center",
+        "headline": "Federal judge grants Fort Hood shooter Nidal Hasan a stay of execution - San Antonio Express-News",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPdnppM2JudEctWlp4c0dmMUxOc2l1dEZ0OTBVRGxjakRCckNvZUgxS0VQSE1PSFVuaXpGTWs1T3gtNVhYNExPRDlRZnRtVG0wZ2huNmg4Tjc0WEJNbTVtYzF2WDlmX2VYYklFSGtpa05sSWQ1TkNqVWx5Z0lrX2t1bE4xNl9iUFhYTTl0RTVRWkJSczRFcDlLMnhwczQzUDc4?oc=5",
+        "published_at": "2026-12-01T00:39:48+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862",
+        "headline_shown": "Federal judge grants Fort Hood shooter Nidal Hasan a stay of execution"
+      },
+      {
+        "outlet": "Associated Press",
+        "rung": "center",
+        "headline": "Judge pauses Nidal Hasan’s execution this week for killing 13 at Fort Hood in Texas in 2009 - AP News",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVVZtcHdSTkEtazkwZDVqTWJYaTJ0UXlXSjhveUQ0R3U1SFpOb1lBaERhWmRZUTlESVlqTVNSZmxwdTBmUG9XdkNpV0hydVN0MXJLZ1dudFFCSHRGRUt6ZjBWNXdNS2Y4WG9CZGwzV3ZuTEdlX3NtNk12THFWT25kbVdJSGR3TkhiUlpmTlpyNWE5MjFvSWdoVHNrZHdIeWk5T3BNR3Zzdw?oc=5",
+        "published_at": "2026-12-01T01:47:00+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862",
+        "headline_shown": "Judge pauses Nidal Hasan’s execution this week for killing 13 at Fort Hood in Texas in 2009"
+      },
+      {
+        "outlet": "The Washington Post",
+        "rung": "center-left",
+        "headline": "Judge halts Fort Hood shooter’s execution three days before firing squad - The Washington Post",
+        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOdGtkUGl3RmdiTkFnNEM1c3VaNDJ5VHE4cFhUbzNvWFEyQzNKUmxpb1lSYXpPVzJvQXd4QjIzV2k0YzZvT09iRXlRUDU1d01McWNZY05ucVlRbDhyNVd1NnhiaS1sMFZsMVA5QU1JZ0ZGT0RlWUc3bUlzRnJnNzZIcDBLMEZQek9WcEM1YTEwMTlOZUNXQmZoRExVQ0tCN0tYMkdjVXBSTzNlWjRiOEp6WERvR1hLOTI1QnNjalhfTVQ?oc=5",
+        "published_at": "2026-12-01T03:01:00+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862",
+        "headline_shown": "Judge halts Fort Hood shooter’s execution three days before firing squad"
+      },
+      {
+        "outlet": "Sky News",
+        "rung": "center",
+        "headline": "Judge halts firing squad execution of mass killer",
+        "url": "https://news.sky.com/story/judge-halts-firing-squad-execution-of-fort-hood-shooter-who-killed-13-people-13618595",
+        "published_at": "2026-12-01T04:05:00+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "Daily Maverick",
+        "rung": "center-left",
+        "headline": "US judge delays execution of Fort Hood shooter Nidal Hasan",
+        "url": "https://www.dailymaverick.co.za/article/2026-12-01-us-judge-delays-execution-of-fort-hood-shooter-nidal-hasan/",
+        "published_at": "2026-12-01T04:41:49+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "FrontPage Magazine",
+        "rung": "far-right",
+        "headline": "Newly Confirmed Judge Blocks Execution of Fort Hood Muslim Terrorist - FrontPage Magazine",
+        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxORDFUN1RtTnFhS2pwUnZ1V2dsZmtvX1c2T0xtdFNyb3FfYWN5N1l1ekNHczBBZTlkOU9hWEtRZFcwZkxjRkw2N0M4Nkozam9XZWo0RVBfVk9WVHdmaWJrOF85UlJOY09sVXRjMzdUeEo0bGxHR3kwTVZ0UWoxakpqN1VJcDZJZUJ2SkJoVGZIaUlrOUt4WUE1NjZkVkpUUFk?oc=5",
+        "published_at": "2026-12-01T05:38:49+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862",
+        "headline_shown": "Newly Confirmed Judge Blocks Execution of Fort Hood Muslim Terrorist"
+      },
+      {
+        "outlet": "Dawn",
+        "rung": null,
+        "headline": "US judge delays execution of Fort Hood shooter Nidal Hasan",
+        "url": "https://www.dawn.com/news/2048309/us-judge-delays-execution-of-fort-hood-shooter-nidal-hasan",
+        "published_at": "2026-12-01T06:47:07+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "TheJournal.ie",
+        "rung": "center-left",
+        "headline": "Nidal Hasan's execution for killing 13 at Fort Hood in Texas paused by judge",
+        "url": "https://www.thejournal.ie/nidal-hasan-execution-paused-7243454-Dec2026/",
+        "published_at": "2026-12-01T06:52:53+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "The Daily Wire",
+        "rung": "right",
+        "headline": "Judge Steps In Days Before Fort Hood Terrorist Faces Firing Squad",
+        "url": "https://www.dailywire.com/news/judge-steps-in-days-before-fort-hood-terrorist-faces-firing-squad",
+        "published_at": "2026-12-01T07:05:35+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "CNN",
+        "rung": "left",
+        "headline": "Fort Hood shooter Nidal Hasan avoids his execution — for now. Here’s what comes next as he prepares to argue his fate - CNN",
+        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBXaTU4T3Z4VUU1M3RxNlV1Z2d6UldQSUhMdjYtSjZvbDNsS2VwN25zOG95aHR6NnVzcjdrdWJKYWN6MTR1emJGeE5fdi1hU3FhQzdXeGdiSlhYZG5rTkNEbEtzaDlRcThrYTN0TU5sMG9FVS0wNmpCYTBR?oc=5",
+        "published_at": "2026-12-01T08:56:01+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862",
+        "headline_shown": "Fort Hood shooter Nidal Hasan avoids his execution — for now. Here’s what comes next as he prepares to argue his fate"
+      },
+      {
+        "outlet": "BBC News",
+        "rung": "center",
+        "headline": "US judge pauses planned firing squad execution of Fort Hood attacker",
+        "url": "https://www.bbc.co.uk/news/articles/cw30gv1myq3vo?at_medium=RSS&at_campaign=rss",
+        "published_at": "2026-12-01T09:58:55+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "RealClearDefense",
+        "rung": "center-right",
+        "headline": "Judge Halts Nidal Hasan’s Execution",
+        "url": "https://www.realcleardefense.com/us-army/links/judge-halts-nidal-hasans-execution-2026-12-01",
+        "published_at": "2026-12-01T11:20:12+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "The Western Journal",
+        "rung": "right",
+        "headline": "Ft. Hood Mass Murderer Nidal Hasan Gets Fresh Reprieve from Death, This Time by Trump Judge",
+        "url": "https://www.westernjournal.com/ft-hood-mass-murderer-nidal-hasan-gets-fresh-reprieve-death-time-trump-judge/",
+        "published_at": "2026-12-01T11:57:00+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "ABC News",
+        "rung": "center-left",
+        "headline": "Federal judge blocks execution of Fort Hood shooter Nidal Hasan",
+        "url": "https://abcnews.com/US/fort-hood-shooter-nidal-hasan-due-court-bid/story?id=138527586",
+        "published_at": "2026-12-01T12:38:09+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "The Palm Beach Post",
+        "rung": "center",
+        "headline": "Florida TODAY: Fort Hood execution victim speaks out - The Palm Beach Post",
+        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQTHJPWVlQaXhONkhhNjhWWmlSbk1XREpWZU8tVXVocWJPdEFHQmh1SWcySkc2TExIM1pQNUxveFU0SW55S2RzbzZOM3lJdGJNY2NhRkJDd0Q2dXdSLVhOMlVabTRlbHpVZzhtam9tV0plWGJDSjlaeHZpdkZya2NBVzFQV2JDbFZ0dHNFRGpnQ1ZPQzRkWmZnaXVkX1ZHenJ5YnVEeTM2MWhEZi1FaXNMaE50U0xSRmxDSEVSdzBRZ2Q?oc=5",
+        "published_at": "2026-12-01T13:06:41+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862",
+        "headline_shown": "Florida TODAY: Fort Hood execution victim speaks out"
+      },
+      {
+        "outlet": "Task & Purpose",
+        "rung": "center",
+        "headline": "Nidal Hasan’s execution paused by federal judge days before it is carried out",
+        "url": "https://taskandpurpose.com/news/federal-judge-nidal-hasan-execution-pause/",
+        "published_at": "2026-12-01T15:03:49+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "National Catholic Reporter",
+        "rung": "center-left",
+        "headline": "Catholic advocates for ending death penalty commend stay on Fort Hood shooter's execution",
+        "url": "https://www.ncronline.org/news/catholic-advocates-ending-death-penalty-commend-stay-fort-hood-shooters-execution",
+        "published_at": "2026-12-01T15:57:02+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "PJ Media",
+        "rung": "right",
+        "headline": "The Fort Hood Jihad Murderer Was Set to Be Executed Thursday. Then a Turncoat Judge Stepped In.",
+        "url": "https://pjmedia.com/robert-spencer/2026/12/01/the-fort-hood-jihad-murderer-was-set-to-be-executed-thursday-then-a-turncoat-judge-stepped-in-n4959917",
+        "published_at": "2026-12-01T21:22:00+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "Just The News",
+        "rung": "right",
+        "headline": "Appeals court rules Fort Hood shooter's execution can move forward",
+        "url": "https://justthenews.com/government/courts-law/appeals-court-rules-fort-hood-shooters-execution-can-move-forward?utm_source=justthenews.com&utm_medium=feed&utm_campaign=external-news-aggregators",
+        "published_at": "2026-12-02T00:00:00+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "Fox News",
+        "rung": "right",
+        "headline": "Fort Hood shooter Nidal Hasan’s lawyers fight to save execution stay, days before firing squad",
+        "url": "https://www.foxnews.com/us/fort-hood-shooter-nidal-hasan-lawyers-fight-save-execution-stay-days-before-firing-squad",
+        "published_at": "2026-12-02T00:34:02+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "Twitchy",
+        "rung": "right",
+        "headline": "Federal Judge Pauses the Execution of Fort Hood Shooter Nidal Hasan",
+        "url": "https://twitchy.com/brettt/2026/12/01/federal-judge-pauses-the-execution-of-fort-hood-shooter-nidal-hasan-n2434958",
+        "published_at": "2026-12-02T03:00:40+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "Deutsche Welle",
+        "rung": "center",
+        "headline": "Would Nidal Hasan's execution have deterred more crime",
+        "url": "https://www.dw.com/en/would-nidal-hasans-execution-have-deterred-more-crime/a-80109138?maca=en-rss-en-all-1573-rdf",
+        "published_at": "2026-12-02T06:32:00+00:00",
+        "cluster_id": "32f61823-a59d-44ae-a704-299801017862"
+      },
+      {
+        "outlet": "The Nation",
+        "rung": "left",
+        "headline": "The Meaning of Nidal Hasan",
+        "url": "https://www.thenation.com/article/society/nidal-hasan-fort-hood-pete-hegseth-execution/",
+        "published_at": "2026-12-02T10:00:00+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "The Virginian-Pilot",
+        "rung": "center",
+        "headline": "Trump and Hegseth’s comments could help the Fort Hood shooter avoid execution - The Virginian-Pilot",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNaTRUNjJ6MGgyV3RqVkpKc1RRSWk4ZDVwNTlrdW93c1RCRUtnZ2ZyanVzYXptR2hTcWNiaDVCWXUzV1FwZHdSS0ZGcmhlNDNLVUVQOGh3YzgtSGUyWm1SRW9DWTZwRWNzbVk5Z0VNczV0Q3AzaGZLVVJUeU5ZREpYTlljcUE1U1FDemdXT1g3OW5qRkRC?oc=5",
+        "published_at": "2026-12-02T15:56:46+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2",
+        "headline_shown": "Trump and Hegseth’s comments could help the Fort Hood shooter avoid execution"
+      },
+      {
+        "outlet": "Stars and Stripes",
+        "rung": "center",
+        "headline": "Army says it will execute Nidal Hasan on Saturday - Stars and Stripes",
+        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZld5LWFWakMydi1uZTV5Yng0VmFoN29oQnpTR2I0OHV0RVFGUXI3MlV6c0Y4LVpBWUs4RzlOQzlKb3FJTmx2cXdmVHRMWHQ3ZU00STdaUVBONTlZUldQckFvbTNJUnpHX3pVVFNOSnhZaVA5VDZ4TUttbTlXbnpoaWpLeFNJSF9EUXFxMW5tR0hYbng4X2l3ZjlrSQ?oc=5",
+        "published_at": "2026-12-02T17:14:39+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2",
+        "headline_shown": "Army says it will execute Nidal Hasan on Saturday"
+      },
+      {
+        "outlet": "NBC News",
+        "rung": "center-left",
+        "headline": "Fort Hood gunman appeals to Supreme Court after Army delays execution to Saturday",
+        "url": "https://www.nbcnews.com/politics/national-security/federal-appeals-court-rules-firing-squad-execution-nidal-hasan-back-rcna610968",
+        "published_at": "2026-12-02T22:41:09+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "IJR (Independent Journal Review)",
+        "rung": "center-right",
+        "headline": "Appeals Court Allows Hasan Execution to Proceed",
+        "url": "https://ijr.com/discover/politics-2026-12-02-appeals-court-allows-hasan-execution-proceed-d744bb9a?utm_source=rss&utm_medium=syndication&utm_content=story_d744bb9a-9fbc-4356-b74c-1ccbf30f3c81",
+        "published_at": "2026-12-02T22:44:14+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "Raw Story",
+        "rung": "left",
+        "headline": "Fort Hood shooter's execution stay lifted after court dismisses 'patently frivolous' claim",
+        "url": "https://www.rawstory.com/fort-hood-nidal-hasan/",
+        "published_at": "2026-12-02T22:53:04+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "Chicago Tribune",
+        "rung": "center-right",
+        "headline": "Fort Hood gunman Nidal Hasan’s execution by firing squad can proceed, US appeals court rules - Chicago Tribune",
+        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOdVFrQ1NrSG44TkVITmxmS3plTnNseTBlY2pPMlV4emZGUUhaR1BFYUpXd2FFcVFyZXZOLW1VSzlSMFBja1ZDb3BjNF8tUC0yM0xGMU83LXBndk5DdF9sOGxiNWtCX1pzb2FvckpleDZUX3VfSUZfVXFxSXliZ2doR0xHNA?oc=5",
+        "published_at": "2026-12-02T22:53:27+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2",
+        "headline_shown": "Fort Hood gunman Nidal Hasan’s execution by firing squad can proceed, US appeals court rules"
+      },
+      {
+        "outlet": "Associated Press",
+        "rung": "center",
+        "headline": "Fort Hood gunman asks Supreme Court to delay his execution that Army says will happen Saturday - AP News",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUmxzNVU3a1BmQ0RYaldDS3BYZ0wtMHZReEVFeVA4TTZ1dzc2N0ZMRG1rVjZYNTB5OXVtX0lmTy1TWWx6bXJjYTZYV1VwTjhadUhqejJNUFNRQkFRXzRyRm40Y0JvRkF2RGcyZUpTVHowdkdPd3YwRWktdzdxMkpuUEc0RmhDVjhYanJYWnd1NnNXUzVrVU5DRV93QXY2ekxfR2dnVTBNQQ?oc=5",
+        "published_at": "2026-12-02T22:55:01+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2",
+        "headline_shown": "Fort Hood gunman asks Supreme Court to delay his execution that Army says will happen Saturday"
+      },
+      {
+        "outlet": "PBS NewsHour",
+        "rung": "center",
+        "headline": "Fort Hood gunman Nidal Hasan's execution by firing squad can proceed, US appeals court rules",
+        "url": "https://www.pbs.org/newshour/nation/fort-hood-gunman-nidal-hasans-execution-by-firing-squad-can-proceed-us-appeals-court-rules",
+        "published_at": "2026-12-02T23:03:11+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "HuffPost",
+        "rung": "left",
+        "headline": "Former Army Maj. Nidal Hasan Asks U.S. Supreme Court To Delay Saturday’s Firing Squad Execution For 2009 Fort Hood Attack - HuffPost",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNVnVZbWNEMXhvdF9JZW1Ecy1admF6WkxQZWE1cmM3OHdlY3R1UHJrc2g5SjBIQ25BRE5xdTF5UjJpTjU2UWFmWXI0NWNKNUYzTHMzT3BkVUZuMUd6WnJTQzlheXFVMkZkRmtVV05zbzBaMWRYd1JENnRSUWU5U3ktU0ZHSUNWTHdKeGJ4ZEJBamJ0Q2J5YnNiS1R3a21TMWdRd0poa3VRaVdhaXZWZDhmdUE0TdIBuAFBVV95cUxNR3J0OG5XMS1KbVJzUjFLTFVIYWtsTE1GMUx0dTlRV3B3d0s5LVZhYlB2RGVxUzFvZzRicTlhdHgxUDdaMjhveW1EZGNPcDk1MEpMY2dCZ1pteXJkSnYzQWlCVmdGeFdEQzBvTFM2RGY5V0RCbm9rZmNLTFpORkhob3lGUmwxMDItdVhGX1JaSWpYRjNXVW9QUHRvX1R4clFwTUlCbVBsSk1uQzRfa3Y4dy1jYWZZNEMw?oc=5",
+        "published_at": "2026-12-02T23:18:11+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2",
+        "headline_shown": "Former Army Maj. Nidal Hasan Asks U.S. Supreme Court To Delay Saturday’s Firing Squad Execution For 2009 Fort Hood Attack"
+      },
+      {
+        "outlet": "PJ Media",
+        "rung": "right",
+        "headline": "Nidal Hasan's Execution Is Back On, and Thursday Could Be His Last Day",
+        "url": "https://pjmedia.com/catherinesalgado/2026/12/02/court-overturns-stay-of-execution-for-fort-hood-terrorist-n4959968",
+        "published_at": "2026-12-02T23:25:30+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "Topeka Capital-Journal",
+        "rung": "center",
+        "headline": "Fort Hood shooter's lawyers slam prosecution as execution stay reversed - The Topeka Capital-Journal",
+        "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOVHRTcUhhR3dIU1JFX0FvNW16YXZEdV83aXBpcFR1NlJMMnViWkk4WnFHN3VmanNMTTd6RllOQWpBUEk2Nm5uV3c5NUpfOTRrT0lXTGxFbDc0bjczYWIwd2dyQXA3clV4dDJERWl2VVJYZjdhMlZrZzJlTUNra3hqUFRKMjRGVEZvOXRrV2tsa2l0VUh3SjNlMjBCZW01X3pQcVpUazNzT1hKNEpORzhlTEluQUtsZldfRVg0aWJDeVA4dHJ2ZkxZUmNPRUg?oc=5",
+        "published_at": "2026-12-02T23:31:00+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2",
+        "headline_shown": "Fort Hood shooter's lawyers slam prosecution as execution stay reversed"
+      },
+      {
+        "outlet": "RedState",
+        "rung": "right",
+        "headline": "10th Circuit Clears the Way for Execution of Fort Hood Shooter Nidal Hasan",
+        "url": "https://redstate.com/jenniferoo/2026/12/02/the-execution-of-fort-hood-shooter-nidal-hasan-to-proceed-as-judge-grants-the-governments-appeal-n2210053",
+        "published_at": "2026-12-02T23:35:12+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "The Hill",
+        "rung": "center",
+        "headline": "Appeals court lifts block on Fort Hood shooter’s execution",
+        "url": "https://thehill.com/regulation/court-battles/6255561-appeals-court-allows-hasan-execution/",
+        "published_at": "2026-12-02T23:43:03+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "RTE News",
+        "rung": "center",
+        "headline": "Date set for Fort Hood gunman's execution by firing squad",
+        "url": "https://www.rte.ie/news/us/2026/1203/1601517-nidal-hasan-execution/",
+        "published_at": "2026-12-03T00:00:00+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "Middle East Eye",
+        "rung": "center-left",
+        "headline": "US appeals court allows execution of former army major to proceed",
+        "url": "https://www.middleeasteye.net/live-blog/live-blog-update/us-appeals-court-allows-execution-former-army-major-nidal-hassan-proceed",
+        "published_at": "2026-12-03T00:27:51+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "The Dallas Morning News",
+        "rung": "center",
+        "headline": "Nidal Hasan’s Texas execution set for this weekend at Fort Hood after appeals court overturns stay - Dallas News",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNem9haHVJQ3ZaV3pNZ0lQRnNkYmppLW14a2lFSHFzN3J5cmpMT0lnWVRJaXEzTEZFUzNqZHBKekZWQ1RoNDhQLWw3UXVzNGNqTGh0dzBWYVNlNVlZdU55LTVxRElRcjJKemwwSTlHM1JSRGM2OEEtSURPLUktSWYwWndtRGw5NG9qcFFjYnBOdnV2Zw?oc=5",
+        "published_at": "2026-12-03T00:44:39+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2",
+        "headline_shown": "Nidal Hasan’s Texas execution set for this weekend at Fort Hood after appeals court overturns stay"
+      },
+      {
+        "outlet": "United Press International",
+        "rung": "center",
+        "headline": "Federal appeals court rules Hasan execution can proceed - upi",
+        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNQTBQNDBhNlNhUkIzdkcwMW1OZ3VVNWFaaE43UmVYQkJFaWwxMEpwZUl4LXdrTDVDNDcwM2Y5SEE1Q2hRQzBhV09ia1pGbkRQWXc2MDQwV2hMMTVZd0pjU3ZQSUc2VC01SEYzMEFMcFdFVUhXWDZlWkZUamtfYUtqWHR5TUl1emYtVUVYb3ZUTks1dk53SGg0eHBRd2NtU1ZZUG5ZODZnbl9paGZq0gGsAUFVX3lxTE1BMFA0MGE2U2FSQjN2RzAxbU5ndVU1YVpoTjdSZVhCQkVpbDEwSnBlSXgtd2tMNUM0NzAzZjlIQTVDaFFDMGFXT2JrWkZuRFBZdzYwNDBXaEwxNVl3SmNTdlBJRzZULTVIRjMwQUxwV0VVSFdYNmVaRlRqa19hS2pYdHlNSXV6Zi1VRVhvdlROSzV2TndIaDR4cFF3Y21TVllQblk4NmduX2loZmo?oc=5",
+        "published_at": "2026-12-03T00:51:00+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2",
+        "headline_shown": "Federal appeals court rules Hasan execution can proceed"
+      },
+      {
+        "outlet": "Agence France-Presse",
+        "rung": "center",
+        "headline": "US appeals court allows execution of military base shooter to proceed - AFP.com",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNOXVFQzIwM2Fqdy12RnRCSlFBdk0tQTdKYWtGaHNPeThOd2JNMWpFekNkMFFQQ0dvbVVId1ZfbllFdnU2ZEhZcWU5WEZJQTE2N1VZanJPd25LOTBoaHRzT3VMbDcxV1FZd3NEdjBfVTJMOEt0QlJMZE5xT3Q4cnRqdXAwbVcxMzFrNEJLQVMxZw?oc=5",
+        "published_at": "2026-12-03T01:07:06+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "Daily Maverick",
+        "rung": "center-left",
+        "headline": "US appeals court allows execution of Fort Hood shooter to proceed",
+        "url": "https://www.dailymaverick.co.za/article/2026-12-03-us-appeals-court-allows-execution-of-fort-hood-shooter-to-proceed/",
+        "published_at": "2026-12-03T01:17:35+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "Federal Times",
+        "rung": "center",
+        "headline": "Execution of Fort Hood shooter to proceed as scheduled: US appeals court",
+        "url": "https://www.federaltimes.com/defense/2026/12/02/execution-of-fort-hood-shooter-to-proceed-as-scheduled-us-appeals-court/",
+        "published_at": "2026-12-03T01:17:53+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "Military Times",
+        "rung": "center",
+        "headline": "Execution of Fort Hood shooter to proceed as scheduled: US appeals court",
+        "url": "https://www.militarytimes.com/news/pentagon-congress/2026/12/02/execution-of-fort-hood-shooter-to-proceed-as-scheduled-us-appeals-court/",
+        "published_at": "2026-12-03T01:17:53+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "CBS News",
+        "rung": "center-left",
+        "headline": "Fort Hood shooter's execution by firing squad can move forward, court rules",
+        "url": "https://www.cbsnews.com/video/fort-hood-shooters-execution-firing-squad-can-move-forward-court-rules/",
+        "published_at": "2026-12-03T01:56:35+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "Townhall",
+        "rung": "right",
+        "headline": "Appeals Court Clears Way for Fort Hood Shooter Nidal Hasan's Execution",
+        "url": "https://townhall.com/news/scott-mcclallen/2026/12/02/appeals-court-clears-way-for-fort-hood-shooter-nidal-hasans-execution-n2687401",
+        "published_at": "2026-12-03T02:00:48+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "Jurist",
+        "rung": "center",
+        "headline": "Federal appeals court clears the way for Fort Hood gunman’s firing-squad execution",
+        "url": "https://www.jurist.org/news/2026/12/federal-appeals-court-clears-the-way-for-fort-hood-gunmans-firing-squad-execution/",
+        "published_at": "2026-12-03T03:07:56+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "Sky News",
+        "rung": "center",
+        "headline": "Fort Hood mass killer to be executed on Saturday by method not used since Second World War",
+        "url": "https://news.sky.com/story/fort-hood-shooter-nidal-hasan-set-to-be-executed-by-firing-squad-on-saturday-13619420",
+        "published_at": "2026-12-03T04:14:00+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "CNN",
+        "rung": "left",
+        "headline": "Fort Hood shooter Nidal Hasan files emergency Supreme Court appeal seeking to pause his firing squad execution - CNN",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZUN6QzAzcWhSQldYM2VkbF9lcFFPZkFtVzdWdTVoeGhiUUVSdUhLR0ZsVTkxUXkwX1JUXzJHNUlyc01HbTJ3cW1CUU9KSFpqdVVVNE5IcVd5OFB5TW5LcE5vd3p4TnFYZVdjbDVsbHJad0JIblVZMTZEUTNETU1GMFJVZ2RILWVTSXZ4NkZ2M1ZZUDFwWkl3QQ?oc=5",
+        "published_at": "2026-12-03T04:55:00+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2",
+        "headline_shown": "Fort Hood shooter Nidal Hasan files emergency Supreme Court appeal seeking to pause his firing squad execution"
+      },
+      {
+        "outlet": "FrontPage Magazine",
+        "rung": "far-right",
+        "headline": "Appeals Court Throws Out Judge’s Attempt to Save Fort Hood Terrorist - FrontPage Magazine",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxObkNwdXJyczZXS2QwSDd2aUJmMXhVTjlNc3pjTW9qR2dQVnQ3QUtYVEJDTFRLWHFHU3dVdzlZbzF1M0xzZmdWNUUyNG80SHZlbnd6cXJoMGMwS3RVX0VqRFZlY2U1SEhVNVNicEZTN0dlR2JzUmJtQlU1Q2IwQ1pPYWtydVJ3bnR6Y1k4NTk5c2ZFb1R4NUxyeXc3M0k4dw?oc=5",
+        "published_at": "2026-12-03T05:13:10+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2",
+        "headline_shown": "Appeals Court Throws Out Judge’s Attempt to Save Fort Hood Terrorist"
+      },
+      {
+        "outlet": "CBS News",
+        "rung": "center-left",
+        "headline": "Fort Hood shooter to be executed Saturday, Army says",
+        "url": "https://www.cbsnews.com/news/fort-hood-shooter-nidal-hasan-execution-firing-squad-appeals-court/",
+        "published_at": "2026-12-03T05:13:52+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "The Intercept",
+        "rung": "far-left",
+        "headline": "Trump Is on the Verge of Executing Nidal Hasan by Firing Squad",
+        "url": "https://theintercept.com/2026/12/03/trump-fort-hood-nidal-hasan-execution-stay/",
+        "published_at": "2026-12-03T05:41:48+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "Deutsche Welle",
+        "rung": "center",
+        "headline": "US court clears way for Nidal Hasan's execution by firing squad",
+        "url": "https://www.dw.com/en/us-court-clears-way-for-nidal-hasans-execution-by-firing-squad/a-80125184?maca=en-rss-en-all-1573-rdf",
+        "published_at": "2026-12-03T05:42:00+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "Al-Monitor",
+        "rung": "center-left",
+        "headline": "Fort Hood shooter asks US Supreme Court to halt execution",
+        "url": "https://www.al-monitor.com/originals/2026/12/fort-hood-shooter-asks-us-supreme-court-halt-execution",
+        "published_at": "2026-12-03T05:46:28+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "The Daily Wire",
+        "rung": "right",
+        "headline": "Appeals Court Clears Way For Fort Hood Terrorist To Face Firing Squad",
+        "url": "https://www.dailywire.com/news/appeals-court-clears-way-for-fort-hood-terrorist-to-face-firing-squad",
+        "published_at": "2026-12-03T06:09:31+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "The New York Times",
+        "rung": "center-left",
+        "headline": "Court Overturns Decision to Delay Execution of Nidal Hasan, Fort Hood Shooter",
+        "url": "https://www.nytimes.com/2026/12/02/us/politics/nidal-hasan-execution-death-sentence.html",
+        "published_at": "2026-12-03T06:11:57+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "TheJournal.ie",
+        "rung": "center-left",
+        "headline": "Delayed execution of Fort Hood shooter now set to go ahead on Saturday",
+        "url": "https://www.thejournal.ie/nidal-hasan-execution-date-7246195-Dec2026/",
+        "published_at": "2026-12-03T07:04:46+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "United Press International",
+        "rung": "center",
+        "headline": "Nidal Hasan's firing-squad execution scheduled for Saturday - upi",
+        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOc21YZklVVkVRbTZRYlJfT0YzZTBqZ2VqYnVVNmtoVGlhb1NEWEF1NkhjRWpaNnNaR21DSGExc3dtZjE3U2ZvR3Fkak5qbndoQkdYekxFa0huWnAzblFCdExlUERxdVhCZmRYdWpTWXBLemktSDFEZFhtTGtMZ1FUVmJnR1dtSWxiNGJ6NnVFY0pPclJIdTR30gGXAUFVX3lxTE5zbVhmSVVWRVFtNlFiUl9PRjNlMGpnZWpidVU2a2hUaWFvU0RYQXU2SGNFalo2c1pHbUNIYTFzd21mMTdTZm9HcWRqTmpud2hCR1h6TEVrSG5acDNuUUJ0TGVQRHF1WEJmZFh1alNZcEt6aS1IMURkWG1Ma0xnUVRWYmdHV21JbGI0Yno2dUVjSk9yUkh1NHc?oc=5",
+        "published_at": "2026-12-03T07:06:00+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2",
+        "headline_shown": "Nidal Hasan's firing-squad execution scheduled for Saturday"
+      },
+      {
+        "outlet": "El Pais (English)",
+        "rung": "center-left",
+        "headline": "Fort Hood shooter is set to be executed Saturday after court greenlights death by firing squad",
+        "url": "https://english.elpais.com/usa/2026-12-03/fort-hood-shooter-is-set-to-be-executed-saturday-after-court-greenlights-death-by-firing-squad.html",
+        "published_at": "2026-12-03T08:37:19+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "The Arab Weekly",
+        "rung": "center",
+        "headline": "Fort Hood shooter seeks to block first military execution since 1961 - The Arab Weekly",
+        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOTzBqMFExWnNMaWxzM1M0SnQ4MGRWc1ZqdklFaG9ObjNiNXk5Zzg2RnRQTlBKd1F1WkRNd1JzR05vZC1VMG1XR3VkblRTWXhEVXlkR09CZk12RzFHT3NleTBpZUtwWmRtXzBzdWd4Q2RtWWhzVTEzUTRNcENxRkhyOHZ1OEpLcFBoNEttWlh3?oc=5",
+        "published_at": "2026-12-03T09:36:14+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2",
+        "headline_shown": "Fort Hood shooter seeks to block first military execution since 1961"
+      },
+      {
+        "outlet": "ARY News (English)",
+        "rung": "center-right",
+        "headline": "Nidal Hasan’s execution ​to take ​place on December 5",
+        "url": "https://arynews.tv/nidal-hasans-execution-to-take-place-on-december-5",
+        "published_at": "2026-12-03T10:36:58+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "New York Post",
+        "rung": "right",
+        "headline": "Fort Hood terrorist Nidal Hasan’s execution set for Saturday as Supreme Court weighs emergency appeal",
+        "url": "https://nypost.com/2026/12/03/us-news/fort-hood-terrorist-nidal-hasans-execution-set-for-saturday-as-supreme-court-weighs-emergency-appeal/",
+        "published_at": "2026-12-03T11:19:10+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "RealClearDefense",
+        "rung": "center-right",
+        "headline": "Fort Hood Shooter Asks Supreme Court To Halt Execution",
+        "url": "https://www.realcleardefense.com/us-army/links/fort-hood-shooter-asks-supreme-court-to-halt-execution-2026-12-03",
+        "published_at": "2026-12-03T11:41:09+00:00",
+        "cluster_id": "75128e2c-ead1-413d-a0bc-6d7b1e0eebd2"
+      },
+      {
+        "outlet": "Power Line",
+        "rung": "right",
+        "headline": "The case of Nidal Hasan",
+        "url": "https://www.powerlineblog.com/archives/2026/12/the-case-of-nidal-hasan.php",
+        "published_at": "2026-12-03T13:42:53+00:00",
+        "cluster_id": "6d928c7a-ce16-4c23-ab89-c542599e43b3"
+      },
+      {
+        "outlet": "Task & Purpose",
+        "rung": "center",
+        "headline": "Nidal Hasan’s execution rescheduled for Saturday, acting Army Secretary says",
+        "url": "https://taskandpurpose.com/news/nidal-hasan-execution-rescheduled/",
+        "published_at": "2026-12-03T15:16:27+00:00",
+        "cluster_id": "6d928c7a-ce16-4c23-ab89-c542599e43b3"
+      },
+      {
+        "outlet": "SCOTUSblog",
+        "rung": "center",
+        "headline": "Fort Hood shooter asks Supreme Court to put his execution on hold",
+        "url": "https://www.scotusblog.com/2026/12/fort-hood-shooter-asks-supreme-court-to-put-his-execution-on-hold/",
+        "published_at": "2026-12-03T15:32:00+00:00",
+        "cluster_id": "6d928c7a-ce16-4c23-ab89-c542599e43b3"
+      },
+      {
+        "outlet": "The Wire (India)",
+        "rung": "center-left",
+        "headline": "US Army Prepares for Firing Squad Execution of Nidal Hasan as He Makes a Final Supreme Court Appeal - TheWire.in",
+        "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQX0VGUUN4T2R1d29GbGl6OUVwLVRMTzY4VkZXTVhYb0ZQbGRaN0RwLU93eXdCekRPVC1kMGZ5UGNpZEN0QmxrY0FOOVFOS0h3UUJwdU9Vck5SVzlkN0JaZldkREptc1p4STdrT2pqQl9fbEc4YU8zcktTN2RucTJnOGxQMEFzV1pFcnUxUXV6RVlmTTEzVWJnMHgzZ2VCRm5FNHYxR1ZMRHV0Q29UTTh2ZDhlTmFuOFkyNWxtSktiWjdSbENyalN4V1RaQXlicTTSAdQBQVVfeXFMUFlVVmpkX0t6SFlWanFHUnRnaUxrQWw4cnBESm1FUWFKRmxFZmpONzBDOEFyYkh2YjJsc0dOYzVPNEhjcjFudmNDUjZmaWRZSDBVSFFrLWQ0NnhWUGtiOUpVRk5DSHVOQVktakFfXzEyV0hWR0txaHZ1b19VQlVUWHMybl93SjhvRHQtN2RvcVR3MDdFTXZiaXh1WG9fck9heTlGYlQ5SUs1YnpDbk92d2IxaXhiNVcyRWl4MVpxb0kyLVYwSllZdmdieVY2QzZlYW5UMUc?oc=5",
+        "published_at": "2026-12-03T19:29:51+00:00",
+        "cluster_id": "6d928c7a-ce16-4c23-ab89-c542599e43b3"
+      },
+      {
+        "outlet": "Bearing Arms",
+        "rung": "right",
+        "headline": "Why the Lessons of Fort Hood Still Matter",
+        "url": "https://bearingarms.com/tomknighton/2026/12/03/why-lessons-of-fort-hood-still-matter-n1234686",
+        "published_at": "2026-12-03T20:31:42+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Ghana News Agency",
+        "rung": "center",
+        "headline": "US judge halts execution of Fort Hood mass shooter - Ghana News Agency",
+        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQWDZxVzBncTBCQmx2UEp0MktDXzJ2S2NaakI0Tl9vbzIyVG8yWHp2LWUyTjZ5dnlhUjNjaThUS0lBNUJscWg5WkVNNHg1dXdEcVE1MF90cGFwUHJGZEZLQ3RnR3cxSWVZT2pFbnEyTm5aQ1hjRnNXNktJc2V5SlR5UDNWbmQ?oc=5",
+        "published_at": "2026-12-03T20:59:38+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "US judge halts execution of Fort Hood mass shooter"
+      },
+      {
+        "outlet": "FrontPage Magazine",
+        "rung": "far-right",
+        "headline": "Time For Traitor Hasan to Face a Firing Squad - FrontPage Magazine",
+        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPaTVsNzVKMFhGWjR4Q014bVZxS3A4NlYyNlVLM3M5eVY2cjNvQjVRYnFuM0hRRUJlWlVUUkZYZzhQaTluRHAzOEZXUzN2TllpWFgyMVhoTWxqU3NqX3BsR05sQkFBdVh6MFpKWkxnY3A3UVBjSjZOdHhWUHhTVjJTeQ?oc=5",
+        "published_at": "2026-12-03T22:10:16+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "Time For Traitor Hasan to Face a Firing Squad"
+      },
+      {
+        "outlet": "Reading Eagle",
+        "rung": "center",
+        "headline": "The Army’s plans for Fort Hood shooter Nidal Hasan’s firing squad execution remain shrouded - Reading Eagle",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE0zbl9CU1YwdURVOEE3RUxfM1dCZ2sxTm1oUjNkd0gtNzFvdVUzUmRjbUVBNEJ1Umhsay1rb1hoMThvbXFMN1hCX1VOSmR5Yi1taU94b1JYdll6Wm5HTjlRcjdaNjEzUWtCcWZ6cFozNjJaTE10dkJwTnQ1V3RDV2s?oc=5",
+        "published_at": "2026-12-03T23:20:59+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "The Army’s plans for Fort Hood shooter Nidal Hasan’s firing squad execution remain shrouded"
+      },
+      {
+        "outlet": "CNN",
+        "rung": "left",
+        "headline": "‘I want to stare him down’: Survivors of Fort Hood shooting prepare to face gunman at his firing squad execution - CNN",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBsU0pZRi0ya3N2WmZjenMxN2N3M2xSTm8yVHhQVGVIZmhkUU5LR2RjeDhvZjRzWXNSalJEdzBoNnhYT1pmLXRmUmlOWDRnT2w5d3NOcFhLampXUnlnQnF6V0RabDY2LVZYMV9aSk1BUkk0MTU3ak9wRHZpOXA?oc=5",
+        "published_at": "2026-12-04T09:00:17+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "‘I want to stare him down’: Survivors of Fort Hood shooting prepare to face gunman at his firing squad execution"
+      },
+      {
+        "outlet": "The Daily Telegraph (AU)",
+        "rung": "center-right",
+        "headline": "Firing squad execution back on as terrorist pleads for another delay - The Daily Telegraph",
+        "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPSy1jWkdPMnhuc2JLbVN3N3ZFcUtfUVo1ZHhqbEtXUzA3U09QZGpwTS05WkFRbXJGdThXVlBHckZURkdQV3FoNnkxM2FfLTRQZm1xYlRHNkZYTzhrVTlxSW84b1c2ZEhocEx1cW1pOEpJTUNIalo2MzlzS2ZuNGhFMkQxQ3lEb1RxQVlOYkFVR2RXNmR5YXBpbGQ4d19ZVWstZm5DT0NlbUtfRlFxTV9rdjBvbUJPUU1qT0FsYzVRal9scFdkN1lzWmh1RjZLTElYVFRmODZ5Q3FVaFBqVFR6dng2d1ZNOGZBWS1HWXhMWQ?oc=5",
+        "published_at": "2026-12-04T12:09:43+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "Firing squad execution back on as terrorist pleads for another delay"
+      },
+      {
+        "outlet": "The Federalist",
+        "rung": "right",
+        "headline": "Islamic Terrorist Nidal Hasan Is A Warning Against Suicidal Political Correctness",
+        "url": "https://thefederalist.com/2026/12/04/islamic-terrorist-nidal-hasan-is-a-warning-against-suicidal-political-correctness/?utm_source=rss&utm_medium=rss&utm_campaign=islamic-terrorist-nidal-hasan-is-a-warning-against-suicidal-political-correctness",
+        "published_at": "2026-12-04T13:48:25+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Military.com",
+        "rung": "center",
+        "headline": "Anti-Death Penalty Demo Outside Fort Hood as Army Prepares for Firing Squad Execution of Nidal Hasan",
+        "url": "https://www.military.com/video/anti-death-penalty-demo-outside-fort-hood-as-army-prepares-for-firing-squad-execution-of-nidal-hasan",
+        "published_at": "2026-12-04T14:07:23+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Townhall",
+        "rung": "right",
+        "headline": "Fort Hood Terrorist Nidal Hasan Begs Supreme Court to Save Him by Calling Trump a Bigot",
+        "url": "https://townhall.com/news/jeff-charles/2026/12/04/fort-hood-terrorist-nidal-hasan-begs-supreme-court-to-save-him-by-calling-trump-a-bigot-n2687499",
+        "published_at": "2026-12-04T14:15:00+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "The Daily Wire",
+        "rung": "right",
+        "headline": "SCOTUS Rules On Last-Minute Bid To Spare Fort Hood Terrorist From Firing Squad",
+        "url": "https://www.dailywire.com/news/scotus-rules-on-last-minute-bid-to-spare-fort-hood-terrorist-from-firing-squad",
+        "published_at": "2026-12-04T14:32:43+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "National Catholic Reporter",
+        "rung": "center-left",
+        "headline": "Catholic anti-death penalty advocates look to Supreme Court to uphold stay on Fort Hood shooter execution",
+        "url": "https://www.ncronline.org/news/catholic-anti-death-penalty-advocates-look-supreme-court-uphold-stay-fort-hood-shooter",
+        "published_at": "2026-12-04T16:35:42+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "The Straits Times",
+        "rung": null,
+        "headline": "Explainer-What to know about Fort Hood shooter Nidal Hasan's execution in US",
+        "url": "https://www.straitstimes.com/world/explainer-what-to-know-about-fort-hood-shooter-nidal-hasans-execution-in-us",
+        "published_at": "2026-12-04T17:35:11+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "El Paso Times",
+        "rung": "center",
+        "headline": "When is the Fort Hood shooter's execution? What we know - El Paso Times",
+        "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxONVBEMWh0YXkwR3dGWmZCcWczNGFwNkVic2pYeURsSFcweTlfSVRfOF95cDBpMW1LM2NUemxCc0VHOWpROUpaaVFhWER5QTFnU1Jtbk1ZUEtwVU4xaVBEN1pCRndscHFwcFRTa2pCdkp4RFByel80NlBvWWE3MnJPR1RNOGVId1ZtNmljYjZYR2xEa2VacjFkQXdtTWxvOWxXQ2dPdENpMzBGU0RZWnk0cG5mSkoxaTBDc0ZGOFY1YnRxUGh2YkFGLW5TQmR0TjFMVjNDNWtiUQ?oc=5",
+        "published_at": "2026-12-04T18:35:00+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "When is the Fort Hood shooter's execution? What we know"
+      },
+      {
+        "outlet": "CNN",
+        "rung": "left",
+        "headline": "Supreme Court declines to pause firing squad execution of Fort Hood shooter Nidal Hasan - CNN",
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9xQmhxTTE4LUJvMHJSSDdjX080WTJubXBhRGN6NWhlS0lNR1hVdGIyeXpyejJuc2hlcjVzUEN6aXhRYS16Y3hUXzZ1M3pEREtzQXNqaGdnOE9pMUllRWhFdnVPYVoxRFN3QjM4Z0hFdndvUTlSalVJbA?oc=5",
+        "published_at": "2026-12-04T19:20:30+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "Supreme Court declines to pause firing squad execution of Fort Hood shooter Nidal Hasan"
+      },
+      {
+        "outlet": "The Washington Post",
+        "rung": "center-left",
+        "headline": "Supreme Court declines to halt Fort Hood shooter’s execution by firing squad - The Washington Post",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPQXRxeDRZYktUSi05cmkxYkU3V1NaRUlBR014S1lSa1h6UDVpbUFja2tVcmQzMXM3bEQyQWdqRUc3bUYzUm1XcDVHSTA2T0VPelR5dFE1M21UZHozU2JmTzFpQ3hOWndFaGMzUGUwWmktaXVGTlJvelhicGVrSUxPV29keTRZWVU2azQ1QnNZY3lHcWNzYWdjS1oyWG13MmJqZU5zSGJUYU5ndFdVbXhDdnhWOERyTHQtUEpKejRqRExnUQ?oc=5",
+        "published_at": "2026-12-04T19:24:56+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "Supreme Court declines to halt Fort Hood shooter’s execution by firing squad"
+      },
+      {
+        "outlet": "The Hill",
+        "rung": "center",
+        "headline": "Supreme Court declines to halt firing squad execution of Fort Hood shooter Nidal Hasan",
+        "url": "https://thehill.com/regulation/court-battles/6260119-supreme-court-firing-squad-execution-foot-hood-shooter-nidal-hasan/",
+        "published_at": "2026-12-04T19:29:12+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "The Straits Times",
+        "rung": null,
+        "headline": "US Supreme Court won’t halt firing squad execution of Fort Hood shooter",
+        "url": "https://www.straitstimes.com/world/united-states/us-supreme-court-wont-halt-fort-hood-shooters-execution",
+        "published_at": "2026-12-04T19:33:20+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "The Epoch Times",
+        "rung": "far-right",
+        "headline": "Supreme Court Allows Execution of Fort Hood Shooter to Proceed - The Epoch Times",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOM3RTZkREX19TR1FDcko0VHRRdFhqMS1vS0RmTW5QR2liTGpGRGg5MnlZRVA1VjM3WXgyT3l5V0N2QVY5emt4SGNMeWYxZzdsNFhDTmM2dEZQZ21OU2lVQzcwZXBSWHBvN2xWQ3VzVW4xcnMwRGpQX3lpWFBqLUFDZUkxdGpna1J6NFNNLWZ3Y0t4cmwtRWMwX2dZMEhzTVBIb05WYzNB?oc=5",
+        "published_at": "2026-12-04T19:34:58+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "Supreme Court Allows Execution of Fort Hood Shooter to Proceed"
+      },
+      {
+        "outlet": "Newsmax",
+        "rung": "far-right",
+        "headline": "Supreme Court Rejects Fort Hood Gunman's Bid for Stay of Execution - Newsmax",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOMmFIOWhMWmRWTUxRVnZyaTFkWW5YMFh1VURqUjZsYTZ4blk5angtYVlMTkk5X0ZJM0dnTUFPVmNsZ0p4NEZrdkZlZ2VsMXgzNW91M0JmdDlTYUw5SkdVT3JRUmY3Rm1FOVFTN1U1aFBMLUdfV2h1YW1iZVc2RW5rNTl4Z0dYa1ZaSDE2bGp6VHlybnQ0?oc=5",
+        "published_at": "2026-12-04T19:37:10+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "Supreme Court Rejects Fort Hood Gunman's Bid for Stay of Execution"
+      },
+      {
+        "outlet": "South China Morning Post",
+        "rung": null,
+        "headline": "US Supreme Court refuses to halt execution of Fort Hood shooter Nidal Hasan",
+        "url": "https://www.scmp.com/news/world/united-states-canada/article/3376938/us-supreme-court-refuses-halt-execution-ford-hood-shooter-nidal-hasan",
+        "published_at": "2026-12-04T19:37:46+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Stars and Stripes",
+        "rung": "center",
+        "headline": "Supreme Court denies Nidal Hasan’s appeal for a stay of execution - Stars and Stripes",
+        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPckk3amVVanViTjNEc2gtanpMbkg1bEZIUTdmaEdSaS1IM1JNSlFIWWo4WVBWakR5cFNDR3B4RGJaOXZVZmVBbGlIWHRxOWNHeVhSTXRhVFJHT0lRMk4zYmxIWkozakNFbVN0SURpRTB6RGxRYTBaT0xGdW1GaW1ULTdKQlZoenhqWTFUZGJTVWExa0VSYlpsUVNVMllFQ1U?oc=5",
+        "published_at": "2026-12-04T19:42:34+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "Supreme Court denies Nidal Hasan’s appeal for a stay of execution"
+      },
+      {
+        "outlet": "NPR",
+        "rung": "center-left",
+        "headline": "Supreme Court upholds execution of Nidal Hasan, Fort Hood shooter",
+        "url": "https://www.npr.org/2026/12/04/nx-s1-6063981/fort-hood-execution-nidal-hasan-scotus",
+        "published_at": "2026-12-04T19:43:17+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Axios",
+        "rung": "center-left",
+        "headline": "Supreme Court clears way for first U.S. military execution in 65 years",
+        "url": "https://www.axios.com/2026/12/04/supreme-court-fort-hood-execution-nidal-hasan",
+        "published_at": "2026-12-04T19:44:49+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "RTE News",
+        "rung": "center",
+        "headline": "US Supreme Court won't halt Fort Hood shooter's execution",
+        "url": "https://www.rte.ie/news/us/2026/1204/1601761-us-execution/",
+        "published_at": "2026-12-04T19:46:26+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "The Daily Signal",
+        "rung": "right",
+        "headline": "Supreme Court Clears Way for Fort Hood Shooter’s Execution",
+        "url": "https://www.dailysignal.com/2026/12/04/supreme-court-clears-way-for-fort-hood-shooters-execution/",
+        "published_at": "2026-12-04T19:52:44+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Deutsche Welle",
+        "rung": "center",
+        "headline": "US Supreme Court refuses to halt Nidal Hasan's firing squad execution",
+        "url": "https://www.dw.com/en/us-supreme-court-refuses-to-halt-nidal-hasans-firing-squad-execution/a-80125184?maca=en-rss-en-all-1573-rdf",
+        "published_at": "2026-12-04T19:54:00+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Military Times",
+        "rung": "center",
+        "headline": "Supreme Court won’t halt Fort Hood shooter’s execution",
+        "url": "https://www.militarytimes.com/news/pentagon-congress/2026/12/04/supreme-court-wont-halt-fort-hood-shooters-execution/",
+        "published_at": "2026-12-04T19:57:35+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "PBS NewsHour",
+        "rung": "center",
+        "headline": "Supreme Court won't halt firing squad execution of Fort Hood shooter Nidal Hasan",
+        "url": "https://www.pbs.org/newshour/nation/supreme-court-wont-halt-firing-squad-execution-of-fort-hood-shooter",
+        "published_at": "2026-12-04T19:57:56+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "RedState",
+        "rung": "right",
+        "headline": "Nidal Hasan Runs Out of Options After Supreme Court Denies Stay of Execution",
+        "url": "https://redstate.com/sister-toldjah/2026/12/04/supreme-court-on-nidal-hasan-firing-squad-case-n2210125",
+        "published_at": "2026-12-04T20:00:58+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "LiveMint",
+        "rung": null,
+        "headline": "Supreme Court Allows Fort Hood Shooter’s Firing Squad Execution",
+        "url": "https://www.livemint.com/news/us-news/supreme-court-allows-fort-hood-shooter-s-firing-squad-execution-11796414566484.html",
+        "published_at": "2026-12-04T20:02:46+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Reuters",
+        "rung": "center",
+        "headline": "What to know about Fort Hood shooter Nidal Hasan's execution in US - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNOGFzMVEzQTE5NUNESl81NVl0a0RFTk1sMmtvQVVPWFBTdTVPazBkWjJfTUFKUXpLT3N0dm1LMUZXS0I2bjRZdFJyU0RXWXBHYWJuMWVxYUx4YVBGLU44cmJjUWhqN1lVbXpPZmJKWWFmRGFIWVB0Y08xZnE4RkxBaDYtTUlGYlVzcU5qTVVncUxLenFOLUFRUk9JZ2VoQmlaTllF?oc=5",
+        "published_at": "2026-12-04T20:05:33+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "What to know about Fort Hood shooter Nidal Hasan's execution in US"
+      },
+      {
+        "outlet": "PJ Media",
+        "rung": "right",
+        "headline": "Supreme Court Allows Fort Hood Terrorist’s Execution to Proceed",
+        "url": "https://pjmedia.com/catherinesalgado/2026/12/04/supreme-court-allows-fort-hood-terrorists-execution-to-proceed-n4960039",
+        "published_at": "2026-12-04T20:24:00+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Anchorage Daily News",
+        "rung": "center",
+        "headline": "Supreme Court won’t halt firing squad execution of Nidal Hasan, who killed 13 people at Fort Hood",
+        "url": "https://www.adn.com/nation-world/2026/12/04/supreme-court-wont-halt-firing-squad-execution-of-nidal-hasan-who-killed-13-people-at-fort-hood/",
+        "published_at": "2026-12-04T20:30:43+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Townhall",
+        "rung": "right",
+        "headline": "Fort Hood Terrorist Nidal Hasan Will Meet His 72 Virgins After All",
+        "url": "https://townhall.com/news/jeff-charles/2026/12/04/fort-hood-terrorist-nidal-hasan-will-meet-his-72-virgins-after-all-n2687530",
+        "published_at": "2026-12-04T20:34:00+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Military.com",
+        "rung": "center",
+        "headline": "Supreme Court Won’t Halt Firing Squad Execution of Nidal Hasan, Who Killed 13 People at Fort Hood",
+        "url": "https://www.military.com/supreme-court-wont-halt-firing-squad-execution-of-nidal-hasan-who-killed-13-people-at-fort-hood",
+        "published_at": "2026-12-04T20:34:43+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Financial Times",
+        "rung": "center",
+        "headline": "US Supreme Court allows firing squad execution of former soldier",
+        "url": "https://www.ft.com/content/7756351f-c5f3-4e63-a96e-7c7d098ed30e?syn-25a6b1a6=1",
+        "published_at": "2026-12-04T20:47:13+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "NAMPA (Namibia Press Agency)",
+        "rung": "center",
+        "headline": "Washington, United States, Dec 4, 2026 (AFP) - Top US court declines to halt firing squad execution of military base shooter - nampa.org",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE4xdnVaNVhtejl2YnBfSk1lOUo3RkpFZWFYSHVHaC1Wa1pIRWVRRUs4OTFfVDFTMHdxWVZzcmpKWjJmX1p0THhPSjF2UQ?oc=5",
+        "published_at": "2026-12-04T20:58:34+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "USA Today",
+        "rung": "center-left",
+        "headline": "Firing squad set to execute Fort Hood shooter after Supreme Court clears way - USA Today",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOazJpMmE5amxrTjJ1b1VQZmhMSUttakJMUjZaX19rTmt3NHFQVHpiSkZzWE5IWk5rYVpyend2aHU3VFBHTTg4ZU15M0pfU1NjcEJpVF9XVXZha0pjTFBjbWxNUk1mZDgtZzVfbDdDSWY3MmtDN3dVc2FiLXlJX1Y1Y3NGWFI0bk4wWUc5cDB3emsyRFpNT1l3M0g5cGowMDl3Z0FsZ2pab3I?oc=5",
+        "published_at": "2026-12-04T21:04:00+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "Firing squad set to execute Fort Hood shooter after Supreme Court clears way"
+      },
+      {
+        "outlet": "TheJournal.ie",
+        "rung": "center-left",
+        "headline": "US Supreme Court refuses to halt firing squad execution of Fort Hood shooter",
+        "url": "https://www.thejournal.ie/us-supreme-court-refuses-halt-firing-squad-execution-nidal-hasan-fort-hood-7248500-Dec2026/",
+        "published_at": "2026-12-04T21:23:00+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Euronews",
+        "rung": null,
+        "headline": "US Supreme Court refuses to halt execution of military base shooter",
+        "url": "https://www.euronews.com/2026/12/04/us-supreme-court-refuses-to-halt-execution-of-military-base-shooter",
+        "published_at": "2026-12-04T21:30:28+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Law.com",
+        "rung": "center",
+        "headline": "SCOTUS Denies Fort Hood Shooter's Emergency Appeal to Halt Execution - Law.com",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUnAtMFRzVmlmNWJkdzctckxyZnV5b3ZIWm0zZHZjaE1zazdEczYtYVlGR2wtdmZrT2NZdzd0YzhodHdCVFozaTJQWE9VRWptNEFzUDU5ZnJ4bFlkMDlCajNJM29iU0lQcVpyY0VNdks2VExwRXRhT0s3Y3dOUWFxV0o3dG5FWFhSUHNVZ1ZJdkRZeThfME40Snotc0F2NG1OYjVpb2RHUzAtbWZKb3BrYQ?oc=5",
+        "published_at": "2026-12-04T21:35:26+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "SCOTUS Denies Fort Hood Shooter's Emergency Appeal to Halt Execution"
+      },
+      {
+        "outlet": "Deseret News",
+        "rung": "center-right",
+        "headline": "Fort Hood firing squad execution set for Saturday after delay",
+        "url": "https://www.deseret.com/politics/2026/12/04/fort-hood-firing-squad-execution-set-for-saturday-after-delays/",
+        "published_at": "2026-12-04T22:05:46+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Hot Air",
+        "rung": "right",
+        "headline": "SCOTUS to Hasan: You're On Your Own, Pal",
+        "url": "https://hotair.com/ed-morrissey/2026/12/04/scotus-to-hasan-youre-on-your-own-pal-n3821615",
+        "published_at": "2026-12-04T22:30:41+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "The Washington Post",
+        "rung": "center-left",
+        "headline": "Pentagon releases few details on Hasan execution by firing squad - The Washington Post",
+        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNQ1FzblJyY29UdndzYkxObnJ4SmtrcW5UZUlZVzBxNHd5QS1fQ0hrbDZ0NkQ3Z0IycGpjRW14VWN0NXpTaVdwWlBRS1VhTmRzRUtvZmYyVFVkeEFXMm44YU8tNHJ0MVc3ZE9DZXR2YVVUbjNHbXQyUDY0X3BkbkhHOXhGRWhCcWNuS05oOHRTaW5BYzIzbDRPa0tnMFVrT3k0Xzl2ZXpwejVtVmdRS3ZhaUtnRmNIUy13WC1SbDI1NjM5d2Ju?oc=5",
+        "published_at": "2026-12-04T22:39:00+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "Pentagon releases few details on Hasan execution by firing squad"
+      },
+      {
+        "outlet": "New Haven Register",
+        "rung": "center",
+        "headline": "Army still mum on details as survivors gather for the execution of Fort Hood shooter Nidal Hasan - New Haven Register",
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPa3VqU240bXhRczdiM1VrVzBEU0xNNXB3QU1QQ0J4Z2FlRkZOcC01TnZRdDFTMmhZQWIydUM4a2JuUDJYLVloTWhubThtdnllaGtIOGluWk1tQjBoUko4ckxzTnBGNzEyZjBJeTFkbnljR2N2eVdtaXRScVB0dXEtN01fUUZSNVBReTNYd0hqdFRrVWJubFJULVNPWWRGQjB2cV9URA?oc=5",
+        "published_at": "2026-12-04T22:47:59+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "Army still mum on details as survivors gather for the execution of Fort Hood shooter Nidal Hasan"
+      },
+      {
+        "outlet": "The Dallas Morning News",
+        "rung": "center",
+        "headline": "Supreme Court rejects Nidal Hasan’s appeal, clearing way for Texas execution - Dallas News",
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOaWQwN1Z5NHJ5dHF4YjlMT1YzaExITkNiUFhlN0tSME04VjNadzFhU0VEdU1qc2Z4ZVhaai1HRHVhc3BPWXRjeUd4bFRkaGdBWk03MUlBS2dWOFV5eGRfN29Ubm1ETzVfNmQ1RXIxYmw4a0NsNkdqaEo0eGdnVUZFbDZZOFl3Wnd6NTV0NWVTWFBDTjZZamNkcmk0YXBXZmZvalIzaW9SV29Ja1U?oc=5",
+        "published_at": "2026-12-04T22:53:42+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "Supreme Court rejects Nidal Hasan’s appeal, clearing way for Texas execution"
+      },
+      {
+        "outlet": "PJ Media",
+        "rung": "right",
+        "headline": "To Save Fort Hood Jihadi, ACLU Makes the Most Insane and Dangerous Argument You’ll Ever Read",
+        "url": "https://pjmedia.com/robert-spencer/2026/12/04/to-save-fort-hood-jihadi-aclu-makes-the-most-insane-and-dangerous-argument-youll-ever-read-n4960049",
+        "published_at": "2026-12-04T22:55:00+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "The Plain Dealer / Cleveland.com",
+        "rung": "center",
+        "headline": "Fort Hood shooter faces execution after Supreme Court rejects last-minute appeal",
+        "url": "https://www.cleveland.com/news/2026/12/supreme-court-clears-way-for-fort-hood-shooters-execution-a-military-first-in-65-years.html",
+        "published_at": "2026-12-04T23:00:32+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "MLive / Ann Arbor News",
+        "rung": "center",
+        "headline": "Fort Hood shooter faces execution after Supreme Court rejects last-minute appeal",
+        "url": "https://www.mlive.com/news/2026/12/supreme-court-clears-way-for-fort-hood-shooters-execution-a-military-first-in-65-years.html",
+        "published_at": "2026-12-04T23:00:32+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "The Oregonian",
+        "rung": "center-left",
+        "headline": "Fort Hood shooter faces execution after Supreme Court rejects last-minute appeal",
+        "url": "https://www.oregonlive.com/nation/2026/12/supreme-court-clears-way-for-fort-hood-shooters-execution-a-military-first-in-65-years.html",
+        "published_at": "2026-12-04T23:00:32+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "The Patriot-News",
+        "rung": "center",
+        "headline": "Fort Hood shooter faces execution after Supreme Court rejects last-minute appeal",
+        "url": "https://www.pennlive.com/news/2026/12/supreme-court-clears-way-for-fort-hood-shooters-execution-a-military-first-in-65-years.html",
+        "published_at": "2026-12-04T23:00:32+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "The New York Times",
+        "rung": "center-left",
+        "headline": "Looming Execution of Fort Hood Shooter Reverberates in U.S.S. Cole Terror Trial",
+        "url": "https://www.nytimes.com/2026/12/04/us/politics/uss-cole-bombing-fort-hood-shooter.html",
+        "published_at": "2026-12-04T23:40:13+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Just The News",
+        "rung": "right",
+        "headline": "Tale of Two Executions: Trump puts a terrorist to death while Newsom shields 548 murderers",
+        "url": "https://justthenews.com/government/white-house/trump-calls-hasan-execution-act-justice-newsom-seeks-spare-548-calif-death?utm_source=justthenews.com&utm_medium=feed&utm_campaign=external-news-aggregators",
+        "published_at": "2026-12-05T00:00:00+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "HuffPost",
+        "rung": "left",
+        "headline": "Fort Hood Shooter Nidal Hasan Makes Last-Ditch Legal Attempt To Block Saturday Execution - HuffPost",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNS19jbHpKY0J5ZnVRVXZHcFBGSTB4RE1aMnRqeF9aQUQybm9oWmx0MXNBNC1kOVl3MW45dWw5Smp2ZnZmbEZQcm5uNkwzU29feVEzazdpOXlQcV9lU2o1blBKR2hkTGxrRFhYODNNRmtTaWVqWTRwTmlWdzhscFdkZXFDU3FmUTVtOW1BcVR0WdIBlAFBVV95cUxOc3Fpd0I2aGxQYkVWcGgyYk9NZGZVVHdiWG45eExOMGRfRV9uM0tiUF9hZ21lV1hnZ2VqcXM4LVZSQmRkSko3ZlpGUDdyNUZXUHFMZTVjMDlCU29GbF9wTzRkSnNQakQ1bzlqa01BMnViNUM5MG13bzFORWJ6TGM4U0tlSlFnVDFhY3ZyckVWOEJMUDRR?oc=5",
+        "published_at": "2026-12-05T00:21:50+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "Fort Hood Shooter Nidal Hasan Makes Last-Ditch Legal Attempt To Block Saturday Execution"
+      },
+      {
+        "outlet": "Reuters",
+        "rung": "center",
+        "headline": "US Supreme Court clears way for Fort Hood shooter's execution - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxORTJnc1gtWkhjLUN0WEp0SEl3VzNEdDVvMkF0MGdVYVRWYWZkeVFUWGVEYWZ5Z0pBMGZ6RTlmVlU5U2xNZVBnZjk2SS1IeHRndEhrd3hpOXEwcWo5YUctM29fN3RwY0YtNUQ1SURNb21Id1RwbTQ2bURzWHNGWmwtb3A2U09UVFN4eXNCNUNHeUhzdjlBcDlGeHYtbl9OZw?oc=5",
+        "published_at": "2026-12-05T01:16:12+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "US Supreme Court clears way for Fort Hood shooter's execution"
+      },
+      {
+        "outlet": "GB News",
+        "rung": "right",
+        "headline": "US Supreme Court will not block execution of Fort Hood shooter",
+        "url": "https://www.gbnews.com/news/us/fort-hood-shooter-us-supreme-court-not-block-execution-nidal-hasan",
+        "published_at": "2026-12-05T01:25:03+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "The New York Times",
+        "rung": "center-left",
+        "headline": "Supreme Court Allows Execution of Fort Hood Shooter, Nidal Malik Hasan",
+        "url": "https://www.nytimes.com/2026/12/04/us/politics/supreme-court-fort-hood-hasan.html",
+        "published_at": "2026-12-05T01:25:15+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "CBS News",
+        "rung": "center-left",
+        "headline": "Soldier who was shot 7 times by Fort Hood shooter speaks out ahead of execution",
+        "url": "https://www.cbsnews.com/video/soldier-who-was-shot-7-times-by-fort-hood-shooter-speaks-out-ahead-of-execution/",
+        "published_at": "2026-12-05T01:43:38+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Arab News Pakistan",
+        "rung": null,
+        "headline": "US Army prepares to execute Fort Hood shooter Nidal Hasan",
+        "url": "https://www.arabnews.pk/world/us-army-prepares-to-execute-fort-hood-shooter-nidal-hasan-3009048",
+        "published_at": "2026-12-05T01:49:54+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "CBS News",
+        "rung": "center-left",
+        "headline": "Supreme Court declines to stop execution of Fort Hood shooter",
+        "url": "https://www.cbsnews.com/news/supreme-court-nidal-hasan-fort-hood-execution/",
+        "published_at": "2026-12-05T01:53:49+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "BBC News",
+        "rung": "center",
+        "headline": "US Supreme Court will not stop Fort Hood attacker's execution",
+        "url": "https://www.bbc.co.uk/news/articles/ckr5g7840j06o?at_medium=RSS&at_campaign=rss",
+        "published_at": "2026-12-05T02:00:24+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "CBS News",
+        "rung": "center-left",
+        "headline": "What we know about Fort Hood shooter's scheduled execution on Saturday",
+        "url": "https://www.cbsnews.com/video/what-we-know-about-fort-hood-shooters-scheduled-execution-on-saturday/",
+        "published_at": "2026-12-05T02:06:46+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "The Western Journal",
+        "rung": "right",
+        "headline": "We've Forgotten Core Truths on Islam, Obama Govt's 'Workplace Violence' Cover-Up, and PC Culture from Nidal Hasan's Ft. Hood Mass Shooting That Killed 13",
+        "url": "https://www.westernjournal.com/forgotten-core-truths-islam-obama-govts-workplace-violence-coverup-pc-culture-nidal-hasans-ft-hood-mass-shooting-killed-13/",
+        "published_at": "2026-12-05T02:10:00+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Raw Story",
+        "rung": "left",
+        "headline": "Fort Hood shooter lashes out in last-ditch plea to stop firing squad execution",
+        "url": "https://www.rawstory.com/fort-hood-gunman/",
+        "published_at": "2026-12-05T02:43:33+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "NBC News",
+        "rung": "center-left",
+        "headline": "Fort Hood mass shooter's execution set for Saturday",
+        "url": "https://www.nbcnews.com/nightly-news/video/fort-hood-mass-shooter-s-execution-set-for-saturday-274697797756",
+        "published_at": "2026-12-05T02:45:09+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "The Times",
+        "rung": "center-right",
+        "headline": "Trump: ‘Evil’ Fort Hood shooter to die by firing squad on Saturday - The Times",
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNc05XRzV5d0hWaHU3T2pzdk83X2dIaVgxbWMyd25qTnhndXpoNGMwTjRPOGp1MlVQWEUtUFVFeVZmcjFodGJCaWJJcWcxNWJORWVMWEJ3MlotOWJHZmJ6QS1RU2p5bklKR1A0V1IzNHl5SjlRSUF4alBEQnl3X1VKQ1lfVXBOcU5ZY01TNXZRQlpRNlBpaERkcHNIVmpyRWxHc2N2aA?oc=5",
+        "published_at": "2026-12-05T02:56:00+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "Trump: ‘Evil’ Fort Hood shooter to die by firing squad on Saturday"
+      },
+      {
+        "outlet": "Associated Press",
+        "rung": "center",
+        "headline": "Supreme Court won’t halt firing squad execution of Nidal Hasan, who killed 13 people at Fort Hood - AP News",
+        "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNOU1OU213cGJwWXdycFBsT1R6VXcwR0paX2Zza0J2c3Q1d2RxSVA5M2ptMWJidDlJNmlqTnRwQjZ6QjJpMGNwN0oxTm5aQ0VTWkZsMC0xaWN2X2QwWi1OQlFhNE9ycmI2dWluQWQxMkozNGFjZDBVZjczOFlhbzlMVlFXUEQ2Y1kzblhRUVpsblltX3l4RVdILTNEMl96Z1F2OTcxcWlSUHA4OUt3Q3laMlU1clBnaXRySGc?oc=5",
+        "published_at": "2026-12-05T03:05:00+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "Supreme Court won’t halt firing squad execution of Nidal Hasan, who killed 13 people at Fort Hood"
+      },
+      {
+        "outlet": "Jurist",
+        "rung": "center",
+        "headline": "Supreme Court refuses to stay execution in Fort Hood murder case",
+        "url": "https://www.jurist.org/news/2026/12/supreme-court-refuses-to-stay-execution-in-fort-hood-murder-case/",
+        "published_at": "2026-12-05T03:12:40+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Anadolu Agency",
+        "rung": "center",
+        "headline": "Human Rights Watch calls firing squad execution of Nidal Hasan 'barbaric' as US moves to proceed",
+        "url": "https://www.aa.com.tr/en/world/human-rights-watch-calls-firing-squad-execution-of-nidal-hasan-barbaric-as-us-moves-to-proceed/4148536",
+        "published_at": "2026-12-05T03:18:01+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "The New York Times",
+        "rung": "center-left",
+        "headline": "Fort Hood Execution Resurfaces Pain for Survivors and Victims’ Families",
+        "url": "https://www.nytimes.com/2026/12/04/us/fort-hood-hasan-survivors-families.html",
+        "published_at": "2026-12-05T03:29:47+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "The Mirror",
+        "rung": "center-left",
+        "headline": "US Supreme Court refuses to halt firing squad execution of Fort Hood gunman Nidal Hasan",
+        "url": "https://www.mirror.co.uk/news/world-news/nidal-hasan-execution-supreme-court-37947286",
+        "published_at": "2026-12-05T04:04:46+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "The Australian",
+        "rung": "center-right",
+        "headline": "Victim’s daughter says Fort Hood shooter’s execution won’t bring father back - The Australian",
+        "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNeENhYmNyRm5fUFNaRWNISDZjMU1lei1yaGl3TTJLUWh4VHZlbi1MWTQ2d3NMekl2b3JJN1dUVUd5Mmw1d1JjenVVYTR6ZmZrVm1kbXhDNXpVV0NJMHFSb19KTERjVU5qMEpTc3RkUV90OHVwQ3Y0WnRSTm5YNTBhTlZxZERXNU9RTHBKMHBTa2p2XzQ4eW51eUhvTF9nTjJ5YzcxWWFrREU5QWViREZqZkt4aklmZ3VPYS1jdGIzWUJPb0ZrS1B2SlRpNHkxLUFWdlI2NWQycmFoTnFWMXlFQ0NGeVI?oc=5",
+        "published_at": "2026-12-05T04:08:24+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "Victim’s daughter says Fort Hood shooter’s execution won’t bring father back"
+      },
+      {
+        "outlet": "New Haven Register",
+        "rung": "center",
+        "headline": "Even without a livestream, military execution of Hasan for killing 13 people is a media event - New Haven Register",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTUp1UUJjQXJGT3JVaGR5OHoxOWRZU01YQUh4TUZ6NkNJUTMwb2pnRDhSRmNPeG5OT1l4SVcwRzN6bWJTSFF1VktBNU1nOEczLTMzVW93R2tUVTJ0bk1XWE1jekZlQ29pdHlMQ0lqWV9uSE5Bb0NkS2dqY2xrdk9JVkZMSG80MTNNX1NBZzlNUmlJYzZrbGtZdDhWc3V4eDNVU1IxNndpN1J3QXZqWXc?oc=5",
+        "published_at": "2026-12-05T05:14:37+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "Even without a livestream, military execution of Hasan for killing 13 people is a media event"
+      },
+      {
+        "outlet": "Daily Mail",
+        "rung": "right",
+        "headline": "Supreme Court green-lights firing squad execution of wheelchair-bound Fort Hood terrorist Nidal Hasan",
+        "url": "https://www.dailymail.com/news/article-16346207/Fort-Hood-execution-Supreme-Court-allows-Nidal-Hasan.html?ns_mchannel=rss&ito=1490&ns_campaign=1490",
+        "published_at": "2026-12-05T06:12:33+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "New York Post",
+        "rung": "right",
+        "headline": "Fort Hood terrorist set to be executed by firing squad for killing 13 in Texas massacre",
+        "url": "https://nypost.com/2026/12/05/us-news/fort-hood-terrorist-nidal-hasan-set-to-be-executed-by-firing-squad-for-2009-texas-massacre/",
+        "published_at": "2026-12-05T06:32:59+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "IOL (South Africa)",
+        "rung": null,
+        "headline": "Top US court declines to halt firing squad execution of military base shooter",
+        "url": "https://iol.co.za/news/world/2026-12-05-top-us-court-declines-to-halt-firing-squad-execution-of-military-base-shooter/",
+        "published_at": "2026-12-05T06:46:00+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Al-Monitor",
+        "rung": "center-left",
+        "headline": "US Army prepares to execute Fort Hood shooter Nidal Hasan",
+        "url": "https://www.al-monitor.com/originals/2026/12/us-army-prepares-execute-fort-hood-shooter-nidal-hasan",
+        "published_at": "2026-12-05T06:46:25+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Dawn",
+        "rung": null,
+        "headline": "Top US court declines to halt firing squad execution of military base shooter",
+        "url": "https://www.dawn.com/news/2049191/top-us-court-declines-to-halt-firing-squad-execution-of-military-base-shooter",
+        "published_at": "2026-12-05T06:55:54+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Reuters",
+        "rung": "center",
+        "headline": "US Army prepares to execute Fort Hood shooter Nidal Hasan - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQZEJoNFlvd3Z4Sll6elBVcDRnYmZiSzdFend3ejdmX0l6NTRqdk9WU25MRHgzTXpxcEZqY3JWX3d1endKR0RiVEZFSVVQU0ZwdTVWRTBzTjAxZXVzeWMzQmhwLXJWbVpqNXVzMXE4S3hjZzJmaTMzc29qckloRWtaYzNoNC1YZ2xTUzdPOUFUUVhxS1o1RVRLbml1U283endD?oc=5",
+        "published_at": "2026-12-05T07:01:13+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "US Army prepares to execute Fort Hood shooter Nidal Hasan"
+      },
+      {
+        "outlet": "Border Report",
+        "rung": "center",
+        "headline": "Fort Hood survivor 'extremely angry' after execution attendance denied",
+        "url": "https://www.borderreport.com/news/fort-hood-survivor-extremely-angry-after-execution-attendance-denied/",
+        "published_at": "2026-12-05T07:30:32+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Manila Bulletin",
+        "rung": null,
+        "headline": "Army firing squad set to execute Nidal Hasan for fatally shooting 13 at Fort Hood - Manila Bulletin",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNR2h4bHltcHZNWEJnSmk0cmh5X1lCUmpxeDBsVjQtUlR4a0dnZzkwdkRIdlNPM2lGMHQ0MngxM0h0bmhnQW1rSXBUTndmbDZjUlJVVThsZUpkYzBMa1huUlJiQUZtQm5iOV9JN1g2Z2d0dWZObE5ndm5DRkNPdEFPcklOeFRxTmdhUWE5ZlVGdC1VYmc4ZldsckFmWng3ZHBRMFRVSTVZNTNmd0ZadG5N?oc=5",
+        "published_at": "2026-12-05T07:32:23+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc",
+        "headline_shown": "Army firing squad set to execute Nidal Hasan for fatally shooting 13 at Fort Hood"
+      },
+      {
+        "outlet": "Dayton Daily News",
+        "rung": "center",
+        "headline": "Even without a livestream, military execution of Hasan for killing 13 people is a media event",
+        "url": "https://www.daytondailynews.com/nation-world/even-without-a-livestream-military-execution-of-hasan-for-killing-13-people-is-a-media/article_59858ffe-8401-54e5-bdc4-860f728a709f.html",
+        "published_at": "2026-12-05T07:39:05+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "Traverse City Record-Eagle",
+        "rung": "center",
+        "headline": "Even without a livestream, military execution of Hasan for killing 13 people is a media event",
+        "url": "https://www.record-eagle.com/ap/business/even-without-a-livestream-military-execution-of-hasan-for-killing-13-people-is-a-media/article_3229f2ee-ba9b-5da9-b00f-9dce315efff7.html",
+        "published_at": "2026-12-05T07:39:05+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "The Sun",
+        "rung": "right",
+        "headline": "Strapped to a chair with a bullseye on your chest – what REALLY happens in a firing squad execution… step by horror step",
+        "url": "https://www.thesun.co.uk/news/41263350/red-bullseye-terrorist-firing-squad-execution/",
+        "published_at": "2026-12-05T07:50:47+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "The Boston Globe",
+        "rung": "center-left",
+        "headline": "Media event without a live stream: Military execution of Nidal Hasan for killing 13 people",
+        "url": "https://www.bostonglobe.com/2026/12/05/nation/military-execution-of-nidal-hasan/",
+        "published_at": "2026-12-05T07:52:18+00:00",
+        "cluster_id": "6f91bd2f-5ff1-4d44-9d49-5a9948ab76dc"
+      },
+      {
+        "outlet": "The Times",
+        "rung": "center-right",
+        "headline": "Trump: ‘Evil’ Fort Hood shooter Nidal Hasan to be executed by firing squad - The Times",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPVVg1ZXdhVVFnb3ZzemR2UlMzY3pyN0wzVDRuQWtXUlUybGt0WnpIY3VHakdJU2xBbDRyOEhlSklKM0dkMzZUbE1vWDVQWV8tcTNiQ2pIcFhQWVZ2MjhISTY2X1BwRXc3UWNsVzFuQ2syWW1wam53eDdpdkdoS1FlMmtkTmwtaS1YOFNId1RITFA2SlJxNEFFQ1FETHdFZzJvVF9Rb3IxQVR6MVlJTWc?oc=5",
+        "published_at": "2026-12-05T09:56:00+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "Trump: ‘Evil’ Fort Hood shooter Nidal Hasan to be executed by firing squad"
+      },
+      {
+        "outlet": "RTE News",
+        "rung": "center",
+        "headline": "Firing squad executes convicted US military base shooter",
+        "url": "https://www.rte.ie/news/2026/1205/1601786-firing-squad-to-execute-convicted-military-base-shooter/",
+        "published_at": "2026-12-05T09:58:24+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "CNN",
+        "rung": "left",
+        "headline": "Fort Hood shooter Nidal Hasan has been executed by firing squad - CNN",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQQ19kNnY5MFVwRWtsc0drN0FCY1dYc01veEc2ZVFMOHczNWRUZGhBazZvRTVSZk9kempZYzBtM0I1VFVLcVVaZFRUWnozTTB4a2s1MnhOTWpRY3VQTmhJU3g5VjNYd01ONzctZHRBdXdZOTMtMXZSYTJwVkcxVnhkZF9QbFN3RVE?oc=5",
+        "published_at": "2026-12-05T11:30:15+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "Fort Hood shooter Nidal Hasan has been executed by firing squad"
+      },
+      {
+        "outlet": "The Asian Age",
+        "rung": "center-left",
+        "headline": "US Army Firing Squad Set to Execute Nidal Hasan for Fort Hood Shooting",
+        "url": "https://www.asianage.com/world/americas/us-army-firing-squad-set-to-execute-nidal-hasan-for-fort-hood-shooting-2011109",
+        "published_at": "2026-12-05T11:39:32+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "The Daily Wire",
+        "rung": "right",
+        "headline": "Pentagon Builds Special Execution Chamber For Fort Hood Terrorist",
+        "url": "https://www.dailywire.com/news/pentagon-builds-special-execution-chamber-for-fort-hood-terrorist",
+        "published_at": "2026-12-05T12:07:05+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "The Daily Wire",
+        "rung": "right",
+        "headline": "SCOTUS Rejects Last-Minute Plea From Fort Hood Terrorist Before Scheduled Execution",
+        "url": "https://www.dailywire.com/news/scotus-rejects-fort-hood-terrorist-again-minutes-before-scheduled-execution",
+        "published_at": "2026-12-05T13:02:45+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "The Daily Wire",
+        "rung": "right",
+        "headline": "Army Firing Squad Executes Muslim Fort Hood Terrorist",
+        "url": "https://www.dailywire.com/news/army-firing-squad-executes-muslim-fort-hood-terrorist",
+        "published_at": "2026-12-05T13:22:50+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "HuffPost",
+        "rung": "left",
+        "headline": "An Army Firing Squad Is Set To Execute Nidal Hasan For Fatally Shooting 13 At Fort Hood - HuffPost",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQakMxcmJxWUhaZ2wybThfMzBxZFZNNHZ4dUJLZ3J1dVZtYXdMZ0E3NFFjSkdlMkE4dUphclhlbWljdHhGQ3BhYzVWaTU5QjRGT0NkMzJRNkdENnhyaWZIWm42UzgwRERvaGxVZWpWQVlpblR0Qzl1aXZjcWY3cHRCMkJpTHdjY2tfNTRhdngzTdIBlAFBVV95cUxPYVRfTF9YRThKLWMzS2IzNmRXR3BjWkQ3Ymk0akwwTkpjVWpBTFBFdFRtcy01djJWT1NJeUx5R3RoVTNWU0VTNE1sN2dyb19QeXpqbDNCRzc2SW9WZEN6TE9tZzBZY3JlX3pjcE1nZHM0VGxFNHluNUhrVS0yYXdaVk9IVG1OeC1TNENFSmdBTXRzQVh1?oc=5",
+        "published_at": "2026-12-05T14:14:43+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "An Army Firing Squad Is Set To Execute Nidal Hasan For Fatally Shooting 13 At Fort Hood"
+      },
+      {
+        "outlet": "Newsmax",
+        "rung": "far-right",
+        "headline": "Army to Execute Nidal Hasan for Fort Hood Shooting - Newsmax",
+        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPdDhlQTFKWC1FdWd0bjVxejlDcDVBWXNvejdkbFNyd1RlR0tIeDM4QUFwdE1uTmQ1aEM2SDZRSkc0UDlqWVYwVWdxeGZsSEUxUGVUSWkzOTZTR1ZFeGZVWVVHVDhVZnprTEp4VzNhTFg0aHI3cWJjay01YlZmdmVwb1lzakZQX0JJbUJGQUl3OEJ3R0ZRX3c?oc=5",
+        "published_at": "2026-12-05T14:32:30+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "Army to Execute Nidal Hasan for Fort Hood Shooting"
+      },
+      {
+        "outlet": "RealClearDefense",
+        "rung": "center-right",
+        "headline": "Army Set to Execute Nidal Hasan by Firing Squad",
+        "url": "https://www.realcleardefense.com/us-army/links/army-set-to-execute-nidal-hasan-by-firing-squad-2026-12-05",
+        "published_at": "2026-12-05T14:45:09+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Twitchy",
+        "rung": "right",
+        "headline": "Pro-Abort Dem Rep. Pressley Earned a Record Ratio After Decrying 'Barbaric' Execution of Nidal Hasan",
+        "url": "https://twitchy.com/dougp/2026/12/05/rep-ayanna-pressley-has-a-record-ratio-for-condemnation-of-death-penalty-for-nidal-hasan-n2435065",
+        "published_at": "2026-12-05T15:08:34+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "San Francisco Chronicle",
+        "rung": "center-left",
+        "headline": "Even without a livestream, military execution of Hasan for killing 13 people is a media event - San Francisco Chronicle",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQZC03T21ZbzVEaEE5TFNicjZGbDE0cjRTM19KRWxmOUswcEVCakZ3QnhiWGtud0ZIYUhkZVBOaV9rbDRMU2dZZ1kySTNwcjNVTFNvR3gzZ3JpMmRMcFFaUmVvWUtrMkZZQ3B1QXdXQzE0X3RCWW05dUJuT0xGSXBXSUozeDQzNkNSbGY3azQ4cnRBZXhQWFFHamMtRnFic3pjdFJYZnJjcC0xMVVtTGsw?oc=5",
+        "published_at": "2026-12-05T15:21:52+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "Even without a livestream, military execution of Hasan for killing 13 people is a media event"
+      },
+      {
+        "outlet": "Toronto Star",
+        "rung": "center-left",
+        "headline": "The Latest: Nidal Hasan is executed by firing squad for Fort Hood massacre - Toronto Star",
+        "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOWE8wdDNXWnVaNjBPczU2c3Y1ZXN6M05fTHZOTTcxQ2xIQS0wbEtjTnpTTDBCYmtDSWVJN05SdlJTOWhSWVByMEtqeU9FRXFPcm9ZckE0TzByR05feTRtNkliOWtpZ1lEUFZoa3FtSVZXZFFSRmEtcDFFRExBLVl5d3I0ZzRkeG50WTdTbXNWdGNlYUhrclVYVm5QX0ZCR1ljYlJtc3VsT21oUVVZVGlxazhkaENXdVhtSjhvMXpXc1E4NmdOMTdva2xKYUoxSWVyMnpNVkhnclBlaExSZnZfOTcyTE40d0RpbHRUZG9QLTQzcXNBd3h0aG01djZuNzFiMkdoeHE2WQ?oc=5",
+        "published_at": "2026-12-05T15:23:00+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "The Latest: Nidal Hasan is executed by firing squad for Fort Hood massacre"
+      },
+      {
+        "outlet": "Washington Examiner",
+        "rung": "right",
+        "headline": "Federal court rejects Fort Hood shooter’s last-ditch legal effort",
+        "url": "https://www.washingtonexaminer.com/news/justice/4824235/federal-court-reject-fort-hood-shooter-nidal-hasan-legal-effort/",
+        "published_at": "2026-12-05T15:31:52+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "France 24",
+        "rung": "center",
+        "headline": "US Army firing squad executes Fort Hood shooter, Trump hails 'act of justice'",
+        "url": "https://www.france24.com/en/americas/20261205-us-army-firing-squad-set-to-execute-fort-hood-shooter-nidal-hasan",
+        "published_at": "2026-12-05T16:04:23+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "NAMPA (Namibia Press Agency)",
+        "rung": "center",
+        "headline": "Fort Hood, United States, Dec 5, 2026 (AFP) - US Army firing squad to execute convicted military base shooter - nampa.org",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1PTW95ckl6aE1Cemd4bGtwcE5uS21FRnhGVzBtRm01bnR4SWZiZHhBY1RxNjVRTnVxV0dVb2JOZGtGVHM5TzJmb01Wcw?oc=5",
+        "published_at": "2026-12-05T16:35:43+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Washington Examiner",
+        "rung": "right",
+        "headline": "Nidal Hasan lawyers appeal to Supreme Court to stay execution",
+        "url": "https://www.washingtonexaminer.com/news/supreme-court/4824299/nidal-hasan-lawyer-appeal-supreme-court-stay-execution/",
+        "published_at": "2026-12-05T17:31:14+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "The Independent",
+        "rung": "center-left",
+        "headline": "Pete Hegseth promotes Fort Hood firing squad execution in sinister social media post",
+        "url": "https://www.independent.co.uk/news/world/americas/us-politics/pete-hegseth-execution-fort-hood-shooter-b3097350.html",
+        "published_at": "2026-12-05T17:46:19+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "El Paso Times",
+        "rung": "center",
+        "headline": "Fort Hood shooter Nidal Hasan faces firing squad today in Texas - El Paso Times",
+        "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNckhZVzIybnJDbHpVbjgtTzcweVFPclVSX3QzeDRnNjUxRmJFTlBPSWphY1ZiYmNLeXF1Q18zcTR2Zkx0SEpQZTZpSGs0UzBlRmhKNnFWRExFaEJsT0ZacGtQNGVuRDZzRGsxX3kyc1FBVlBHYk1TSmFIRGkwd0VBdzJyMk5Rbk5Mc19ITzg2OFhmTmNBaUpXcjhHcVBGRDN3VktlTkJ1VGc1VGJwRWRhLXZNWkFtTHpMYlVTWFRXME1yaWJOUmZIWGRrRkFJUlh6RVVBdXZwTQ?oc=5",
+        "published_at": "2026-12-05T17:49:00+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "Fort Hood shooter Nidal Hasan faces firing squad today in Texas"
+      },
+      {
+        "outlet": "The Hill",
+        "rung": "center",
+        "headline": "Live updates: Nidal Hasan executed at Fort Hood",
+        "url": "https://thehill.com/homenews/administration/6260956-live-trump-press-secretary-army-execution/",
+        "published_at": "2026-12-05T18:07:35+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "The Hill",
+        "rung": "center",
+        "headline": "Supreme Court again denies Hasan’s motion to delay execution",
+        "url": "https://thehill.com/regulation/court-battles/6261242-court-denies-nidal-hasan-delay/",
+        "published_at": "2026-12-05T19:03:40+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "RedState",
+        "rung": "right",
+        "headline": "NEW: US Supreme Court Rejects Nidal Hasan's Final Stay Request (Updated)",
+        "url": "https://redstate.com/beccalower/2026/12/05/nidal-hasan-requests-stay-from-supreme-court-after-other-filings-fell-through-n2210158",
+        "published_at": "2026-12-05T19:18:00+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "GB News",
+        "rung": "right",
+        "headline": "Fort Hood gunman finally executed by firing squad after failed last-minute appeal",
+        "url": "https://www.gbnews.com/news/us/fort-hood-attacker-executed-firing-squad-failed-appeal",
+        "published_at": "2026-12-05T19:23:56+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Deutsche Welle",
+        "rung": "center",
+        "headline": "US military executes Fort Hood shooter by firing squad",
+        "url": "https://www.dw.com/en/us-military-executes-fort-hood-shooter-by-firing-squad/a-80151053?maca=en-rss-en-all-1573-rdf",
+        "published_at": "2026-12-05T19:26:00+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "TheJournal.ie",
+        "rung": "center-left",
+        "headline": "US army firing squad executes Nidal Hasan for fatally shooting 13 people",
+        "url": "https://www.thejournal.ie/nidal-hasan-execution-7248978-Dec2026/",
+        "published_at": "2026-12-05T19:30:00+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Mediaite",
+        "rung": "center-left",
+        "headline": "Fort Hood Shooter Nidal Hasan Executed By Firing Squad",
+        "url": "https://www.mediaite.com/media/news/fort-hood-shooter-nidal-hasan-executed-by-firing-squad/",
+        "published_at": "2026-12-05T19:31:15+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "India Today",
+        "rung": "center-right",
+        "headline": "Nidal Hasan executed by firing squad at Fort Hood, where he killed 13 US soldiers",
+        "url": "https://www.indiatoday.in/world/story/fort-hood-killer-nidal-hasan-executed-by-firing-squad-17-years-after-killing-13-us-soldiers-3054960-2026-12-06?utm_source=rss",
+        "published_at": "2026-12-05T19:31:44+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Gulf News",
+        "rung": "center",
+        "headline": "US Army firing squad executes Fort Hood shooter Nidal Hasan",
+        "url": "https://gulfnews.com/world/americas/former-us-army-major-nidal-hasan-executed-for-2009-fort-hood-mass-shooting-1.500772689",
+        "published_at": "2026-12-05T19:33:05+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "i24NEWS",
+        "rung": "center-right",
+        "headline": "US Executes Palestinian-American Fort Hood Shooter By Firing Squad - i24NEWS",
+        "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOVWhNRl9nNVBrY3g0dFFnWmU0TTdjMTZ5WGYyNW5FanZTaFdKeWN0VWRmRnZPb0JBekJQUDZ3TTJ0TDZRY3FGSF91dEtWdmNHNDlyNjV6Rm5TZlJONGJWbkJUVnJmd1VWR3ZSYmoxSkZLRmoxMnRXUUhJNXdZMWVRbjdpRTBFQTVFNEpYaEZvNWYzNXhldjdxRkQzWnNrYll6aW1teWE1YjlQN1FRa1lrQ2xFYTJtREhNUXNMMi1zdy1ZNlU?oc=5",
+        "published_at": "2026-12-05T19:35:41+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "US Executes Palestinian-American Fort Hood Shooter By Firing Squad"
+      },
+      {
+        "outlet": "The Australian",
+        "rung": "center-right",
+        "headline": "BREAKING: Fort Hood shooter Nidal Hasan executed by firing squad - The Australian",
+        "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOSC04WC13WjN2ZEQ4aUl2SEdvOEF1UV80TEhnUWU5Ukl6S0RHZTE5LVpiRzZHSWw3STV6N252ZGQxT09aczZLZThUZUl1bzVLc1pTdEozaDJDRkx4ZEdGX2pZVEVUWU5ickF2b2c5VFlOU2JxM19oVkdwQ1hDQlVOVEhIYldZMzhId3E0LWJlSlJnTU95ZG9YMld2M0tjdmpZNkgwdjRUTE5LVEtSYUxsRUhQSVEtUzNZSzdFNy1QaTZQWldsc0MyTV9GLWc0cE9qV09fNW1rTQ?oc=5",
+        "published_at": "2026-12-05T19:44:26+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "BREAKING: Fort Hood shooter Nidal Hasan executed by firing squad"
+      },
+      {
+        "outlet": "The Western Journal",
+        "rung": "right",
+        "headline": "Breaking: Palestinian-American Fort Hood Shooter Executed by US Army Firing Squad for 2009 Jihadist Massacre",
+        "url": "https://www.westernjournal.com/breaking-palestinian-american-fort-hood-shooter-executed-us-army-firing-squad-2009-jihadist-massacre/",
+        "published_at": "2026-12-05T19:47:00+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "El Paso Times",
+        "rung": "center",
+        "headline": "Army confirms Fort Hood shooter's execution, firing squad details - El Paso Times",
+        "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOMVgtUDdqcnIwSUViXzdsVGFQSHlOS2dxaUFYN19aY3FhRUxJR1FYcjhVamxLOERhOUZOTTlvbVNBUDNIRW9kY1pmMWdNdGNSeVBpSGJLQlVYRkN6UHFWc25oeXBSVlo5RmJ6R0F3bGRTMlhHNFZkellSanVRM2JwSFJQc09PSU9wZS00dWVyZkNTd012SXZlSDRSZERBVEFaa2tzblBBTVJPNjg1VEt1ZUZFZDN1LVQ0ME5sTFNueXJRSGlwblhHYjBhYnllbHdMdHFLQmZaQ3JYOVo5R3RWRHkwN2tsSTNmYnc?oc=5",
+        "published_at": "2026-12-05T19:50:00+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "Army confirms Fort Hood shooter's execution, firing squad details"
+      },
+      {
+        "outlet": "South China Morning Post",
+        "rung": null,
+        "headline": "US firing squad executes Nidal Hasan at Fort Hood, where he killed 13 people",
+        "url": "https://www.scmp.com/news/world/united-states-canada/article/3376993/us-firing-squad-executes-nidal-hasan-fort-hood-where-he-killed-13-people",
+        "published_at": "2026-12-05T19:53:05+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "NAMPA (Namibia Press Agency)",
+        "rung": "center",
+        "headline": "Fort Hood, United States, Dec 5, 2026 (AFP) - US Army firing squad has executed military base shooter: statement - nampa.org",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFA5VDNWdzlpWkFjOHp5ajFwWk9Mc19PVG5ZcWZLZUZiMnd4aGRFYzZDTEcyaHhQWTBxbjRkM3VnN01VeUtMZW5lTDNSYw?oc=5",
+        "published_at": "2026-12-05T19:57:47+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "The Epoch Times",
+        "rung": "far-right",
+        "headline": "Fort Hood Shooter Nidal Hasan Executed by Firing Squad - The Epoch Times",
+        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQklqR1N1Tnd1TTN0R083eVJsaExYZFRYTXZlcDFwSGxFcTZPdDktX1pDd3pqUVVaVHg2dWFpYllzMnhrZ3RnM2pIc0tWdVpGTm9pTnAwLUdiQ0FVSW5lMlF2WmVHVWVLckc0aEtrZmdOZEw5WERaT05CVkYzQllnMVA5cG03SlZyeFVEZk4wS3V5Y3FNemNzekhnMA?oc=5",
+        "published_at": "2026-12-05T20:00:08+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "Fort Hood Shooter Nidal Hasan Executed by Firing Squad"
+      },
+      {
+        "outlet": "Agence France-Presse",
+        "rung": "center",
+        "headline": "US Army firing squad executes convicted military base shooter - AFP.com",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNVXF1VjA1V1RQT1BCbW52RjlhX2hhOVVuZHZTeDZPRm9MQXEyZFJoYUtqRUZRejZ5dk5sZkVjVjRPVDRHeFY0dTRIN09iRnRnalc3X2s3T3Y0ZXFTR0FyeEUxeEtMc1VKTmZKRnZTSzlHNGpqOUREdzVyZDZMc1dnRzRmOGNRNjloME1TdQ?oc=5",
+        "published_at": "2026-12-05T20:02:30+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "IJR (Independent Journal Review)",
+        "rung": "center-right",
+        "headline": "Fort Hood shooter Nidal Hasan executed by firing squad",
+        "url": "https://ijr.com/discover/witnesses-brief-media-after-fort-hood-shooter-executed-by-firing-squad-02d177b1?utm_source=rss&utm_medium=syndication&utm_content=story_02d177b1-7690-52b2-91ce-cc56359bbf2d",
+        "published_at": "2026-12-05T20:10:51+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Pacific Daily News",
+        "rung": "center",
+        "headline": "Fort Hood shooter Nidal Hasan executed by military firing squad - guampdn.com",
+        "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxORWxjWFJoMDZ5dTNzQWlsRVhHcnUyLWZ3UTl3U3h0Tm1FVmVjSTVNOU84YjhKejRYTTBhS09vQVIwc2FBZFlzeUVwNGx1UzNYMzk1MnZRMFZuNFZNTDRDYVRBUU5lZkpoWEowdUZNZnhWT0hscGI1eDRsWEwwckNDZUNFNXlGcFQ5NnA0dzBzRGJhLVpTdHhXVjltQkhOajRSMmZRNzRIbm5RRmNZMFA4eWlaSjlRTWRENjBoWGItNlB2UlhWTFc5VkpkU2xEZTgzTTRTQTJwN1k3UjRzM09pS3p2T3BNUQ?oc=5",
+        "published_at": "2026-12-05T20:13:00+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Twitchy",
+        "rung": "right",
+        "headline": "'Arab Progressive' Says You Can Condemn Nidal Hasan for Murder, but You Can’t Call Him Evil",
+        "url": "https://twitchy.com/brettt/2026/12/05/hot-take-you-can-condemn-nidal-hasan-for-murder-but-you-cant-call-him-evil-n2435012",
+        "published_at": "2026-12-05T21:00:00+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Mediaite",
+        "rung": "center-left",
+        "headline": "‘Almost Surreal’: Pool Reporters Describe Army’s Firing Squad Execution of Fort Hood Shooter Nidal Hasan",
+        "url": "https://www.mediaite.com/media/news/almost-surreal-pool-reporters-describe-armys-firing-squad-execution-of-fort-hood-shooter-nidal-hasan/",
+        "published_at": "2026-12-05T21:03:38+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "The Independent",
+        "rung": "center-left",
+        "headline": "Fort Hood shooter Nidal Hasan dies in first execution by military firing squad since 1945",
+        "url": "https://www.the-independent.com/news/world/americas/crime/nidal-hasan-execution-fort-hood-firing-squad-b3097380.html",
+        "published_at": "2026-12-05T21:14:40+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "United Press International",
+        "rung": "center",
+        "headline": "Fort Hood shooter Nidal Hasan executed by firing squad - upi",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQOTN5N0w1SjI1alkxYmFBVF9fUEdHX0lFVWI4V1F6N3NnRTZiaTh3OVBrR3NKOVFmbGxTWWRKNHU4cGw3cmhZeS1nVzNHbzBNbGRHSzJ3cXV0VU9GbC1FRm5aODN0VDFmV3JsbWJCY3BaUFl0ZElRV0ZYMmdVdzJLQ0xBTVdFX1RMQVlOc9IBkgFBVV95cUxOc3J3V1BJbjNlS0dOX2tzRlY3SzRHeGNjS3BTSW9XdGFfeDEwZjJMSHJlQkNPcVdSdFNTQl90Q1pWYkdyckJ1LU9mTzd6RnY1aU96V3hmT01tb2ZBeDA5aWc0NlBvNjNqNk10OGRzODY5VUtNaGVpckM2TmkyZnlzQURPQVUtSWlPcy1uRVJBZktzdw?oc=5",
+        "published_at": "2026-12-05T21:19:54+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "Fort Hood shooter Nidal Hasan executed by firing squad"
+      },
+      {
+        "outlet": "Mediaite",
+        "rung": "center-left",
+        "headline": "Trump Celebrates Military Firing Squad Execution of Fort Hood Shooter as ‘Act of Justice’",
+        "url": "https://www.mediaite.com/media/news/trump-celebrates-military-firing-squad-execution-of-fort-hood-shooter-as-act-of-justice/",
+        "published_at": "2026-12-05T21:33:54+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Barron's",
+        "rung": "center-right",
+        "headline": "How The US Military Carried Out Its First Firing Squad Execution Since WWII - Barron's",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOLVZ1Qkc4dnhUQUFOOEZWUUhzQTcwa080MkMxd1BPd2NKUUhxVjZOVDB3RGh3TG50cVdDWXJPb3YzeHZ5eE1IbWV1WVZnc2JDMXUwMTlPQjloQlgtUzQ0ajJ5dVFSb3o3Wk5MZzFCWjVHVnp1U05mdVpfOVVYS19OOWFjRmZ0dnFKRjJXYUp2amlSb29PRXlWeUdrQ1l5Y3ZMUDE1RnIzMlhuRU44cDF4Qmhmbw?oc=5",
+        "published_at": "2026-12-05T22:07:00+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "How The US Military Carried Out Its First Firing Squad Execution Since WWII"
+      },
+      {
+        "outlet": "The Independent",
+        "rung": "center-left",
+        "headline": "Fort Hood firing squad witnesses reveal Nidal Hasan’s final moments before execution: ‘He made no sounds’",
+        "url": "https://www.the-independent.com/news/world/americas/crime/nidal-hasan-final-moments-execution-fort-hood-b3097402.html",
+        "published_at": "2026-12-05T22:23:31+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Detroit Free Press",
+        "rung": "center-left",
+        "headline": "'Justice': Hegseth comments after execution of Fort Hood shooter Nidal Hasan - Detroit Free Press",
+        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQOUs1ZVd2Vk8wMGV1QU9ZYWo4NHZEYVB2UUhVVHM2UWh3VnhCbWVVbUU5VFJwWUJBR21tQkFYZ2haSVlrQWN2eU9zMERqRkJIVzJoRlNnZlBXOTZBVmhtRUJnV3dqMGp5ZTk3aTl6U0FjZDJhcWVpSFpjZDdjcjQzRXUtODRpU3AycDUtWmFPYzJIUFZJQjFZbmxBcEluSVR2NGo2eTNlaXhHOWdySUdLaVYzMk1PMGFQeF9oVEx5Q1FDaHBjejdvS3l5TQ?oc=5",
+        "published_at": "2026-12-05T22:31:00+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "'Justice': Hegseth comments after execution of Fort Hood shooter Nidal Hasan"
+      },
+      {
+        "outlet": "Arab News Pakistan",
+        "rung": null,
+        "headline": "How the US military carried out its first firing squad execution since WWII",
+        "url": "https://www.arabnews.pk/world/how-the-us-military-carried-out-its-first-firing-squad-execution-since-wwii-3009116",
+        "published_at": "2026-12-05T22:43:03+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "The Australian",
+        "rung": "center-right",
+        "headline": "US Army firing squad executes convicted military base shooter - The Australian",
+        "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQRG45RllpUjhROVItMWFvSzd5Rm00ODJlbEc2NGxqWUpYN2RNa05QVmdXZUl3ckRTaWJscy1oSjdQMTRsQVpkV1cwMVUxYi0tRGZ0OGFQTDNTYnVlcFhZUXowaWJsdlRkTW9QR2pIazYtSnl5UXpnYWxWS09pWnRrWG5vRlEtdkdsMV9mVHNWcG8tN0FUVU45Ynk4MHQ0T1dkVUc5cUxFRzRWVTM0N0VMY1NtcE14aWRFcVNzaHBpZ0YwUDZBRGxFTXA0Q29yd2VTbFR2NW5sUlh5Zk5PSENWS0VxRlpnaGtfOWYtUDBn?oc=5",
+        "published_at": "2026-12-05T23:00:09+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "US Army firing squad executes convicted military base shooter"
+      },
+      {
+        "outlet": "EFE (English)",
+        "rung": "center",
+        "headline": "US executes Nidal Hasan, perpetrator of 2009 Fort Hood shooting - EFE - Agencia de noticias",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOd2YzQ0c2aDN6VnlxYVN2SjhhdzJOMDg3Z0dRclNSQmx3LUpTS3BYVTI4S29IYnlNQWpETDBfQm1MNTZEOHJ4RGtvZDJtRmJQeVBoUF9uaUtYNDNTUmhDd2RDancxUWtMblNUeG1EV0hyNG1Sdl81RS1DN1hyRGRfenE2THF4Q0VES2w4VWZIdkQyRFhhSDVPU0FKbG5ZcTdmREt5RW5EQ2VEUVNfUnlJ?oc=5",
+        "published_at": "2026-12-05T23:20:12+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "New Haven Register",
+        "rung": "center",
+        "headline": "The Latest: Nidal Hasan is executed by firing squad for Fort Hood massacre - New Haven Register",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNdXBud3Q4VER5cW40ZTYtUmVENmlRU2wyVF81cWJGcTZYODdCRzdQRkZpSzFaUHdoUUItV3J0cWxoZlEzU3VjRDYwWFRIZWliMTZNQTAxUmg3bXE5SllaMl80Vm5jeTctRVlkWFZJQzNPZHF4d25nVnF3dkI5dFVPX3YtNW9hM3NvNE9Sc3h0cDhWNnF3ZGZRQ3hTQzZyOGxRYW9v?oc=5",
+        "published_at": "2026-12-05T23:52:14+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "The Latest: Nidal Hasan is executed by firing squad for Fort Hood massacre"
+      },
+      {
+        "outlet": "NBC News",
+        "rung": "center-left",
+        "headline": "U.S. military executes Fort Hood gunman Nidal Hasan",
+        "url": "https://www.nbcnews.com/nightly-news/video/u-s-military-executes-fort-hood-gunman-nidal-hasan-274727493539",
+        "published_at": "2026-12-06T00:46:44+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Idaho Statesman",
+        "rung": "center",
+        "headline": "'No sympathy:' Fort Hood shooting survivor sees execution as justice - Idaho Statesman",
+        "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNTkgzQmJDRDFkcUdYSFNHVENkcWsxSkRUbGNJYVlzZnNKTmg4czc3UU82R1l5b3VMLUFNbnk1bGJ0TGNIRjkwcERTVTBBeWFTSTE0NjI2a3VEcnJlNWo1RFFKUVB3R25kRlZYNzBLNWJWZFlfRmFpMW9fcjRyV0F2Y2lZVmktZw?oc=5",
+        "published_at": "2026-12-06T00:51:00+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "'No sympathy:' Fort Hood shooting survivor sees execution as justice"
+      },
+      {
+        "outlet": "ABC News",
+        "rung": "center-left",
+        "headline": "Nidal Hasan dies by firing squad at Army base where he committed massacre",
+        "url": "https://abcnews.com/Politics/fort-hood-shooter-nidal-hasan-set-die-firing/story?id=138646233",
+        "published_at": "2026-12-06T00:55:35+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Associated Press",
+        "rung": "center",
+        "headline": "Fort Hood families and survivors meet Nidal Hasan’s execution with anguish and relief - AP News",
+        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQcF9ZLVZESlhHY3UtYUFBNkxVbktUMDFVUHdzYXV2dGUwWUlYZUdkdGtUWG4wN0twdG91REVzNnZoSVpIZUE5UHNRVGdNbnNqaUdjRzVnLXBCallhUldfaWdtYVl0cGRkd01CT1F2ZGZwVUFrak1oTFdZWmFrQWQ2cVQ2M0RIYmxHQVp2SHZxa0NncnN4cTl5dWFCMnluVGRGSzdjM1piZWVqOW1vejUtY28wQ3RKRXYw?oc=5",
+        "published_at": "2026-12-06T00:58:00+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "Fort Hood families and survivors meet Nidal Hasan’s execution with anguish and relief"
+      },
+      {
+        "outlet": "The Times",
+        "rung": "center-right",
+        "headline": "Fort Hood shooter Nidal Hasan executed by firing squad in Texas - The Times",
+        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPN001SElPdGpZYk9oTzF1eFBhTTJQeUs0dUstdUxmc0d3UWRuZS04MjJhRVY3Z0c3YWs4azNYckp5R0ZWcUpXaTAtVk5nUlZsSTlXbGRteF9lclI4UUw0a1JSbUtFS1p2clJzRk5oRmtYbEtwWF8xbkIxNmNBQ3dQWmdOd2dTVVZOVVJoM3AyYThSanYxMlZoZEZOWF9RTElicXl0U05mMUhOTUFqUVRfS3BVanQ3UUVwS0tNUg?oc=5",
+        "published_at": "2026-12-06T00:59:00+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "Fort Hood shooter Nidal Hasan executed by firing squad in Texas"
+      },
+      {
+        "outlet": "India TV News (English)",
+        "rung": "center-right",
+        "headline": "US Army executes Fort Hood shooter Nidal Hasan, Trump calls it 'Act of Justice'",
+        "url": "https://www.indiatvnews.com/news/world/us-army-executes-fort-hood-shooter-nidal-hasan-trump-calls-it-act-of-justice-2026-12-06-1061185",
+        "published_at": "2026-12-06T01:16:48+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "The Australian",
+        "rung": "center-right",
+        "headline": "Reuters eyewitness calls Fort Hood execution a ‘surreal experience’ - The Australian",
+        "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxORWR0MHVoaEVkNkdsY05xUjBScFE5NVJtWU9nQ0x6SjIzblFxTHFRWUNGNm5VZHZGQ0hpX1FFOXRXc29haU5TQ210VFJqcjgzdWJjYk9VeWlSdnF6NF91dXdzV0s3cHcxYjdBbTFOVzh6bWFkOEQ4Y0RIODdHZWktYXZzb1c5MHFzTlJxb0U2bVBOa1VLdGdHdklaS3lETUx3cDBkbmlWc1FueFdqTmV5ZV9GelMzMmF3UGRSRWkxemI2RVJNVlR2dUtXQVk4RmxERFFxUks2bUZNQQ?oc=5",
+        "published_at": "2026-12-06T01:19:24+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "Reuters eyewitness calls Fort Hood execution a ‘surreal experience’"
+      },
+      {
+        "outlet": "LiveMint",
+        "rung": null,
+        "headline": "Nidal Hasan: Firing squad executes former Army Major who killed 13, injured 30 at Fort Hood in 2009; Trump reacts",
+        "url": "https://www.livemint.com/news/us-news/nidal-hasan-firing-squad-executes-former-army-major-who-killed-13-injured-30-at-fort-hood-in-2009-trump-reacts-11796520119222.html",
+        "published_at": "2026-12-06T01:33:20+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "CBS News",
+        "rung": "center-left",
+        "headline": "Fort Hood gunman Nidal Hasan executed by firing squad",
+        "url": "https://www.cbsnews.com/news/fort-hood-gunman-execution-firing-squad-today/",
+        "published_at": "2026-12-06T01:44:00+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Washington Examiner",
+        "rung": "right",
+        "headline": "Witnesses recount execution of Fort Hood shooter Nidal Hasan",
+        "url": "https://www.washingtonexaminer.com/news/crime/4824373/witnesses-recount-execution-fort-hood-shooter-nidal-hasan/",
+        "published_at": "2026-12-06T02:15:09+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Prothom Alo (English)",
+        "rung": null,
+        "headline": "US Army firing squad executes convicted military base shooter - Prothom Alo English",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBTR3FwTE4yVExlQzZmNmhrOGRQVV94eUlRTTBrajBGZHRuVi00Tk9NbDRlSGdSSWpRd2Z4Rk5SUHkyNGotQ2lkcTZRS3RIZ3VyMEk0Qkhqa2ZiU3VZQ3lj0gFsQVVfeXFMT0IyeURwV3E2WU1pYVJLXzhobGx3bTU5QVdHNWtXaHdGaEJxM3lJaUtiZmlVRmVUM29yQjQ0bF93YlpTdVFSTVpmWkQxS2V1d01EUC1iV2ppMHZ0bXhHOFdrUFQ1eHJyNlhIUnZ1?oc=5",
+        "published_at": "2026-12-06T02:38:44+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "US Army firing squad executes convicted military base shooter"
+      },
+      {
+        "outlet": "Quartz",
+        "rung": "center-left",
+        "headline": "Nidal Hasan executed by firing squad at Fort Hood in Texas - qz.com",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1JWVprVV9YYnpuU1AtR1l2TjdMUEJvc2VuaDQ4T2VUbTg0cGxMSDM1b1I3bEdKZjROTVBXT2w5R19YSXprMVliYUdOajVYdXc5ZFlSMkY2UFlDb1REbGJJWUJjZzlBdnlDWklPMmhsSHdBOW8?oc=5",
+        "published_at": "2026-12-06T02:49:21+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Al Jazeera",
+        "rung": "center-left",
+        "headline": "Hegseth calls Fort Hood execution by firing squad ‘justice’",
+        "url": "https://www.aljazeera.com/video/newsfeed/2026/12/6/hegseth-calls-fort-hood-execution-by-firing-squad?traffic_source=rss",
+        "published_at": "2026-12-06T02:51:02+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Stars and Stripes",
+        "rung": "center",
+        "headline": "Families, survivors of Fort Hood shooting say justice was served, but grief continues - Stars and Stripes",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPcjNhTnFCdUZwckZOMG95YTMxM2dZcHNrRmxkcVlBdG1uTUhnTjF2ZnFtZlhjaFo1M29wRDhMektJSkJOc3dybVVqTHNINGR2YXV3TS1fc1VPalVPNnQ2OGlMUGpFVlVmTVZlVW9lRkR6RG43YmJ2NzZROUR5aFBpMnd2M011STVwcEFTYzFQSlBsTHV4RTdZZHZOeGlMRVc2V05YVzRXZWo?oc=5",
+        "published_at": "2026-12-06T02:55:13+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "Families, survivors of Fort Hood shooting say justice was served, but grief continues"
+      },
+      {
+        "outlet": "Twitchy",
+        "rung": "right",
+        "headline": "Law Dork: SCOTUS Abdicated Its Duty in ‘Rush’ to Execute Nidal Hasan",
+        "url": "https://twitchy.com/brettt/2026/12/05/law-dork-scotus-abdicated-its-duty-in-rush-to-execute-nidal-hasan-n2435074",
+        "published_at": "2026-12-06T03:00:25+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "USA Today",
+        "rung": "center-left",
+        "headline": "'No sympathy:' Fort Hood shooting survivor sees execution as justice - USA Today",
+        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPWnhWd0VNRl9aaEVIaUJfU3lZa0Y1Z1FZRFhSV1RhcFl0eWMxZW1pcjlXaUpGRVgzSUdxbzY0Wm90ZjFjMjV3dHVxUVV4QzczTVZiakZDbVR3b2gwcHNzYnJuWlgzbWt3cnpjeVJ3Wlp5Q2taRWtEekNxNVdQRmUtXzEyeFpCYjB1bXBMeEZwa2w0M0lWQWZjMFdEN2c5RWVWeDZYbW83cUR1LUdnMUVBbDRwY2hWMk9URU1TQmlVa0N4WFlmVjV6TmRzSQ?oc=5",
+        "published_at": "2026-12-06T03:16:00+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "'No sympathy:' Fort Hood shooting survivor sees execution as justice"
+      },
+      {
+        "outlet": "New York Post",
+        "rung": "right",
+        "headline": "Fort Hood terrorist Nidal Hasan declined final meal — but US granted dying request to comply with Islamic beliefs",
+        "url": "https://nypost.com/2026/12/05/us-news/fort-hood-terrorist-nidal-hasan-refused-last-minute-accomodations-before-execution/",
+        "published_at": "2026-12-06T03:42:09+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "The State",
+        "rung": "center",
+        "headline": "The execution of Nidal Hasan: a Reuters eyewitness account - The State",
+        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9DT2FjNTh1aVNTazhXTTlybzNIdUJPUmYtQkF3czRKdXp2cGtKaUItOGpsY2psWFNXdXczbnlHNE00LUZmTG5Ha0M5bnNGNk5QM0J4S0FWUDVJbzdBa0FFcFdsQ0tZRkZObERWWVRJSjhBbjg1c0xQV2ln?oc=5",
+        "published_at": "2026-12-06T04:46:00+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "The execution of Nidal Hasan: a Reuters eyewitness account"
+      },
+      {
+        "outlet": "India TV News (English)",
+        "rung": "center-right",
+        "headline": "14 soldiers, 4 lethal rounds and 9 minutes: Inside US Army's first execution by firing squad since WWII",
+        "url": "https://www.indiatvnews.com/news/world/14-soldiers-4-lethal-rounds-and-9-minutes-inside-us-army-s-first-execution-by-firing-squad-since-wwii-2026-12-06-1061196",
+        "published_at": "2026-12-06T04:50:29+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Reuters",
+        "rung": "center",
+        "headline": "The execution of Nidal Hasan: a Reuters eyewitness account - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZElYeEhOYnNJQjdYT29GQS02SjlVWV9FTXd2V0VYbDh3Z0JaSldZVmZMZm9hRlpPeEZ6Zkt0ekdyQTVReFF3bWp4NjJnWGRhQVdsUzNmaXZMSXo5enJ3d1UtNnJKU25ZcGthQ3RsdnFMTDhCQmpudjN3UlFtaS0yX3J5bmhjUVByYnJ4MlZIalIxX2F3c09pbA?oc=5",
+        "published_at": "2026-12-06T05:02:13+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "The execution of Nidal Hasan: a Reuters eyewitness account"
+      },
+      {
+        "outlet": "IOL (South Africa)",
+        "rung": null,
+        "headline": "How Nidal Hasan’s execution was carried out in first US military firing squad since WWII",
+        "url": "https://iol.co.za/news/world/2026-12-06-how-nidal-hasans-execution-was-carried-out-in-first-us-military-firing-squad-since-wwii/",
+        "published_at": "2026-12-06T05:14:00+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Outlook India",
+        "rung": "center-left",
+        "headline": "In Photos | Fort Hood Shooting: Nidal Hasan Executed By Firing Squad - Outlook India",
+        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPQUNRNk5SSVZvNzI1QVFaTk1iV2dTYVNvRFMxVkRmN2JLNm5XWjFfLU03VEFmbHFIamZjODJmSGRGV0tvQ281a1B3VHdHQnpqd3I3eldoa2tMMVZGVjZROTkwdkpVajdYRE4tTV95WFVrMkRVZjhqaVc4LTBzajE2WVdjaG9QdU5hZm5aeXFwQmRRVUtyczlGbmZlTnlYMEZRdWVVcm9xVUpyNEdi0gG6AUFVX3lxTE44LXNCNU0xQTVCSkdkUXdsOXU5LWY3UndISC1FTEdWMUNtZHhJQUdnNzhGTC1tV1RXb0ZkZTJSN2RmZjh3VlpxeDhMdFcwRWNNWXgzVGZkQzhxNVN2UElCZUY1ZG1kRW5WNTZpUkVDdzJqd2VGc0VrbnpGYjF1MUtuWjdCcmFFOWxadC0wSk5CY1JhQThaSGNVaVNhWl9GNEVuTHlWWjN0bzdoQmw4NTRLQmdLMmJabERSUQ?oc=5",
+        "published_at": "2026-12-06T06:01:35+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "In Photos | Fort Hood Shooting: Nidal Hasan Executed By Firing Squad"
+      },
+      {
+        "outlet": "Hürriyet Daily News",
+        "rung": null,
+        "headline": "US military conducts first firing squad execution since WWII",
+        "url": "https://www.hurriyetdailynews.com/us-military-conducts-first-firing-squad-execution-since-wwii-230193",
+        "published_at": "2026-12-06T06:27:06+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "The Print",
+        "rung": null,
+        "headline": "Eyewitness account of 1st firing squad execution in US since World War II - ThePrint",
+        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPQ1hBcUtkQTZFVW5zdlNaY3N2NEZnQ3NRYTdHUHJONzBQekF6eUtxT25QMmVxMGQ2c2pvNkhURHp4Z3B0U3I4WktCZXozRHhnenFxdFZ4VDI2bHZadERpSDdwSnQzVDJfbjJ0Sk4xYzhHNDJzMUpJa3dzTERFSU5GazlIX1RSYUlzNW44blBZV0FXdTBWRWpmS2lJMzNMTWVzTUN6cWZEbUNmcDE30gGyAUFVX3lxTE1zb3ZQY3ZfbmpEZGlISXQyY3FnWUVTZy1zY1FLZFhXcDZIUHpjY201MElwUVZld3diMVJySS1Sanp5dnY2WXEycVZuUW9MdlZoS0twREk4b2V0a09oQ3Noc25ZMWk3UUxXMXdlMjUxOW4wbWZldjJKMmVzMnpzb2ZubWdNaFlhc3RzNlg1VXp4MmFvLU9HeUVvVTlqcHRXUzNLOWkyU3I2THlHeTJyOUhmV0E?oc=5",
+        "published_at": "2026-12-06T06:37:13+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "Eyewitness account of 1st firing squad execution in US since World War II"
+      },
+      {
+        "outlet": "Daily Mail",
+        "rung": "right",
+        "headline": "Eagle-eyed photographer captures chilling sketches inside notebook of reporter who witnessed Fort Hood terrorist's execution",
+        "url": "https://www.dailymail.com/news/article-16348061/photographer-captures-morbid-sketches-inside-notebook-Fort-Hood-execution.html?ns_mchannel=rss&ito=1490&ns_campaign=1490",
+        "published_at": "2026-12-06T06:59:31+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Garowe Online",
+        "rung": null,
+        "headline": "Fort Hood shooter Nidal Hasan executed by firing squad - Garowe Online",
+        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOV1FwWGd0dVhyeVRfT3lPVnFvaVk4dkVIeS1WY1oxejRZWUIxREFSZWRZLXg2Q1BZeHNkRW9keWxRUlFCR09BRHpDWHlVRDJRekNORlpLMU92Z0tTX3M4MmxMSHZ6bXZVckRweGpzNzFVQzlzT3hzb1JIZExSelF5UFVxVlhVZU5uc0R2ekNZbHhfbGdDQnZR?oc=5",
+        "published_at": "2026-12-06T07:15:34+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07",
+        "headline_shown": "Fort Hood shooter Nidal Hasan executed by firing squad"
+      },
+      {
+        "outlet": "The Times of India",
+        "rung": null,
+        "headline": "'No gasp, no cry': Eyewitness recounts Nidal Hasan's execution",
+        "url": "https://timesofindia.indiatimes.com/world/us/no-gasp-no-cry-eyewitness-recounts-nidal-hasans-execution/articleshow/136495267.cms",
+        "published_at": "2026-12-06T07:29:48+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Asharq Al-Awsat",
+        "rung": "center",
+        "headline": "Nidal Hasan is Executed by Firing Squad for Fort Hood Massacre",
+        "url": "https://english.aawsat.com/world/5349594-nidal-hasan-executed-firing-squad-fort-hood-massacre",
+        "published_at": "2026-12-06T07:39:01+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Daily Mail",
+        "rung": "right",
+        "headline": "Fort Hood terrorist Nidal Hasan's final moments laid bare: The last meal he refused and the Muslim religious request granted before his execution",
+        "url": "https://www.dailymail.com/news/article-16348515/Fort-Hood-terrorist-Nidal-Hasans-final-moments-execution.html?ns_mchannel=rss&ito=1490&ns_campaign=1490",
+        "published_at": "2026-12-06T07:41:59+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      },
+      {
+        "outlet": "Punch Nigeria",
+        "rung": null,
+        "headline": "Fort Hood shooter: Families recount witnessing US firing squad execution",
+        "url": "https://punchng.com/fort-hood-shooter-families-recount-witnessing-us-firing-squad-execution/?utm_source=rss.punchng.com&utm_medium=web",
+        "published_at": "2026-12-06T08:11:43+00:00",
+        "cluster_id": "4bb4b308-cc71-4e4b-86a6-cd8596463e07"
+      }
+    ]
+  },
+  "margins": {
+    "p70_headline_rank": 60.31,
+    "pool": 209,
+    "stories": [
+      {
+        "cluster_id": "9b058e02-5765-4f28-9396-4018804409f1",
+        "title": "British Man Enters Not Guilty Pleas to Murder and Terror Charges",
+        "category": "politics",
+        "source_count": 11,
+        "headline_rank": 62.64,
+        "printed_on": "2026-12-04",
+        "buckets": [
+          0,
+          0,
+          2,
+          0,
+          2,
+          3,
+          2
+        ]
+      },
+      {
+        "cluster_id": "f2a8d2ce-1cdb-4cf7-9785-90d0a33f4b2e",
+        "title": "Former National Security Adviser John Bolton Sentenced to Six Months in Prison",
+        "category": "politics",
+        "source_count": 13,
+        "headline_rank": 65.63,
+        "printed_on": "2026-12-04",
+        "buckets": [
+          0,
+          1,
+          6,
+          5,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "cluster_id": "5d53f7cb-d4cf-4f36-af6b-07589cb21413",
+        "title": "Supreme Court Hears Arguments on State and Local AR-15 Bans",
+        "category": "politics",
+        "source_count": 14,
+        "headline_rank": 64.98,
+        "printed_on": "2026-12-01",
+        "buckets": [
+          0,
+          1,
+          5,
+          2,
+          1,
+          5,
+          0
+        ]
+      }
+    ]
+  },
+  "echo": {
+    "slug": null,
+    "status": "pending"
+  }
+}
