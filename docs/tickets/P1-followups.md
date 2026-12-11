@@ -33,7 +33,8 @@ by the reviewer on the PR named, and each tightens a check that already blocks t
    destination while `docs/decisions/2026-12-11-omnibus-media-on-c-only-d-off.md` stands, and keep reading committed
    JSON that names `D:/omnibus-media` through the existing remap (`OMNIBUS_MEDIA_ROOT_FROM`).
 9. **A master's second copy.** Nothing copies a finished master off the laptop, and files the laptop writes are never
-   hashed. Record each master's sha256 at `finish` and copy it off C: at release (the C9 R2 route or the release step).
+   hashed. Record each master's sha256 in the QC step right after the Resolve export, and copy it off C: at release (the C9 R2
+   route or the release step).
 
 ## Bumper (from #53)
 

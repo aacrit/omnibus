@@ -19,4 +19,4 @@
 
 **Enforced by:** today, nothing in code: the default media root in `scripts/pull-render.mjs` and `studio/engine/mediaroot.py` is still `D:/omnibus-media`, and runs must set `OMNIBUS_MEDIA_ROOT=C:/omnibus-media` until the follow-up in `docs/tickets/P1-followups.md` (item 8) changes the default.
 
-**Supersedes:** for omnibus, the constraint line in `docs/decisions/2026-12-10-charter-founder-read-and-resolve-weekly.md` that says "D: is failing", which this confirms, and the founder's earlier 2026-12-11 "use D: fully".
+**Supersedes:** confirms the constraint line in `docs/decisions/2026-12-10-charter-founder-read-and-resolve-weekly.md` ("D: is failing"; the weekly route must fit C:), and replaces the founder's earlier 2026-12-11 "use D: fully".
