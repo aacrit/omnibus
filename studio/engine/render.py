@@ -7,7 +7,12 @@
 # clip's sound and its credit disclosures into the credits, and ``--check`` plans without rendering. A document film
 # plans and renders exactly as before; see docs/TRANSPLANT-document-engine.md. Lifted unchanged on top:
 # document@cd21d2a (A19, closes issue aacrit/document#9): CLEAN_HISS_MIN_S/CLEAN_AUDIBLE_DBFS/CLEAN_RESCUE_MAX_SHARE,
-# _band_flatness, extent_hiss, session_cleanup, and voice-clean's refusal of hiss inside the speech extent.)
+# _band_flatness, extent_hiss, session_cleanup, and voice-clean's refusal of hiss inside the speech extent.
+# P1: RH-11 lifted from document@7c42e4a, @6398ea3 and @e56b0e4 (the human narrator class, narrator-disclosed, the
+# human chain clean_human with the word-bounded pause gate, voice-clean at -72 for a human read, the founder's per-line
+# waiver, fit_voices moving top-level music and moments), tweaked so the founder's takes come from
+# the voicing manifest (human_timing, narrator-takes-voiced through voicing_manifest.human_problems) instead of
+# document's timing manifest. See docs/TRANSPLANT-document-engine.md G1.)
 """Render a screenplay v2 into a 1080p24 master film.
 
     python -m studio.engine.render <film dir> [--out <dir>] [--res 1080|720]
@@ -731,7 +736,8 @@ def news_voicing(film: Path, play: dict, *, words: bool = True) -> dict:
             problems.append(f"{NVO.PATH.as_posix()} is not JSON ({e})")
     if not problems:
         problems = NVO.problems(man, play, exists=lambda rel: (Path(film) / rel).exists(),
-                                read_sha=lambda rel: NR.sha256_path(Path(film) / rel), text_sha=NR.sha256_text)
+                                read_sha=lambda rel: NR.sha256_path(Path(film) / rel), text_sha=NR.sha256_text,
+                                in_git=in_git_working_copy, resolve=resolve_take)
     return {"play": NVO.apply(play, man, words=words) if not problems else play, "manifest": man, "path": str(f),
             "problems": problems}
 
@@ -2841,7 +2847,15 @@ def narrator_eq_resolve(play: dict, nv: dict | None) -> tuple[dict | None, str, 
     the house method (voicing.measure_takes then voicing.derive, as every reader voice's is) and stored with her
     profile in narrator-profile.json under her identity; a film's own ``narrator_eq`` object was tuned to Tara and
     is refused on her (``house`` or absent is her measured EQ; ``off`` is none). Any other narrator keeps A38's
-    setting (SC.narrator_eq_setting). Returns (eq or None, how it was declared, problems)."""
+    setting (SC.narrator_eq_setting). A human narrator takes none (RH-11: the microphone voice is the reference A38's
+    EQ was measured towards), and a film's own narrator_eq object is refused on it. Returns (eq or None, how it was
+    declared, problems)."""
+    if (nv or {}).get("engine") == "human":
+        v = play.get("narrator_eq") if isinstance(play, dict) else None
+        if v is None or v is False or v in ("off", "house"):
+            return None, "off (a human narrator: the microphone voice is the reference; A38 is not applied)", []
+        return None, "invalid", [f"a human narrator takes no narrator EQ (A38 was measured on synthetic voices): the film's "
+                                 f"narrator_eq {v!r}; remove it"]
     if (nv or {}).get("engine") != "kokoro":
         return SC.narrator_eq_setting(play)
     v = play.get("narrator_eq", "house") if isinstance(play, dict) else "house"
@@ -2950,20 +2964,88 @@ def wav_seconds(path: Path) -> float:
     return info.frames / float(info.samplerate)
 
 
-def voice_lines(play: dict, film: Path) -> list[dict]:
+_VOICING_CACHE: dict[tuple, dict] = {}
+
+
+def _voicing_doc(film: Path) -> dict | None:
+    """The film's voicing manifest (studio/news/voicing_manifest.py), parsed and media-remapped, read once per file
+    version; None when absent or not JSON (news_voicing names that problem)."""
+    f = Path(film) / NVO.PATH
+    if not f.exists():
+        return None
+    st = f.stat()
+    key = (str(f.resolve()), st.st_size, st.st_mtime_ns)
+    if key not in _VOICING_CACHE:
+        try:
+            _VOICING_CACHE[key] = MR.remap_tree(json.loads(f.read_text(encoding="utf-8")))
+        except ValueError:
+            return None
+    return _VOICING_CACHE[key]
+
+
+def resolve_take(path) -> str:
+    """A founder take's real path: every junction and symbolic link followed (strict: the file must exist), for
+    voicing_manifest.resolved_custody_problems."""
+    return Path(str(path)).resolve(strict=True).as_posix()
+
+
+def in_git_working_copy(path) -> bool:
+    """Whether a path sits inside a git working copy (a ``.git`` folder or file in it or any parent): a founder take
+    there is refused (custody, studio/news/voicing_manifest.take_custody_problems)."""
+    p = Path(str(path))
+    for d in (p, *p.parents):
+        try:
+            if (d / ".git").exists():
+                return True
+        except OSError:
+            continue
+    return False
+
+
+def human_timing(play: dict, film: Path) -> dict | None:
+    """A human narrator's takes as placed (RH-11), or None for any other narrator. omnibus tweak: read from the
+    voicing manifest's founder records (voicing_manifest.human_timing: each take's dur_s, optional extent, words,
+    sha256, and the sitting's session), not document's separate timing manifest."""
+    nv = narrator_voice(play)
+    if (nv or {}).get("engine") != "human":
+        return None
+    return NVO.human_timing(_voicing_doc(film), play)
+
+
+def human_line_seconds(timing: dict | None, ln: dict) -> float | None:
+    """How long a human narration line is heard as placed (narrator.placed_span), from the timing manifest; None when
+    the line is not a human narration line with a take there."""
+    if timing is None or ln.get("kind") != "narration" or ln.get("archival_audio"):
+        return None
+    rec = (timing.get("lines") or {}).get(ln["id"])
+    return NR.placed_seconds(rec) if rec else None
+
+
+def voice_lines(play: dict, film: Path, lengths: dict[str, float] | None = None) -> list[dict]:
     """Every narration and testimony line whose WAV exists, with its measured
     length, in time order. Lines without a WAV are left out (a missing WAV is
-    refused on its own unless --draft)."""
+    refused on its own unless --draft). A human narrator's lines take their
+    placed length from the timing manifest, with or without the audio.
+    ``lengths`` ({line id: seconds}) stands in only for a line whose WAV is not
+    on this machine (a fit made with the media drive away); a WAV present is
+    always measured."""
     out = []
+    timing = human_timing(play, film)
     for part in play["parts"]:
         for ln in part.get("lines", []):
+            human = human_line_seconds(timing, ln)
             if ln.get("kind") in VOICE_KINDS and archival_span(ln):
                 # A26: an archival span's length is its out point minus its in point, the cut the mix places
                 out.append({"id": ln["id"], "kind": ln["kind"], "start": float(ln["start_s"]),
                             "dur": max(0.0, float(ln.get("out_s", 0)) - float(ln.get("in_s", 0))), "ref": ln})
+            elif human is not None:
+                out.append({"id": ln["id"], "kind": ln["kind"], "start": float(ln["start_s"]), "dur": human, "ref": ln})
             elif ln.get("kind") in VOICE_KINDS and voice_wav(film, ln).exists():
                 out.append({"id": ln["id"], "kind": ln["kind"], "start": float(ln["start_s"]),
                             "dur": wav_seconds(voice_wav(film, ln)), "ref": ln})
+            elif ln.get("kind") in VOICE_KINDS and ln["id"] in (lengths or {}):
+                out.append({"id": ln["id"], "kind": ln["kind"], "start": float(ln["start_s"]),
+                            "dur": float(lengths[ln["id"]]), "ref": ln})
     return sorted(out, key=lambda v: (v["start"], v["id"]))
 
 
@@ -2985,7 +3067,8 @@ def voice_collisions(lines: list[dict], gap: float = VOICE_GAP_S) -> list[dict]:
     return out
 
 
-def fit_voices(play: dict, film: Path, journal: Journal, gap: float = VOICE_GAP_S) -> dict:
+def fit_voices(play: dict, film: Path, journal: Journal, gap: float = VOICE_GAP_S,
+               lengths: dict[str, float] | None = None) -> dict:
     """--fit-voices: move each voice line to max(its start, the previous
     voice's end + gap). Time is inserted and everything after it moves later
     by the same amount. Audio is never shortened or sped up.
@@ -3049,7 +3132,7 @@ def fit_voices(play: dict, film: Path, journal: Journal, gap: float = VOICE_GAP_
             return float(sh["start_s"]) + float(sh["out_s"]) - float(sh["in_s"])
         return float(sh["start_s"]) + float(sh.get("dur_s", 0.0))
 
-    vl = voice_lines(play, film)
+    vl = voice_lines(play, film, lengths)
 
     def mode_for(v, d, prev):
         """How time is inserted for line v delayed by d after voice prev (original timeline), or None."""
@@ -3124,6 +3207,13 @@ def fit_voices(play: dict, film: Path, journal: Journal, gap: float = VOICE_GAP_
         for c in part.get("cues", []):
             k0, k1 = shift(float(c["start_s"])), shift(float(c["end_s"]), strict=True)
             c["start_s"], c["end_s"] = round(float(c["start_s"]) + k0, 4), round(float(c["end_s"]) + k1, 4)
+    # the film's own music list (A29(0): a cue may sit at the top level, as in a part) and its moments (an intended
+    # silence, a marked moment) move as a part's cues do: a span across an insertion plays on through it
+    for c in list(play.get("music", [])) + list(play.get("moments", [])):
+        if "start_s" not in c or "end_s" not in c:
+            continue
+        k0, k1 = shift(float(c["start_s"])), shift(float(c["end_s"]), strict=True)
+        c["start_s"], c["end_s"] = round(float(c["start_s"]) + k0, 4), round(float(c["end_s"]) + k1, 4)
     # 4. Subtitle cues follow their ref, exactly, and never stretch.
     for c in play.get("subtitle_source", []):
         k = moved[c["ref"]] if c.get("ref") in moved else shift(float(c["start_s"]))
@@ -3290,11 +3380,20 @@ def build_plan(film: Path, *, W: int, H: int, burn_subtitles: bool, journal: Jou
                    "bounds": SC.NARRATOR_EQ_BOUNDS, "problems": eq_problems})
     # A57 (founder ruling 2026-11-07): the narrator's engine, voice and speed; a Kokoro narrator at her natural pitch.
     # Judged: a voice with no engine, and the Kokoro and Orpheus engines; any other engine (a test tone) is not.
-    if nv_declared is not None and (not nv_declared.get("engine") or nv_declared.get("engine") in NR.ENGINES):
+    if nv_declared is not None and (not nv_declared.get("engine") or nv_declared.get("engine") in NR.ENGINES
+                                   or NR.engine_spelling_problems(nv_declared)):
         nv_problems = NR.narrator_problems(nv_declared)
         lint("narrator-voice-declared", not nv_problems, unit="narrator", grammar="A57",
              evidence={"narrator_voice": nv_declared, "identity": NR.identity(nv_declared),
                        "house": NR.HOUSE_NARRATOR, "problems": nv_problems})
+    # three-state disclosure (RH-11, founder ruling 2026-12-04): a human read never calls itself a machine and keeps the
+    # readings' disclosure; a clone or a computer voice keeps "computer voice". Judged as narrator-voice-declared is.
+    if nv_declared is not None and (nv_declared.get("engine") in NR.ENGINES or nv_declared.get("class") is not None
+                                   or NR.engine_spelling_problems(nv_declared)):
+        disc = NR.disclosure_problems(nv_declared)
+        lint("narrator-disclosed", not disc, unit="narrator", grammar="A56, A57",
+             evidence={"class": NR.voice_class(nv_declared), "credit": nv_declared.get("credit"),
+                       "credits": NR.CREDITS, "problems": disc})
     # A38 refined (R13): each reader voice's EQ, the house table's (measured per voice), the film's own, or off
     reader_eq, reader_eq_how, reader_eq_table = reader_eq_plan(lint, journal, film, play)
     # A29 (R1): the house score standard, with what the film sets of it inside GRAMMAR's bounds
@@ -4119,6 +4218,19 @@ def build_plan(film: Path, *, W: int, H: int, burn_subtitles: bool, journal: Jou
         tv_problems, tv_ev = NR.manifest_problems(film, lines, nv_declared)
         lint("narrator-takes-voiced", not tv_problems, unit="narrator", grammar="A57", defer=bool(prof["news"]),
              evidence=dict(tv_ev, problems=tv_problems[:20], refused=len(tv_problems)))
+    # P1 (RH-11 on omnibus): the founder's read. Every narration line is a recorded take the voicing manifest holds
+    # (custody under C:/void-takes, read against the line's current text, the file's own sha256); a stale take goes
+    # to pickups, an unrecorded line refuses (issue 37: nothing fills it), and no other voice fills a line.
+    if nv_declared is not None and nv_declared.get("engine") == "human":
+        man = _voicing_doc(film)
+        tv_problems = NVO.human_problems(man, play, exists=lambda rel: (Path(film) / rel).exists(),
+                                         read_sha=lambda rel: NR.sha256_path(Path(film) / rel),
+                                         text_sha=NR.sha256_text, in_git=in_git_working_copy,
+                                         resolve=resolve_take)
+        lint("narrator-takes-voiced", not tv_problems, unit="narrator", grammar="A57, RH-11", defer=bool(prof["news"]),
+             evidence={"manifest": str(Path(film) / NVO.PATH), "identity": NR.identity(nv_declared),
+                       "takes": len(((man or {}).get("lines") or {})), "problems": tv_problems[:20],
+                       "refused": len(tv_problems)})
     if lint_fail:
         raise Refused("lint failed: " + "; ".join(lint_fail))
     card_spans = [(s["f0"] / fps, s["f1"] / fps) for s in shots if s["mark"] == "CARD"]
@@ -4137,6 +4249,9 @@ def build_plan(film: Path, *, W: int, H: int, burn_subtitles: bool, journal: Jou
         "cadence": {k: cadence[k] for k in ("name", "from", "tally", "conformed", "titles")},
         "shots": shots, "assets": {k: {kk: vv for kk, vv in v.items()} for k, v in assets.items()},
         "lines": lines, "cues": cues, "speakers": speakers, "narrator_voice": narrator_voice(play), "silences": sorted(silences),
+        # RH-11: a human narrator's timing manifest (durations, extents, word times, hashes; never audio) and its
+        # session's cleanup (the founder's ruling of 2026-12-04: spectral subtraction, or none on a quiet room)
+        "human_timing": human_timing(play, film), "human_session": human_session(human_timing(play, film)),
         "narrator_eq": narrator_eq, "narrator_eq_declared": eq_how,
         "reader_eq": reader_eq, "reader_eq_declared": reader_eq_how, "reader_eq_table": reader_eq_table,
         "reader_voices": VO.reader_voices(play),
@@ -5540,10 +5655,12 @@ def preflight_stills(plan: dict, journal: Journal, only: set[int] | None = None)
 # --------------------------------------------------------------------------
 
 
-def _read_wav(path: Path) -> np.ndarray:
+def _read_wav(path: Path, channel: int | None = None) -> np.ndarray:
+    """A WAV as mono float32 at AUDIO_RATE: its channels averaged, or only ``channel`` (a human take's main channel:
+    the hub records the NTG's -20 dB safety copy on channel 1, never mixed in)."""
     import soundfile as sf
     x, rate = sf.read(str(path), dtype="float32", always_2d=True)
-    x = x.mean(axis=1)
+    x = x[:, channel] if channel is not None and x.shape[1] > channel else x.mean(axis=1)
     if rate != AUDIO_RATE:
         n = int(round(len(x) * AUDIO_RATE / rate))
         x = np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
@@ -5784,6 +5901,17 @@ CLEAN_HISS_MIN_S = 0.200            # at least this much of it in a take: 82 rea
                                     # 140 ms of such bins; the issue aacrit/document#9 probes 540 ms to 3.7 s
 CLEAN_AUDIBLE_DBFS = -72.0          # the founder's line: at or under this a floor is inaudible (room tone, score, residue)
 CLEAN_RESCUE_MAX_SHARE = 0.10       # a session whose takes need the neural rescue on more than 1 line in 10 is re-recorded
+# Founder ruling 2026-12-06 (The Next Village, the first founder-read release: the room tone measured -76.6 dBFS raw, but
+# levelling lifts a quietly recorded read 8 to 14 dB, so with no cleanup the floor between words sat at -53.6 to -67.8
+# dBFS as levelled, over the -72 line on all 77 takes): a human read is always cleaned by spectral subtraction PLUS
+# the synthetic lines' deterministic pause gate (A19 refined, T1f: CLEAN_PAUSE_GATE_DB with raised-cosine ramps inside
+# each region), acting only in the pauses: outside the speech extent AND outside every word of the read's own word
+# times (the hub's forced alignment), each word guarded HUMAN_WORD_GUARD_BEFORE_S before and HUMAN_WORD_GUARD_AFTER_S
+# after (alignment edges are approximate). Never inside speech, never a boost, never neural. A line that still fails
+# voice-clean goes back to the founder as a pickup; the lint is not overridden.
+HUMAN_WORD_GUARD_BEFORE_S = 0.100
+HUMAN_WORD_GUARD_AFTER_S = 0.150
+HUMAN_CLEANUP = "spectral subtraction + word-bounded pause gate"
 
 
 def _db(p: float) -> float:
@@ -6090,14 +6218,118 @@ def session_cleanup(room_tone_dbfs: float | None, lines: int = 0, rescued: int =
     rescue, and a session that needed it on more than CLEAN_RESCUE_MAX_SHARE
     of its lines is re-recorded. ``rescued`` counts the lines rescued so
     far."""
-    off = room_tone_dbfs is not None and room_tone_dbfs <= CLEAN_AUDIBLE_DBFS
+    # founder ruling 2026-12-06: always cleaned (HUMAN_CLEANUP); the room tone is kept as the record of the sitting
+    quiet = room_tone_dbfs is not None and room_tone_dbfs <= CLEAN_AUDIBLE_DBFS
     rerecord = lines > 0 and rescued / lines > CLEAN_RESCUE_MAX_SHARE
-    return {"cleanup": "off" if off else "spectral subtraction", "room_tone_dbfs": room_tone_dbfs,
+    return {"cleanup": HUMAN_CLEANUP, "room_tone_dbfs": room_tone_dbfs,
             "room_tone_max_dbfs": CLEAN_AUDIBLE_DBFS, "rescue": "neural isolation, journaled per take",
             "lines": lines, "rescued": rescued, "rescue_max_share": CLEAN_RESCUE_MAX_SHARE, "rerecord": rerecord,
             "why": ("re-record the session: " if rerecord else "") + (
-                f"room tone {room_tone_dbfs:g} dBFS after the high-pass, at or under {CLEAN_AUDIBLE_DBFS:g}: no cleanup"
-                if off else "spectral subtraction (editing); neural re-synthesis only as a journaled rescue")}
+                f"room tone {room_tone_dbfs:g} dBFS after the high-pass, at or under {CLEAN_AUDIBLE_DBFS:g} raw; "
+                if quiet else "") + "spectral subtraction and the word-bounded pause gate (editing, founder ruling "
+                "2026-12-06: judged as levelled); neural re-synthesis only as a journaled rescue"}
+
+
+def human_session(timing: dict | None) -> dict | None:
+    """A human narrator's session cleanup (session_cleanup) from its timing manifest: the room tone the hub measured
+    at the session's open, the lines read and the lines given the neural rescue. None for any other narrator."""
+    if not timing:
+        return None
+    sess = timing.get("session") or {}
+    rows = timing.get("lines") or {}
+    rescued = sum(1 for r in rows.values() if isinstance(r, dict) and r.get("rescued"))
+    return dict(session_cleanup(sess.get("room_tone_dbfs"), len(rows), rescued), session=sess.get("id"))
+
+
+def human_word_guard(k: int, words: list[dict] | None) -> np.ndarray | None:
+    """One bool per 20 ms frame: inside a word of the read (its forced-alignment times, in the take's seconds as
+    placed), widened HUMAN_WORD_GUARD_BEFORE_S before and HUMAN_WORD_GUARD_AFTER_S after. None with no word times."""
+    if not words:
+        return None
+    m = np.zeros(k, bool)
+    for w in words:
+        a = int(math.floor((float(w["start_s"]) - HUMAN_WORD_GUARD_BEFORE_S) / CLEAN_FRAME_S))
+        b = int(math.ceil((float(w["end_s"]) + HUMAN_WORD_GUARD_AFTER_S) / CLEAN_FRAME_S))
+        m[max(0, a): max(0, min(k, b))] = True
+    return m
+
+
+def clean_human(x: np.ndarray, session: dict | None) -> tuple[np.ndarray, dict]:
+    """A19 for a human narrator's take (RH-11; founder rulings 2026-12-04, issue #9, and 2026-12-06): editing, never
+    re-synthesis. Spectral subtraction (spectral_denoise, gentle, floored at CLEAN_MAX_REDUCTION_DB), then the
+    synthetic lines' pause gate (pause_gate: CLEAN_PAUSE_GATE_DB, raised-cosine ramps inside each region) on the
+    pauses only: live frames outside the speech extent (speech_extent) and outside every word of the read
+    (``session["words"]``, its word times in the take's seconds as placed, guarded by human_word_guard). With no word
+    times the gate does not run (it is never let near a word it cannot see). No expander. The report holds the floor
+    before and after on the same frames, the gate's regions and any near-speech frame it touched (none by
+    construction), the hiss inside the speech extent (extent_hiss) and the session's ruling, for voice-clean's human
+    form."""
+    sess = session or session_cleanup(None)
+    before = voice_floor(x)
+    rep_ = {"human": True, "session": {k: v for k, v in sess.items() if k != "words"},
+            "before": {k: v for k, v in before.items() if not k.startswith("_")}}
+    if before["snr_db"] is None:
+        rep_.update(cleaned=False, why=("too short to measure" if before["frames"] < 4 else
+                                        "no frame stands 20 dB over the quietest: no pause to learn the noise from"))
+        return x, rep_
+    y, den = spectral_denoise(x)
+    path = "spectral subtraction"
+    k = before["frames"]
+    guard = human_word_guard(k, sess.get("words"))
+    gate = None
+    if guard is not None:
+        e = speech_extent(x, before)
+        live = _live_frames(k, live_span(x))
+        pauses = live & ~e["frames"][:k] & ~guard
+        regions = pause_regions(pauses)
+        if regions:
+            y, gate = pause_gate(y, regions)
+            gated = np.zeros(k, bool)
+            for a, b in regions:
+                gated[a:b] = True
+            gate["gated_near_speech_frames"] = int(np.sum(gated & (e["near"][:k] | guard)))
+            path = HUMAN_CLEANUP
+        else:
+            gate = {"regions": 0, "gated_s": 0.0}
+    after = voice_floor(y, before["_gaps"], before["_speech"], ref=x)
+    rep_.update(cleaned=True, path=path, denoise=den, gate=gate, words=None if guard is None else len(sess.get("words") or []),
+                **extent_hiss(x, y, before),
+                after={k_: v for k_, v in after.items() if not k_.startswith("_")},
+                floor_drop_db=round(before["floor_dbfs"] - after["floor_dbfs"], 2),
+                speech_change_db=round(after["speech_dbfs"] - before["speech_dbfs"], 3))
+    return y, rep_
+
+
+def human_clean_verdict(rep_: dict, level: float | None) -> dict:
+    """voice-clean's human form, from clean_human's report: the floor between words, cleaned and levelled, at or
+    under CLEAN_AUDIBLE_DBFS (the founder's -72 line; the synthetic -80 assumes a vocoder's silence, which a room
+    never reaches), the hiss inside the speech extent at or under the same line, the speech within
+    CLEAN_SPEECH_TOL_DB, and the session not past its rescue share."""
+    lift = level or 0.0
+    if not rep_.get("cleaned"):
+        return {"ok": False, "why": [rep_.get("why") or "not cleaned"], "reasons": ["unmeasured"],
+                "fix": "re-record the line"}
+    a = rep_["after"]
+    floor = None if a.get("floor_dbfs") is None else round(a["floor_dbfs"] + lift, 2)
+    hiss = None if rep_.get("extent_hiss_judged_db") is None else round(rep_["extent_hiss_judged_db"] + lift, 2)
+    sess = rep_.get("session") or {}
+    floor_ok = floor is not None and floor <= CLEAN_AUDIBLE_DBFS
+    hiss_ok = hiss is None or hiss <= CLEAN_AUDIBLE_DBFS
+    speech_ok = abs(rep_["speech_change_db"]) <= CLEAN_SPEECH_TOL_DB
+    rerecord = bool(sess.get("rerecord"))
+    ok = floor_ok and hiss_ok and speech_ok and not rerecord
+    why = [w for w in (
+        None if floor_ok else f"the floor between words is {floor} dBFS as levelled, over {CLEAN_AUDIBLE_DBFS:g}",
+        None if hiss_ok else f"hiss inside the speech extent at {hiss} dBFS as levelled, over {CLEAN_AUDIBLE_DBFS:g}",
+        None if speech_ok else f"the cleanup moved the speech {rep_['speech_change_db']:+.2f} dB",
+        "the session needed the neural rescue on more than 1 line in 10: re-record it" if rerecord else None) if w]
+    # what failed, by kind: only floor, hiss and speech are a line's cleanliness (a founder may waive those, ruling
+    # 2026-12-11); an unmeasurable floor and the session's re-record verdict never are
+    reasons = [r for r, bad in (("floor" if floor is not None else "unmeasured", not floor_ok), ("hiss", not hiss_ok),
+                                ("speech", not speech_ok), ("rerecord", rerecord)) if bad]
+    return {"ok": ok, "reasons": reasons, "floor_after_level_dbfs": floor, "extent_hiss_after_level_dbfs": hiss,
+            "max_dbfs": CLEAN_AUDIBLE_DBFS, "speech_change_db": rep_["speech_change_db"], "path": rep_.get("path"),
+            "why": why, "fix": None if ok else "re-record the line in a quieter room, or the journaled neural rescue"}
 
 
 def true_pause_mask(x: np.ndarray, before: dict, live: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -6366,6 +6598,70 @@ def _journal_level(journal: Journal, unit: str, g: float | None, m: dict, n: int
                         f"measured looped {looped} times" if looped > 1 else ""),
                      unit=unit, evidence={"measured_i": m["input_i"], "measured_tp": m["input_tp"], "target": target, "gain_db": round(g, 2),
                                           "measured_looped": looped})
+
+
+def voice_clean_waiver(ln: dict | None) -> tuple[dict | None, str | None]:
+    """A founder's per-line waiver of voice-clean for a human read (founder ruling 2026-12-06, The Next Village: five
+    lines "good enough for this draft"). The line states ``voice_clean_waiver: {by: "founder", date: "YYYY-MM-DD",
+    ruling: "<the founder's words>"}``. Returns (the waiver, None) when it is well formed, (None, why) when it is
+    present but not, and (None, None) when the line has none. Only the founder waives; the lint still runs and is
+    journaled with its measures, as a warning that names the ruling.
+
+    omnibus (docs/decisions/2026-12-11-founder-may-waive-a-line-s-cleanliness-not-its-words.md): the waiver applies,
+    issue 37 included, and covers voice-clean alone (the floor, hiss and speech-change findings of a human read). It
+    is read only by journal_take's voice-clean branch: a take read against another text, a misread, a missing line
+    or a custody refusal (narrator-takes-voiced, voicing-manifest) is never waived."""
+    w = (ln or {}).get("voice_clean_waiver")
+    if w is None:
+        return None, None
+    if not isinstance(w, dict):
+        return None, "voice_clean_waiver is not an object {by, date, ruling}"
+    probs = [p for p in (
+        None if w.get("by") == "founder" else "by is not 'founder' (only the founder waives voice-clean)",
+        None if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(w.get("date") or "")) else "date is not YYYY-MM-DD",
+        None if str(w.get("ruling") or "").strip() else "ruling (the founder's words) is empty") if p]
+    return (None, "voice_clean_waiver: " + "; ".join(probs)) if probs else (dict(w), None)
+
+
+WAIVABLE_CLEAN_REASONS = {"floor", "hiss", "speech"}
+
+
+def _journal_clean_human(journal: Journal, unit: str, rep: dict, level: float | None, draft: bool = False,
+                         waiver: dict | None = None) -> list[str]:
+    """A19 for a human narrator's take (clean_human, human_clean_verdict): the session's cleanup as a decision and
+    voice-clean judged against the founder's -72 dBFS line, blocking on a final render, a warning under --draft.
+    A line the founder waived (``voice_clean_waiver``, well formed) is still judged and journaled with its measures,
+    as a warning that names the ruling, plus a decision recording the waiver; it never refuses. Returns the reasons
+    to refuse."""
+    v = human_clean_verdict(rep, level)
+    sess = rep.get("session") or {}
+    journal.decision("assembly", f"{unit} (a human read): {rep.get('path') or 'not cleaned'}",
+                     "founder rulings 2026-12-04 (issue #9) and 2026-12-06: every human read is cleaned by spectral "
+                     "subtraction and the word-bounded pause gate, judged at "
+                     f"{CLEAN_AUDIBLE_DBFS:g} dBFS as levelled; neural isolation only as a journaled rescue", unit=unit,
+                     evidence={"session": sess, "before": rep.get("before"), "after": rep.get("after"),
+                               "floor_drop_db": rep.get("floor_drop_db"), "denoise": rep.get("denoise")})
+    # founder ruling 2026-12-11: a waiver covers the line's cleanliness only (floor, hiss, speech change), never an
+    # unmeasurable take or the session's re-record verdict
+    waivable = set(v.get("reasons") or []) <= WAIVABLE_CLEAN_REASONS
+    waived = waiver is not None and not v["ok"] and waivable
+    if waiver is not None and not v["ok"] and not waivable:
+        journal.decision("assembly", f"{unit} voice-clean waiver not applied: {', '.join(v.get('reasons') or [])}",
+                         "founder ruling 2026-12-11: a waiver covers a line's cleanliness (floor, hiss, speech change) "
+                         "only, never an unmeasurable take or a session that must be re-recorded", unit=unit,
+                         evidence={"waiver": waiver, "why": v["why"]})
+    if waived:
+        journal.decision("assembly", f"{unit} voice-clean waived by the founder ({waiver.get('date')}): {waiver.get('ruling')}",
+                         "founder ruling 2026-12-06: a human read's line the founder accepts as it is (voice_clean_waiver); "
+                         "the lint is still measured and journaled, as a warning", unit=unit,
+                         evidence={"waiver": waiver, "why": v["why"], "floor_after_level_dbfs": v.get("floor_after_level_dbfs")})
+    journal.lint("voice-clean", v["ok"], stage="assembly", phase="preflight", unit=unit,
+                 severity="warn" if draft or waived else "block", grammar="A19, RH-11",
+                 evidence=dict(v, human=True, session_cleanup=sess.get("cleanup"),
+                               **({"waiver": waiver} if waiver is not None else {})))
+    if v["ok"] or draft or waived:
+        return []
+    return [f"{unit} (voice-clean, a human read: {'; '.join(v['why']) or v.get('fix')})"]
 
 
 def _journal_clean(journal: Journal, unit: str, rep: dict, level: float | None, draft: bool = False) -> list[str]:
@@ -6939,6 +7235,8 @@ SOUND_LINTS: dict[str, dict] = {
                        "why": "a take too quiet to level, on the take alone (a music cue's copy stays in the mix)"},
     "voice-clean": {"class": "take-only", "plan": ("voice-clean",), "why": "A19, the take cleaned and levelled alone"},
     "voice-chop": {"class": "take-only", "plan": ("voice-chop",), "why": "A19, the take cleaned alone"},
+    "voice-clean-waiver": {"class": "take-only", "plan": ("voice-clean-waiver",),
+                           "why": "A19, a founder's per-line waiver of a human read's voice-clean, read from the line"},
     "voice-beside": {"class": "take-only", "plan": ("voice-beside",), "why": "A19 (a warning), the take cleaned alone"},
     "voice-peak-control": {"class": "take-only", "plan": ("voice-peak-control",),
                            "why": "A13 at A15's fixed voice ceiling, on the levelled take; its pass-2 copy at the "
@@ -7002,22 +7300,32 @@ def _plain(x):
     return x
 
 
-def process_take(x: np.ndarray, ln: dict, eq: dict | None, reader_eq: dict | None) -> tuple[np.ndarray, np.ndarray, dict]:
+def process_take(x: np.ndarray, ln: dict, eq: dict | None, reader_eq: dict | None,
+                 human: dict | None = None) -> tuple[np.ndarray, np.ndarray, dict]:
     """One synthetic line's pass 1, as build_mix places it: A19's cleanup,
     levelling to the dialogue target, the narrator's A14 profile (on the
     levelled take, before any EQ), A38's EQ (``eq`` on narration, the
     reader's own ``reader_eq`` on a reading), then A13's peak control at
     A15's fixed ceiling. Returns the line as placed, the line before peak
     control (pass 2 peak-controls it again) and the take's record: what its
-    lints read, and nothing that needs the mix."""
-    x, cleaned = clean_voice(x)
+    lints read, and nothing that needs the mix.
+
+    ``human`` (RH-11), a human narrator's session (human_session), on a
+    narration line: clean_human in place of clean_voice, no A14 profile (the
+    profile shift and the drift reference were made for synthetic voices;
+    the hub measures the read's continuity) and no A38 EQ; levelling and
+    A13's peak control as for any line."""
+    human_line = human is not None and ln.get("kind") == "narration"
+    if human_line:
+        eq = None
+    x, cleaned = clean_human(x, human) if human_line else clean_voice(x)
     n = len(x)
     g, m = level_gain(x, DIALOGUE_LUFS)
     profile = eq_rec = rd_rec = peak = None
     x0 = x
     if g is not None:
         x = x * np.float32(10 ** (g / 20))
-        if ln.get("kind") == "narration":
+        if ln.get("kind") == "narration" and not human_line:
             words = len(WORD_RE.findall(str(ln.get("text") or "")))
             profile = voice_profile(x, words)
             if eq is not None:                   # A38: after the narrator's profile (A14 judges her own voice), before peaks
@@ -7041,7 +7349,16 @@ def journal_take(journal, ln: dict, rec: dict, draft: bool) -> tuple[list[str], 
     voice-chop) and A13 at the fixed ceiling (voice-peak-control). Returns
     what A19 refuses and the bad take's reason (None when it is not one)."""
     _journal_level(journal, ln["id"], rec["level"], rec["level_m"], rec["n"], DIALOGUE_LUFS, "dialogue")
-    unclean = _journal_clean(journal, ln["id"], rec["cleaned"], rec["level"], draft) if rec["cleaned"] is not None else []
+    if rec["cleaned"] is not None and rec["cleaned"].get("human"):
+        waiver, bad_waiver = voice_clean_waiver(ln)
+        if bad_waiver:                       # a malformed waiver waives nothing, and says why
+            journal.lint("voice-clean-waiver", False, stage="assembly", phase="preflight", unit=ln["id"],
+                         severity="warn" if draft else "block", grammar="A19, RH-11", evidence={"why": bad_waiver})
+        unclean = _journal_clean_human(journal, ln["id"], rec["cleaned"], rec["level"], draft, waiver)
+        if bad_waiver and not draft:
+            unclean = unclean + [f"{ln['id']} ({bad_waiver})"]
+    else:
+        unclean = _journal_clean(journal, ln["id"], rec["cleaned"], rec["level"], draft) if rec["cleaned"] is not None else []
     bad = None
     if rec["peak"]:
         _journal_peak(journal, ln["id"], rec["peak"], draft)
@@ -7093,7 +7410,34 @@ def take_digest(rec: dict) -> str:
     return hashlib.sha256(json.dumps(rec, sort_keys=True, default=str).encode()).hexdigest()
 
 
-def _take_key(sha: str, ln: dict, eq: dict | None, tools: dict, voice: dict | None = None) -> str:
+def human_take(plan: dict, ln: dict) -> tuple[dict, tuple[float, float]] | None:
+    """A human narration line's session cleanup and placed span (its take's seconds), or None for any other line."""
+    timing = plan.get("human_timing")
+    if timing is None or ln.get("kind") != "narration" or ln.get("archival_audio"):
+        return None
+    rec = (timing.get("lines") or {}).get(ln["id"])
+    if rec is None:
+        return None
+    span = NR.placed_span(rec)
+    # founder ruling 2026-12-06: the read's own word times bound the pause gate (clean_human); shifted to the take as
+    # placed. They are part of the take's cache key, so a new alignment is cleaned and judged again.
+    words = [{"start_s": round(float(w["start_s"]) - span[0], 4), "end_s": round(float(w["end_s"]) - span[0], 4)}
+             for w in (rec.get("words") or [])]
+    return dict(plan.get("human_session") or session_cleanup(None), words=words), span
+
+
+def read_line_audio(wav: Path, hum: tuple | None) -> np.ndarray:
+    """A voice line's audio as the mix places it: a synthetic take whole; a human take's main channel, from its
+    placed span's start to its end (narrator.placed_span: only the room tone around the read is left out)."""
+    if hum is None:
+        return _read_wav(wav)
+    x = _read_wav(wav, channel=0)
+    a, b = hum[1]
+    return x[int(round(a * AUDIO_RATE)): int(round(b * AUDIO_RATE))]
+
+
+def _take_key(sha: str, ln: dict, eq: dict | None, tools: dict, voice: dict | None = None, *,
+              human: dict | None = None, span: tuple | None = None) -> str:
     """A take record's cache key: the take's sha256, its kind and words, its EQ, the tools, and for narration the
     narrator's identity (engine, voice, speed, shift: narrator.identity), so a record measured for one narrator
     is never read for another's take, even a byte-identical one."""
@@ -7101,6 +7445,8 @@ def _take_key(sha: str, ln: dict, eq: dict | None, tools: dict, voice: dict | No
     words = len(WORD_RE.findall(str(ln.get("text") or ""))) if narration else None
     doc = {"take": sha, "narration": narration, "words": words, "eq": eq, "tools": tools,
            "narrator": NR.identity(voice) if narration else None}
+    if narration and human is not None:          # RH-11: the session's cleanup and the placed span change the record
+        doc["human"] = {"cleanup": human.get("cleanup"), "span": list(span) if span else None}
     return hashlib.sha256(json.dumps(doc, sort_keys=True, default=str).encode()).hexdigest()
 
 
@@ -7154,7 +7500,9 @@ def take_lints(journal: Journal, plan: dict, film: Path, *, draft: bool = False,
         placed["lines"].append({"id": ln["id"], "kind": "narration" if narration else "reading"})
         line_eq = eq if narration else reader_eqs.get(reader_of.get(ln["id"]))
         sha = sha256_file(wav)
-        f = cache / f"{_take_key(sha, ln, line_eq, tools, plan.get('narrator_voice') if narration else None)}.json"
+        hum = human_take(plan, ln)
+        f = cache / (f"{_take_key(sha, ln, line_eq, tools, plan.get('narrator_voice') if narration else None, human=hum[0] if hum else None, span=hum[1] if hum else None)}"
+                     ".json")
         rec = None
         try:
             if f.exists():
@@ -7163,7 +7511,8 @@ def take_lints(journal: Journal, plan: dict, film: Path, *, draft: bool = False,
         except (OSError, ValueError):
             rec = None
         if rec is None:
-            _, _, rec = process_take(_read_wav(wav), ln, eq if narration else None, None if narration else line_eq)
+            _, _, rec = process_take(read_line_audio(wav, hum), ln, eq if narration else None, None if narration else line_eq,
+                                     human=hum[0] if hum else None)
             measured += 1
             if write_ok:
                 try:
@@ -7185,6 +7534,14 @@ def take_lints(journal: Journal, plan: dict, film: Path, *, draft: bool = False,
         if rec["reader_eq"] is not None:
             rd_lines[ln["id"]] = dict(rec["reader_eq"], voice=reader_of[ln["id"]])
     narrator_off = narrator_consistency_lints(journal, narr, draft, plan.get("narrator_voice")) if narr else []
+    if plan.get("human_timing") is not None:
+        # RH-11: A14's profile, its drift reference and A38's narrator EQ were made for synthetic voices; a human read
+        # is not shifted, EQ'd or held to a stored profile. The hub measures its continuity take by take.
+        journal.lint("narrator-drift", True, stage="assembly", phase="preflight", unit="narrator", severity="review",
+                     grammar="A14, RH-11", evidence={"check": "a human narrator: no profile shift, no drift reference, no "
+                                                              "narrator EQ; the recording hub's continuity triple (level, "
+                                                              "centroid, f0 against the session's reference take) measures it",
+                                                     "session": plan.get("human_session")})
     eq_off = narrator_eq_lints(journal, plan, eq, eq_lines, draft)
     eq_off += reader_eq_lints(journal, plan, rd_lines, placed, draft)
     wall = round(time.perf_counter() - t0, 2)
@@ -7467,7 +7824,8 @@ def build_mix(plan: dict, film: Path, journal: Journal, *, draft: bool = False,
             placed["missing"].append(ln["id"])
             missing_voice.append(ln["id"])
             continue
-        x = _read_wav(wav)
+        hum = human_take(plan, ln)
+        x = read_line_audio(wav, hum)
         synthetic = not ln.get("archival_audio")
         if synthetic and "gain_db" in ln:        # build_plan refuses it (voice-gain-db); a hand-made plan is refused here too
             raise Refused(f"voice-gain-db (A13, A14): {ln['id']} carries gain_db; a synthetic line's level is set by the engine")
@@ -7476,7 +7834,7 @@ def build_mix(plan: dict, film: Path, journal: Journal, *, draft: bool = False,
             # A19, A13, A14, A38 pass 1 (process_take): cleaned before levelling (archival audio never is), profiled,
             # EQ'd and peak-controlled. The plan journaled these lints for the same take into this journal
             # (take_lints): computed again here for the sound, journaled once.
-            x, x0, rec = process_take(x, ln, eq, reader_eqs.get(reader_of.get(ln["id"])))
+            x, x0, rec = process_take(x, ln, eq, reader_eqs.get(reader_of.get(ln["id"])), human=hum[0] if hum else None)
             muted = pre.get(ln["id"]) == take_digest(rec)
             all_pre = all_pre and muted
             u, b = journal_take(_Muted() if muted else journal, ln, rec, draft)
@@ -8217,11 +8575,15 @@ def archival_segments(plan: dict, film: Path) -> list[dict]:
 
 def _voice_intervals(plan: dict, film: Path) -> list[tuple[float, float, str]]:
     out = []
+    timing = plan.get("human_timing")
     for ln in plan["lines"]:
         if archival_span(ln) or ln.get("kind") not in VOICE_KINDS:
             continue
+        human = human_line_seconds(timing, ln)
         w = voice_wav(film, ln)
-        if w.exists():
+        if human is not None:
+            out.append((float(ln["start_s"]), float(ln["start_s"]) + human, ln["id"]))
+        elif w.exists():
             out.append((float(ln["start_s"]), float(ln["start_s"]) + wav_seconds(w), ln["id"]))
     return out
 
@@ -8898,11 +9260,15 @@ def dark_voice_runs(plan: dict) -> list[dict]:
     for a reading, the lower thirds drawn while it speaks."""
     film = Path(plan["film"])
     voice = []
+    timing = plan.get("human_timing")
     for ln in plan["lines"]:
         if ln.get("kind") not in VOICE_KINDS:
             continue
+        human = human_line_seconds(timing, ln)
         if archival_span(ln):
             d = max(0.0, float(ln.get("out_s", 0)) - float(ln.get("in_s", 0)))
+        elif human is not None:
+            d = human
         elif voice_wav(film, ln).exists():
             d = wav_seconds(voice_wav(film, ln))
         else:
@@ -9103,13 +9469,17 @@ def _voice_spans(plan: dict) -> list[tuple[float, float, dict]]:
     own elsewhere unless --draft)."""
     film = Path(plan["film"])
     out = []
+    timing = plan.get("human_timing")
     for ln in plan["lines"]:
         if ln.get("kind") not in VOICE_KINDS:
             continue
         a = float(ln["start_s"])
+        human = human_line_seconds(timing, ln)
         if archival_span(ln):
             d = max(0.0, float(ln.get("out_s", 0)) - float(ln.get("in_s", 0)))
             a -= CL.av_correction_s((plan.get("assets") or {}).get(ln.get("clip")))   # where the mix places it (A33 1b)
+        elif human is not None:            # RH-11: a human narrator's placed length, from its timing manifest
+            d = human
         elif voice_wav(film, ln).exists():
             d = wav_seconds(voice_wav(film, ln))
         else:
@@ -9959,6 +10329,8 @@ def sources_doc(plan: dict, journal: Journal, extra: dict) -> dict:
                  for ln in plan["lines"] if ln.get("kind") == "narration" and ln.get("text")]
     nv = plan.get("narrator_voice") or {}
     narrator = ({"credit": nv.get("credit"), "engine": nv.get("engine"), "voice": nv.get("voice"),
+                 # three-state disclosure (RH-11): human, clone or computer; the site and description.txt read it
+                 "class": NR.voice_class(nv),
                  **({"pitch_shift_st": nv["pitch_shift_st"]} if isinstance(nv.get("pitch_shift_st"), (int, float))
                     and not isinstance(nv.get("pitch_shift_st"), bool) else {}),
                  # A57: the model and its licence, printed on the Sources page and in description.txt (narrator.ENGINES)

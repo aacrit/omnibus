@@ -50,7 +50,8 @@ def rundown() -> dict:
                 {"slug": "THE CONTRACT IS PUBLISHED", "place": "STRELSAU", "cluster_ids": ["c-2"], "weight": 0.72,
                  "rank": 2, "slot": "package_2", "shape": "document", "parties": ["the water ministry"],
                  "entities": [], "footage_cleared_s": 0.0, "mechanisms": [], "coi": False,
-                 "primary_sources": [{"id": "doc-contract", "date": "2026-03-04", "quote_sha256": h(READER_1)}]},
+                 "primary_sources": [{"id": "doc-contract", "date": "2026-03-04", "text": READER_1,
+                                      "quote_sha256": h(READER_1)}]},
                 {"slug": "THE WARDS ARE COUNTED", "place": "STRELSAU", "cluster_ids": ["c-3"], "weight": 0.55,
                  "rank": 3, "slot": "package_3", "shape": "full", "parties": [], "entities": [],
                  "primary_sources": [], "footage_cleared_s": 30.0, "mechanisms": [], "coi": False},
@@ -68,7 +69,8 @@ def rundown() -> dict:
 
 
 def echo_pick() -> dict:
-    return {"issue": ISSUE, "period_documents": [{"id": "src-1952", "date": "1952-11-04", "quote_sha256": h(READER_2)}],
+    return {"issue": ISSUE, "period_documents": [{"id": "src-1952", "date": "1952-11-04", "quote": READER_2,
+                                                  "quote_sha256": h(READER_2)}],
             "no_bridge": {"must_not_appear_in_echo_lines": ["Ruritania", "Strelsau", "Zenda", "Jane Doe", "Doe"]}}
 
 
@@ -244,6 +246,17 @@ def _many(*fs):
         for g in fs:
             g(p, a, i)
     return f
+
+
+def founder_read(p):
+    """The narrator made the founder's read (P1): engine human, the ruling's credit and dot label."""
+    v = p["cast"]["voices"][0]
+    assert v["id"] == "v-narrator"
+    for k in ("voice", "speed"):
+        v.pop(k, None)
+    v.update(engine="human", voice="founder", credit="Narrated by void's founder. Quoted words are read by a computer "
+                                                     "voice.", dot_label="founder's voice")
+    return p
 
 
 def _pop_part(pid):
@@ -424,6 +437,42 @@ FAIL = {
                                 {"no-music-under-quote"}),
     "a count card the record lacks": (lambda p, a, i: shot(p, "C-COUNT").update(text=["13 wards"]), {"counts-match"}),
     "a narrator credit that hides the voice": (lambda p, a, i: p["cast"]["voices"][0].update(credit="Narrated by Aoede"),
+                                               {"voice-disclosed"}),
+    # -- three-state voice disclosure and voice scope (P1, the founder's read) --------------------------------------
+    "the founder's voice reads a quote": (lambda p, a, i: (founder_read(p), line(p, "R1").update(read_by="v-narrator"),
+                                                           line(p, "R2").update(read_by="v-narrator")),
+                                          {"voice-scope"}),
+    "the founder's voice reads one quote of two": (lambda p, a, i: (founder_read(p),
+                                                                    line(p, "R2").update(read_by="v-narrator")),
+                                                   {"voice-scope"}),
+    "a founder read credited as a synthesised voice": (lambda p, a, i: (founder_read(p), p["cast"]["voices"][0].update(
+        credit="Narrated by a synthesised voice, Kokoro af_aoede")), {"voice-disclosed"}),
+    "a founder read credited as synthesised by the founder": (lambda p, a, i: (founder_read(p), p["cast"]["voices"][0].update(
+        credit="Narrated by void's founder, synthesised. Quoted words are read by a computer voice.")),
+        {"voice-disclosed"}),
+    "a founder read credited as a clone": (lambda p, a, i: (founder_read(p), p["cast"]["voices"][0].update(
+        credit="Narrated by void's founder. Quoted words are read by a computer voice. A clone.")), {"voice-disclosed"}),
+    "a founder read with the synthesised dot label": (lambda p, a, i: (founder_read(p), p["cast"]["voices"][0].update(
+        dot_label="synthesised voice")), {"voice-disclosed"}),
+    "a Kokoro narrator credited as the founder's read": (lambda p, a, i: p["cast"]["voices"][0].update(
+        credit="Narrated by void's founder. Quoted words are read by a computer voice."), {"voice-disclosed"}),
+    "a Kokoro narrator with the founder's dot label": (lambda p, a, i: p["cast"]["voices"][0].update(
+        dot_label="founder's voice"), {"voice-disclosed"}),
+    "the founder narrates beside Kokoro": (lambda p, a, i: (p["cast"]["voices"].append(
+        {"id": "v-founder", "engine": "human", "voice": "founder", "credit": "Narrated by void's founder. Quoted words "
+         "are read by a computer voice.", "dot_label": "founder's voice"}), line(p, "L-signoff").update(
+        read_by="v-founder")), {"one-narrator"}),
+    "two Kokoro narrators": (lambda p, a, i: (p["cast"]["voices"].append(
+        dict(p["cast"]["voices"][0], id="v-narrator-2", voice="am_michael")), line(p, "L-signoff").update(
+        read_by="v-narrator-2")), {"one-narrator"}),
+    "a quote read by the Kokoro narrator": (lambda p, a, i: line(p, "R1").update(read_by="v-narrator"),
+                                            {"voice-scope"}),
+    "a quote recast as the founder's narration": (lambda p, a, i: (founder_read(p), line(p, "R1").update(
+        kind="vo", read_by=None)), {"voice-scope"}),
+    "a clone reads a quote": (lambda p, a, i: p["cast"]["voices"][1].update({"class": "clone", "credit": (
+        "Documents read by Void's voice, a computer voice cloned from its founder's own, with consent")}),
+        {"voice-scope", "voice-disclosed"}),
+    "a clone that does not say it is cloned":(lambda p, a, i: p["cast"]["voices"][0].update({"class": "clone"}),
                                                {"voice-disclosed"}),
     "a clip after the cutoff": (lambda p, a, i: a["v-rail"].update(date="2026-03-09"), {"as-of"}),
     "a sign-off line naming a later year": (lambda p, a, i: line(p, "L-signoff").update(

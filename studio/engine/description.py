@@ -1,6 +1,7 @@
 # Transplanted from document@b62c4fa:studio/engine/description.py (tweak: the sources and corrections links and
 # the CARD legend's brand come from sources.json's ``show`` record when it has one (E3, studio/news/profile.py);
 # a sources.json without one is document's and reads exactly as before; see docs/TRANSPLANT-document-engine.md)
+# P1: RH-11's narrator note by disclosure class (HUMAN_NOTE, CLONE_NOTE, narrator_class) lifted from document@7c42e4a.
 """A56: the per-film description block, generated from the film's sources.json.
 
 The picture carries only the dot (A42); every disclosure it no longer shows (the
@@ -233,6 +234,21 @@ def _voice(v) -> str:
     return f"{eng.capitalize()} '{name}'" if eng else f"'{name}'"
 
 
+# The narration's note by disclosure class (founder ruling 2026-12-04; studio/engine/narrator.py VOICE_CLASSES).
+# (document@7c42e4a, RH-11; its web/src/film-data.ts twin is left behind: omnibus has no film-data.ts.)
+HUMAN_NOTE = "Narration: read by void's founder."
+CLONE_NOTE = "Narration: Void's voice, a computer voice cloned from its founder's own, with consent."
+
+
+def narrator_class(nv: dict) -> str:
+    """sources.json ``narrator.class`` (human, clone or computer); a record from before it (no class) is a computer
+    voice unless its engine is the human one."""
+    c = _s(nv.get("class"))
+    if c in ("human", "clone", "computer"):
+        return c
+    return "human" if _s(nv.get("engine")) == "human" else "computer"
+
+
 def narrator_voice_text(nv: dict) -> str:
     """The narrator's voice as printed. With its model recorded (A57, sources.json ``narrator.model`` and
     ``licence``): "Kokoro-82M (hexgrad), the voice af_aoede, Apache-2.0"; else "Orpheus 'tara'" (_voice).
@@ -284,7 +300,12 @@ def notes(src: dict) -> dict:
     readings = [r for r in src.get("readings") or [] if isinstance(r, dict)]
     nv = src.get("narrator") if isinstance(src.get("narrator"), dict) else None
     narrator = None
-    if nv and (nv.get("engine") or nv.get("voice")):
+    cls = narrator_class(nv) if nv else None
+    if nv and cls == "human":
+        narrator = HUMAN_NOTE        # a real read: never "a computer voice" (three-state disclosure, RH-11)
+    elif nv and cls == "clone":
+        narrator = CLONE_NOTE
+    elif nv and (nv.get("engine") or nv.get("voice")):
         shift = nv.get("pitch_shift_st")
         narrator = f"Narration: a computer voice, {narrator_voice_text(nv)}" + (
             f", pitched {shift:+g} semitones" if isinstance(shift, (int, float)) and shift else "") + "."
