@@ -60,8 +60,14 @@ the frozen issue 33 (V1 ONLY paths below read The Week's day parts and the board
   every v2 screenplay, with ``narration-share``: the narrator's own speech (vo, signon, signoff) at most 62% of the
   runtime, advisory, estimated here from the lines' timing and measured again on the mix; ``sot-share`` (at least
   8%, advisory) is measured on the mix only and is declared below.
-- ``voice-disclosed``: the narrator and every reader voice state a credit naming the synthesised or computer voice,
-  and their dot label; a reader line that names no voice fails.
+- ``voice-disclosed``, three-state (human, clone, computer): a computer or clone narrator and every reader voice
+  state a credit naming the synthesised or computer voice, and their dot label; a human narrator (the founder's read)
+  states the ruling's credit, "Narrated by void's founder. Quoted words are read by a computer voice.", never says
+  synthesised or clone, and carries the dot label "founder's voice"; a reader line that names no voice fails.
+- ``voice-scope``: the founder's voice, real or cloned, never reads a quote, and no quotation is read by a
+  narrator's voice; in a founder- or clone-read episode no narration line is a quote recast as narration.
+- ``one-narrator``: every narration line resolves to one narrator (issue 33's Echo voice is the same narrator
+  at another speed); the founder's voice is never mixed with another.
 - ``tour-window-inside``: every window of a filled still's authored camera path lies inside the picture (z 1 or
   more) and off its ledger item's no-tour bands; the picture's size comes from the ledger, never the file.
 - ``total of`` in a figure's field sums every number under it (a week's bars to its placed total).
@@ -92,6 +98,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from studio.engine import aswas as AW
+from studio.engine import narrator as NR
 from studio.engine import score as SCORE
 from studio.news import graphic as G
 from studio.news import rundown_shape as RS
@@ -111,7 +118,9 @@ OVERLAP_EPS = 1.0 / 60.0              # under half a frame at 30 fps is not an o
 PARAPHRASE_SHARE, PARAPHRASE_MIN_WORDS = 0.6, 3
 BLACK_REASON_MIN_WORDS = 4
 VOICE_CREDIT = re.compile(r"computer voice|synthesi[sz]ed", re.I)
-DOT_LABELS = {"narrator": "synthesised voice", "reader": "computer voice"}   # bible g
+# bible g; "human" is the founder's read (docs/decisions/2026-12-10-founder-read-credit.md)
+DOT_LABELS = {"narrator": "synthesised voice", "reader": "computer voice", "human": NR.HUMAN_DOT_LABEL}
+HUMAN_CREDIT_REFUSED = re.compile(r"synthes|\bclone", re.I)   # a human read's credit never says either
 DATE_KEYS = ("printed_at", "published_at", "record_date", "printed_on", "date", "as_of", "content_date")
 STOP = set("the a an and or of to in on at for from with by as is was were be been are it its this that these those "
            "after before over under into than then their his her they he she we our you your not no".split())
@@ -735,17 +744,31 @@ def fair_use_refused_checks(play: dict, assets: dict) -> list[dict]:
     return _summary(FAIR_USE_REFUSED, found, checked)
 
 
+def extracts(inputs: dict | None):
+    """(source name, record) for every extract the rundown or the echo pick records: every dict under either that
+    carries a quote_sha256. The one walk every extract check reads (as-of dates, quote-verbatim, news-inputs'
+    extract words, voice-scope)."""
+    for name in ("rundown", "echo"):
+        for d in _iter_dicts((inputs or {}).get(name) or {}):
+            if isinstance(d.get("quote_sha256"), str):
+                yield name, d
+
+
+def extract_words(d: dict) -> list[str]:
+    """An extract's words as recorded: its ``text`` or ``quote``, non-empty."""
+    return [d[k] for k in ("text", "quote") if isinstance(d.get(k), str) and d[k].strip()]
+
+
 def _extract_dates(inputs: dict) -> dict:
     """{quote_sha256: its date} for every extract the rundown or the echo pick records with a date."""
     out = {}
-    for src in (inputs.get("rundown"), inputs.get("echo")):
-        for d in _iter_dicts(src):
-            h = d.get("quote_sha256")
-            if not isinstance(h, str) or h in out:
-                continue
-            v = next((d[k] for k in d if is_date_key(k) and d[k] is not None), d.get("year"))
-            if v is not None:
-                out[h] = v
+    for _, d in extracts(inputs):
+        h = d["quote_sha256"]
+        if h in out:
+            continue
+        v = next((d[k] for k in d if is_date_key(k) and d[k] is not None), d.get("year"))
+        if v is not None:
+            out[h] = v
     return out
 
 
@@ -1087,14 +1110,14 @@ def record_headline_hashes(inputs: dict) -> set[str]:
 
 def quote_checks(play: dict, inputs: dict) -> list[dict]:
     found, n = [], 0
-    extracts = _hashes_under(inputs.get("rundown")) | _hashes_under(inputs.get("echo"))
+    known = {d["quote_sha256"] for _, d in extracts(inputs)}
     for _, ln in SC.reader_lines(play):
         n += 1
         got, want = sha256_text(ln.get("text") or ""), ln.get("quote_sha256")
         probs = []
         if got != want:
             probs.append("the line's text does not hash to its quote_sha256: it is not the extract, verbatim")
-        if want not in extracts:
+        if want not in known:
             probs.append("quote_sha256 is not an extract the rundown or the echo pick records")
         if probs:
             found.append(_check("quote-verbatim", False, unit=ln.get("id"), evidence={
@@ -1282,6 +1305,170 @@ def _union(spans) -> float:
     return total + (cur[1] - cur[0] if cur else 0.0)
 
 
+def narrator_disclosure_problems(v: dict) -> list[str]:
+    """voice-disclosed for a narrator voice, three-state (Agentique decision 2026-12-04; omnibus ruling
+    docs/decisions/2026-12-10-founder-read-credit.md), in both directions:
+    - human (the founder's read): the credit is the ruling's line, word for word, and never says synthesised or
+      clone; the dot label is "founder's voice";
+    - clone or computer (Kokoro): the credit says it is a synthesised or computer voice (a clone also that it is
+      cloned), never the founder's read; the dot label is "synthesised voice", never "founder's voice".
+    The class, engine and credit agreement is narrator.disclosure_problems (RH-11, with omnibus's tweaks). Credits are
+    compared normalised (narrator.normalise_credit)."""
+    cls = NR.voice_class(v)
+    credit = str(v.get("credit") or "")
+    norm = NR.normalise_credit(credit)
+    probs = list(NR.disclosure_problems(v))
+    if cls == "human":
+        if " ".join(credit.split()) != NR.HUMAN_CREDIT:                  # exact (whitespace collapsed), never a variant
+            probs.append(f"its credit is {NR.HUMAN_CREDIT!r}, word for word (the founder's ruling)")
+        if HUMAN_CREDIT_REFUSED.search(norm):
+            probs.append(f"a human narrator's credit never says synthesised or clone: {credit!r}")
+    else:
+        if not VOICE_CREDIT.search(norm):
+            probs.append(f"its credit names the synthesised or computer voice (credits and sources page): {credit!r}")
+    want = DOT_LABELS["human" if cls == "human" else "narrator"]
+    if " ".join(str(v.get("dot_label") or "").split()) != want:
+        probs.append(f"its dot_label is {want!r} for a {cls} narrator (bible g; founder ruling 2026-12-10)")
+    return list(dict.fromkeys(probs))
+
+
+def narrator_voice_ids(play: dict) -> list[str]:
+    """Every cast voice id a narration line resolves to (its ``read_by``, else ``v-narrator``), in first-use order:
+    the same resolution as render.narrator_voice and voicing_manifest.narrator_of."""
+    out: list[str] = []
+    for p in play.get("parts") or []:
+        for ln in p.get("lines") or []:
+            if ln.get("kind") in SC.NARRATOR_KINDS:
+                vid = ln.get("read_by") or "v-narrator"
+                if vid not in out:
+                    out.append(vid)
+    return out
+
+
+def is_founder_voice(v: dict | None) -> bool:
+    """The founder's voice, real or cloned (doctrine 2026-12-07: neither ever reads a quote): an engine spelled human
+    in any case, or a declared class human or clone."""
+    v = v or {}
+    eng = v.get("engine")
+    return (isinstance(eng, str) and eng.strip().casefold() == "human") or v.get("class") in ("human", "clone")
+
+
+def one_narrator_checks(play: dict) -> list[dict]:
+    """one-narrator (recording hub decision 2026-12-04: each episode has one narrator): every narration line resolves
+    to one narrator. Issue 33's slower Echo voice is the same narrator (the same engine and voice, another speed);
+    a founder's read (or a clone) is one cast voice, never mixed with another."""
+    voices = {v.get("id"): v for v in (play.get("cast") or {}).get("voices", []) if isinstance(v, dict)}
+    ids = narrator_voice_ids(play)
+    if len(ids) <= 1:
+        return [_check("one-narrator", True, evidence={"narrators": ids})]
+    who = {vid: (str((voices.get(vid) or {}).get("engine") or "").strip().casefold(),
+                 (voices.get(vid) or {}).get("voice")) for vid in ids}
+    founder = [vid for vid in ids if is_founder_voice(voices.get(vid))]
+    probs = []
+    if founder:
+        probs.append(f"the founder's voice ({', '.join(founder)}) narrates with another voice: a founder-read episode "
+                     f"has one narrator voice, not {ids}")
+    if len(set(who.values())) > 1:
+        probs.append(f"the narration is read by different narrators: {who}")
+    return [_check("one-narrator", not probs, unit="narrator", evidence={"narrators": ids, "problems": probs})]
+
+
+QUOTE_MARKS = re.compile("[\"“”„‟«»‘‚‹›「」＂]")
+_QUOTE_FOLD = str.maketrans({c: "" for c in "'\"`´‘’‚‛“”„‟«»"
+                                             "‹›ʼ＇＂「」"})
+QUOTE_MIN_WORDS = 3                    # an extract this short is a phrase, not a quotation a narrator could read
+
+
+def quote_norm(text) -> str:
+    """One normaliser for extracts, headlines and narration text (voice-scope; PR #51 review): NFKC, Unicode format
+    characters (Cf: zero-width and the like) removed, every apostrophe and quotation mark removed, every other mark of
+    punctuation a space, whitespace collapsed, casefolded; padded with a space each side, so containment is by whole
+    words. It is used to refuse, never to accept a variant."""
+    t = unicodedata.normalize("NFKC", str(text or ""))
+    t = "".join(ch for ch in t if unicodedata.category(ch) != "Cf").translate(_QUOTE_FOLD)
+    t = "".join(" " if unicodedata.category(ch).startswith("P") else ch for ch in t)
+    return " " + " ".join(t.split()).casefold() + " "
+
+
+def extract_problems(inputs: dict | None) -> list[str]:
+    """news-inputs (PR #51 review): every extract the rundown or the echo pick records (a dict with a quote_sha256)
+    carries its words, a ``text`` or ``quote`` that hashes to it. An extract known by its hash alone could be read in
+    the founder's voice unchecked (voice-scope compares words, not hashes)."""
+    out = []
+    for name, d in extracts(inputs):
+        h, words = d["quote_sha256"], extract_words(d)
+        if not words:
+            out.append(f"{name}: extract {h} has no text: an extract carries its words (text or quote)")
+        elif not any(sha256_text(w) == h for w in words):
+            out.append(f"{name}: extract {h}'s text does not hash to its quote_sha256")
+    return out
+
+
+def quote_texts(play: dict, inputs: dict | None) -> list[str]:
+    """Every quotation the week holds, as text: the rundown's and the echo pick's extracts (a ``text`` or ``quote``
+    beside a ``quote_sha256``), the record's headlines, and every reader line's text in the screenplay."""
+    inputs = inputs or {}
+    out = [w for _, d in extracts(inputs) for w in extract_words(d)]
+    out += record_headlines(inputs)
+    out += [ln.get("text") for _, ln in SC.reader_lines(play) if isinstance(ln.get("text"), str)]
+    return [q for q in dict.fromkeys(out) if len(quote_norm(q).split()) >= QUOTE_MIN_WORDS]
+
+
+def scope_checks(play: dict, inputs: dict | None = None) -> list[dict]:
+    """voice-scope (founder ruling 2026-12-10, from the voices decision of 2026-12-07): the founder's voice, real or
+    cloned, never reads a quote, and a quotation is never read by the narrator's voice.
+    - A reader line (a ``read``, or a testimony line that is not a clip's own sound) whose voice is the founder's
+      (engine human in any case, class human or clone) or is a narrator's voice is refused.
+    - In a founder-read or clone-read episode, a narration line is refused when it carries a quote_sha256, holds any
+      quotation mark, or contains (quote_norm, anywhere in it, whole words) any extract, headline or reader line the
+      week holds: a quote recast as narration, in any punctuation, case or reported speech. An extract the week
+      records by its hash alone fails here too (and in news-inputs, for every episode): it cannot be checked.
+    Known limits (docs/decisions/2026-12-11-voice-scope-matches-words-not-hashes.md): an extract under QUOTE_MIN_WORDS
+    (3) words is not matched; and a founder narration line that contains a record headline of 3 or more words is
+    refused, even where the narrator meant only to name the story (a deliberate false positive: say it another
+    way, or show the headline as a graphic)."""
+    voices = {v.get("id"): v for v in (play.get("cast") or {}).get("voices", []) if isinstance(v, dict)}
+    narrators = narrator_voice_ids(play)
+    found, n = [], 0
+    for _, ln in SC.reader_lines(play):
+        n += 1
+        vid = ln.get("read_by")
+        v = voices.get(vid)
+        why = None
+        if vid in narrators:
+            why = "a quotation is never read by the narrator's voice"
+        elif v is not None and is_founder_voice(v):
+            why = "the founder's voice, real or cloned, never reads a quote"
+        if why:
+            found.append(_check("voice-scope", False, unit=ln.get("id"), evidence={
+                "read_by": vid, "why": why + ": cast the line to a computer reader voice"}))
+    if any(is_founder_voice(voices.get(vid)) for vid in narrators):
+        for _, d in extracts(inputs):
+            if not extract_words(d):
+                n += 1
+                found.append(_check("voice-scope", False, unit=d["quote_sha256"][:12], evidence={
+                    "why": f"extract {d['quote_sha256']} has no text, so the founder's narration cannot be checked "
+                           "against it"}))
+        quotes = [(q, quote_norm(q)) for q in quote_texts(play, inputs)]
+        for p in play.get("parts") or []:
+            for ln in p.get("lines") or []:
+                if ln.get("kind") not in SC.NARRATOR_KINDS:
+                    continue
+                n += 1
+                text = str(ln.get("text") or "")
+                norm = quote_norm(text)
+                hit = [q for q, qn in quotes if qn in norm]
+                why = ("it carries a quote_sha256" if ln.get("quote_sha256") else
+                       "it holds a quotation mark" if QUOTE_MARKS.search(text) else
+                       f"it contains a quotation the week holds ({hit[0][:60]!r})" if hit else None)
+                if why:
+                    found.append(_check("voice-scope", False, unit=ln.get("id"), evidence={
+                        "read_by": ln.get("read_by") or "v-narrator", "problem": why,
+                        "why": "a quotation recast as the founder's narration: a quote is read by a computer reader "
+                               "voice as a read line, never by the founder's voice"}))
+    return _summary("voice-scope", found, n) if n else [_check("voice-scope", True, evidence={"lines": 0})]
+
+
 def disclosure_checks(play: dict) -> list[dict]:
     voices = {v.get("id"): v for v in (play.get("cast") or {}).get("voices", []) if isinstance(v, dict)}
     roles: dict[str, str] = {}
@@ -1302,10 +1489,16 @@ def disclosure_checks(play: dict) -> list[dict]:
         probs = []
         if v is None:
             probs.append(f"the {role}'s voice {vid!r} is not in cast.voices")
+        elif role == "narrator":
+            probs += narrator_disclosure_problems(v)
         else:
-            if not VOICE_CREDIT.search(str(v.get("credit") or "")):
+            if is_founder_voice(v):
+                probs.append("a reader voice is a computer voice: the founder's voice, real or cloned, never reads a "
+                             "quote")
+            probs += [x for x in NR.disclosure_problems(v, role="reader") if x not in probs]
+            if not VOICE_CREDIT.search(NR.normalise_credit(v.get("credit"))):
                 probs.append("its credit names the synthesised or computer voice (credits and sources page)")
-            if v.get("dot_label") != DOT_LABELS[role]:
+            if " ".join(str(v.get("dot_label") or "").split()) != DOT_LABELS[role]:
                 probs.append(f"its dot_label is {DOT_LABELS[role]!r} (bible g)")
         found.append(_check("voice-disclosed", not probs, unit=vid, evidence={"role": role, "problems": probs}))
     return found or [_check("voice-disclosed", True, evidence={"voices": 0})]
@@ -1480,6 +1673,8 @@ def checks(play: dict, assets: dict | None = None, *, film: Path | None = None, 
     problems = []
     if inputs is None:
         inputs, problems = load_inputs(play, film)
+    if inputs.get("rundown") is not None or inputs.get("echo") is not None:
+        problems = problems + extract_problems(inputs)
     out.append(_check("news-inputs", not problems, unit="news", evidence={"news": play.get("news"), "problems": problems}))
     if inputs.get("record") is None:
         return out + deferred_checks()
@@ -1496,6 +1691,8 @@ def checks(play: dict, assets: dict | None = None, *, film: Path | None = None, 
     out += _guarded("echo-bed-ending", echo_bed_ending_checks, play)
     out += _guarded("narration-ceiling", ceiling_checks, play, durations)
     out += _guarded("voice-disclosed", disclosure_checks, play)
+    out += _guarded("voice-scope", scope_checks, play, inputs)
+    out += _guarded("one-narrator", one_narrator_checks, play)
     out += _guarded("black-share", black_checks, play)
     out += _guarded("tour-window-inside", tour_checks, play, assets, inputs)
     out += _guarded(RS.RULE, RS.shape_checks, play, inputs)   # T2: a part's shape is its rundown/2 story's
@@ -1507,7 +1704,8 @@ RULES = (RS.RULE, "show-profile", "news-fields", "segment-spine", "package-count
          "reader-quote-sha", "reader-read-by", "silence-reason", "news-inputs", "as-of", PUBLISHED_BY_EDITION,
          FAIR_USE_REFUSED, DOT_LABEL_CARRIED, "never-tell", "hindsight-language", "no-outlet-characterisation",
          "no-bridge", "counts-match", "quote-verbatim", "no-music-under-news", "no-music-under-quote",
-         "echo-bed-ending", "narration-ceiling", "voice-disclosed", "black-share", "tour-window-inside", *DEFERRED)
+         "echo-bed-ending", "narration-ceiling", "voice-disclosed", "voice-scope", "one-narrator", "black-share",
+         "tour-window-inside", *DEFERRED)
 ADVISORY = ("narration-share",)          # bible v2 o: advisory rules this module checks (a warning, never a block)
 V1_ONLY = ("narration-ceiling",)         # the frozen issue 33's; a v2 screenplay is never held to them
 # Show bible v2 section o's die list, gone from every screenplay (the frozen issue 33 included): never a rule here.
