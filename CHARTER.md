@@ -8,7 +8,9 @@ At most 5 surfaces for v1. Any surface added later needs a charter amendment. Fr
 | Episode `/e/<issue>` | Our own player (1080p and 720p from R2, range requests, no cookies), chapters, captions, transcript. In Spark: the week's record as a page, `/e/32` "Week 32, in sources" (`week_opened`) | `episode_completed` | 2027-03-14 |
 | Sources `/e/<issue>/sources` | Every shot to its source, licence, credit and treatment; the ladder data behind every board; the echo's horizon and sources; the voice disclosure; corrections | `source_opened` | 2027-03-14 |
 | Corrections `/e/<issue>/correct` | Anyone can flag an error; accepted corrections are read in the next episode and listed here | `correction_submitted` | 2027-03-14 |
-| Studio (local CLI `omnibus`, the cloud drafting routine, the Board ask) | Snapshot, rundown, screenplay, lints, narration, render, QC, publish | `episode_published` | 2027-03-14 |
+| Studio (local CLI `omnibus`, the cloud drafting routine, the Board ask) | Snapshot, rundown, screenplay, lints, narration (the founder's read in the local recording hub; takes stay on C: only, never in Actions or git), render (the engine builds layers and stems, loom assembles the Resolve timeline, Resolve finishes), QC, publish | `episode_published` | 2027-03-14 |
+
+Amended 2026-12-10 by the founder: the founder's read and Resolve finishing join the Studio row (`docs/decisions/2026-12-10-charter-founder-read-and-resolve-weekly.md`).
 
 `/privacy` (aggregate counts, the form, the rate limit) and `/feed.xml` ship with Home. Events other than `page_view`, `episode_completed` and `week_opened` are added to `contract.yaml` by the ticket that builds their surface.
 
@@ -30,7 +32,7 @@ Reading the counts: every count is capped by its daily ceiling, and a browser-se
 - YouTube publishing before the Data API audit passes; Shorts or clips; comments; accounts; dubbing or non-English subtitles; live; guests or interviews.
 - Any opinion segment (the weekly edition's generated opinions are not used).
 - Day-precision "on this day" history (the echo matches by mechanism, not by date).
-- Resolve finishing on the weekly path (per-episode opt-in only); a founder voice-recording workflow; PeerTube; a US edition; a mobile app.
+- PeerTube; a US edition; a mobile app.
 - Any product-side LLM call.
 
 ## Workflows: 8 (gate, verify-production, branch-prune, snapshot, studio-full, episode-draft, probe-hosts, capture)
