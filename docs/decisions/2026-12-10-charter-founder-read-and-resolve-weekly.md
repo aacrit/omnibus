@@ -17,5 +17,5 @@ The charter edit is minimal: the Studio row's Why column names both, an amendmen
 
 **Enforced by:**
 
-- Custody: the hub's path guard (Agentique RH tickets) refuses D: and git working copies. An audio rule in the secret scan is planned in the RH tickets and not built. Today only `.gitignore`'s `*.wav` keeps a take out of git, and `git add -f` or a `.flac` or `.m4a` file gets past it.
+- Custody: the hub's path guard (Agentique RH tickets) refuses D: and git working copies. An audio rule in the secret scan is planned in the RH tickets and not built. Today only `.gitignore`'s `*.wav` and `*.mp3` keep a take out of git, and `git add -f` or a `.flac` or `.m4a` file gets past it.
 - The weekly Resolve route's own checks (the export passing the same final checks before release) are a later ticket in this repo.

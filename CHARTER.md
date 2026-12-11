@@ -39,7 +39,7 @@ Reading the counts: every count is capped by its daily ceiling, and a browser-se
 
 `studio-full` (added 2026-11-12) runs the lifted engine's whole test suite (`studio/tests`, about 2,560
 cases); the per-commit `gate` runs only a fast subset (`docs/decisions/2026-11-12-studio-test-s-real-ci-timings-every-test-tweak-and-main-s-branch-prote.md`).
-`episode-draft` (added 2026-11-13, C8) renders an episode's CPU-heavy draft on Actions, dispatched by hand per episode: the graphics, the sources and a Kokoro timing draft only. The founder's takes never go there, and the episode is finished in Resolve (`docs/decisions/2026-11-13-c8-the-cpu-heavy-draft-runs-on-github-actions-episode-draft-yml.md`, `docs/decisions/2026-12-10-charter-founder-read-and-resolve-weekly.md`).
+`episode-draft` (added 2026-11-13, C8) renders an episode's CPU-heavy draft on Actions, dispatched by hand per episode: the graphics, the Kokoro narration, the sources, and the engine's draft with its layers and stems. The founder's takes never go there, and every episode is finished in Resolve (`docs/decisions/2026-11-13-c8-the-cpu-heavy-draft-runs-on-github-actions-episode-draft-yml.md`, `docs/decisions/2026-12-10-charter-founder-read-and-resolve-weekly.md`).
 
 `probe-hosts` (added 2026-11-13, C0 of the footage capture) is manual dispatch only: it probes the capture
 job's hosts once with the fetcher's honest identity, no retries (`docs/decisions/2026-11-13-c0-the-capture-hosts-probed-once-from-github-actions.md`).
