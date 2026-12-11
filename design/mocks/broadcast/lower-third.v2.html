@@ -11,7 +11,10 @@
      Thousands of Tents Housing Displaced Palestinians in Gaza" on 2026-12-03
      (episodes/37/desk.json). States: default (at rest, the narrator speaking),
      ?state=echo (the Echo register: issue 37's Echo is the Suez crisis,
-     "July 26 - November 7, 1956" in the rundown's echo pick), ?state=cut (section 7's transition sheet),
+     "July 26 - November 7, 1956" in the rundown's echo pick; its horizon is
+     not set yet (docs/decisions/2026-12-11-issue-37-echo-is-suez-picked-late.md), so the
+     date line shows the slot, {horizon date}), ?state=cut (section 7's transition sheet: the v2 briefs bumper,
+     bumper-briefs.v2.html, cut to a shot with the slate),
      ?state=frame54 and ?state=frame70 (frames used by the sheet). -->
 <script>
   (function () {
@@ -23,7 +26,7 @@
 <body>
 <div class="frame" id="frame">
   <div class="slot" aria-label="Footage slot"><div class="slot-frame"></div>
-    <div class="v2-slot-note"><div class="big">Footage slot · fills 16:9</div>
+    <div class="v2-slot-note"><div class="big">Footage slot · full frame</div>
       <div class="sub">Issue 37 has 0 s of cleared footage (rundown notes). No picture is fetched for a mock.</div></div>
   </div>
   <div class="v2-plate" id="plate" role="img" aria-label="Gaza, Thursday 3 December 2026">
@@ -43,16 +46,16 @@
     if (s === "echo") {
       document.getElementById("plate").classList.add("v2-echo");
       document.getElementById("place").textContent = "Suez";
-      document.querySelector(".v2-date").textContent = "26 Jul 1956";
-      document.getElementById("plate").setAttribute("aria-label", "Echo register, Suez, 26 July 1956");
+      document.querySelector(".v2-date").textContent = "{horizon date}";
+      document.getElementById("plate").setAttribute("aria-label", "Echo register, Suez, horizon date not yet set");
     }
     if (s === "frame54") frame.classList.add("v2-hidden");
     if (s === "frame70") frame.classList.add("v2-midrise");
     if (s === "cut") {
       // Built only in this state, so the frames it embeds never embed it again.
       var frames = [
-        ["testcard-week.html", "F 0 · 0.00 s · THE WEEK cuts in (retro: cut; the week 32 G2 mock)"],
-        ["lower-third.v2.html?state=frame54", "F 54 · 1.80 s · hard cut to the package, no graphic"],
+        ["bumper-briefs.v2.html", "F 0 · 0.00 s · the v2 bumper cuts in, no bars (retro: cut)"],
+        ["lower-third.v2.html?state=frame54", "F 54 · 1.80 s · hard cut to the next shot, no graphic"],
         ["lower-third.v2.html?state=frame70", "F 70 · 2.33 s · the slate rises (house: rise)"],
         ["lower-third.v2.html", "F 77 · 2.57 s · at rest; the dot label opens on the first word"]
       ];

@@ -4,7 +4,7 @@
 
 1. **Safe area.** The lower third, SOT super, locator and brief strip sit on the 16:9 title-safe area, with the left edge at x 192. They do not align to the 4:3 test-card field (x 384).
 2. **Type.** The slate's place is set in Playfair Display, sentence case (`Gaza`). The provenance dot's label is set in IBM Plex Mono, lowercase (`founder's voice`).
-3. **Brief strip.** The brief's position in the run stays on the strip (`8 / 10`). The tease leaves it out.
+3. **Brief strip.** The brief's position in the run stays on the strip (`8 / 10`).
 4. **Direction.** The founder approved the direction and asked for it to be built: one dark card per graphic (`--color-plate`, a 1 px hairline, 2 px radius) that rises in after the cut and settles out before the next one, and no void news terracotta on the programme.
 
 **Answers:** section 8 of `design/spec-info-graphics.md` (choices 1 to 5), marked decided there.

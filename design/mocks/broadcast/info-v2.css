@@ -24,7 +24,7 @@
 .v2-place { display: block; font-family: var(--font-board); font-weight: 600; font-size: var(--bc2-place);
   line-height: 1.05; letter-spacing: -0.015em; color: var(--o-white); }
 .v2-echo .v2-place { font-style: italic; }
-.v2-name { display: block; font-family: var(--font-structure); font-weight: 600; font-size: var(--bc2-name);
+.v2-name { display: block; font-family: var(--font-structure); font-weight: 700; font-size: var(--bc2-name);
   line-height: 1.1; letter-spacing: -0.01em; color: var(--o-white); }
 .v2-date { display: block; margin-top: 10px; font-family: var(--font-data); font-variant-numeric: tabular-nums;
   font-size: var(--bc2-meta); line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; color: var(--o-grey-2); }

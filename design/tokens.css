@@ -76,19 +76,26 @@
  *     --o-grey-2 on plate:    6.13 / 8.34 / 7.40
  *     --o-chrome on plate:    7.29 / 9.91 / 8.80  (the dot, a graphic: 3:1)
  *     --o-grey-3 on plate:    4.33 over white: FAILS for text, so no v2
- *                             plate sets --o-grey-3 type; it is used only
- *                             on the solid sea (5.72)
+ *                             graphic sets --o-grey-3 type at all
  *     Locator, solid grounds:
  *       --o-white  on --color-land 9.82, on --color-land-focus 6.54,
  *                  on --color-sea 14.24, on a plate over land 13.93
  *       --o-grey-2 on --color-land 5.58, on --color-sea 8.10
  *       --o-grey-2 on --color-land-focus 3.72: FAILS for text, so a name
  *                  on the focus country is set in --o-white
- *       --o-grey-3 on --color-sea 5.72 (the source line sits on the sea)
+ *       (the scale and source lines are --o-grey-2: 5.58 where they
+ *       cross land, 8.10 on the sea)
  *       --color-coast on --color-sea 3.52 (a 1.5 px line, graphics 3:1);
  *       land on sea is 1.45 as an area, so the coastline, not the fill,
  *       carries the edge; --color-land-focus on --color-land 1.50 likewise
  *       carries no meaning alone (the country is also named in type)
+ *       Lines, measured 2026-12-11 (round 2):
+ *       --color-coast on --color-land 3.05, on --color-land-focus 2.49:
+ *       the focus country's edge holds 3.52 against the sea; where it
+ *       meets other land it is a border, and the country is named in type
+ *       --color-border on --color-land 1.73, on --color-sea 1.74: context
+ *       only, never the sole carrier of a fact (no place is told apart by
+ *       a border alone)
  *     --color-plate-rule over plate 1.98: a hairline, decorative edge only
  *   Re-measure after any change here (the Blueprint harness reads computed
  *   colours through a canvas; Edge serialises a relative hue of a

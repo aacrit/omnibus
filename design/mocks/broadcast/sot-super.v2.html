@@ -42,6 +42,7 @@
       var third = document.createElement("span");
       third.className = "v2-line v2-third";
       third.textContent = "Translation · {source}";
+      document.querySelector(".v2-slot-note .sub").textContent = "Third line shown as its slot, TRANSLATION · {SOURCE}: issue 37 has no transcript to quote.";
       plate.insertBefore(third, plate.querySelector(".v2-dot"));
       label += ", translation";
     }
