@@ -737,7 +737,7 @@ def news_voicing(film: Path, play: dict, *, words: bool = True) -> dict:
     if not problems:
         problems = NVO.problems(man, play, exists=lambda rel: (Path(film) / rel).exists(),
                                 read_sha=lambda rel: NR.sha256_path(Path(film) / rel), text_sha=NR.sha256_text,
-                                in_git=in_git_working_copy)
+                                in_git=in_git_working_copy, resolve=resolve_take)
     return {"play": NVO.apply(play, man, words=words) if not problems else play, "manifest": man, "path": str(f),
             "problems": problems}
 
@@ -2983,6 +2983,12 @@ def _voicing_doc(film: Path) -> dict | None:
     return _VOICING_CACHE[key]
 
 
+def resolve_take(path) -> str:
+    """A founder take's real path: every junction and symbolic link followed (strict: the file must exist), for
+    voicing_manifest.resolved_custody_problems."""
+    return Path(str(path)).resolve(strict=True).as_posix()
+
+
 def in_git_working_copy(path) -> bool:
     """Whether a path sits inside a git working copy (a ``.git`` folder or file in it or any parent): a founder take
     there is refused (custody, studio/news/voicing_manifest.take_custody_problems)."""
@@ -3374,14 +3380,16 @@ def build_plan(film: Path, *, W: int, H: int, burn_subtitles: bool, journal: Jou
                    "bounds": SC.NARRATOR_EQ_BOUNDS, "problems": eq_problems})
     # A57 (founder ruling 2026-11-07): the narrator's engine, voice and speed; a Kokoro narrator at her natural pitch.
     # Judged: a voice with no engine, and the Kokoro and Orpheus engines; any other engine (a test tone) is not.
-    if nv_declared is not None and (not nv_declared.get("engine") or nv_declared.get("engine") in NR.ENGINES):
+    if nv_declared is not None and (not nv_declared.get("engine") or nv_declared.get("engine") in NR.ENGINES
+                                   or NR.engine_spelling_problems(nv_declared)):
         nv_problems = NR.narrator_problems(nv_declared)
         lint("narrator-voice-declared", not nv_problems, unit="narrator", grammar="A57",
              evidence={"narrator_voice": nv_declared, "identity": NR.identity(nv_declared),
                        "house": NR.HOUSE_NARRATOR, "problems": nv_problems})
     # three-state disclosure (RH-11, founder ruling 2026-12-04): a human read never calls itself a machine and keeps the
     # readings' disclosure; a clone or a computer voice keeps "computer voice". Judged as narrator-voice-declared is.
-    if nv_declared is not None and (nv_declared.get("engine") in NR.ENGINES or nv_declared.get("class") is not None):
+    if nv_declared is not None and (nv_declared.get("engine") in NR.ENGINES or nv_declared.get("class") is not None
+                                   or NR.engine_spelling_problems(nv_declared)):
         disc = NR.disclosure_problems(nv_declared)
         lint("narrator-disclosed", not disc, unit="narrator", grammar="A56, A57",
              evidence={"class": NR.voice_class(nv_declared), "credit": nv_declared.get("credit"),
@@ -4217,7 +4225,8 @@ def build_plan(film: Path, *, W: int, H: int, burn_subtitles: bool, journal: Jou
         man = _voicing_doc(film)
         tv_problems = NVO.human_problems(man, play, exists=lambda rel: (Path(film) / rel).exists(),
                                          read_sha=lambda rel: NR.sha256_path(Path(film) / rel),
-                                         text_sha=NR.sha256_text, in_git=in_git_working_copy)
+                                         text_sha=NR.sha256_text, in_git=in_git_working_copy,
+                                         resolve=resolve_take)
         lint("narrator-takes-voiced", not tv_problems, unit="narrator", grammar="A57, RH-11", defer=bool(prof["news"]),
              evidence={"manifest": str(Path(film) / NVO.PATH), "identity": NR.identity(nv_declared),
                        "takes": len(((man or {}).get("lines") or {})), "problems": tv_problems[:20],
@@ -6298,7 +6307,8 @@ def human_clean_verdict(rep_: dict, level: float | None) -> dict:
     CLEAN_SPEECH_TOL_DB, and the session not past its rescue share."""
     lift = level or 0.0
     if not rep_.get("cleaned"):
-        return {"ok": False, "why": [rep_.get("why") or "not cleaned"], "fix": "re-record the line"}
+        return {"ok": False, "why": [rep_.get("why") or "not cleaned"], "reasons": ["unmeasured"],
+                "fix": "re-record the line"}
     a = rep_["after"]
     floor = None if a.get("floor_dbfs") is None else round(a["floor_dbfs"] + lift, 2)
     hiss = None if rep_.get("extent_hiss_judged_db") is None else round(rep_["extent_hiss_judged_db"] + lift, 2)
@@ -6313,7 +6323,11 @@ def human_clean_verdict(rep_: dict, level: float | None) -> dict:
         None if hiss_ok else f"hiss inside the speech extent at {hiss} dBFS as levelled, over {CLEAN_AUDIBLE_DBFS:g}",
         None if speech_ok else f"the cleanup moved the speech {rep_['speech_change_db']:+.2f} dB",
         "the session needed the neural rescue on more than 1 line in 10: re-record it" if rerecord else None) if w]
-    return {"ok": ok, "floor_after_level_dbfs": floor, "extent_hiss_after_level_dbfs": hiss,
+    # what failed, by kind: only floor, hiss and speech are a line's cleanliness (a founder may waive those, ruling
+    # 2026-12-11); an unmeasurable floor and the session's re-record verdict never are
+    reasons = [r for r, bad in (("floor" if floor is not None else "unmeasured", not floor_ok), ("hiss", not hiss_ok),
+                                ("speech", not speech_ok), ("rerecord", rerecord)) if bad]
+    return {"ok": ok, "reasons": reasons, "floor_after_level_dbfs": floor, "extent_hiss_after_level_dbfs": hiss,
             "max_dbfs": CLEAN_AUDIBLE_DBFS, "speech_change_db": rep_["speech_change_db"], "path": rep_.get("path"),
             "why": why, "fix": None if ok else "re-record the line in a quieter room, or the journaled neural rescue"}
 
@@ -6609,6 +6623,9 @@ def voice_clean_waiver(ln: dict | None) -> tuple[dict | None, str | None]:
     return (None, "voice_clean_waiver: " + "; ".join(probs)) if probs else (dict(w), None)
 
 
+WAIVABLE_CLEAN_REASONS = {"floor", "hiss", "speech"}
+
+
 def _journal_clean_human(journal: Journal, unit: str, rep: dict, level: float | None, draft: bool = False,
                          waiver: dict | None = None) -> list[str]:
     """A19 for a human narrator's take (clean_human, human_clean_verdict): the session's cleanup as a decision and
@@ -6619,11 +6636,20 @@ def _journal_clean_human(journal: Journal, unit: str, rep: dict, level: float | 
     v = human_clean_verdict(rep, level)
     sess = rep.get("session") or {}
     journal.decision("assembly", f"{unit} (a human read): {rep.get('path') or 'not cleaned'}",
-                     "founder ruling 2026-12-04 (issue #9): spectral subtraction is the chain, none on a room at or under "
-                     f"{CLEAN_AUDIBLE_DBFS:g} dBFS; neural isolation only as a journaled rescue", unit=unit,
+                     "founder rulings 2026-12-04 (issue #9) and 2026-12-06: every human read is cleaned by spectral "
+                     "subtraction and the word-bounded pause gate, judged at "
+                     f"{CLEAN_AUDIBLE_DBFS:g} dBFS as levelled; neural isolation only as a journaled rescue", unit=unit,
                      evidence={"session": sess, "before": rep.get("before"), "after": rep.get("after"),
                                "floor_drop_db": rep.get("floor_drop_db"), "denoise": rep.get("denoise")})
-    waived = waiver is not None and not v["ok"]
+    # founder ruling 2026-12-11: a waiver covers the line's cleanliness only (floor, hiss, speech change), never an
+    # unmeasurable take or the session's re-record verdict
+    waivable = set(v.get("reasons") or []) <= WAIVABLE_CLEAN_REASONS
+    waived = waiver is not None and not v["ok"] and waivable
+    if waiver is not None and not v["ok"] and not waivable:
+        journal.decision("assembly", f"{unit} voice-clean waiver not applied: {', '.join(v.get('reasons') or [])}",
+                         "founder ruling 2026-12-11: a waiver covers a line's cleanliness (floor, hiss, speech change) "
+                         "only, never an unmeasurable take or a session that must be re-recorded", unit=unit,
+                         evidence={"waiver": waiver, "why": v["why"]})
     if waived:
         journal.decision("assembly", f"{unit} voice-clean waived by the founder ({waiver.get('date')}): {waiver.get('ruling')}",
                          "founder ruling 2026-12-06: a human read's line the founder accepts as it is (voice_clean_waiver); "

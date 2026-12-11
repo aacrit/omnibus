@@ -74,6 +74,7 @@ JUDGED = ("kokoro", "orpheus", "human")     # = narrator.ENGINES
 HUMAN = "human"
 HUMAN_LINE_KEYS = LINE_KEYS | {"extent", "rescued"}
 TAKES_ROOT = "c:/void-takes"                # the hub's custody root (C: only); compared case-insensitively
+TAKES_DRIVE = "c:"                          # the drive the real (resolved) takes root must be on
 WAITS_FOR_THE_NEXT_SITTING = (37,)          # docs/decisions/2026-12-10-issue-37-unrecorded-lines-wait-for-the-next-sitting.md
 FALLBACK_AFTER = 3                          # recording hub decision 2026-12-04: past 3 unrecorded lines, all Kokoro
 
@@ -179,8 +180,11 @@ def line_problems(lid: str, rec, ident: dict | None, *, human: bool = False) -> 
         out.append(f"lines.{lid} has unknown keys {extra} (known: {sorted(known)})")
     if human:
         w = rec.get("wav")
-        if not (isinstance(w, str) and w.strip() and (bare_name(w) or under_takes_root(w))):
-            out.append(f"lines.{lid}.wav is the founder take's bare file name or a path under C:/void-takes")
+        from studio.engine.narrator import AUDIO_EXTENSIONS
+        if not (isinstance(w, str) and w.strip() and (bare_name(w) or under_takes_root(w))
+                and w.strip().lower().endswith(AUDIO_EXTENSIONS)):
+            out.append(f"lines.{lid}.wav is the founder take's bare file name or a path under C:/void-takes, an audio "
+                       "file")
         ext = rec.get("extent")
         if ext is not None and not (isinstance(ext, dict) and _num(ext.get("start_s")) and _num(ext.get("end_s"))
                                     and 0 <= ext["start_s"] < ext["end_s"]
@@ -218,7 +222,8 @@ def line_problems(lid: str, rec, ident: dict | None, *, human: bool = False) -> 
     return out
 
 
-def problems(man, play: dict, *, exists=None, read_sha=None, text_sha=None, in_git=None) -> list[str]:
+def problems(man, play: dict, *, exists=None, read_sha=None, text_sha=None, in_git=None,
+             resolve=None) -> list[str]:
     """Why the manifest cannot carry the plan, one line each ([] when it can). ``exists`` and ``read_sha`` take a
     take's path (``take``: under the manifest's ``media`` root, else relative to the film folder) (render.py passes file checks; a pure caller may pass None to skip them);
     ``text_sha`` hashes a line's text (narrator.sha256_text)."""
@@ -242,13 +247,26 @@ def problems(man, play: dict, *, exists=None, read_sha=None, text_sha=None, in_g
     from studio.engine import narrator as NR      # identity() only: pure
     founder = human_narrator(play)
     if founder is not None:
-        out += human_problems(man, play, exists=exists, read_sha=read_sha, text_sha=text_sha, in_git=in_git)
+        out += human_problems(man, play, exists=exists, read_sha=read_sha, text_sha=text_sha, in_git=in_git,
+                              resolve=resolve)
     for ln in voiced_lines(play):
         lid = ln["id"]
         voice = line_voice(play, ln)
         if founder is not None and _kind(ln) == "narration":
-            continue                                 # human_problems: every narration line is the founder's take
-        if (voice or {}).get("engine") not in JUDGED or (voice or {}).get("engine") == HUMAN:
+            continue                                 # human_problems judged it: every narration line is the founder's
+        eng = (voice or {}).get("engine")
+        if isinstance(eng, str) and eng not in JUDGED and eng.strip().casefold() in JUDGED:
+            out.append(f"{lid}: its voice's engine {eng!r} is spelled {eng.strip().casefold()!r}")
+            continue
+        if eng == HUMAN:
+            # a founder line human_problems did not judge: the episode's narrator is not this voice (or the line is a
+            # reading); refused, never skipped (one narrator per episode; the founder never reads a quote)
+            nv = narrator_of(play) or {}
+            out.append(f"{lid}: read by the founder's voice {voice.get('id')!r} in an episode narrated by "
+                       f"{nv.get('id')!r} ({nv.get('engine')}): one narrator per episode, and the founder never reads "
+                       "a quote")
+            continue
+        if eng not in JUDGED:
             continue
         rec = lines.get(lid)
         if rec is None:
@@ -297,7 +315,13 @@ def apply(play: dict, man, *, words: bool = True) -> dict:
             if _kind(ln) in VOICE_KINDS and isinstance(rec, dict) and not line_problems(
                     ln["id"], rec, None, human=is_human_record(man, rec)):
                 ln = dict(ln)
-                ln.setdefault("wav", take(man, rec["wav"]))
+                if is_human_record(man, rec):
+                    # a founder take: the manifest's take always, never a wav or words the screenplay states (PR #51
+                    # review: a Kokoro WAV named on the line would play credited as the founder)
+                    ln["wav"] = take(man, rec["wav"])
+                    ln.pop("words", None)
+                else:
+                    ln.setdefault("wav", take(man, rec["wav"]))
                 if words and not ln.get("words"):
                     t0 = float(ln.get("start_s") or 0.0)
                     ln["words"] = [{"w": w["w"], "t": round(t0 + float(w["start_s"]), 4)} for w in rec["words"]]
@@ -310,11 +334,41 @@ def apply(play: dict, man, *, words: bool = True) -> dict:
 # The founder's read (P1): recorded takes from the recording hub
 # --------------------------------------------------------------------------
 
-def human_narrator(play: dict) -> dict | None:
-    """The narrator cast voice (``v-narrator``) when it is the founder's read (engine ``human``), else None."""
+def narrator_of(play: dict) -> dict | None:
+    """The narrator cast voice, resolved as render.narrator_voice resolves it: the first narration line's ``read_by``,
+    else ``v-narrator``. (The one-narrator lint, studio/news/lints.py, refuses a screenplay whose narration lines
+    resolve to more than one narrator.)"""
     voices = {v.get("id"): v for v in (play.get("cast") or {}).get("voices") or [] if isinstance(v, dict)}
-    v = voices.get("v-narrator")
+    for part in play.get("parts") or []:
+        for ln in part.get("lines") or []:
+            if _kind(ln) == "narration" and not ln.get("archival_audio"):
+                return voices.get(ln.get("read_by") or "v-narrator")
+    return voices.get("v-narrator")
+
+
+def human_narrator(play: dict) -> dict | None:
+    """The narrator cast voice (narrator_of) when it is the founder's read (engine ``human``), else None."""
+    v = narrator_of(play)
     return v if (v or {}).get("engine") == HUMAN else None
+
+
+def resolved_custody_problems(where: str, *, resolve, in_git=None) -> list[str]:
+    """Custody of the file a take path really names (PR #51 review): ``resolve`` follows junctions and symbolic links
+    (render.py passes Path.resolve(strict=True)); the real file must lie under the real C:/void-takes, on C:, and
+    outside every git working copy. A path text under C:/void-takes that leads elsewhere is refused."""
+    try:
+        real = _posix(str(resolve(where)))
+        root = _posix(str(resolve(TAKES_ROOT)))
+    except (OSError, RuntimeError, ValueError) as e:
+        return [f"{_posix(where)} cannot be resolved ({type(e).__name__}): a founder take is a real file under "
+                "C:/void-takes"]
+    if PureWindowsPath(root).drive.lower() != TAKES_DRIVE:
+        return [f"C:/void-takes resolves to {root}, off C:: founder takes live on C: only"]
+    if not real.casefold().startswith(root.casefold().rstrip("/") + "/"):
+        return [f"{_posix(where)} resolves to {real}, outside C:/void-takes: a founder take lives there only"]
+    if in_git is not None and in_git(real):
+        return [f"{_posix(where)} resolves to {real}, inside a git working copy: a founder take never enters git"]
+    return []
 
 
 def unrecorded_problem(play: dict, lid: str, count: int) -> str:
@@ -333,7 +387,8 @@ def unrecorded_problem(play: dict, lid: str, count: int) -> str:
     return f"{lid}: not recorded: {tail}"
 
 
-def human_problems(man, play: dict, *, exists=None, read_sha=None, text_sha=None, in_git=None) -> list[str]:
+def human_problems(man, play: dict, *, exists=None, read_sha=None, text_sha=None, in_git=None,
+                   resolve=None) -> list[str]:
     """narrator-takes-voiced for the founder's read: every narration line's record is a founder take (custody, its
     text, its file), and nothing fills a line the founder has not read. [] when the narrator is not human."""
     founder = human_narrator(play)
@@ -379,6 +434,10 @@ def human_problems(man, play: dict, *, exists=None, read_sha=None, text_sha=None
             out.append(f"{lid}: the take was read against another text: refused, the line goes to pickups")
             continue
         where = take(man, rec["wav"])
+        if ln.get("wav") and _posix(str(ln["wav"])).casefold() != _posix(where).casefold():
+            out.append(f"{lid}: the screenplay names its own take {ln['wav']!r}, not the founder's {where}: a founder "
+                       "line plays the manifest's take only")
+            continue
         bad = take_custody_problems(where, in_git=in_git)
         if bad:
             out += [f"{lid}: {b}" for b in bad]
@@ -386,6 +445,11 @@ def human_problems(man, play: dict, *, exists=None, read_sha=None, text_sha=None
         if exists is not None and not exists(where):
             out.append(f"{lid}: {where} is missing")
             continue
+        if resolve is not None:
+            bad = resolved_custody_problems(where, resolve=resolve, in_git=in_git)
+            if bad:
+                out += [f"{lid}: {b}" for b in bad]
+                continue
         if read_sha is not None and read_sha(where) != rec["sha256"]:
             out.append(f"{lid}: {where} is not the founder's take the manifest records")
     out += [unrecorded_problem(play, lid, len(unrecorded)) for lid in unrecorded]

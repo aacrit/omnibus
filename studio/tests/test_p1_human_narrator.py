@@ -123,10 +123,10 @@ def test_voice_scope_refuses_a_quote_cast_to_the_founder():
     EP2.line(play, "R1").update(read_by="v-narrator")
     res = NL.scope_checks(play)
     assert [c["unit"] for c in res if not c["ok"]] == ["R1"]
-    # a Kokoro narrator reading a quote is not this rule's (the ruling is about the founder's voice)
+    # a quotation is never read by a narrator's voice, a Kokoro narrator's included (PR #51 review)
     play2, _, _ = EP2.episode()
     EP2.line(play2, "R1").update(read_by="v-narrator")
-    assert all(c["ok"] for c in NL.scope_checks(play2))
+    assert [c["unit"] for c in NL.scope_checks(play2) if not c["ok"]] == ["R1"]
 
 
 def test_a_human_reader_voice_is_refused_by_voice_disclosed():
@@ -552,3 +552,195 @@ def test_the_d_drive_refusal_names_the_custody_rule_not_a_failing_drive():
     play = _play()
     m = NVO.human_problems(_man(play, media="D:/omnibus-media/37/voice"), play, **OK)
     assert len(m) == 1 and "takes never go on D:" in m[0] and "failing" not in m[0]
+
+
+# --------------------------------------------------------------------------
+# PR #51 review regressions (the reviewer's probes 1 to 3)
+# --------------------------------------------------------------------------
+
+def test_probe1_a_wav_named_on_a_founder_line_never_replaces_the_founders_take():
+    play = _play()
+    man = _man(play)
+    play["parts"][0]["lines"][0]["wav"] = "audio/N1-kokoro.wav"
+    want = "N1: the screenplay names its own take 'audio/N1-kokoro.wav'"
+    assert any(p.startswith(want) for p in NVO.human_problems(man, play, **OK))
+    assert any(p.startswith(want) for p in NVO.problems(man, play, **OK))
+    applied = NVO.apply(play, dict(man))["parts"][0]["lines"][0]
+    assert applied["wav"] == _takes("37", "N1.wav")                       # the manifest's take, always
+    # the line naming the founder's own take (as the plan does after apply) is accepted
+    play["parts"][0]["lines"][0]["wav"] = _takes("37", "N1.wav")
+    assert NVO.human_problems(man, play, **OK) == []
+
+
+def test_probe1_a_founder_lines_words_come_from_its_take():
+    play = _play()
+    play["parts"][0]["lines"][0]["words"] = [{"w": "Elsewhere", "t": 9.0}]
+    n1 = NVO.apply(play, _man(play))["parts"][0]["lines"][0]
+    assert n1["words"] == [{"w": "On", "t": 0.2}]
+
+
+def test_probe1_a_founder_take_is_an_audio_file():
+    play = _play()
+    man = _man(play)
+    man["lines"]["N1"]["wav"] = "N1.json"
+    assert any("an audio file" in p for p in NVO.human_problems(man, play, **OK))
+
+
+def test_probe2_a_reader_voice_with_engine_human_and_class_computer_is_refused():
+    play, a, i = EP2.episode()
+    play["cast"]["voices"][1].update(engine="human", voice="founder", **{"class": "computer"})
+    assert not all(c["ok"] for c in NL.disclosure_checks(play))
+    assert [c["unit"] for c in NL.scope_checks(play) if not c["ok"]] == ["R1", "R2"]
+    assert {"voice-disclosed", "voice-scope"} <= _failing(NL.checks(play, a, inputs=i))
+
+
+def test_probe3_a_second_human_narrator_beside_kokoro_is_refused():
+    from studio.news import schema as SC
+    play, a, i = EP2.episode()
+    play["cast"]["voices"].append(dict(NR.HUMAN_NARRATOR, id="v-founder"))
+    EP2.line(play, "L-signoff").update(read_by="v-founder")
+    assert "one-narrator" in _failing(NL.checks(play, a, inputs=i))
+    eng = SC.engine_play(play)
+    assert R.narrator_voice(eng)["id"] == NVO.narrator_of(eng)["id"] == "v-narrator"
+    assert NVO.human_narrator(eng) is None
+    man = {"schema": NVO.SCHEMA, "voices": {}, "lines": {}}
+    assert any(p.startswith("L-signoff: read by the founder's voice 'v-founder'") for p in NVO.problems(man, eng))
+
+
+def test_probe3_the_narrator_resolves_from_the_first_narration_line_as_render_does():
+    play = _play()
+    play["cast"]["voices"][0]["id"] = "v-founder"
+    for ln in play["parts"][0]["lines"]:
+        if ln["kind"] == "vo":
+            ln["read_by"] = "v-founder"
+    assert NVO.human_narrator(play)["id"] == "v-founder"
+    man = _man(play)
+    man["voices"] = {"v-founder": man["voices"]["v-narrator"], "v-reader": man["voices"]["v-reader"]}
+    for lid in ("N1", "N2"):
+        man["lines"][lid]["voice"] = "v-founder"
+    assert NVO.human_problems(man, play, **OK) == []
+
+
+def test_probe4_an_engine_spelled_human_is_refused_never_a_test_tone():
+    v = dict(NR.HUMAN_NARRATOR, engine="Human")
+    assert NR.voice_class(v) == "human"
+    assert any("spelled" in p for p in NR.narrator_problems(v))
+    assert any("spelled" in p for p in NL.narrator_disclosure_problems(v))
+    v2 = dict(v, credit="Narrated by a synthesised voice", dot_label="synthesised voice")
+    v2.pop("class")
+    assert NL.narrator_disclosure_problems(v2) and NR.narrator_problems(v2)
+    p4 = _play()
+    p4["cast"]["voices"][0] = v2
+    assert any("spelled" in p for p in NVO.problems(_man(p4), p4, **OK))
+
+
+@pytest.mark.parametrize("credit", [
+    "Narrated by void’s founder. Quoted words are read by a computer voice.",
+    "Narrated  by void's founder. Quoted words are read by a computer voice.",
+    "Voiced by void's founder. Quoted words are read by a computer voice.",
+    "Spoken by the founder of void. Quoted words are read by a computer voice.",
+    "Narrated by void's founder. Quoted words are read by a computer voice.",
+    "Narrated by Void's Founder, in a computer voice",
+])
+def test_probe5_a_kokoro_credit_never_claims_the_founders_read(credit):
+    k = {"id": "v-narrator", "engine": "kokoro", "voice": "af_aoede", "speed": 0.88, "credit": credit,
+         "dot_label": "synthesised voice"}
+    assert NR.disclosure_problems(k) and NL.narrator_disclosure_problems(k)
+
+
+@pytest.mark.parametrize("credit", [
+    "Narrated by void's founder. Quoted words are read by a computer voice.",
+    "Narrated by void’s founder. Quoted words are read by a computer voice.",
+    "narrated by VOID'S founder.  Quoted words are read by a computer voice.",
+])
+def test_probe5b_a_human_credit_is_judged_normalised(credit):
+    assert NL.narrator_disclosure_problems(dict(NR.HUMAN_NARRATOR, credit=credit)) == []
+
+
+def test_probe3b_a_quote_recast_as_founder_narration_is_refused():
+    for wrap in ("{}", '"{}"', "“{}”", "As the clerk wrote, “{}”"):
+        play, a, i = EP2.episode()
+        EP2.founder_read(play)
+        ln = EP2.line(play, "R1")
+        ln.update(kind="vo", text=wrap.format(ln["text"]))
+        ln.pop("read_by", None)
+        ln.pop("quote_sha256", None)
+        assert "voice-scope" in _failing(NL.checks(play, a, inputs=i)), wrap
+    # a quote_sha256 on a narration line is refused even when its text is changed
+    play, a, i = EP2.episode()
+    EP2.founder_read(play)
+    EP2.line(play, "L-signoff")["quote_sha256"] = "c" * 64
+    assert [c["unit"] for c in NL.scope_checks(play, i) if not c["ok"]] == ["L-signoff"]
+
+
+def test_a_clone_narrator_never_reads_a_quote_either():
+    play, a, i = EP2.episode()
+    play["cast"]["voices"].append({"id": "v-clone", "engine": "kokoro", "voice": "af_aoede", "speed": 0.88,
+                                   "class": "clone", "credit": NR.CLONE_CREDIT, "dot_label": "computer voice"})
+    EP2.line(play, "R1").update(read_by="v-clone")
+    assert "voice-scope" in _failing(NL.checks(play, a, inputs=i))
+
+
+def _junction(link: Path, target: Path):
+    import os
+    import subprocess
+    if sys.platform == "win32":
+        subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(target)], check=True, capture_output=True)
+    else:
+        os.symlink(target, link, target_is_directory=True)
+
+
+def _unlink(link: Path):
+    import os
+    if sys.platform == "win32":
+        os.rmdir(link)                      # removes the junction only, never its target
+    else:
+        os.unlink(link)
+
+
+def test_probe2_custody_follows_a_junction_to_the_real_file(tmp_path, monkeypatch):
+    from pathlib import PureWindowsPath
+    root = tmp_path / "void-takes"
+    root.mkdir()
+    monkeypatch.setattr(NVO, "TAKES_ROOT", root.as_posix().lower())
+    monkeypatch.setattr(NVO, "TAKES_DRIVE", PureWindowsPath(root.resolve().as_posix()).drive.lower())
+    repo = tmp_path / "repo"
+    (repo / ".git").mkdir(parents=True)
+    (repo / "audio").mkdir()
+    real = root / "real"
+    real.mkdir()
+    for d in (repo / "audio", real):
+        for n in ("N1.wav", "N2.wav"):
+            (d / n).write_bytes(b"RIFF")
+    links = [root / "37", root / "alias"]
+    _junction(links[0], repo / "audio")                     # under the root as text, inside a git working copy really
+    _junction(links[1], real)                               # a junction that stays under the root: accepted
+    try:
+        play = _play()
+        check = dict(OK, exists=lambda p: Path(p).exists(), in_git=R.in_git_working_copy, resolve=R.resolve_take)
+        assert not R.in_git_working_copy(links[0] / "N1.wav")    # the text alone passes: the gap the review found
+        bad = NVO.human_problems(_man(play, media=links[0].as_posix()), play, **check)
+        assert len(bad) == 2 and all("resolves to" in p and "outside" in p for p in bad), bad
+        assert NVO.human_problems(_man(play, media=links[1].as_posix()), play, **check) == []
+        # without the resolve step the junction would pass: render passes it on both checks
+        assert NVO.human_problems(_man(play, media=links[0].as_posix()), play, **dict(check, resolve=None)) == []
+    finally:
+        for ln in links:
+            _unlink(ln)
+    assert (repo / "audio" / "N1.wav").exists() and (real / "N1.wav").exists()
+
+
+def test_a_waiver_never_covers_an_unmeasurable_take_or_a_session_to_re_record():
+    ln, rec = _noisy_human_rec()
+    redo = copy.deepcopy(rec)
+    redo["cleaned"]["session"] = dict(redo["cleaned"]["session"], rerecord=True)
+    j = _Rec()
+    unclean, _ = R.journal_take(j, dict(ln, voice_clean_waiver=WAIVER), redo, draft=False)
+    assert unclean and [x["severity"] for x in j.lints if x["rule"] == "voice-clean"] == ["block"]
+    assert any("waiver not applied" in d["what"] for d in j.decisions)
+    short = copy.deepcopy(rec)
+    short["cleaned"] = {"human": True, "cleaned": False, "why": "too short to measure", "session": {}}
+    j = _Rec()
+    unclean, _ = R.journal_take(j, dict(ln, voice_clean_waiver=WAIVER), short, draft=False)
+    assert unclean and any("waiver not applied" in d["what"] for d in j.decisions)
+    assert set(R.human_clean_verdict(rec["cleaned"], rec["level"])["reasons"]) <= R.WAIVABLE_CLEAN_REASONS

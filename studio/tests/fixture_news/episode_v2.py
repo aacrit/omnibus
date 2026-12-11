@@ -435,7 +435,21 @@ FAIL = {
         credit="Narrated by void's founder. Quoted words are read by a computer voice."), {"voice-disclosed"}),
     "a Kokoro narrator with the founder's dot label": (lambda p, a, i: p["cast"]["voices"][0].update(
         dot_label="founder's voice"), {"voice-disclosed"}),
-    "a clone that does not say it is cloned": (lambda p, a, i: p["cast"]["voices"][0].update({"class": "clone"}),
+    "the founder narrates beside Kokoro": (lambda p, a, i: (p["cast"]["voices"].append(
+        {"id": "v-founder", "engine": "human", "voice": "founder", "credit": "Narrated by void's founder. Quoted words "
+         "are read by a computer voice.", "dot_label": "founder's voice"}), line(p, "L-signoff").update(
+        read_by="v-founder")), {"one-narrator"}),
+    "two Kokoro narrators": (lambda p, a, i: (p["cast"]["voices"].append(
+        dict(p["cast"]["voices"][0], id="v-narrator-2", voice="am_michael")), line(p, "L-signoff").update(
+        read_by="v-narrator-2")), {"one-narrator"}),
+    "a quote read by the Kokoro narrator": (lambda p, a, i: line(p, "R1").update(read_by="v-narrator"),
+                                            {"voice-scope"}),
+    "a quote recast as the founder's narration": (lambda p, a, i: (founder_read(p), line(p, "R1").update(
+        kind="vo", read_by=None)), {"voice-scope"}),
+    "a clone reads a quote": (lambda p, a, i: p["cast"]["voices"][1].update({"class": "clone", "credit": (
+        "Documents read by Void's voice, a computer voice cloned from its founder's own, with consent")}),
+        {"voice-scope", "voice-disclosed"}),
+    "a clone that does not say it is cloned":(lambda p, a, i: p["cast"]["voices"][0].update({"class": "clone"}),
                                                {"voice-disclosed"}),
     "a clip after the cutoff": (lambda p, a, i: a["v-rail"].update(date="2026-03-09"), {"as-of"}),
     "a sign-off line naming a later year": (lambda p, a, i: line(p, "L-signoff").update(

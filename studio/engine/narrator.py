@@ -94,69 +94,103 @@ HUMAN_READINGS_SENTENCE = "Quoted words are read by a computer voice."
 # computer voice's credit always says "computer voice".
 _SYNTHETIC_WORDS = re.compile(r"\b(?:computer|synthes[iy]s|synthesi[sz]ed|synthetic|text[- ]to[- ]speech|clone[ds]?|"
                               r"AI|artificial)\b", re.I)
-# omnibus tweak (bible g): a machine voice's credit says "computer voice" or "synthesised"; and only a claim of the
-# founder's own read (the human credit, the player label, the dot label) is refused on one
-_MACHINE_CREDIT = re.compile(r"computer voice|synthesi[sz]ed", re.I)
-_FOUNDER_READ = re.compile(r"\b(?:narrated|read) by void's founder\b|\bfounder's voice\b", re.I)
+# omnibus tweak (bible g): a machine voice's credit says "computer voice" or "synthesised" in its own first sentence,
+# and names no founder: the only founder phrases a machine credit may carry are issue 33's stand-in line and the clone
+# credit's own disclosure (PR #51 review). Credits are judged as normalised (normalise_credit).
+_MACHINE_CREDIT = re.compile(r"computer voice|synthesi[sz]ed")
+_FOUNDER_ALLOWED = ("standing in for the founder's synthesised voice", "cloned from its founder's own")
+_APOSTROPHES = str.maketrans({"’": "'", "‘": "'", "ʼ": "'", "＇": "'", "`": "'", "´": "'"})
 # omnibus tweak: no ``timing`` file (the voicing manifest carries the takes); the dot label is the founder ruling's
 HUMAN_DOT_LABEL = "founder's voice"
 HUMAN_NARRATOR = {"id": "v-narrator", "engine": "human", "voice": "founder", "class": "human",
                   "credit": HUMAN_CREDIT, "dot_label": HUMAN_DOT_LABEL}
 
 
+def normalise_credit(text) -> str:
+    """A credit as judged: NFKC, every apostrophe as ', whitespace (no-break spaces included) collapsed, casefolded."""
+    import unicodedata
+    t = unicodedata.normalize("NFKC", str(text or "")).translate(_APOSTROPHES)
+    return " ".join(t.split()).casefold()
+
+
+def first_sentence(text: str) -> str:
+    return re.split(r"(?<=[.;])\s", text, maxsplit=1)[0] if text else ""
+
+
+def engine_spelling_problems(voice: dict | None) -> list[str]:
+    """An engine named in another case or with spaces (``Human``, ``kokoro ``) is refused: it would slip past every
+    check keyed on the engine's exact name."""
+    eng = (voice or {}).get("engine")
+    if isinstance(eng, str) and eng not in ENGINES and eng.strip().casefold() in ENGINES:
+        return [f"engine {eng!r} is spelled {eng.strip().casefold()!r}"]
+    return []
+
+
 def voice_class(voice: dict | None) -> str:
     """The narrator's disclosure class: ``human`` (a real read), ``clone`` (a computer voice cloned from a real
     person's, with consent) or ``computer``. A declared ``class`` wins; else the human engine is human, and every
-    other engine is a computer voice."""
+    other engine is a computer voice. omnibus tweak: an engine spelled ``Human`` counts as human here (and is refused
+    by engine_spelling_problems), so a misspelling never reads as a computer voice."""
     v = voice or {}
     if v.get("class") in VOICE_CLASSES:
         return v["class"]
-    return "human" if v.get("engine") == "human" else "computer"
+    eng = v.get("engine")
+    return "human" if isinstance(eng, str) and eng.strip().casefold() == "human" else "computer"
 
 
 def disclosure_problems(voice: dict | None) -> list[str]:
     """voice-disclosed, three-state, on a narrator cast voice's credit (design section 7). Both directions:
     - human: the engine is ``human``; the credit says who reads it and never calls the narrator a machine (its first
       sentence holds no synthetic word), and it says the quoted words are read by a computer voice;
-    - clone: the credit says "computer voice" (omnibus tweak: or "synthesised", bible g) and that it is cloned;
-    - computer: the credit says "computer voice" (or "synthesised") and claims no founder's read and no clone.
-      omnibus tweak: a stand-in credit may name the founder it stands in for (issue 33's "standing in for the
-      founder's synthesised voice"); only a claim of the founder's own read is refused.
+    - clone: the credit's first sentence says "computer voice" (omnibus tweak: or "synthesised", bible g), and the
+      credit says it is cloned;
+    - computer: the credit's first sentence says "computer voice" (or "synthesised"), and it claims no clone.
+    omnibus tweak: a clone's or computer voice's credit names no founder, except issue 33's "standing in for the
+    founder's synthesised voice" and the clone credit's "cloned from its founder's own". Credits are judged
+    normalised (normalise_credit: curly apostrophes, doubled or no-break spaces and case change nothing).
     A computer or clone voice with no credit is left alone (sources.json then prints no narrator line); a human one
     needs its credit, since only the credit says the readings are still computer voices."""
     if not voice:
         return []
-    cls, credit = voice_class(voice), str(voice.get("credit") or "").strip()
+    cls, raw = voice_class(voice), str(voice.get("credit") or "").strip()
+    credit = normalise_credit(raw)
     declared = voice.get("class")
-    out = []
+    out = engine_spelling_problems(voice)
+    is_human_engine = isinstance(voice.get("engine"), str) and voice["engine"].strip().casefold() == "human"
     if declared is not None and declared not in VOICE_CLASSES:
         out.append(f"class {declared!r} is not one of {', '.join(VOICE_CLASSES)}")
-    if cls == "human" and voice.get("engine") != "human":
+    if cls == "human" and not is_human_engine:
         out.append(f"a human narrator's engine is \"human\", not {voice.get('engine')!r}: a synthetic take is never "
                    "credited as a real read")
-    if voice.get("engine") == "human" and cls != "human":
+    if is_human_engine and cls != "human":
         out.append(f"the human engine is a real read: its class is human, not {cls!r}")
     if cls == "human":
-        first = re.split(r"(?<=[.;])\s", credit, maxsplit=1)[0] if credit else ""
         if not credit:
             out.append(f"a human narrator needs its credit (\"{HUMAN_CREDIT}\"): it is what says the readings are "
                        "still computer voices")
         else:
+            first = first_sentence(credit)
             if _SYNTHETIC_WORDS.search(first):
-                out.append(f"a human narrator's credit calls the narrator a machine: {first!r}")
-            if HUMAN_READINGS_SENTENCE.lower() not in credit.lower():
+                out.append(f"a human narrator's credit calls the narrator a machine: {raw!r}")
+            if normalise_credit(HUMAN_READINGS_SENTENCE) not in credit:
                 out.append(f"a human narrator's credit must say \"{HUMAN_READINGS_SENTENCE}\" (the readings are "
                            "computer voices)")
     elif credit:
-        if not _MACHINE_CREDIT.search(credit):
-            out.append(f"a {cls} narrator's credit must say \"computer voice\" or \"synthesised\": {credit!r}")
-        if cls == "clone" and "clone" not in credit.lower():
-            out.append(f"a cloned voice's credit must say it is cloned: {credit!r}")
-        if _FOUNDER_READ.search(credit):
-            out.append(f"a {cls} voice's credit claims the founder's own read: {credit!r}")
-        if cls == "computer" and re.search(r"\bclone", credit, re.I):
-            out.append(f"a computer voice's credit claims a clone: {credit!r}")
+        if not _MACHINE_CREDIT.search(first_sentence(credit)):
+            out.append(f"a {cls} narrator's credit says \"computer voice\" or \"synthesised\" in its first sentence: "
+                       f"{raw!r}")
+        if cls == "clone" and "clone" not in credit:
+            out.append(f"a cloned voice's credit must say it is cloned: {raw!r}")
+        rest = credit
+        for ok in _FOUNDER_ALLOWED:
+            rest = rest.replace(ok, " ")
+        if "founder" in rest:
+            out.append(f"a {cls} voice's credit names the founder: only the founder's own read does ({raw!r})")
+        if cls == "computer" and re.search(r"\bclone", credit):
+            out.append(f"a computer voice's credit claims a clone: {raw!r}")
     return out
+
+
 THREADS = 2
 MAX_RSS_MB = 6000.0
 SPEED_RANGE = (0.5, 2.0)
@@ -209,7 +243,7 @@ def narrator_problems(voice: dict | None, lock: dict | None = None) -> list[str]
         return [f"the narrator voice {voice.get('voice')!r} names no engine: say engine \"kokoro\" or \"orpheus\" "
                 "(the house narrator is filled in only when neither engine nor voice is named)"]
     if eng not in ENGINES:
-        return []
+        return engine_spelling_problems(voice)      # omnibus tweak: ``Human`` is refused, never passed as a test tone
     if eng == "human":
         # a real read: no speed, no pitch shift (no profile shift on a human voice), and its disclosure
         # (its disclosure is the narrator-disclosed lint's: disclosure_problems)
