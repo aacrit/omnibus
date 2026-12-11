@@ -44,7 +44,7 @@ The founder's numbers are A60's, measured as the mix plays the music (a stereo W
 | Rings out | From within 6 dB of its closing level to -60 dBFS in at least 1.5 s (A60 (6)), performed (long releases in the hall), never a fader. |
 | Never | Lifted for emphasis, swelled under a fact, or gained up more than the duck's 7 dB. |
 | Stereo | Performed, not panned (A58): seated players, a modelled chamber room, an ORTF pair. Correlation at least 0 over the take and every section, mono fold-down loss at most 3 dB per section, true peak at most -1.5 dBTP. No room tone is baked into a bed: the `amb` bus carries the floor under the whole programme, so a bed's rests are digital zero. |
-| Bands | Shaped by omnibus's `bed_shape` (sub-bass kept, 150 to 400 Hz cut, treble shelved): low-mids at most 10% and treble at most 2% of the energy over 100 Hz. On a simulated phone speaker the voice's band stays at least 15 dB over the bed's in every 1 s window of speech. |
+| Bands | Shaped by omnibus's `bed_shape` with its corner at 500 Hz (A29 allows 400 to 500; the implementing ticket sets `score_standard.bed_lowmid_hz: 500` for the news), so the sub-bass is kept, 150 to 500 Hz cut and the treble shelved: low-mids at most 10% and treble at most 2% of the energy over 100 Hz. On a simulated phone speaker the voice's band stays at least 15 dB over the bed's in every 1 s window of speech. |
 
 ## 4. The library
 
@@ -52,9 +52,9 @@ Three beds. Each is a through-composed body with marked exits and one or two wri
 
 | Bed | Home | Players | Body | Exits (s) | Endings | Use |
 |---|---|---|---|---|---|---|
-| `the record` | A, pedal A1 (55 Hz) | contrabass, violas, cellos, violins | 150 s at 48 bpm | 13.75, 26.25, 41.25, 53.75, 67.5, 82.5, 95, 110, 125, 138.75, 150 | 1 settles (the cellos fall to the octave A), 2 stays open (the cellos rise D5 to E5; the fall never comes) | the lead and the longer packages |
-| `the ledger` | C, pedal C2 (65 Hz) | contrabass, violas, piano, violins | 120 s at 54 bpm | 11.1, 22.2, 34.4, 45.6, 57.8, 68.9, 81.1, 94.4, 106.7, 120 | 1 settles (the piano steps D5 to C5), 2 stays open (the piano rises C5 to D5 and stops) | packages, alternating with the record |
-| `the open` | B, pedal B1 (62 Hz) | contrabass, violas, bowed vibraphone | 50 s at 48 bpm | 10, 18.75, 37.5, 50 | one: the open fifth B and F-sharp left ringing | the tease only |
+| `the record` | A, pedal A1 (55 Hz) | contrabass, violas, cellos, violins | 150 s at 48 bpm | 13.75, 26.25, 41.25, 53.75, 67.5, 82.5, 95, 110, 125, 138.75 (150 is waived, section 8) | 1 settles (the cellos fall D5, B4 to the octave A), 2 stays open (the cellos rise D5 to E5; the fall never comes). 20 s each. | the lead and the longer packages |
+| `the ledger` | C, pedal C2 (65 Hz) | contrabass, violas, piano, violins | 120 s at 54 bpm | 22.2, 34.4, 45.6, 57.8, 68.9, 81.1, 94.4, 106.7, 120 (none at 11.1: the first phrase is too thin to join level) | 1 settles (the piano steps A5 to G5, the fifth), 2 stays open (the piano rises C5 to D5 and stops). 18 s each. | packages, alternating with the record |
+| `the open` | B, pedal B1 (62 Hz) | contrabass, violas, bowed vibraphone | 50 s at 48 bpm | 10, 18.75, 37.5, 50 | one: the open fifth B and F-sharp left ringing. 16 s. | the tease only |
 
 **Why these lengths.** The bed keeps the narrator's time (section 6), so a package uses only its narrator's seconds: about 30 to 45 s in a document package (45 to 75 s on the clock, bible e), 45 to 65 s in a full package 2 to 4, and 60 to 95 s in a full lead. Two packages on the same bed in one programme share its body without replaying it (section 6), so the record's 150 s covers a full lead plus a package, and the ledger's 120 s covers two packages.
 
@@ -78,7 +78,7 @@ Three beds. Each is a through-composed body with marked exits and one or two wri
 | | carry (41 to 95 s) | G, D and back | violins high, the violas' step | up a fourth in the violins (G5 A5 E5); fragmented to its rising step in the violas |
 | | widening (95 to 125 s) | A, then F with the violins' G5 | the fullest: all four sections | augmented in the cellos, the violins' A5 over it; the bed's one high moment |
 | | settle (125 to 152 s) | G touched once; home | thinning to the pedal and violas | the fall completes across a phrase line |
-| the ledger | establish (0 to 34 s) | C; A-flat (fifth and ninth only) and back | the pedal, the violas' C, the piano | stated in the piano (C5 D5 A4) |
+| the ledger | establish (0 to 34 s) | C; G and back | the pedal, the violas' C, the piano | stated in the piano (C5 D5 A4) |
 | | carry (34 to 81 s) | B-flat, F and back | piano single notes, the violas' step | the Lydian form (A5 B5 F#5); over F as D5 E5 B4 |
 | | widening (81 to 107 s) | C, the violins' G5 and A5 | all four | augmented in the piano, then the Lydian form over the violins |
 | | settle (107 to 122 s) | home | the pedal, the violas | |
@@ -104,9 +104,67 @@ One bed per package, not one through-composed bed for the news half. The bed is 
 
 ## 8. Measured
 
-The full numbers are in `news-bed/news-bed.take.json` (`audit`). The summary is below; `audit.py` fails on any of the limits named.
+The full numbers are in `news-bed/news-bed.take.json` (`audit`). The summary is below. `audit.py` fails on any of the limits named.
 
-MEASURED_SUMMARY
+Measured on the final take: the fifth render, after which the founder's iteration cap stopped the work. "Played" is the engine's stereo programme of a WAV (section 3). Every bed and ending is performed in the hall engine's chamber room (an FDN tail, our own synthesis) by seated players, heard by an ORTF pair.
+
+**Levels and peaks (`.mix.wav`, shaped at 500 Hz).**
+- Each body is -32.0 LUFS played (mid -32.5 to -33.0; the raw two-channel meter reads -29.0).
+- The endings, at their body's gain, are -33.1 to -34.8 played.
+- The highest true peak is -12.97 dBTP (record.wav, unshaped), against a ceiling of -1.5.
+- Short-term (3 s) steadiness of each body: the record's median is -31.8, with 82.6% of windows within +-2 dB; the ledger's is -31.6 (86.8%); the open's is -31.8 (72.7%).
+
+**Bands (the mid, shaped).** The low-mid (150 to 400 Hz) share is 3.5% for the record, 5.3% for the ledger, 0.9% for the open, and 0.3 to 3.2% for the endings, against a limit of 10%. The treble (over 5 kHz) is at most 1.1% (ledger-end-2), against a limit of 2%.
+
+**Stereo (`hall.py check`, A58 (3)).**
+- Correlation over each take: record 0.835, ledger 0.720, open 0.843, endings 0.70 to 0.88. The lowest section is 0.700 (ledger-end-1).
+- Mono fold-down loss is at most 0.80 dB in any section (limit 3 dB).
+- The players at the ORTF pair (azimuth, ILD, ITD):
+  - contrabass: 0 deg, 0 dB, 0 us;
+  - violas: -23.8 deg, +3.6 dB, +190 us;
+  - cellos: +23.8 deg, -3.5 dB, -187 us;
+  - violins: -24.5 deg, +3.8 dB, +200 us;
+  - piano: +19.4 deg, -3.0 dB, -160 us;
+  - vibraphone: +21.0 deg, -3.2 dB, -174 us.
+
+**Repetition (score-repetition).**
+- No cue has a tiled loop. The strongest back-to-back recurrence in each cue scores 0.611 (ledger-end-2), 0.607 (ledger), 0.600 (record) and 0.493 (open), where 1.0 is near-identical.
+- Across beds, the highest matches are open x record 0.933, ledger x record 0.897 and ledger x open 0.851. None is a duplicate.
+- Within a bed, a body against its own ending scores 0.92 to 0.98 at the join. This is by design: an ending starts on its body's exit sonority.
+
+**Joins.** Every exit of every body was joined to every ending of its bed. Across the 2.0 s crossfade, the momentary level rises between 1.32 LU (ledger with ending 1) and 2.09 LU over the 3 s before it, then falls as the ending thins. Every join's ring-out is at least 1.65 s, except where listed in the waivers.
+
+**Placed (the reference placement, with a probe narration).** The probe is a synthetic narrator from another film, each line levelled to -20 LUFS. It is not the founder's read.
+- Under the narrator, short-term:
+  - the record package: median -39.0 LUFS, with 89.4% of windows within +-2 of -39;
+  - the ledger package: median -39.3 (78.8%);
+  - the tease: median -38.6 (50%: it has few windows and its door in is short).
+- In the 1.6 s gap the bed rises to -33.1 momentary (record and ledger). In the tease's 1.2 s gap it rises to -35.9.
+- Under every quote, and under the tease's silent beat, the bed bus is digital zero (floor -300 dBFS). Only the room tone sounds there.
+- Doors: 1.5 s each way.
+- The written endings reach -60 dBFS 0.9 s (record) and 0.4 s (ledger) after the last narrator word. In the tease they reach it 0.15 s before the title's first frame.
+- Ring-out from the closing level: 1.35 s (record, waived as W2), 1.5 s (ledger), 2.15 s (tease).
+- Phone check (the voice's band over the bed's on a simulated small speaker, every speech window):
+  - the record package: minimum 14.8 dB, median 24.5;
+  - the ledger package: minimum 16.8 dB, median 26.2;
+  - the tease: minimum 16.4 dB, median 24.0.
+- Stereo on the placed bed bus: correlation 0.72 to 0.87, fold-down loss at most 1.28 dB.
+
+**The arc (spectrogram summary per section).**
+- The record's body holds -31.9 LUFS through establish, carry and widening, then settles to -32.7. Its spectral centroid climbs 235, 266, 299 Hz to the widening and falls to 246 Hz. Its top note goes G5, A5, A5, E5.
+- The ledger widens in level (-32.3 to -31.4) and in brightness (centroid 1117 to 1377 Hz, top note B5), then holds.
+- The open is brightest in its middle (centroid 774 Hz, B5) and settles to 502 Hz on F#5.
+
+### Open findings, for the founder (waiver list)
+
+These four still failed the audit (`news-bed/audit.py`) after the one permitted fix batch. None is a phone-check margin under 8 dB. The lowest margin is 14.8 dB, 0.2 dB under the house's 15 dB limit.
+
+| # | Finding | Measured | Limit | Why it stands, and the fix |
+|---|---|---|---|---|
+| W1 | The phone check in the record package | Minimum 14.8 dB (median 24.5), in the probe voice's two softest speech windows, about 9 dB under their line's mean | 15 dB | It can be waived: the 8 dB floor is far off. The fix batch raised it from 13.7 dB. Measure it again on the founder's own read. If it still fails, the next fix is to play the F1 and G1 pedals from the C2 recording, which has a strong fundamental, instead of the E1 recording, whose energy is in its harmonics (section 11). |
+| W2 | The record package's ending rings out too fast | 1.35 s from the closing level to -60 dBFS | 1.5 s | In the placement, the deadline of 2.0 s after the last word cuts the ending short. Unplaced, the endings ring out for 2.15 s and 2.4 s. Fix: let a package's ending reach niente 2.5 s after the last word, or give the package's out 0.5 s more. |
+| W3 | The join level at the record's last exit (150 s) and at the ledger's exit at 68.9 s | +2.09 LU and +2.01 LU across the crossfade | 2.0 LU (the audit's own limit) | Do not use the record's exit at 150 s; the placement can always reach an earlier one. The ledger's exit at 68.9 s is 0.01 LU over. |
+| W4 | `record-end-1` and `record-end-2` are near-duplicates | Score 1.003 over the first 4 s of both (chroma 0.973, spectrum 0.966, rhythm 0.909) | Under 1.0 | By design, both endings begin on the same 2.0 s of the record's exit sonority, so either can join any exit. They diverge after the join: one falls, the other rises. Only one ending plays in a span, and a programme's second span takes the other ending. |
 
 ## 9. What the implementing ticket wires (not this one)
 
@@ -126,6 +184,7 @@ MEASURED_SUMMARY
 ## 11. What the sample palette could not do
 
 - **One dynamic layer.** The VSCO string sections and the solo contrabass are played from their softest recorded layer only, so a phrase's dynamics are velocity (level), not a change of bow pressure or colour. A real section playing *pp* to *p* would change timbre as well as level.
+- **The pedal's lowest notes have no floor.** The contrabass's E1 recording carries almost all its energy in its harmonics (measured: 3% of it under 100 Hz), so F1 and G1, played from it, put more of the bed where a phone hears it. The C2 recording (56% under 100 Hz) plays A1, B1, C2 and D2. A recorded contrabass with a full low string would fix W1.
 - **The pedal re-bows.** The contrabass samples are a few seconds long, so a held pedal is a sustain loop with an equal-power seam, re-attacked at every phrase. A real player would carry one long bow and change it inaudibly; here the bow change at each phrase is audible as a soft re-attack.
 - **No solo cello, no harmonics.** The high cello line is a section (VSCO 2 CE has no solo cello sustain), and nothing in the palette plays string harmonics or *sul tasto*, the texture a bed under speech would ideally use.
 - **The piano is the softest of two layers, without a soft pedal.** Its single notes in the ledger are the brightest attacks in the library; a real player with *una corda* would round them.

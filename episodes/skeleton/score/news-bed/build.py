@@ -61,6 +61,10 @@ MIN_FREE_GB = 12.0                       # the founder's floor for C: (brief, 20
 GAP_LUFS = -32.0                         # the bed in a gap of 1.2 s or more
 UNDER_VOICE_LUFS = -39.0                 # under any voice (founder ruling 2026-12-10; Agentique 2026-12-07, 2026-12-08)
 LAYOUT, ROOM = "chamber", "chamber"
+# The news beds' shaping corner: A29 lets a programme set bed_lowmid_hz from 400 to 500 Hz. The news sets 500 (audit,
+# 2026-12-11): at 400 the record's violas (A4, 440 Hz) passed whole and the phone check's softest speech windows sat
+# 13.7 dB over the bed, under the 15 dB margin. The implementing ticket sets score_standard.bed_lowmid_hz: 500.
+LOWMID_HZ = 500.0
 
 sys.path.insert(0, str(SCORE_TOOLS))
 import cues_stereo as CS  # noqa: E402  (imports render.py, stereo_score.py, paths.py, the engine's hall.py)
@@ -134,7 +138,7 @@ def loudness(st: np.ndarray) -> dict:
 
 
 def shape(st: np.ndarray) -> np.ndarray:
-    lm = float(OSC.STANDARD["bed_lowmid_hz"])
+    lm = LOWMID_HZ
     return np.stack([OSC.bed_shape(st[:, c].astype(np.float64), lm) for c in range(2)], axis=1)
 
 
@@ -278,7 +282,7 @@ def main(argv=None) -> int:
     prev = json.loads(TAKE.read_text(encoding="utf-8")) if TAKE.exists() else {}
     rec = {"what": "void omnibus: the news bed library (founder ruling 2026-12-10), performed in stereo",
            "rate": RATE, "format": "WAV, stereo, PCM 24-bit", "media_dir": str(out).replace("\\", "/"),
-           "levels": {"gap_lufs": GAP_LUFS, "under_voice_lufs": UNDER_VOICE_LUFS, "duck_db": GAP_LUFS - UNDER_VOICE_LUFS,
+           "levels": {"bed_lowmid_hz": LOWMID_HZ, "gap_lufs": GAP_LUFS, "under_voice_lufs": UNDER_VOICE_LUFS, "duck_db": GAP_LUFS - UNDER_VOICE_LUFS,
                       "reading": "played: the engine's stereo programme of a WAV (mean of the channels' K-weighted "
                                  "power, BS.1770 gated); sum: the raw file on a two-channel meter (3 dB over played "
                                  "for a centred cue); mid: (L+R)/2"},

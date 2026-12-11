@@ -29,7 +29,8 @@ The reference placement (NEWS-BED.md, "Placing a bed"): the bed keeps the narrat
 its gate is open, so the music pauses under a quote and resumes where it left off. Gate: closed from 0.25 s before a
 quote's first word to 0.5 s after its last; a door of 1.5 s (raised cosine) out before it and in after it; two
 closures under 3.0 s apart, or an open stretch under 4.0 s, stay closed (no flutter). Duck: 7 dB under any voice,
-held through a gap under 1.2 s, rising over 1.5 s in a longer gap, back down over 0.25 s before the next word. The
+held through a gap under 1.2 s, rising over 1.5 s in a longer gap, back down over 0.25 s before the next word, and
+held after the last narrator word, so the written ending is never lifted. The
 ending: joined at an exit E of the body (crossfade over the 2.0 s before E), chosen as the first exit at which the
 counted-back start of the body is not before the bed's unused clock, so that the ending's last sound reaches -60 dBFS
 no later than 2.0 s after the last narrator word.
@@ -206,8 +207,7 @@ def duck_curve(n: int, lines: list[tuple[float, float]]) -> np.ndarray:
         gdb[t < a - DUCK_LEAD_S] = 0.0
         sel = (t >= a - DUCK_LEAD_S) & (t < a)
         gdb[sel] = -DUCK_DB * (0.5 - 0.5 * np.cos(np.pi * (t[sel] - (a - DUCK_LEAD_S)) / DUCK_LEAD_S))
-        post = t >= b
-        gdb[post] = -DUCK_DB * (1 - (0.5 - 0.5 * np.cos(np.pi * np.clip((t[post] - b) / LIFT_S, 0, 1))))
+        gdb[t >= b] = -DUCK_DB          # after the last word the duck holds: a written ending is never lifted
     return 10 ** (gdb / 20)
 
 

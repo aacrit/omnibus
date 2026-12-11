@@ -24,13 +24,10 @@ rate: 48000
 instruments:
   bass:
     from_library: bass
-    # library: E1, C2, E2. Added: the F#1 recording of the same bowed solo contrabass, so the A1, G1 and G#1 pedals
-    # shift at most three semitones (the file is named an octave under what it sounds, as the library's E0 is E1)
-    add_samples:
-    - file: vsco2ce/Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_F#0_v1_rr1.wav
-      note: F#1
-      sha256: 416f46ccdf1c27cc15767c1f1053a2246a690e8e1b150fc8f08da4548e7f2ca4
-      url: https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/SusNV/BKCtbss_SusNV_F%230_v1_rr1.wav
+    # library: E1, C2, E2. Nothing added: measured, the C2 recording's fundamental holds 56% of its energy under 100 Hz,
+    # so A1, B1, A#1 and D2 are played from it (two or three semitones); F1 and G1 from E1. The F#1 recording was tried
+    # and refused: its strong partial is the octave (92.5 Hz), which shifted up to A1 lands at 110 Hz, in the band the
+    # bed shaping cuts, and left the pedal without a floor.
   cello:
     from_library: cello
     # library: E2 to E4. Added (as issue 33's Echo bed did): G4, B4 and D5, the tenor register over the voice's body
@@ -105,6 +102,10 @@ instruments:
       loop_start_s: 1.5
       loop_end_s: 6.0
 
+# Balance (audit, 2026-12-11): every voice over the pedal is written about 7 dB under the pedal's level in the record,
+# 5 dB in the open, and 2.5 dB in the ledger, so on a phone speaker (which plays nothing under 150 Hz) the voice's band
+# stays 15 dB over the bed's in its softest spoken windows, while the pedal is felt on a full system.
+
 # Seating (hall.py, chamber room and layout; every seat declared, so nothing is guessed). One small group plays every
 # bed, so a player keeps their chair across the library: the contrabass at the back centre (its pedal is felt, and a
 # centred low end folds to mono intact), the violas left, the cellos right, the violins and the keyboard/vibraphone
@@ -167,102 +168,102 @@ cues:
     - [100, 122, "settle: the cell's fall completes in the cellos (100); G touched once; home"]
     notes:
     # P1 establish
-    - [bass, A1, 0, 11.5, 0.50]
-    - [viola, A4, 3, 8.5, 0.26]
-    - [violins, E5, 6, 6, 0.22]
+    - [bass, A1, 0, 11.5, 0.575]
+    - [viola, A4, 3, 8.5, 0.117]
+    - [violins, E5, 6, 6, 0.081]
     # P2 the cell, once, in the cellos; the violas hold the octave
-    - [bass, A1, 11, 10.5, 0.48]
-    - [viola, A4, 12, 9, 0.24]
-    - [cello, D5, 12.5, 2, 0.36]
-    - [cello, E5, 14.5, 1.5, 0.38]
-    - [cello, B4, 16, 4.5, 0.32]
+    - [bass, A1, 11, 10.5, 0.552]
+    - [viola, A4, 12, 9, 0.107]
+    - [cello, D5, 12.5, 2, 0.122]
+    - [cello, E5, 14.5, 1.5, 0.128]
+    - [cello, B4, 16, 4.5, 0.107]
     # P3 to F (the flat sixth) and home; no A is held over the F
-    - [bass, F1, 21, 6.5, 0.48]
-    - [viola, C5, 21, 6, 0.26]
-    - [violins, G5, 23, 4, 0.20]
-    - [bass, A1, 27, 6.5, 0.46]
-    - [viola, B4, 27, 6, 0.25]
-    - [violins, E5, 28, 5, 0.20]
+    - [bass, F1, 21, 6.5, 0.552]
+    - [viola, C5, 21, 6, 0.117]
+    - [violins, G5, 23, 4, 0.072]
+    - [bass, A1, 27, 6.5, 0.529]
+    - [viola, B4, 27, 6, 0.112]
+    - [violins, E5, 28, 5, 0.072]
     # P4 the cell up a fourth, in the violins
-    - [bass, A1, 33, 10.5, 0.46]
-    - [cello, A4, 33, 10, 0.22]
-    - [violins, G5, 35, 2, 0.26]
-    - [violins, A5, 37, 1.5, 0.28]
-    - [violins, E5, 38.5, 4.5, 0.24]
+    - [bass, A1, 33, 10.5, 0.529]
+    - [cello, A4, 33, 10, 0.074]
+    - [violins, G5, 35, 2, 0.094]
+    - [violins, A5, 37, 1.5, 0.098]
+    - [violins, E5, 38.5, 4.5, 0.085]
     # P5 to G (the flat seventh) and home
-    - [bass, G1, 43, 6.5, 0.46]
-    - [viola, D5, 43, 6, 0.28]
-    - [violins, A5, 45, 3, 0.20]
-    - [bass, A1, 49, 5.5, 0.46]
-    - [viola, A4, 49, 5, 0.24]
-    - [cello, E5, 49, 5, 0.26]
+    - [bass, G1, 43, 6.5, 0.529]
+    - [viola, D5, 43, 6, 0.126]
+    - [violins, A5, 45, 3, 0.072]
+    - [bass, A1, 49, 5.5, 0.529]
+    - [viola, A4, 49, 5, 0.107]
+    - [cello, E5, 49, 5, 0.087]
     # P6 the cell's step alone, in the violas; the cellos hold the fifth
-    - [bass, A1, 54, 12.5, 0.46]
-    - [viola, A4, 54, 3, 0.26]
-    - [viola, B4, 57, 3, 0.28]
-    - [viola, A4, 60, 6, 0.24]
-    - [cello, E5, 56, 4, 0.22]
+    - [bass, A1, 54, 12.5, 0.529]
+    - [viola, A4, 54, 3, 0.117]
+    - [viola, B4, 57, 3, 0.126]
+    - [viola, A4, 60, 6, 0.107]
+    - [cello, E5, 56, 4, 0.074]
     # P7 to D (the fourth; the cellos on its sixth) and home; the violins' E5 is common to both
-    - [bass, D2, 66, 6.5, 0.44]
-    - [cello, B4, 66, 6, 0.26]
-    - [violins, E5, 67, 9, 0.22]
-    - [viola, D5, 69, 3, 0.26]
-    - [bass, A1, 72, 4.5, 0.46]
-    - [viola, B4, 72, 4, 0.24]
+    - [bass, D2, 66, 6.5, 0.506]
+    - [cello, B4, 66, 6, 0.087]
+    - [violins, E5, 67, 9, 0.081]
+    - [viola, D5, 69, 3, 0.117]
+    - [bass, A1, 72, 4.5, 0.529]
+    - [viola, B4, 72, 4, 0.107]
     # P8 the widening: the cell augmented in the cellos, the violins' A5 over it
-    - [bass, A1, 76, 12.5, 0.48]
-    - [viola, A4, 77, 10, 0.22]
-    - [cello, D5, 76, 3, 0.34]
-    - [cello, E5, 79, 3, 0.36]
-    - [cello, B4, 82, 6, 0.30]
-    - [violins, A5, 80, 6, 0.24]
+    - [bass, A1, 76, 12.5, 0.552]
+    - [viola, A4, 77, 10, 0.098]
+    - [cello, D5, 76, 3, 0.114]
+    - [cello, E5, 79, 3, 0.122]
+    - [cello, B4, 82, 6, 0.101]
+    - [violins, A5, 80, 6, 0.085]
     # P9 F again, the violins' G5 the bed's high point; home, and the cell's rise begins in the cellos
-    - [bass, F1, 88, 6.5, 0.50]
-    - [violins, G5, 88, 6, 0.27]
-    - [viola, C5, 88, 6, 0.28]
-    - [bass, A1, 94, 6.5, 0.46]
-    - [violins, E5, 94, 6, 0.24]
-    - [viola, A4, 94, 6, 0.24]
-    - [cello, D5, 96, 2, 0.28]
-    - [cello, E5, 98, 2, 0.28]
+    - [bass, F1, 88, 6.5, 0.575]
+    - [violins, G5, 88, 6, 0.098]
+    - [viola, C5, 88, 6, 0.126]
+    - [bass, A1, 94, 6.5, 0.529]
+    - [violins, E5, 94, 6, 0.085]
+    - [viola, A4, 94, 6, 0.107]
+    - [cello, D5, 96, 2, 0.094]
+    - [cello, E5, 98, 2, 0.094]
     # P10 settle: the cell's fall lands across the phrase line
-    - [bass, A1, 100, 11.5, 0.46]
-    - [cello, B4, 100, 5, 0.26]
-    - [viola, A4, 103, 8, 0.22]
+    - [bass, A1, 100, 11.5, 0.529]
+    - [cello, B4, 100, 5, 0.087]
+    - [viola, A4, 103, 8, 0.098]
     # P11 G touched once; home to the body's last exit (120) and 2 s past it for the join
-    - [bass, G1, 111, 5.5, 0.44]
-    - [cello, D5, 111, 5, 0.24]
-    - [bass, A1, 116, 6, 0.44]
-    - [viola, A4, 116, 6, 0.22]
-    - [violins, E5, 117, 5, 0.20]
+    - [bass, G1, 111, 5.5, 0.506]
+    - [cello, D5, 111, 5, 0.081]
+    - [bass, A1, 116, 6, 0.506]
+    - [viola, A4, 116, 6, 0.098]
+    - [violins, E5, 117, 5, 0.072]
 
   record-end-1:
     role: ending
     of: record
     tempo_bpm: 48
-    length_s: 17.0
+    length_s: 20.0
     seed: 3702
-    what: "settles: the cellos fall D5, B4 to the octave A4 and hold it into the room; the pedal goes first"
+    what: "settles: after the join, the cellos fall D5, B4 to the octave A4 and hold it into the room; the pedal goes first"
     notes:
-    - [bass, A1, 0, 7, 0.44, 3.5]
-    - [viola, A4, 0, 5.5, 0.22, 3.0]
-    - [cello, D5, 1, 2, 0.26]
-    - [cello, B4, 3, 2, 0.24]
-    - [cello, A4, 5, 3, 0.22, 4.0]
+    - [bass, A1, 0, 7.5, 0.483, 5.0]
+    - [viola, A4, 0, 6, 0.09, 4.5]
+    - [cello, D5, 2, 1.5, 0.081]
+    - [cello, B4, 3.5, 2, 0.074]
+    - [cello, A4, 5.5, 2.5, 0.07, 6.5]
 
   record-end-2:
     role: ending
     of: record
     tempo_bpm: 48
-    length_s: 17.0
+    length_s: 20.0
     seed: 3703
-    what: "stays open: the cellos rise D5 to E5 and the fall never comes; the violins' E5 outlasts the pedal"
+    what: "stays open: after the join, the cellos rise D5 to E5 and the fall never comes; the violins' E5 outlasts the pedal"
     notes:
-    - [bass, A1, 0, 6, 0.44, 3.0]
-    - [viola, A4, 0, 4, 0.22, 2.5]
-    - [violins, E5, 0.5, 7.5, 0.18, 4.0]
-    - [cello, D5, 2, 1.5, 0.26]
-    - [cello, E5, 3.5, 3.5, 0.24, 3.0]
+    - [bass, A1, 0, 6.5, 0.483, 4.5]
+    - [viola, A4, 0, 4.5, 0.09, 4.0]
+    - [violins, E5, 2, 6, 0.072, 6.5]
+    - [cello, D5, 2.5, 1.5, 0.081]
+    - [cello, E5, 4, 3, 0.074, 4.5]
 
   # ------------------------------------------------------------------ bed 2: the ledger (C, 54 bpm, 120 s)
   ledger:
@@ -270,111 +271,112 @@ cues:
     tempo_bpm: 54
     length_s: 124.0
     seed: 3711
-    exits_beats: [10, 20, 31, 41, 52, 62, 73, 85, 96, 108]
+    exits_beats: [20, 31, 41, 52, 62, 73, 85, 96, 108]   # not 10: the first phrase is too thin for an ending to join level
     sections:
-    - [0, 31, "establish: the pedal and the violas' C; the cell in the piano (11); A-flat touched, no C held over it"]
+    - [0, 31, "establish: the pedal and the violas' C; the cell in the piano (11); G touched"]
     - [31, 73, "carry: the cell's Lydian form (A5 B5 F#5) in the piano (33); B-flat and F excursions; the step alone in the violas (55)"]
     - [73, 96, "the widening: the violins' G5 and A5, the cell augmented (75) then the Lydian form again over the violins (86)"]
     - [96, 110, "settle"]
     notes:
     # P1
-    - [bass, C2, 0, 10.5, 0.50]
-    - [viola, C5, 2, 8, 0.22]
-    - [piano, G5, 5, 2, 0.30]
-    - [piano, D5, 7, 2, 0.26]
+    - [bass, C2, 0, 10.5, 0.5]
+    - [viola, C5, 2, 8, 0.165]
+    - [piano, G5, 5, 2, 0.225]
+    - [piano, D5, 7, 2, 0.195]
     # P2 the cell in the piano
     - [bass, C2, 10, 10.5, 0.48]
-    - [viola, D5, 10, 5, 0.20]
-    - [piano, C5, 11, 1.5, 0.34]
-    - [piano, D5, 12.5, 1.5, 0.34]
-    - [piano, A4, 14, 3, 0.30]
-    - [viola, C5, 15, 5, 0.20]
-    # P3 A-flat (written G#), its fifth and ninth only; home
-    - [bass, G#1, 20, 6.5, 0.46]
-    - [viola, A#4, 20, 6, 0.22]
-    - [piano, D#5, 21, 2, 0.28]
-    - [piano, A#4, 23, 3, 0.26]
+    - [viola, D5, 10, 5, 0.15]
+    - [piano, C5, 11, 1.5, 0.255]
+    - [piano, D5, 12.5, 1.5, 0.255]
+    - [piano, A4, 14, 3, 0.225]
+    - [viola, C5, 15, 5, 0.15]
+    # P3 G (the fifth), its fifth and ninth; home
+    - [bass, G1, 20, 6.5, 0.46]
+    - [viola, A4, 20, 6, 0.165]
+    - [piano, D5, 21, 2, 0.21]
+    - [piano, A4, 23, 3, 0.195]
     - [bass, C2, 26, 5.5, 0.48]
-    - [viola, C5, 26, 5, 0.22]
-    - [piano, G5, 27, 2, 0.26]
-    - [piano, D5, 29, 2, 0.24]
+    - [viola, C5, 26, 5, 0.165]
+    - [piano, G5, 27, 2, 0.195]
+    - [piano, D5, 29, 2, 0.18]
     # P4 the cell's Lydian form
     - [bass, C2, 31, 10.5, 0.48]
-    - [viola, C5, 31, 10, 0.20]
-    - [piano, A5, 33, 1.5, 0.26]
-    - [piano, B5, 34.5, 1.5, 0.26]
-    - [piano, F#5, 36, 3, 0.24]
+    - [viola, C5, 31, 10, 0.15]
+    - [piano, A5, 33, 1.5, 0.195]
+    - [piano, B5, 34.5, 1.5, 0.195]
+    - [piano, F#5, 36, 3, 0.18]
     # P5 B-flat (written A#), its fifth and ninth; home
     - [bass, A#1, 41, 6.5, 0.46]
-    - [viola, C5, 41, 6, 0.22]
-    - [piano, F5, 42, 2, 0.28]
-    - [piano, C5, 44, 3, 0.26]
+    - [viola, C5, 41, 6, 0.165]
+    - [piano, F5, 42, 2, 0.21]
+    - [piano, C5, 44, 3, 0.195]
     - [bass, C2, 47, 5.5, 0.48]
-    - [viola, C5, 47, 5, 0.22]
-    - [piano, G5, 48, 2, 0.24]
+    - [viola, C5, 47, 5, 0.165]
+    - [piano, G5, 48, 2, 0.18]
     # P6 the step alone, in the violas
     - [bass, C2, 52, 10.5, 0.46]
-    - [viola, C5, 52, 3, 0.22]
-    - [viola, D5, 55, 3, 0.24]
-    - [viola, C5, 58, 4, 0.20]
-    - [piano, A4, 54, 3, 0.22]
-    - [piano, G5, 59, 2, 0.22]
+    - [viola, C5, 52, 3, 0.165]
+    - [viola, D5, 55, 3, 0.18]
+    - [viola, C5, 58, 4, 0.15]
+    - [piano, A4, 54, 3, 0.165]
+    - [piano, G5, 59, 2, 0.165]
     # P7 F, the cell on its sixth (Lydian over F); home
     - [bass, F1, 62, 6.5, 0.46]
-    - [viola, C5, 62, 6, 0.22]
-    - [piano, D5, 63, 1.5, 0.30]
-    - [piano, E5, 64.5, 1.5, 0.30]
-    - [piano, B4, 66, 3, 0.26]
+    - [viola, C5, 62, 6, 0.165]
+    - [piano, D5, 63, 1.5, 0.225]
+    - [piano, E5, 64.5, 1.5, 0.225]
+    - [piano, B4, 66, 3, 0.195]
     - [bass, C2, 68, 5.5, 0.48]
-    - [viola, C5, 68, 5, 0.22]
-    - [piano, G5, 70, 2, 0.22]
+    - [viola, C5, 68, 5, 0.165]
+    - [piano, G5, 70, 2, 0.165]
     # P8 the widening: the violins enter, the cell augmented in the piano
-    - [bass, C2, 73, 12.5, 0.50]
-    - [violins, G5, 74, 8, 0.22]
-    - [viola, D5, 76, 6, 0.20]
-    - [piano, C5, 75, 2.5, 0.32]
-    - [piano, D5, 77.5, 2.5, 0.32]
-    - [piano, A4, 80, 4, 0.28]
+    - [bass, C2, 73, 12.5, 0.5]
+    - [violins, G5, 74, 8, 0.165]
+    - [viola, D5, 76, 6, 0.15]
+    - [piano, C5, 75, 2.5, 0.24]
+    - [piano, D5, 77.5, 2.5, 0.24]
+    - [piano, A4, 80, 4, 0.21]
     # P9 the Lydian form over the violins' A5
     - [bass, C2, 85, 11.5, 0.48]
-    - [piano, A5, 86, 2, 0.30]
-    - [violins, A5, 87, 6, 0.24]
-    - [piano, B5, 88, 2, 0.30]
-    - [viola, C5, 88, 8, 0.20]
-    - [piano, F#5, 90, 3, 0.26]
+    - [piano, A5, 86, 2, 0.225]
+    - [violins, A5, 87, 6, 0.18]
+    - [piano, B5, 88, 2, 0.225]
+    - [viola, C5, 88, 8, 0.15]
+    - [piano, F#5, 90, 3, 0.195]
     # P10 settle, held 2 s past the last exit (108) for the join
     - [bass, C2, 96, 14, 0.46]
-    - [viola, C5, 96, 7, 0.20]
-    - [piano, D5, 97, 2, 0.22]
-    - [violins, G5, 99, 6, 0.18]
-    - [piano, C5, 100, 3, 0.22]
-    - [viola, C5, 103, 7, 0.20]
+    - [viola, C5, 96, 7, 0.15]
+    - [piano, D5, 97, 2, 0.165]
+    - [violins, G5, 99, 6, 0.135]
+    - [piano, C5, 100, 3, 0.165]
+    - [viola, C5, 103, 7, 0.15]
 
   ledger-end-1:
     role: ending
     of: ledger
     tempo_bpm: 54
-    length_s: 16.0
+    length_s: 18.0
     seed: 3712
-    what: "settles: the piano steps D5 down to C5 and the violas' C rings out over the pedal's release"
+    what: "settles: after the join, the piano steps A5 down to G5, the fifth, and the violas' C rings out over the pedal's release"
     notes:
-    - [bass, C2, 0, 6, 0.44, 3.5]
-    - [viola, C5, 0, 5, 0.20, 3.0]
-    - [piano, D5, 1, 2, 0.24]
-    - [piano, C5, 3, 4, 0.22, 1.5]
+    - [bass, C2, 0, 6, 0.36, 5.0]
+    - [viola, C5, 1.2, 4, 0.16, 6.5]
+    - [piano, A5, 2.2, 2, 0.18]
+    - [piano, G5, 4.2, 3, 0.16, 1.5]
 
   ledger-end-2:
     role: ending
     of: ledger
     tempo_bpm: 54
-    length_s: 16.0
+    length_s: 18.0
     seed: 3713
-    what: "stays open: the piano rises C5 to D5 and stops there; the violins' G5 outlasts the pedal"
+    what: "stays open: after the join, the piano rises C5 to D5 and stops there; the violins' G5 outlasts the pedal"
     notes:
-    - [bass, C2, 0, 5, 0.44, 3.0]
-    - [violins, G5, 0.5, 7, 0.18, 4.0]
-    - [piano, C5, 2, 1.5, 0.22]
-    - [piano, D5, 3.5, 3, 0.20, 1.5]
+    - [bass, C2, 0, 5, 0.42, 4.5]
+    - [viola, C5, 1.2, 2, 0.135, 3.0]
+    - [violins, G5, 2.2, 6, 0.12, 6.5]
+    - [piano, C5, 2.6, 1.5, 0.165]
+    - [piano, D5, 4.1, 3, 0.15, 1.5]
 
   # ------------------------------------------------------------------ bed 3: the open (B, 48 bpm, 50 s), the tease
   open:
@@ -390,40 +392,40 @@ cues:
     notes:
     # P1
     - [bass, B1, 0, 8.5, 0.48]
-    - [viola, B4, 1, 7, 0.22]
-    - [vibes, F#5, 3, 5, 0.24]
+    - [viola, B4, 1, 7, 0.124]
+    - [vibes, F#5, 3, 5, 0.135]
     # P2 the cell in the vibraphone
     - [bass, B1, 8, 7.5, 0.46]
-    - [vibes, E5, 8.5, 1.5, 0.28]
-    - [viola, B4, 9, 6, 0.20]
-    - [vibes, F#5, 10, 1.5, 0.30]
-    - [vibes, C#5, 11.5, 3.5, 0.26]
+    - [vibes, E5, 8.5, 1.5, 0.158]
+    - [viola, B4, 9, 6, 0.112]
+    - [vibes, F#5, 10, 1.5, 0.169]
+    - [vibes, C#5, 11.5, 3.5, 0.146]
     # P3 G (the flat sixth), its fifth and ninth
     - [bass, G1, 15, 7.5, 0.46]
-    - [viola, D5, 15, 7, 0.20]
-    - [vibes, D5, 15.5, 3, 0.26]
-    - [vibes, A5, 18.5, 3.5, 0.24]
+    - [viola, D5, 15, 7, 0.112]
+    - [vibes, D5, 15.5, 3, 0.146]
+    - [vibes, A5, 18.5, 3.5, 0.135]
     # P4 home; the cell up a fourth
     - [bass, B1, 22, 8.5, 0.48]
-    - [vibes, A5, 22.5, 1.5, 0.26]
-    - [viola, C#5, 23, 7, 0.20]
-    - [vibes, B5, 24, 1.5, 0.28]
-    - [vibes, F#5, 25.5, 4, 0.26]
+    - [vibes, A5, 22.5, 1.5, 0.146]
+    - [viola, C#5, 23, 7, 0.112]
+    - [vibes, B5, 24, 1.5, 0.158]
+    - [vibes, F#5, 25.5, 4, 0.146]
     # P5 E (the fourth) under the F#5, then home on the open fifth
     - [bass, E1, 30, 5.5, 0.46]
-    - [vibes, F#5, 30.5, 4, 0.24]
-    - [viola, B4, 31, 11, 0.20]
+    - [vibes, F#5, 30.5, 4, 0.135]
+    - [viola, B4, 31, 11, 0.112]
     - [bass, B1, 35, 7, 0.46]
-    - [vibes, C#5, 35.5, 4, 0.22]
+    - [vibes, C#5, 35.5, 4, 0.124]
 
   open-end:
     role: ending
     of: open
     tempo_bpm: 48
-    length_s: 13.0
+    length_s: 16.0
     seed: 3722
     what: "the open fifth B and F#, left ringing: the dominant of the title's E, which the hard cut to the title answers"
     notes:
-    - [bass, B1, 0, 5, 0.44, 3.0]
-    - [viola, B4, 0, 4, 0.20, 3.0]
-    - [vibes, F#5, 0.5, 4.5, 0.22, 2.5]
+    - [bass, B1, 0, 5, 0.42, 4.5]
+    - [viola, B4, 0, 4, 0.101, 5.0]
+    - [vibes, F#5, 2, 3.5, 0.112, 6.0]
