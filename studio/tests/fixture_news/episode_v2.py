@@ -381,8 +381,10 @@ FAIL = {
     "a bumper with another segment's word": (lambda p, a, i: shot(p, "G-BUMP-1").update(shows={"lines": ["THE ECHO"]}),
                                              {"graphic-schema"}),
     "a bumper after the brief it heads": (lambda p, a, i: part(p, "p-briefs")["shots"].reverse(), {"graphic-schema"}),
-    "an SOT super with one line": (lambda p, a, i: text(p, "G-SUPER")["shows"].update(lines=["JANE DOE"]),
-                                   {"graphic-schema"}),
+    # one line is now the role standing in for an unnamed speaker (design/spec-info-graphics.md 4); four is too many
+    "an SOT super with four lines": (
+        lambda p, a, i: text(p, "G-SUPER")["shows"].update(lines=["JANE DOE", "MAYOR", "TRANSLATION · X", "MORE"]),
+        {"graphic-schema"}),
     "an SOT super's third line not a label": (
         lambda p, a, i: text(p, "G-SUPER")["shows"]["lines"].__setitem__(2, "RESIGNED IN DISGRACE"), {"graphic-schema"}),
     "an SOT super full frame": (lambda p, a, i: shot(p, "G-LOC").update(subtype="sot_super"), {"graphic-schema"}),
