@@ -195,7 +195,18 @@ def sweep_hand_angles(hour: int, minute: int, second: int, fps: int = 30, second
 
 def wrap_columns(line: str, columns: int = 69) -> list[str]:
     """Wrap one verbatim line at ``columns`` characters, breaking on
-    whitespace (never mid-word), the paper's width (spec 3.2)."""
+    whitespace (never mid-word), the paper's width (spec 3.2).
+
+    A line that fits is returned verbatim, leading spaces included: the
+    title's segment lines are indented three columns (show bible v2 d,
+    ``   AROUND THE WORLD``), and ``.macro-rows`` prints them with
+    ``white-space: pre``. Splitting on spaces would drop a leading indent,
+    so an indented line that does not fit raises rather than wrap
+    without it (every v2 title line is capped at 48 columns)."""
+    if len(line) <= columns:
+        return [line]
+    if line.startswith(" "):
+        raise ValueError(f"an indented line of {len(line)} characters does not fit {columns} columns: {line!r}")
     words = line.split(" ")
     rows: list[str] = []
     current = ""
