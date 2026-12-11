@@ -57,8 +57,11 @@ the frozen issue 33 (V1 ONLY paths below read The Week's day parts and the board
 - ``fair-use-refused`` (bible o, replacing ``fair-use-excerpt`` and ``fair-use-on-timeline``): no shot, overlay, cue
   or clip whose ledger item rests on fair use (its licence class, a ``fair_use`` record, or a basis citing it).
 - ``narration-ceiling``: at most 55% of the runtime voiced.
-- ``voice-disclosed``: the narrator and every reader voice state a credit naming the synthesised or computer voice,
-  and their dot label; a reader line that names no voice fails.
+- ``voice-disclosed``, three-state (human, clone, computer): a computer or clone narrator and every reader voice
+  state a credit naming the synthesised or computer voice, and their dot label; a human narrator (the founder's read)
+  states the ruling's credit, "Narrated by void's founder. Quoted words are read by a computer voice.", never says
+  synthesised or clone, and carries the dot label "founder's voice"; a reader line that names no voice fails.
+- ``voice-scope``: the founder's voice never reads a quote (a reader line cast to a human voice fails).
 - ``tour-window-inside``: every window of a filled still's authored camera path lies inside the picture (z 1 or
   more) and off its ledger item's no-tour bands; the picture's size comes from the ledger, never the file.
 - ``total of`` in a figure's field sums every number under it (a week's bars to its placed total).
@@ -89,6 +92,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from studio.engine import aswas as AW
+from studio.engine import narrator as NR
 from studio.engine import score as SCORE
 from studio.news import graphic as G
 from studio.news import rundown_shape as RS
@@ -107,7 +111,9 @@ OVERLAP_EPS = 1.0 / 60.0              # under half a frame at 30 fps is not an o
 PARAPHRASE_SHARE, PARAPHRASE_MIN_WORDS = 0.6, 3
 BLACK_REASON_MIN_WORDS = 4
 VOICE_CREDIT = re.compile(r"computer voice|synthesi[sz]ed", re.I)
-DOT_LABELS = {"narrator": "synthesised voice", "reader": "computer voice"}   # bible g
+# bible g; "human" is the founder's read (docs/decisions/2026-12-10-founder-read-credit.md)
+DOT_LABELS = {"narrator": "synthesised voice", "reader": "computer voice", "human": NR.HUMAN_DOT_LABEL}
+HUMAN_CREDIT_REFUSED = re.compile(r"synthes|\bclone", re.I)   # a human read's credit never says either
 DATE_KEYS = ("printed_at", "published_at", "record_date", "printed_on", "date", "as_of", "content_date")
 STOP = set("the a an and or of to in on at for from with by as is was were be been are it its this that these those "
            "after before over under into than then their his her they he she we our you your not no".split())
@@ -1252,6 +1258,46 @@ def ceiling_checks(play: dict, durations: dict | None) -> list[dict]:
         "voiced_s": round(total, 2), "runtime_s": round(rt, 2), "share": round(share, 4), "ceiling": NARRATION_CEILING})]
 
 
+def narrator_disclosure_problems(v: dict) -> list[str]:
+    """voice-disclosed for a narrator voice, three-state (Agentique decision 2026-12-04; omnibus ruling
+    docs/decisions/2026-12-10-founder-read-credit.md), in both directions:
+    - human (the founder's read): the credit is the ruling's line, word for word, and never says synthesised or
+      clone; the dot label is "founder's voice";
+    - clone or computer (Kokoro): the credit says it is a synthesised or computer voice (a clone also that it is
+      cloned), never the founder's read; the dot label is "synthesised voice", never "founder's voice".
+    The class, engine and credit agreement is narrator.disclosure_problems (RH-11), with omnibus's tweak."""
+    cls = NR.voice_class(v)
+    credit = str(v.get("credit") or "")
+    probs = list(NR.disclosure_problems(v))
+    if cls == "human":
+        if " ".join(credit.split()) != NR.HUMAN_CREDIT:
+            probs.append(f"its credit is {NR.HUMAN_CREDIT!r}, word for word (the founder's ruling)")
+        if HUMAN_CREDIT_REFUSED.search(credit):
+            probs.append(f"a human narrator's credit never says synthesised or clone: {credit!r}")
+    else:
+        if not VOICE_CREDIT.search(credit):
+            probs.append(f"its credit names the synthesised or computer voice (credits and sources page): {credit!r}")
+    want = DOT_LABELS["human" if cls == "human" else "narrator"]
+    if v.get("dot_label") != want:
+        probs.append(f"its dot_label is {want!r} for a {cls} narrator (bible g; founder ruling 2026-12-10)")
+    return list(dict.fromkeys(probs))
+
+
+def scope_checks(play: dict) -> list[dict]:
+    """voice-scope (founder ruling 2026-12-10, from the voices decision of 2026-12-07): the founder's voice never
+    reads a quote. A reader line (a ``read``, or a testimony line that is not a clip's own sound) cast to a human
+    voice is refused; a quotation is always read by a computer voice, as the founder's credit says."""
+    voices = {v.get("id"): v for v in (play.get("cast") or {}).get("voices", []) if isinstance(v, dict)}
+    found = []
+    for _, ln in SC.reader_lines(play):
+        v = voices.get(ln.get("read_by"))
+        if v is not None and NR.voice_class(v) == "human":
+            found.append(_check("voice-scope", False, unit=ln.get("id"), evidence={
+                "read_by": ln.get("read_by"), "why": "the founder's voice never reads a quote: cast the line to a "
+                                                     "computer reader voice"}))
+    return found or [_check("voice-scope", True, evidence={"reader_lines": len(SC.reader_lines(play))})]
+
+
 def disclosure_checks(play: dict) -> list[dict]:
     voices = {v.get("id"): v for v in (play.get("cast") or {}).get("voices", []) if isinstance(v, dict)}
     roles: dict[str, str] = {}
@@ -1272,7 +1318,11 @@ def disclosure_checks(play: dict) -> list[dict]:
         probs = []
         if v is None:
             probs.append(f"the {role}'s voice {vid!r} is not in cast.voices")
+        elif role == "narrator":
+            probs += narrator_disclosure_problems(v)
         else:
+            if NR.voice_class(v) == "human":
+                probs.append("a reader voice is a computer voice: the founder's voice never reads a quote")
             if not VOICE_CREDIT.search(str(v.get("credit") or "")):
                 probs.append("its credit names the synthesised or computer voice (credits and sources page)")
             if v.get("dot_label") != DOT_LABELS[role]:
@@ -1466,6 +1516,7 @@ def checks(play: dict, assets: dict | None = None, *, film: Path | None = None, 
     out += _guarded("echo-bed-ending", echo_bed_ending_checks, play)
     out += _guarded("narration-ceiling", ceiling_checks, play, durations)
     out += _guarded("voice-disclosed", disclosure_checks, play)
+    out += _guarded("voice-scope", scope_checks, play)
     out += _guarded("black-share", black_checks, play)
     out += _guarded("tour-window-inside", tour_checks, play, assets, inputs)
     out += _guarded(RS.RULE, RS.shape_checks, play, inputs)   # T2: a part's shape is its rundown/2 story's
@@ -1477,7 +1528,8 @@ RULES = (RS.RULE, "show-profile", "news-fields", "segment-spine", "package-count
          "reader-quote-sha", "reader-read-by", "silence-reason", "news-inputs", "as-of", PUBLISHED_BY_EDITION,
          FAIR_USE_REFUSED, DOT_LABEL_CARRIED, "never-tell", "hindsight-language", "no-outlet-characterisation",
          "no-bridge", "counts-match", "quote-verbatim", "no-music-under-news", "no-music-under-quote",
-         "echo-bed-ending", "narration-ceiling", "voice-disclosed", "black-share", "tour-window-inside", *DEFERRED)
+         "echo-bed-ending", "narration-ceiling", "voice-disclosed", "voice-scope", "black-share", "tour-window-inside",
+         *DEFERRED)
 # Show bible v2 section o's die list, gone from every screenplay (the frozen issue 33 included): never a rule here.
 DIED = ("board-rule", "tour-no-claim-before-board", "ladder-labels-derived", "ending-question", "fair-use-excerpt",
         "fair-use-on-timeline", "title-lines-verbatim")
