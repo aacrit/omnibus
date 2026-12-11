@@ -8,4 +8,4 @@
 
 **Supersedes:** nothing outside issue 37.
 
-**Enforced by:** the founder's approval gate for issue 37 (`2026-12-10-issue-37-is-the-first-founder-read-episode.md`): the episode is not offered for approval while a line is unrecorded. A render-time check is part of the later founder-read ticket.
+**Enforced by:** the founder's approval gate for issue 37 on the Board, to be opened (`2026-12-10-issue-37-is-the-first-founder-read-episode.md`): the episode is not offered for approval while a line is unrecorded. A render-time check is part of the later founder-read ticket.
