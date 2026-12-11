@@ -318,3 +318,26 @@ def test_cut_runs_must_be_in_order_and_long_enough():
     assert "under 3 words" in data.page_record_problems(data.page_spec(_page_shot([short], "k")), recs)[0]
     overlap = "We will never accept the [\u2026] accept the annexation of"
     assert data.page_record_problems(data.page_spec(_page_shot([overlap], "k")), recs)
+
+
+DEAL = "The deal is unacceptable to the three parties and remains nonbinding for all of them. Talks resume in March."
+
+
+def test_runs_stand_as_whole_words_and_an_uncut_paragraph_is_a_whole_sentence():
+    from studio.graphics import data
+    recs = data.page_records({"items": [{"id": "d"}], "transcripts": [{"id": "t-d", "item_id": "d", "text": DEAL}]})
+
+    def probs(para):
+        return data.page_record_problems(data.page_spec(_page_shot([para], "d")), recs)
+    assert probs("acceptable to the three parties [\u2026] binding for all of them.")        # inside words: refused
+    assert probs("The deal is unacceptable to the three parties and remains nonbinding for all of th")
+    assert probs("unacceptable to the three parties")                                      # uncut, not a sentence
+    assert probs("The deal is unacceptable [\u2026] nonbinding for all of them.") == []    # word-bounded cut
+    assert probs("The deal is unacceptable to the three parties and remains nonbinding for all of them.") == []
+    assert probs("Talks resume in March.") == [] and probs(DEAL) == []
+
+
+def test_a_sentence_keeps_its_closing_quote():
+    from studio.graphics import data
+    text = 'He said "we will not sign." Then he left the hall.'
+    assert 'He said "we will not sign."' in data._whole_units(text) and "Then he left the hall." in data._whole_units(text)

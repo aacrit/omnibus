@@ -791,38 +791,76 @@ def page_fragments(paragraph: str) -> list[str]:
     return [_ws(f) for f in paragraph.split(PAGE_CUT) if _ws(f)]
 
 
+def _bounded_find(text: str, run: str, start: int) -> int:
+    """Where ``run`` stands in ``text`` at or after ``start`` as whole words: the character before and after it is
+    the text's start or end, whitespace or punctuation, never a letter or digit. -1 when it stands nowhere."""
+    i = text.find(run, start)
+    while i >= 0:
+        before = text[i - 1] if i > 0 else " "
+        after = text[i + len(run)] if i + len(run) < len(text) else " "
+        if not before.isalnum() and not after.isalnum():
+            return i
+        i = text.find(run, i + 1)
+    return -1
+
+
 def _runs_in_order(frags: list[str], text: str) -> bool:
-    """Every run inside ``text``, in the paragraph's order, each starting after the previous one ends."""
+    """Every run inside ``text`` as whole words, in the paragraph's order, each starting after the previous one ends."""
     at = 0
     for f in frags:
-        i = text.find(f, at)
+        i = _bounded_find(text, f, at)
         if i < 0:
             return False
         at = i + len(f)
     return True
 
 
+# a sentence ends at . ! or ?, with one closing quote or bracket kept on it
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+|(?<=[.!?][\"'\u2019\u201d)\]])\s+")
+
+
+def _whole_units(text: str) -> set[str]:
+    """What an uncut paragraph may be, from one recorded text: the whole text, any of its paragraphs, or any run of
+    whole consecutive sentences inside one paragraph (whitespace kept to one space)."""
+    out = {_ws(text)}
+    for para in re.split(r"\n\s*\n|\n", text):
+        if not _ws(para):
+            continue
+        out.add(_ws(para))
+        sents = [_ws(x) for x in _SENTENCE_END.split(_ws(para)) if _ws(x)]
+        for i in range(len(sents)):
+            for j in range(i + 1, len(sents) + 1):
+                out.add(" ".join(sents[i:j]))
+    return out
+
+
 def page_record_problems(spec: PageSpec, records: PageRecords | None) -> list[str]:
     """Why ``spec``'s words are not its record's, or []: the source id must name a record, and each paragraph must
-    either hash to an extract recorded under that same id (as a reader line's quote_sha256 must be an extract), or
-    have its runs between marked cuts inside one text recorded under that id (a transcript, or an extract's own
-    text), in order and without overlap, each run at least PAGE_RUN_MIN_WORDS words when the paragraph is cut."""
+    either hash to an extract recorded under that same id (as a reader line's quote_sha256 must be an extract), or be
+    held to one text recorded under that id (a transcript, or an extract's own text). Uncut, the paragraph is that
+    whole text, one of its paragraphs, or whole consecutive sentences of it. Cut, its runs between marked cuts stand
+    in that text as whole words, in order and without overlap, each at least PAGE_RUN_MIN_WORDS words."""
     if records is None:
         return [f"{spec.source_id}: no records were given to hold the page to"]
     if spec.source_id not in records.ids:
         return [f"{spec.source_id}: names no rights-ledger item, transcript or recorded extract"]
     own_hashes = records.extract_hashes.get(spec.source_id, frozenset())
-    texts = [_ws(t) for t in records.texts.get(spec.source_id, []) + records.extract_texts.get(spec.source_id, [])]
+    raw = records.texts.get(spec.source_id, []) + records.extract_texts.get(spec.source_id, [])
+    texts = [_ws(t) for t in raw]
     out = []
     for k, para in enumerate(spec.body):
-        if PAGE_CUT not in para and _sha256_text(para) in own_hashes:
+        if PAGE_CUT not in para:
+            if _sha256_text(para) in own_hashes or any(_ws(para) in _whole_units(t) for t in raw):
+                continue
+            out.append(f"{spec.source_id}: paragraph {k + 1} is not the record's words (uncut, it must be an extract "
+                       "recorded under the id, or a whole text, paragraph or sentence of a text recorded under it)")
             continue
         frags = page_fragments(para)
-        if PAGE_CUT in para and any(len(f.split()) < PAGE_RUN_MIN_WORDS for f in frags):
+        if any(len(f.split()) < PAGE_RUN_MIN_WORDS for f in frags):
             out.append(f"{spec.source_id}: paragraph {k + 1} has a run between cuts under {PAGE_RUN_MIN_WORDS} words")
             continue
         if frags and any(_runs_in_order(frags, t) for t in texts):
             continue
-        out.append(f"{spec.source_id}: paragraph {k + 1} is not the record's words (no extract recorded under the "
-                   "id hashes to it and no text recorded under the id holds its runs in order)")
+        out.append(f"{spec.source_id}: paragraph {k + 1} is not the record's words (its runs between cuts do not "
+                   "stand as whole words, in order, in one text recorded under the id)")
     return out
