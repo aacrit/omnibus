@@ -1,4 +1,6 @@
-# Transplanted from document@b62c4fa:studio/engine/narrator.py (lift)
+# Transplanted from document@b62c4fa:studio/engine/narrator.py (lift); RH-11's human narrator class and three-state
+# disclosure lifted from document@7c42e4a on top (tweak, P1: omnibus's takes arrive in the voicing manifest, not
+# document's timing manifest; a computer credit may say "synthesised" (bible g). See docs/TRANSPLANT-document-engine.md G1.)
 """The narrator engine (founder ruling 2026-11-07, docs/DECISIONS.md; GRAMMAR A57): void document's narrator is
 Kokoro-82M (hexgrad, Apache-2.0), the voice af_aoede at speed 0.88, on the laptop CPU with no WSL, the stand-in
 until the founder's own recordings replace her (18 November). Orpheus stays available behind config: a film whose
@@ -75,7 +77,86 @@ HOUSE_NARRATOR = {"id": "v-narrator", "engine": "kokoro", "voice": "af_aoede", "
 ENGINES = {
     "kokoro": {"model": "Kokoro-82M (hexgrad)", "licence": "Apache-2.0", "made_here": True},
     "orpheus": {"model": None, "licence": None, "made_here": False},     # takes made outside the engine (WSL)
+    # the founder's own read, recorded in the recording hub (RH-11; Agentique decision 2026-12-04). Its takes never
+    # enter the repo or an Actions run: the voicing manifest names each take's file under C:/void-takes with its
+    # sha256 and word times, and the audio stays on the laptop (custody: studio/news/voicing_manifest.py)
+    "human": {"model": None, "licence": None, "made_here": False},
 }
+
+# Three-class disclosure (founder ruling 2026-12-04, design section 7): who the narrator is, as printed. A human read
+# says so and keeps the readings' disclosure; a clone and a computer voice keep "computer voice" in their credit.
+VOICE_CLASSES = ("human", "clone", "computer")
+HUMAN_CREDIT = "Narrated by void's founder. Quoted words are read by a computer voice."
+CLONE_CREDIT = "Narrated by Void's voice, a computer voice cloned from its founder's own, with consent"
+CREDITS = {"human": HUMAN_CREDIT, "clone": CLONE_CREDIT, "computer": CREDIT}
+HUMAN_READINGS_SENTENCE = "Quoted words are read by a computer voice."
+# Words that say a voice is made by a machine. A human narrator's own sentence never holds one; a clone's or a
+# computer voice's credit always says "computer voice".
+_SYNTHETIC_WORDS = re.compile(r"\b(?:computer|synthes[iy]s|synthesi[sz]ed|synthetic|text[- ]to[- ]speech|clone[ds]?|"
+                              r"AI|artificial)\b", re.I)
+# omnibus tweak (bible g): a machine voice's credit says "computer voice" or "synthesised"; and only a claim of the
+# founder's own read (the human credit, the player label, the dot label) is refused on one
+_MACHINE_CREDIT = re.compile(r"computer voice|synthesi[sz]ed", re.I)
+_FOUNDER_READ = re.compile(r"\b(?:narrated|read) by void's founder\b|\bfounder's voice\b", re.I)
+# omnibus tweak: no ``timing`` file (the voicing manifest carries the takes); the dot label is the founder ruling's
+HUMAN_DOT_LABEL = "founder's voice"
+HUMAN_NARRATOR = {"id": "v-narrator", "engine": "human", "voice": "founder", "class": "human",
+                  "credit": HUMAN_CREDIT, "dot_label": HUMAN_DOT_LABEL}
+
+
+def voice_class(voice: dict | None) -> str:
+    """The narrator's disclosure class: ``human`` (a real read), ``clone`` (a computer voice cloned from a real
+    person's, with consent) or ``computer``. A declared ``class`` wins; else the human engine is human, and every
+    other engine is a computer voice."""
+    v = voice or {}
+    if v.get("class") in VOICE_CLASSES:
+        return v["class"]
+    return "human" if v.get("engine") == "human" else "computer"
+
+
+def disclosure_problems(voice: dict | None) -> list[str]:
+    """voice-disclosed, three-state, on a narrator cast voice's credit (design section 7). Both directions:
+    - human: the engine is ``human``; the credit says who reads it and never calls the narrator a machine (its first
+      sentence holds no synthetic word), and it says the quoted words are read by a computer voice;
+    - clone: the credit says "computer voice" (omnibus tweak: or "synthesised", bible g) and that it is cloned;
+    - computer: the credit says "computer voice" (or "synthesised") and claims no founder's read and no clone.
+      omnibus tweak: a stand-in credit may name the founder it stands in for (issue 33's "standing in for the
+      founder's synthesised voice"); only a claim of the founder's own read is refused.
+    A computer or clone voice with no credit is left alone (sources.json then prints no narrator line); a human one
+    needs its credit, since only the credit says the readings are still computer voices."""
+    if not voice:
+        return []
+    cls, credit = voice_class(voice), str(voice.get("credit") or "").strip()
+    declared = voice.get("class")
+    out = []
+    if declared is not None and declared not in VOICE_CLASSES:
+        out.append(f"class {declared!r} is not one of {', '.join(VOICE_CLASSES)}")
+    if cls == "human" and voice.get("engine") != "human":
+        out.append(f"a human narrator's engine is \"human\", not {voice.get('engine')!r}: a synthetic take is never "
+                   "credited as a real read")
+    if voice.get("engine") == "human" and cls != "human":
+        out.append(f"the human engine is a real read: its class is human, not {cls!r}")
+    if cls == "human":
+        first = re.split(r"(?<=[.;])\s", credit, maxsplit=1)[0] if credit else ""
+        if not credit:
+            out.append(f"a human narrator needs its credit (\"{HUMAN_CREDIT}\"): it is what says the readings are "
+                       "still computer voices")
+        else:
+            if _SYNTHETIC_WORDS.search(first):
+                out.append(f"a human narrator's credit calls the narrator a machine: {first!r}")
+            if HUMAN_READINGS_SENTENCE.lower() not in credit.lower():
+                out.append(f"a human narrator's credit must say \"{HUMAN_READINGS_SENTENCE}\" (the readings are "
+                           "computer voices)")
+    elif credit:
+        if not _MACHINE_CREDIT.search(credit):
+            out.append(f"a {cls} narrator's credit must say \"computer voice\" or \"synthesised\": {credit!r}")
+        if cls == "clone" and "clone" not in credit.lower():
+            out.append(f"a cloned voice's credit must say it is cloned: {credit!r}")
+        if _FOUNDER_READ.search(credit):
+            out.append(f"a {cls} voice's credit claims the founder's own read: {credit!r}")
+        if cls == "computer" and re.search(r"\bclone", credit, re.I):
+            out.append(f"a computer voice's credit claims a clone: {credit!r}")
+    return out
 THREADS = 2
 MAX_RSS_MB = 6000.0
 SPEED_RANGE = (0.5, 2.0)
@@ -129,6 +210,11 @@ def narrator_problems(voice: dict | None, lock: dict | None = None) -> list[str]
                 "(the house narrator is filled in only when neither engine nor voice is named)"]
     if eng not in ENGINES:
         return []
+    if eng == "human":
+        # a real read: no speed, no pitch shift (no profile shift on a human voice), and its disclosure
+        # (its disclosure is the narrator-disclosed lint's: disclosure_problems)
+        return [f"{k} is a synthesis setting; a human narrator's read is never altered" for k in ("speed", "pitch_shift_st")
+                if k in voice]
     out = []
     ident = identity(voice)
     if ident["speed"] != ident["speed"] or not SPEED_RANGE[0] <= ident["speed"] <= SPEED_RANGE[1]:
@@ -467,7 +553,8 @@ def manifest_problems(film: Path, lines: list[dict], voice: dict | None, read_sh
     """A57 narrator-takes-voiced: every narration line's WAV, for a Kokoro narrator, must be a take the film's
     manifest (<film>/audio/voice.json) records under the narrator's current identity, for that line's current
     text. Orpheus and other engines are exempt (their takes are made outside the engine). A line whose WAV is
-    missing is left to sources-readable. Returns (problems, evidence)."""
+    missing is left to sources-readable. A human narrator is judged on omnibus's voicing manifest
+    (studio/news/voicing_manifest.py human_problems, called by render.py), not here. Returns (problems, evidence)."""
     if (voice or {}).get("engine") != "kokoro":
         return [], {"exempt": (voice or {}).get("engine")}
     film = Path(film)
@@ -505,6 +592,39 @@ def manifest_problems(film: Path, lines: list[dict], voice: dict | None, read_sh
             continue
         checked += 1
     return out, {"manifest": str(f), "identity": have, "checked": checked, "lines": len(narr)}
+
+
+# --------------------------------------------------------------------------
+# A human narrator's takes as placed (RH-11). omnibus tweak: document's timing manifest (document-human-timing/1,
+# timing_from_export, timing_problems, custody_problems, human_manifest_problems) is left behind; an omnibus
+# founder read reaches the engine through the voicing manifest (studio/news/voicing_manifest.py, omnibus-voicing/1),
+# whose human records carry the take's file name under C:/void-takes, and whose custody rule is that module's.
+# --------------------------------------------------------------------------
+
+# The recording hub's clip convention (design section 6.1): a take is placed from 50 ms before its first voiced
+# sample to 120 ms after its last, found at -70 dBFS. Only room tone outside the read is left out; the read itself is
+# never trimmed, sped up or slowed.
+HEAD_S, TAIL_S = 0.05, 0.12
+AUDIO_EXTENSIONS = (".wav", ".flac", ".aif", ".aiff", ".ogg", ".opus", ".mp3", ".m4a", ".aac", ".w64", ".caf", ".wma")
+
+
+def placed_span(rec: dict) -> tuple[float, float]:
+    """A take's placed span in its own seconds: HEAD_S before its first voiced sample to TAIL_S after its last,
+    inside the take. omnibus tweak: a record with no ``extent`` (the hub's export already clipped it) is placed
+    whole, 0 to its ``dur_s``."""
+    dur = float(rec["dur_s"])
+    ext = rec.get("extent")
+    if not isinstance(ext, dict):
+        return 0.0, round(dur, 6)
+    a = max(0.0, float(ext["start_s"]) - HEAD_S)
+    b = min(dur, float(ext["end_s"]) + TAIL_S)
+    return round(a, 6), round(max(a, b), 6)
+
+
+def placed_seconds(rec: dict) -> float:
+    """How long a human line is heard as placed (placed_span)."""
+    a, b = placed_span(rec)
+    return round(b - a, 6)
 
 
 # --------------------------------------------------------------------------
