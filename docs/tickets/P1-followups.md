@@ -26,6 +26,15 @@ by the reviewer on the PR named, and each tightens a check that already blocks t
    `media` root, so a founder episode with Kokoro readers needs a hand-merged manifest. The recording hub's export
    writes the founder's records into the same `omnibus-voicing/1` file. Belongs to the hub ticket.
 
+## Media root (from #54)
+
+8. **Default media root to C:.** `scripts/pull-render.mjs` (`OMNIBUS_MEDIA_ROOT || "D:/omnibus-media"`) and
+   `studio/engine/mediaroot.py` default to D:. Change the default destination to `C:/omnibus-media`, refuse D: as a
+   destination while `docs/decisions/2026-12-11-omnibus-media-on-c-only-d-off.md` stands, and keep reading committed
+   JSON that names `D:/omnibus-media` through the existing remap (`OMNIBUS_MEDIA_ROOT_FROM`).
+9. **A master's second copy.** Nothing copies a finished master off the laptop, and files the laptop writes are never
+   hashed. Record each master's sha256 at `finish` and copy it off C: at release (the C9 R2 route or the release step).
+
 ## Bumper (from #53)
 
 7. **Week line spacing.** SVG collapses the three spaces in the bumper's week line. Folded into the info-graphics build
