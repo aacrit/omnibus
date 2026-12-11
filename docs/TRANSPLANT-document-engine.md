@@ -137,3 +137,13 @@ Not changed: `maps.py` and `counts.py` still write `void document studio, drawn 
 map or count card they draw; omnibus's graphics come from E6's pipeline, not these, so their credit is E6's to set.
 The description's release check still reads document's `films.json` registry (absent here), so a release that
 leaves credits to the sources page is refused until omnibus's sources page is registered (release step, later).
+
+## G0: document@cd21d2a lifted on top (closes issue aacrit/document#9)
+
+`render.py` and `test_render.py` were transplanted (above) before the founder's spectral-vs-neural ruling on issue
+aacrit/document#9 landed in void document. `docs/decisions/2026-12-10-a19-close-document-9-spectral-by-default.md`
+lifts that fix, document@cd21d2a, unchanged: `CLEAN_HISS_MIN_S`, `CLEAN_AUDIBLE_DBFS`, `CLEAN_RESCUE_MAX_SHARE`,
+`_band_flatness`, `extent_hiss` and `session_cleanup` in `render.py`; the five xfail markers in `test_render.py`
+removed and asserting the refusal, plus two new cases (`test_issue9_extent_hiss_is_judged_never_resynthesised`,
+`test_issue9_session_cleanup_follows_the_founder_ruling`). RH-11's human-narrator class (document#112, #113) is
+not lifted; it is a later ticket. Both files keep their own provenance header, now noting this second lift inline.
