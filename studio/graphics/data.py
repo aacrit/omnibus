@@ -687,21 +687,25 @@ def brief_strip_spec(shot: dict) -> BriefStripSpec:
 
 # ---- page (T9c): a primary document, typeset verbatim ------------------------
 
+PAGE_CUT = "[\u2026]"                # a marked cut inside a paragraph: "[…]"
+
+
 @dataclass(frozen=True)
 class PageSpec:
-    source_id: str                  # the record the words are set from (a rights-ledger, rundown or echo-pick id)
+    source_id: str                  # the record the words are set from (a rights-ledger, transcript or extract id)
     title: tuple[str, ...]          # the document's own head lines, as it heads itself
     body: tuple[str, ...]           # the record's words, verbatim, one paragraph each ("[…]" marks a cut)
     source: str                     # the source line: whose record, where it is set from
-    party_label: str = ""           # "RELEASED BY THE WHITE HOUSE" when a party to the story released it
     echo: bool = False              # the Echo's umber register
+    # No party label (RELEASED BY ...) is set on a page: T5's decision keeps that label off screen until T6's
+    # screenplay lint `party-label` holds it to the rundown's parties (2026-11-21-t5-party-label-...).
 
 
 def page_spec(shot: dict) -> PageSpec:
     """A v2 page names its document on the shot (``shot["page"]``, this ticket's convention):
-    ``{source_id, title: [line, ...], body: [paragraph, ...], source}``. The body is the record's own words and must
-    be there; so must the id of the record and its source line. The party label is the shot's ``dot_label`` when it
-    is a RELEASED BY label. Nothing is typeset from the narrator's words or from a guess."""
+    ``{source_id, title: [line, ...], body: [paragraph, ...], source}``. The body must be there, and so must the id
+    of the record and its source line; ``page_record_problems`` then holds the body to that record. Nothing is
+    typeset from the narrator's words or from a guess."""
     pg = shot.get("page")
     sid = shot.get("id")
     if not isinstance(pg, dict):
@@ -718,7 +722,88 @@ def page_spec(shot: dict) -> PageSpec:
     title = pg.get("title") or []
     if not (isinstance(title, list) and all(isinstance(t, str) and t.strip() for t in title)):
         raise ValueError(f"page {sid}: page.title is a list of the document's own head lines")
-    label = str(shot.get("dot_label") or "")
     return PageSpec(source_id=source_id, title=tuple(title), body=tuple(body), source=source,
-                    party_label=label if label.startswith("RELEASED BY ") else "",
                     echo=shot.get("register") == "umber")
+
+
+@dataclass(frozen=True)
+class PageRecords:
+    """What a page's words may be held to (``page_records``): the record ids that exist, the texts recorded under
+    each id, and the extracts (their sha256 and their verbatim text) the rundown and the echo pick record."""
+    ids: frozenset = frozenset()
+    texts: dict = field(default_factory=dict)          # id -> [recorded text, ...]
+    extract_hashes: frozenset = frozenset()
+    extract_texts: dict = field(default_factory=dict)  # id -> [an extract's verbatim text, ...]
+
+
+def _sha256_text(s: str) -> str:
+    import hashlib
+    return hashlib.sha256(s.encode("utf-8")).hexdigest()
+
+
+def _dicts(x):
+    if isinstance(x, dict):
+        yield x
+        for v in x.values():
+            yield from _dicts(v)
+    elif isinstance(x, list):
+        for v in x:
+            yield from _dicts(v)
+
+
+def page_records(rights: dict | None, *docs) -> PageRecords:
+    """The records a page can be set from (pure): the rights ledger's items and transcripts (a transcript's text is
+    recorded under its own id and its item's), and every dict with an ``id`` in ``docs`` (the rundown, the echo
+    pick), whose extracts (``quote_sha256`` with the ``quote`` or ``text`` that hashes to it) are recorded under it."""
+    ids, texts, hashes, ext = set(), {}, set(), {}
+    for item in (rights or {}).get("items") or []:
+        if isinstance(item, dict) and item.get("id"):
+            ids.add(str(item["id"]))
+    for t in (rights or {}).get("transcripts") or []:
+        if isinstance(t, dict) and isinstance(t.get("text"), str):
+            for k in (t.get("id"), t.get("item_id")):
+                if k:
+                    ids.add(str(k))
+                    texts.setdefault(str(k), []).append(t["text"])
+    for doc in docs:
+        for d in _dicts(doc):
+            if isinstance(d.get("quote_sha256"), str):
+                hashes.add(d["quote_sha256"])
+            if not d.get("id"):
+                continue
+            ids.add(str(d["id"]))
+            for e in _dicts(d):
+                q = e.get("quote") if isinstance(e.get("quote"), str) else e.get("text")
+                if isinstance(q, str) and e.get("quote_sha256") == _sha256_text(q):
+                    ext.setdefault(str(d["id"]), []).append(q)
+    return PageRecords(frozenset(ids), texts, frozenset(hashes), ext)
+
+
+def _ws(s: str) -> str:
+    return " ".join(s.split())
+
+
+def page_fragments(paragraph: str) -> list[str]:
+    """A paragraph's verbatim runs: the text either side of each marked cut ("[…]"), whitespace kept to one space."""
+    return [_ws(f) for f in paragraph.split(PAGE_CUT) if _ws(f)]
+
+
+def page_record_problems(spec: PageSpec, records: PageRecords | None) -> list[str]:
+    """Why ``spec``'s words are not its record's, or []: the source id must name a record, and each paragraph must
+    either hash to an extract the rundown or echo pick records (as a reader line's quote_sha256 must), or have every
+    run between its marked cuts inside one text recorded under that id (a transcript, or an extract's own text)."""
+    if records is None:
+        return [f"{spec.source_id}: no records were given to hold the page to"]
+    if spec.source_id not in records.ids:
+        return [f"{spec.source_id}: names no rights-ledger item, transcript or recorded extract"]
+    texts = [_ws(t) for t in records.texts.get(spec.source_id, []) + records.extract_texts.get(spec.source_id, [])]
+    out = []
+    for k, para in enumerate(spec.body):
+        if PAGE_CUT not in para and _sha256_text(para) in records.extract_hashes:
+            continue
+        frags = page_fragments(para)
+        if frags and any(all(f in t for f in frags) for t in texts):
+            continue
+        out.append(f"{spec.source_id}: paragraph {k + 1} is not the record's words (no extract hashes to it and no "
+                   "text recorded under the id holds it)")
+    return out

@@ -42,8 +42,9 @@ def _play(title_lines=None):
             {"id": "p-lead", "segment": "lead", "shots": [
                 {"id": "S-SLATE", "kind": "graphic", "subtype": "lower_third", "variant": "slate", "start_s": 14,
                  "end_s": 18, "shows": {"lines": ["KERCH · TUE 17 NOV"]}},
-                {"id": "S-PAGE", "kind": "graphic", "subtype": "page", "asset": "g-page", "start_s": 18},
-                {"id": "S-PAGE-AGAIN", "kind": "graphic", "subtype": "page", "asset": "g-page", "start_s": 30},
+                {"id": "S-PAGE", "kind": "graphic", "subtype": "page", "asset": "g-page", "start_s": 18, "dur_s": 4.0},
+                {"id": "S-PAGE-AGAIN", "kind": "graphic", "subtype": "page", "asset": "g-page", "start_s": 30,
+                 "dur_s": 12.0},
                 {"id": "G-BUMP", "kind": "graphic", "subtype": "bumper", "start_s": 40},
                 {"id": "G-LOC", "kind": "graphic", "subtype": "locator", "start_s": 42},
                 {"id": "G-BS", "kind": "graphic", "subtype": "brief_strip", "start_s": 46},
@@ -96,7 +97,7 @@ def test_every_subtype_a_v2_screenplay_names_is_drawn():
     assert subtypes == set(render.V2_RENDERERS)
 
 
-def test_a_graphic_two_shots_share_is_drawn_once_under_its_plan_id(tmp_path, monkeypatch):
+def test_a_graphic_two_shots_share_is_drawn_once_for_its_longest_use(tmp_path, monkeypatch):
     drawn = []
 
     class _Browser:
@@ -107,38 +108,123 @@ def test_a_graphic_two_shots_share_is_drawn_once_under_its_plan_id(tmp_path, mon
             return False
 
     monkeypatch.setattr(render.shoot, "chromium", lambda: _Browser())
-    fakes = {k: (lambda run, g, PH, ctx=None: drawn.append(g["shot"]["id"])) for k in render.V2_RENDERERS}
+    fakes = {k: (lambda run, g, PH, ctx=None: drawn.append((g["shot"]["id"], g["shot"].get("dur_s"))))
+             for k in render.V2_RENDERERS}
     monkeypatch.setattr(render, "V2_RENDERERS", fakes)
     render.render_episode(_play(), tmp_path)
-    assert drawn.count("g-page") == 1 and "S-PAGE" not in drawn and "g-clock" in drawn
+    ids = [d[0] for d in drawn]
+    assert ids.count("g-page") == 1 and "S-PAGE" not in ids and "g-clock" in ids
+    assert ("g-page", 12.0) in drawn                     # S-PAGE-AGAIN (12 s) is longer than S-PAGE (4 s)
     drawn.clear()
-    render.render_episode(_play(), tmp_path, until_s=20)                   # a check slice: what starts before 20 s
-    assert drawn == ["g-clock", "S-SLATE", "g-page"]
+    render.render_episode(_play(), tmp_path, until_s=20)                   # a check slice: first used before 20 s
+    assert [d[0] for d in drawn] == ["g-clock", "S-SLATE", "g-page"]
 
 
-def test_a_page_with_its_verbatim_words_source_id_and_source_line():
-    from studio.graphics import data, typeset
-    shot = {"id": "g-p", "subtype": "page", "dot_label": "RELEASED BY THE WHITE HOUSE",
-            "page": {"source_id": "e900-declaration", "title": ["JOINT DECLARATION"],
-                     "body": ["The three heads of state reaffirmed that a nuclear war cannot be won."],
+WORDS = "The three heads of state reaffirmed that a nuclear war cannot be won and must never be fought."
+
+
+def _page_shot(body, source_id="e900-declaration", **kw):
+    return {"id": "g-p", "subtype": "page", "dot_label": "RELEASED BY THE WHITE HOUSE", **kw,
+            "page": {"source_id": source_id, "title": ["JOINT DECLARATION"], "body": body,
                      "source": "The White House, 19 Nov 2026"}}
-    spec = data.page_spec(shot)
-    assert spec.party_label == "RELEASED BY THE WHITE HOUSE" and not spec.echo
+
+
+def _records():
+    from studio.graphics import data
+    h = data._sha256_text(WORDS)
+    rights = {"items": [{"id": "e900-declaration"}, {"id": "e900-presser"}],
+              "transcripts": [{"id": "t-presser", "item_id": "e900-presser", "text": "We met.  We spoke for 3 hours. We agreed."}]}
+    rundown = {"stories": [{"id": "doc-decl", "extracts": [{"quote": WORDS, "quote_sha256": h}]}]}
+    return data.page_records(rights, rundown)
+
+
+def test_a_page_is_held_to_its_record_and_a_paraphrase_is_refused():
+    from studio.graphics import data
+    recs = _records()
+    assert data.page_record_problems(data.page_spec(_page_shot([WORDS])), recs) == []          # an extract's hash
+    cut = "We met. […] We agreed."
+    assert data.page_record_problems(data.page_spec(_page_shot([cut], "e900-presser")), recs) == []   # runs in a text
+    assert data.page_record_problems(data.page_spec(_page_shot([cut], "t-presser")), recs) == []
+    paraphrase = "The three leaders agreed a nuclear war can never be won."
+    probs = data.page_record_problems(data.page_spec(_page_shot([WORDS, paraphrase])), recs)
+    assert len(probs) == 1 and "paragraph 2 is not the record's words" in probs[0]
+    assert data.page_record_problems(data.page_spec(_page_shot(["We met. […] We left."], "e900-presser")), recs)
+    assert "names no rights-ledger item" in data.page_record_problems(
+        data.page_spec(_page_shot([WORDS], "nowhere")), recs)[0]
+    assert data.page_record_problems(data.page_spec(_page_shot([WORDS])), None)
+
+
+def test_render_refuses_a_paraphrased_page_before_any_browser(tmp_path, monkeypatch):
+    monkeypatch.setattr(render.shoot, "chromium", lambda: (_ for _ in ()).throw(AssertionError("a browser opened")))
+    g = {"part_id": "p", "shot": _page_shot(["A nuclear war, the leaders said, cannot be won."])}
+    with pytest.raises(ValueError, match="refused: .*not the record's words"):
+        render._render_page(None, g, {}, {"records": _records()})
+
+
+def test_a_page_sets_no_party_label_and_every_numeral_in_mono():
+    from studio.graphics import data, typeset
+    spec = data.page_spec(_page_shot(["On 19 November, 3 heads of state met; 1,200 people watched."]))
     html = typeset.page_html(spec, tokens_css="t", frame_css="f")
-    assert "a nuclear war cannot be won." in html and "RELEASED BY THE WHITE HOUSE" in html
+    assert "RELEASED BY" not in html and "pg-party" not in html            # T5: off screen until T6's lint
+    assert _unwrapped_digits(html) == []
+    assert '<span class="bc-mono">1,200</span>' in html and '<span class="bc-mono">19</span>' in html
+
+
+def _unwrapped_digits(html):
+    """Digits in the page's text that sit outside a bc-mono span (attributes and <title> are not page text)."""
+    from html.parser import HTMLParser
+
+    class P(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.stack, self.bad, self.sheet = [], [], 0
+
+        def handle_starttag(self, tag, attrs):
+            cls = dict(attrs).get("class") or ""
+            self.stack.append(cls)
+            self.sheet += "pg-sheet" in cls
+
+        def handle_endtag(self, tag):
+            cls = self.stack.pop() if self.stack else ""
+            self.sheet -= "pg-sheet" in cls
+
+        def handle_data(self, d):
+            if self.sheet and any(c.isdigit() for c in d) and "bc-mono" not in (self.stack[-1] if self.stack else ""):
+                self.bad.append(d)
+    p = P()
+    p.feed(html)
+    return p.bad
+
+
+def test_no_page_rule_on_paper_uses_chrome_only_chrome_deep():
+    css = (ROOT / "studio" / "graphics" / "graphics.css").read_text(encoding="utf-8")
+    import re
+    rules = re.findall(r"(\.pg-[^{]*)\{([^}]*)\}", css)
+    assert rules and not [sel for sel, body in rules if re.search(r"var\(--o-chrome\)", body)]
+    assert "--o-chrome-deep" in dict((s.strip(), b) for s, b in rules)[".pg-source"]
 
 
 def test_a_page_escapes_every_value_it_sets():
+    from html.parser import HTMLParser
     from studio.graphics import data, typeset
     evil = '"><img src=x onerror=alert(1)>'
+    html = typeset.page_html(data.page_spec({"id": "g-p", "dot_label": "RELEASED BY " + evil,
+                                             "page": {"source_id": evil, "title": [evil], "body": [evil], "source": evil}}),
+                             tokens_css="t", frame_css="f")
 
-    def page(v):
-        return typeset.page_html(data.page_spec({"id": "g-p", "dot_label": "RELEASED BY " + v,
-                                                 "page": {"source_id": v, "title": [v], "body": [v], "source": v}}),
-                                 tokens_css="t", frame_css="f")
-    # the evil page is the plain page with each value set as inert text: <title>, aria-label, party, head, body, source
-    assert page(evil) == page("PLAIN").replace("PLAIN", "&quot;&gt;&lt;img src=x onerror=alert(1)&gt;")
-    assert page("PLAIN").count("PLAIN") == 6
+    class P(HTMLParser):
+        tags, aria, text = [], [], []
+
+        def handle_starttag(self, tag, attrs):
+            self.tags.append(tag)
+            self.aria += [v for k, v in attrs if k == "aria-label"]
+
+        def handle_data(self, d):
+            self.text.append(d)
+    p = P()
+    p.feed(html)
+    assert "img" not in p.tags and p.aria == [evil]                         # the attribute holds the value, inert
+    assert "".join(p.text).count(evil) == 4                                # <title>, head line, body, source as text
 
 
 @pytest.mark.parametrize("drop,why", [("body", "verbatim"), ("source_id", "source_id"), ("source", "source line")])
@@ -150,6 +236,19 @@ def test_a_page_without_its_words_or_its_source_is_refused(drop, why):
         data.page_spec({"id": "g-p", "page": pg})
     with pytest.raises(ValueError, match="names its document"):
         data.page_spec({"id": "g-p"})
+
+
+def test_a_title_with_a_line_past_the_rundowns_is_refused_unless_it_is_the_week_line():
+    shot, _ = render.title_spec(_play(TITLE_LINES + ["ISSUE 900   16 TO 21 NOV 2026"]), {"stories": STORIES})
+    with pytest.raises(ValueError, match="only the week line"):
+        render.title_spec(_play(TITLE_LINES + ["3  OSLO       A BRIEF IS NOT ON THE TITLE"]), {"stories": STORIES})
+
+
+def test_credits_carry_only_the_disclosures_of_items_the_screenplay_cites():
+    rights = {"items": [{"id": "e900-dvids-1", "disclosure": "DoW does not endorse."},
+                        {"id": "e900-dvids-10", "disclosure": "Never cited."}]}
+    play = {"parts": [{"shots": [{"id": "S-1", "asset": "e900-dvids-1"}]}]}
+    assert render.cited_ids(play, rights) == {"e900-dvids-1"}             # a whole token, never a prefix
 
 
 def _plan_episode(tmp_path, items):

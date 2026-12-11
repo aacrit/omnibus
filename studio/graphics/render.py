@@ -513,14 +513,16 @@ def _render_lower_third(run: "Run", g: dict, PH: dict, ctx: dict) -> None:
 
 
 def _render_credits(run: "Run", g: dict, PH: dict, ctx: dict) -> None:
-    """The v1 credits roll (3.11): the shot's own ``roll``, then every rights-ledger item's ``disclosure`` the roll
-    does not already carry (the DoW non-endorsement line whenever a DVIDS item airs), read from the ledger."""
+    """The v1 credits roll (3.11): the shot's own ``roll``, then the ``disclosure`` of every rights-ledger item the
+    screenplay cites (the DoW non-endorsement line whenever a DVIDS item airs) that the roll does not already carry.
+    An item in the ledger that no shot, line or cue cites is not credited."""
     shot, gid = g["shot"], g["shot"]["id"]
     lines = list(shot.get("roll") or [])
     if not lines:
         raise ValueError(f"{gid}: a v2 credits graphic states its roll")
+    cited = ctx.get("cited") or set()
     for item in (ctx.get("rights") or {}).get("items") or []:
-        if item.get("disclosure") and item["disclosure"] not in lines:
+        if item.get("disclosure") and item.get("id") in cited and item["disclosure"] not in lines:
             lines.append(item["disclosure"])
     spec = data.CreditsSpec(lines=tuple(lines))
     t = typeset.credits_html(spec, **PH)
@@ -558,9 +560,14 @@ PAGE_BODY_PX = (40, 36, 32, 29, 26)      # the body steps down until the sheet h
 def _render_page(run: "Run", g: dict, PH: dict, ctx: dict) -> None:
     """A primary document typeset verbatim (``data.page_spec``): the body stepped down through PAGE_BODY_PX until
     the sheet holds it, refused when it never does (a word is never cut); every paragraph read back from the page
-    and held to the record's words. Held for the shot's length: the engine's tour moves over it."""
+    and held to the screenplay's words, which ``data.page_record_problems`` first holds to the record itself (an
+    extract's hash, or a text recorded under the source id); a page whose words are not the record's is refused
+    before any browser work. Held for the shot's length: the engine's tour moves over it."""
     shot, gid = g["shot"], g["shot"]["id"]
     spec = data.page_spec(shot)
+    problems = data.page_record_problems(spec, ctx.get("records"))
+    if problems:
+        raise ValueError(f"{gid}: refused: " + "; ".join(problems))
     png = t = None
     for px in PAGE_BODY_PX:
         t = typeset.page_html(spec, body_px=px, **PH)
@@ -577,7 +584,7 @@ def _render_page(run: "Run", g: dict, PH: dict, ctx: dict) -> None:
                          "passage with a marked cut ([…]) in the screenplay, never on the page")
     run.emit(gid, "page", f"page.source_id:{spec.source_id}", t,
              compose.step_frames(compose.load_rgba(png), frames_for(float(shot.get("dur_s") or 4.0))),
-             extra={"source_id": spec.source_id, "party_label": spec.party_label or None, "body_px": px})
+             extra={"source_id": spec.source_id, "body_px": px})
 
 
 V2_RENDERERS = {"bumper": _render_bumper, "locator": _render_locator, "sot_super": _render_sot_super,
@@ -591,8 +598,8 @@ def title_spec(play: dict, rundown2: dict | None):
     """(shot, TitleMacroSpec) for the title part's drawn macro, or None when the screenplay has none. This is the
     interface ticket 7's recompositor replaces: (screenplay, rundown/2) in, (shot, TitleMacroSpec) out. Every story
     line the shot prints must be its rundown story's own rank, place and slug (``{rank}  {place:<11}{slug}``, the
-    lead and the packages in slot order); one that is not raises (title-lines-from-rundown is T7's lint; this only
-    refuses to draw a title the rundown does not print)."""
+    lead and the packages in slot order), and nothing follows them but, at most, the week line; anything else raises
+    (title-lines-from-rundown is T7's lint; this only refuses to draw a title the rundown does not print)."""
     shot = next((s for p in play.get("parts") or [] if p.get("segment") == "title" for s in p.get("shots") or []
                  if (s.get("shows") or {}).get("title_lines")), None)
     if shot is None:
@@ -603,6 +610,9 @@ def title_spec(play: dict, rundown2: dict | None):
     want = [f"{k}  {st['place']:<11}{st['slug']}" for k, st in enumerate(stories, start=1)]
     if not want or lines[:len(want)] != want:
         raise ValueError(f"{shot['id']}: the title's story lines {lines[:len(want)]} are not the rundown's {want}")
+    if lines[len(want):] not in ([], [shot["shows"].get("week_line")]):
+        raise ValueError(f"{shot['id']}: the title prints {lines[len(want):]} after the rundown's lines; only the "
+                         "week line may follow them")
     return shot, data.TitleMacroSpec(lines=tuple(lines), week_line=shot["shows"]["week_line"],
                                      rate_cps=layout.check_strike_rate(TITLE_STRIKE_CPS),
                                      print_window_s=float(shot.get("dur_s") or 0) or None)
@@ -630,8 +640,40 @@ def _render_title(run: "Run", shot: dict, tm, PH: dict) -> None:
              extra={"rate_cps": tm.rate_cps, "print_window_s": tm.print_window_s})
 
 
+def _shot_len(shot: dict) -> float:
+    """A shot's length: its ``dur_s``, else ``end_s`` minus ``start_s``, else 0."""
+    if shot.get("dur_s") is not None:
+        return float(shot["dur_s"])
+    if shot.get("end_s") is not None:
+        return float(shot["end_s"]) - float(shot.get("start_s") or 0.0)
+    return 0.0
+
+
+def cited_ids(play: dict, rights: dict | None) -> set:
+    """The rights-ledger item ids the screenplay cites: an id that appears as a whole token in any of its strings
+    (the rule scripts/lib/draft-outputs.mjs citedIn applies)."""
+    ids = {str(i["id"]) for i in (rights or {}).get("items") or [] if isinstance(i, dict) and i.get("id")}
+    if not ids:
+        return set()
+    strings = []
+
+    def walk(x):
+        if isinstance(x, str):
+            strings.append(x)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+        elif isinstance(x, dict):
+            for k, v in x.items():
+                strings.append(str(k))
+                walk(v)
+    walk(play)
+    return {i for i in ids if any(re.search(rf"(?<![\w-]){re.escape(i)}(?![\w-])", t) for t in strings)}
+
+
 def render_episode(rundown: dict, out_dir: Path, *, until_s: float | None = None, rights: dict | None = None,
-                   release: tuple[str, bool] | None = None, rundown2: dict | None = None) -> list[ledger.LedgerEntry]:
+                   release: tuple[str, bool] | None = None, rundown2: dict | None = None, echo: dict | None = None,
+                   records: "data.PageRecords | None" = None) -> list[ledger.LedgerEntry]:
     """Show bible v2, ticket 4: the generic driver, in place of a per-week function. Drives its graphics list
     straight from `rundown` (a v2 screenplay - episodes/<n>/screenplay.json - or anything shaped like one:
     `graphics_shots` just walks `parts`), typesets and shoots each with Chromium, applies its motion preset, and
@@ -639,29 +681,31 @@ def render_episode(rundown: dict, out_dir: Path, *, until_s: float | None = None
     rather than being silently skipped.
 
     T9c: a graphic's ledger id is its shot's ``asset`` (the graphics plan's item, which the screenplay cites), else
-    its shot id; a graphic two shots share is drawn once. ``until_s`` (a check slice) draws only the graphics that
-    start before it. The title's drawn macro is drawn when ``rundown2`` (the episode's rundown/2) is given."""
+    its shot id; a graphic two shots share is drawn once, for the longest of them (so its frames cover every use).
+    ``until_s`` (a check slice) draws only the graphics whose first use starts before it. The title's drawn macro is drawn when ``rundown2`` (the episode's rundown/2) is given."""
     out_dir.mkdir(parents=True, exist_ok=True)
     PH = PLACEHOLDERS
     ctx = {"rights": rights, "issue": rundown.get("issue"), "as_of": rundown.get("as_of") or "",
-           "release": release or (v2_release(rundown) if rundown.get("news") else None)}
+           "release": release or (v2_release(rundown) if rundown.get("news") else None),
+           "records": records if records is not None else data.page_records(rights, rundown2, echo),
+           "cited": cited_ids(rundown, rights)}
     title = title_spec(rundown, rundown2) if rundown2 is not None else None
-    todo = []
-    done: set = set()
+    groups: dict = {}
     for g in graphics_shots(rundown):
         subtype = g["shot"].get("subtype")
-        if until_s is not None and float(g["shot"].get("start_s") or 0.0) >= until_s:
-            continue
         if subtype not in V2_RENDERERS:
             raise NotImplementedError(
                 f"render_episode does not yet draw subtype {subtype!r} (drawn: {', '.join(V2_RENDERERS)}; "
                 "the rest are kept per bible i but wait on their own ticket)")
         if not g["shot"].get("id"):
             raise ValueError(f"a {subtype} graphic in part {g['part_id']!r} has no id")
-        gid = g["shot"].get("asset") or g["shot"]["id"]
-        if gid not in done:
-            done.add(gid)
-            todo.append(dict(g, shot=dict(g["shot"], id=gid)))
+        groups.setdefault(g["shot"].get("asset") or g["shot"]["id"], []).append(g)
+    todo = []
+    for gid, uses in groups.items():
+        if until_s is not None and min(float(u["shot"].get("start_s") or 0.0) for u in uses) >= until_s:
+            continue
+        g = max(uses, key=lambda u: _shot_len(u["shot"]))       # the first of the longest, when they tie
+        todo.append(dict(g, shot=dict(g["shot"], id=gid)))
     with shoot.chromium() as browser:
         run = Run(browser, out_dir)
         for g in todo:
@@ -744,7 +788,8 @@ PLAN_FIELDS = ("content_date", "content_basis")
 
 def v2_inputs(ep: Path, play: dict) -> dict:
     """What a v2 episode's graphics read beside the screenplay: its rights ledger (the credits' disclosures) and its
-    rundown/2 (the title's slugs), each only when the screenplay names it."""
+    rundown/2 (the title's slugs and the pages' extracts) and its echo pick (the Echo pages' extracts), each only
+    when the screenplay names it."""
     out = {}
     rights = (play.get("ledgers") or {}).get("rights")
     if rights:
@@ -752,6 +797,9 @@ def v2_inputs(ep: Path, play: dict) -> dict:
     rd = (play.get("news") or {}).get("rundown")
     if rd and (ep / rd).is_file():
         out["rundown2"] = json.loads((ep / rd).read_text(encoding="utf-8"))
+    ec = (play.get("news") or {}).get("echo_pick")
+    if ec and (ep / ec).is_file():
+        out["echo"] = json.loads((ep / ec).read_text(encoding="utf-8"))
     return out
 
 
