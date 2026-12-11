@@ -503,3 +503,52 @@ def test_only_a_well_formed_founder_waiver_waives():
         assert unclean, bad
         assert any(x["rule"] == "voice-clean-waiver" and x["severity"] == "block" for x in j.lints)
     assert R.voice_clean_waiver({"id": "x"}) == (None, None)
+
+
+# --------------------------------------------------------------------------
+# The waiver's boundary (founder ruling 2026-12-11): a line's cleanliness, never its words
+# --------------------------------------------------------------------------
+
+WAIVER = {"by": "founder", "date": "2026-12-11", "ruling": "accepted as read"}
+
+
+@pytest.mark.parametrize("issue", [37, 38])
+def test_a_waiver_never_covers_a_misread_a_stale_take_a_missing_line_or_custody(issue):
+    play = _play(issue=issue)
+    for ln in play["parts"][0]["lines"]:
+        if ln["kind"] == "vo":
+            ln["voice_clean_waiver"] = dict(WAIVER)
+    # a take read against another text (a misread, or a line edited since): refused, to pickups
+    stale = copy.deepcopy(play)
+    stale["parts"][0]["lines"][1]["text"] = "It voted at one."
+    assert any("goes to pickups" in p for p in NVO.human_problems(_man(play), stale, **OK))
+    assert any("goes to pickups" in p for p in NVO.problems(_man(play), stale, **OK))
+    # an unrecorded line: refused (issue 37: it waits for the next sitting)
+    missing = NVO.human_problems(_man(play, drop={"N2"}), play, **OK)
+    assert missing and missing[0].startswith("N2: not recorded")
+    assert ("waits for the next sitting" in missing[0]) == (issue == 37)
+    # custody: refused
+    assert NVO.human_problems(_man(play, media="D:/omnibus-media/37/voice"), play, **OK)
+
+
+def test_a_waiver_covers_voice_clean_and_nothing_else_in_the_take_lints():
+    ln, rec = _noisy_human_rec()
+    j = _Rec()
+    unclean, _ = R.journal_take(j, dict(ln, voice_clean_waiver=WAIVER), rec, draft=False)
+    assert unclean == []
+    assert {x["rule"] for x in j.lints if x["severity"] == "warn" and not x["passed"]} == {"voice-clean"}
+    # a synthetic line is never waived: the waiver is read on a human read only
+    _, _, syn = R.process_take(_take(-40), {"id": "N1", "kind": "narration", "text": ln["text"]}, None, None)
+    j = _Rec()
+    R.journal_take(j, dict(ln, voice_clean_waiver=WAIVER), syn, draft=False)
+    assert not any((x.get("evidence") or {}).get("waiver") for x in j.lints)
+    assert not any("waived" in d["what"] for d in j.decisions)
+
+
+def test_the_d_drive_refusal_names_the_custody_rule_not_a_failing_drive():
+    p = NVO.take_custody_problems("D:/void-takes/37/N1.wav")
+    assert len(p) == 1 and "founder-voice custody rule" in p[0] and "takes never go on D:" in p[0]
+    assert "failing" not in p[0]
+    play = _play()
+    m = NVO.human_problems(_man(play, media="D:/omnibus-media/37/voice"), play, **OK)
+    assert len(m) == 1 and "takes never go on D:" in m[0] and "failing" not in m[0]

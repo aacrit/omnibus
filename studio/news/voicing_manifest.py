@@ -44,8 +44,11 @@ under the top-level ``media``, or a path under C:/void-takes), ``sha256`` (the t
 it was read against), ``dur_s`` and ``words`` (forced alignment); optionally ``extent`` ({start_s, end_s}: the read
 inside the take, placed 50 ms before to 120 ms after, narrator.placed_span) and ``rescued`` (the neural rescue was
 used). A top-level ``session`` ({id, room_tone_dbfs}) records the sitting. ``human_problems`` holds them to:
-- custody: a take lives under C:/void-takes only, never on D: (failing) and never inside a git working copy
-  (``take_custody_problems``); no audio enters the repo;
+- custody: a take lives under C:/void-takes only, never on D: (founder-voice custody rule; D: holds media, not
+  takes) and never inside a git working copy (``take_custody_problems``); no audio enters the repo;
+- the founder's per-line waiver (``voice_clean_waiver`` on a screenplay line, render.py; founder ruling 2026-12-11)
+  covers voice-clean alone. It is never read here: a stale take, a misread, a missing line or a custody refusal is
+  never waived;
 - one narrator per episode: every narration line is the founder's take; a line read by another voice is a fill,
   refused;
 - a take read against another text is refused: the line goes to pickups;
@@ -146,11 +149,13 @@ def bare_name(w: str) -> bool:
 def take_custody_problems(where: str, *, in_git=None) -> list[str]:
     """Custody of a founder take (recording hub decision 2026-12-04; charter amendment 2026-12-10): the take as the
     engine reads it (``take``: the manifest's media joined to the record's file name) lives under C:/void-takes only.
-    D: is refused by name (the failing drive), and so is any other place; ``in_git`` (a callable on the path, render.py
-    passes a real check) refuses a take inside a git working copy, C:/void-takes included if it ever became one."""
+    D: is refused by name (D: holds media, never takes), and so is any other place; ``in_git`` (a callable on the
+    path, render.py passes a real check) refuses a take inside a git working copy, C:/void-takes included if it ever
+    became one."""
     p = _posix(where)
     if PureWindowsPath(p).drive.lower() == "d:":
-        return [f"{p} is on D:, the failing drive: a founder take lives on C: only (C:/void-takes)"]
+        return [f"{p} is on D:: under the founder-voice custody rule takes never go on D: (it holds media, not takes); "
+                "a founder take lives on C: only (C:/void-takes)"]
     if not under_takes_root(p):
         return [f"{p} is not under C:/void-takes: a founder take lives there only (never in the repo, Actions or D:)"]
     if in_git is not None and in_git(p):
@@ -345,7 +350,8 @@ def human_problems(man, play: dict, *, exists=None, read_sha=None, text_sha=None
     media = man.get("media")
     if media is not None and not (isinstance(media, str) and under_takes_root(_posix(media).rstrip("/") + "/x")):
         drive = PureWindowsPath(_posix(media)).drive.lower() if isinstance(media, str) else ""
-        where = "is on D:, the failing drive" if drive == "d:" else "is not under C:/void-takes"
+        where = ("is on D:, and under the founder-voice custody rule takes never go on D: (it holds media, not takes)"
+                 if drive == "d:" else "is not under C:/void-takes")
         return [f"{PATH.as_posix()} media {media!r} {where}: founder takes live under C:/void-takes only"]
     out, unrecorded = [], []
     for ln in voiced_lines(play):

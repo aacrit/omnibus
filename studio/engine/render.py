@@ -6591,7 +6591,12 @@ def voice_clean_waiver(ln: dict | None) -> tuple[dict | None, str | None]:
     lines "good enough for this draft"). The line states ``voice_clean_waiver: {by: "founder", date: "YYYY-MM-DD",
     ruling: "<the founder's words>"}``. Returns (the waiver, None) when it is well formed, (None, why) when it is
     present but not, and (None, None) when the line has none. Only the founder waives; the lint still runs and is
-    journaled with its measures, as a warning that names the ruling."""
+    journaled with its measures, as a warning that names the ruling.
+
+    omnibus (docs/decisions/2026-12-11-founder-may-waive-a-line-s-cleanliness-not-its-words.md): the waiver applies,
+    issue 37 included, and covers voice-clean alone (the floor, hiss and speech-change findings of a human read). It
+    is read only by journal_take's voice-clean branch: a take read against another text, a misread, a missing line
+    or a custody refusal (narrator-takes-voiced, voicing-manifest) is never waived."""
     w = (ln or {}).get("voice_clean_waiver")
     if w is None:
         return None, None
