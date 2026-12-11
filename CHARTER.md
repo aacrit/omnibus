@@ -8,7 +8,9 @@ At most 5 surfaces for v1. Any surface added later needs a charter amendment. Fr
 | Episode `/e/<issue>` | Our own player (1080p and 720p from R2, range requests, no cookies), chapters, captions, transcript. In Spark: the week's record as a page, `/e/32` "Week 32, in sources" (`week_opened`) | `episode_completed` | 2027-03-14 |
 | Sources `/e/<issue>/sources` | Every shot to its source, licence, credit and treatment; the ladder data behind every board; the echo's horizon and sources; the voice disclosure; corrections | `source_opened` | 2027-03-14 |
 | Corrections `/e/<issue>/correct` | Anyone can flag an error; accepted corrections are read in the next episode and listed here | `correction_submitted` | 2027-03-14 |
-| Studio (local CLI `omnibus`, the cloud drafting routine, the Board ask) | Snapshot, rundown, screenplay, lints, narration, render, QC, publish | `episode_published` | 2027-03-14 |
+| Studio (local CLI `omnibus`, the cloud drafting routine, the Board ask) | Snapshot, rundown, screenplay, lints, narration (the founder's read in the local recording hub, with the labelled Kokoro fallback for clock weeks per the 2026-12-04 hub rule; takes stay on C: only, never in Actions, git or D:), render (the engine builds layers and stems, loom assembles the Resolve timeline, Resolve finishes), QC, publish | `episode_published` | 2027-03-14 |
+
+Amended 2026-12-10 by the founder: the founder's read and Resolve finishing join the Studio row (`docs/decisions/2026-12-10-charter-founder-read-and-resolve-weekly.md`).
 
 `/privacy` (aggregate counts, the form, the rate limit) and `/feed.xml` ship with Home. Events other than `page_view`, `episode_completed` and `week_opened` are added to `contract.yaml` by the ticket that builds their surface.
 
@@ -30,14 +32,14 @@ Reading the counts: every count is capped by its daily ceiling, and a browser-se
 - YouTube publishing before the Data API audit passes; Shorts or clips; comments; accounts; dubbing or non-English subtitles; live; guests or interviews.
 - Any opinion segment (the weekly edition's generated opinions are not used).
 - Day-precision "on this day" history (the echo matches by mechanism, not by date).
-- Resolve finishing on the weekly path (per-episode opt-in only); a founder voice-recording workflow; PeerTube; a US edition; a mobile app.
+- PeerTube; a US edition; a mobile app.
 - Any product-side LLM call.
 
 ## Workflows: 8 (gate, verify-production, branch-prune, snapshot, studio-full, episode-draft, probe-hosts, capture)
 
 `studio-full` (added 2026-11-12) runs the lifted engine's whole test suite (`studio/tests`, about 2,560
 cases); the per-commit `gate` runs only a fast subset (`docs/decisions/2026-11-12-studio-test-s-real-ci-timings-every-test-tweak-and-main-s-branch-prote.md`).
-`episode-draft` (added 2026-11-13, C8) renders an episode's CPU-heavy draft on Actions, dispatched by hand per episode (`docs/decisions/2026-11-13-c8-the-cpu-heavy-draft-runs-on-github-actions-episode-draft-yml.md`).
+`episode-draft` (added 2026-11-13, C8) renders an episode's CPU-heavy draft on Actions, dispatched by hand per episode: the graphics, the Kokoro narration, the sources, and the engine's draft with its layers and stems. The founder's takes never go there, and every episode is finished in Resolve (`docs/decisions/2026-11-13-c8-the-cpu-heavy-draft-runs-on-github-actions-episode-draft-yml.md`, `docs/decisions/2026-12-10-charter-founder-read-and-resolve-weekly.md`).
 
 `probe-hosts` (added 2026-11-13, C0 of the footage capture) is manual dispatch only: it probes the capture
 job's hosts once with the fetcher's honest identity, no retries (`docs/decisions/2026-11-13-c0-the-capture-hosts-probed-once-from-github-actions.md`).
