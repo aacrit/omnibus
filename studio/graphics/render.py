@@ -826,9 +826,6 @@ def render_episode(rundown: dict, out_dir: Path, *, until_s: float | None = None
     The v2 cards (design/spec-info-graphics.md): a screenplay whose cards sit within 12 frames of a cut is refused
     before any browser work (`motion.overlay_timing_problems`), and each brief strip is placed (and, with the
     desk, dated) by its brief (`brief_positions`)."""
-    problems = motion.overlay_timing_problems(rundown)
-    if problems:
-        raise ValueError("v2 graphics too close to a cut (spec 1): " + "; ".join(problems))
     out_dir.mkdir(parents=True, exist_ok=True)
     PH = PLACEHOLDERS
     ctx = {"rights": rights, "issue": rundown.get("issue"), "as_of": rundown.get("as_of") or "",
@@ -860,6 +857,9 @@ def render_episode(rundown: dict, out_dir: Path, *, until_s: float | None = None
             continue
         g = max(uses, key=lambda u: _shot_len(u["shot"]))       # the first of the longest, when they tie
         todo.append(dict(g, shot=dict(g["shot"], id=gid), position=positions.get(gid)))
+    problems = motion.overlay_timing_problems(rundown)
+    if problems:
+        raise ValueError("v2 graphics too close to a cut (spec 1): " + "; ".join(problems))
     with shoot.chromium() as browser:
         run = Run(browser, out_dir)
         for g in todo:
