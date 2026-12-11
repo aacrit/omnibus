@@ -1,0 +1,114 @@
+/* void omnibus: v2 information graphics at 1920x1080 (design/spec-info-graphics.md).
+   Retro frame, modern information: the lower third, SOT super, locator and
+   brief strip in void news's house style. Colours only through
+   ../../tokens.css; layered over frame.css (the slot, the field, the type
+   registers). 16:9 title-safe x 192 to 1728, y 108 to 972; action-safe
+   x 96 to 1824. No grain, glow or screen effect on any layer. */
+
+/* ---- The plate: void news's card laid on a picture ---------------------- */
+.v2-plate {
+  position: absolute; left: 192px; bottom: 108px;            /* bottom edge on y 972 */
+  background: var(--color-plate);
+  border-top: 1px solid var(--color-plate-rule);
+  border-radius: var(--radius-plate);
+  padding: 22px 32px 24px;
+  min-width: 360px;
+  white-space: nowrap;
+  animation: v2-rise var(--dur-morph) var(--ease-cinematic) both;
+}
+.v2-plate > .v2-line { animation: v2-line var(--dur-morph) var(--ease-cinematic) both; }
+.v2-plate > .v2-line:nth-child(2) { animation-delay: 60ms; }
+.v2-plate > .v2-line:nth-child(3) { animation-delay: 120ms; }
+.v2-plate > .v2-line:nth-child(4) { animation-delay: 180ms; }
+
+.v2-place { display: block; font-family: var(--font-board); font-weight: 600; font-size: var(--bc2-place);
+  line-height: 1.05; letter-spacing: -0.015em; color: var(--o-white); }
+.v2-echo .v2-place { font-style: italic; }
+.v2-name { display: block; font-family: var(--font-structure); font-weight: 700; font-size: var(--bc2-name);
+  line-height: 1.1; letter-spacing: -0.01em; color: var(--o-white); }
+.v2-date { display: block; margin-top: 10px; font-family: var(--font-data); font-variant-numeric: tabular-nums;
+  font-size: var(--bc2-meta); line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; color: var(--o-grey-2); }
+.v2-role { display: block; margin-top: 8px; font-family: var(--font-caps); font-weight: 600; font-size: var(--bc2-meta);
+  line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; color: var(--o-grey-2); }
+.v2-third { display: block; margin: 12px -32px 0; padding: 12px 32px 0; border-top: 1px solid var(--color-plate-rule);
+  font-family: var(--font-caps); font-weight: 600; font-size: var(--bc2-meta); line-height: 1.2;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--o-grey-2); }
+
+/* ---- The provenance dot and its label (spec 3.5, kept) ----------------- */
+.v2-dot { position: absolute; left: calc(100% + 16px); top: 44px; width: 20px; height: 20px; margin-top: -10px;
+  border-radius: var(--radius-pill); background: var(--o-chrome); box-shadow: 0 0 0 4px var(--o-black); }
+.v2-echo .v2-dot { background: var(--o-echo-accent); }
+.v2-dot-label { position: absolute; left: calc(100% + 48px); top: 44px; transform: translateY(-50%);
+  background: var(--color-plate); border-radius: var(--radius-plate); padding: 4px 12px;
+  font-family: var(--font-data); font-size: var(--bc2-label); line-height: 1.25; letter-spacing: 0.06em;
+  text-transform: lowercase; color: var(--o-grey-2);
+  animation: v2-ink var(--dur-normal) var(--ease-out) 600ms both; }
+
+/* ---- Brief strip: one line ------------------------------------------------ */
+.v2-strip { padding: 0 28px; height: 56px; display: flex; align-items: center; min-width: 0; }
+.v2-strip .v2-line { display: inline-flex; align-items: center; }
+.v2-strip-place { font-family: var(--font-caps); font-weight: 600; font-size: var(--bc2-strip); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--o-white); line-height: 1; }
+.v2-strip-sep { width: 1px; height: 24px; margin: 0 20px; background: var(--color-plate-rule); }
+.v2-strip-date, .v2-strip-pos { font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: var(--bc2-meta);
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--o-grey-2); line-height: 1; }
+.v2-strip-pos { margin-left: 40px; }
+
+/* ---- Locator --------------------------------------------------------------- */
+.v2-map { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.v2-map .sea { fill: var(--color-sea); }
+.v2-map .land { fill: var(--color-land); stroke: var(--color-coast); stroke-width: 1.5; stroke-linejoin: round; }
+.v2-map .land-focus { fill: var(--color-land-focus); stroke: var(--color-coast); stroke-width: 1.5; stroke-linejoin: round; }
+.v2-map .border { fill: none; stroke: var(--color-border); stroke-width: 1; stroke-dasharray: 6 6; }
+.v2-map .ring { fill: none; stroke: var(--o-chrome); stroke-width: 2; transform-box: fill-box; transform-origin: center;
+  animation: v2-mark var(--dur-normal) var(--spring-snappy) both; }
+.v2-map .pin { fill: var(--o-white); stroke: var(--color-sea); stroke-width: 3; }
+.v2-map .leader { stroke: var(--o-white); stroke-width: 1.5; }
+.v2-map .country { font-family: var(--font-caps); font-weight: 600; font-size: var(--bc2-map-country); letter-spacing: 0.14em;
+  fill: var(--o-grey-2); }
+.v2-map .country.on-focus { fill: var(--o-white); }
+.v2-map-place { position: absolute; background: var(--color-plate); border-top: 1px solid var(--color-plate-rule);
+  border-radius: var(--radius-plate); padding: 10px 22px 12px; font-family: var(--font-board); font-weight: 600;
+  font-size: var(--bc2-map-place); line-height: 1.05; letter-spacing: -0.015em; color: var(--o-white); white-space: nowrap;
+  animation: v2-rise var(--dur-morph) var(--ease-cinematic) 240ms both; }
+.v2-scale { position: absolute; left: 192px; bottom: 108px; display: flex; flex-direction: column; gap: 8px; }
+.v2-scale-bar { display: block; height: 4px; background: var(--o-grey-2); }
+.v2-scale-label, .v2-source { font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: var(--bc2-source);
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--o-grey-2); line-height: 1; }
+.v2-source { position: absolute; right: 192px; bottom: 108px; text-align: right; }
+
+/* The placeholder notice: a review aid, never drawn by the engine. */
+.v2-placeholder { position: absolute; left: 192px; top: 108px; max-width: 760px; padding: 14px 20px;
+  border: 2px dashed var(--o-stair-4); background: var(--color-plate); border-radius: var(--radius-plate);
+  font-family: var(--font-data); font-size: 22px; line-height: 1.35; color: var(--o-grey-2); }
+.v2-placeholder b { display: block; font-family: var(--font-caps); font-weight: 600; font-size: 24px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--o-white); margin-bottom: 4px; }
+
+/* ---- Review-only: the picture slot's note, and the transition sheet ----- */
+.v2-slot-note { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); text-align: center; white-space: nowrap; }
+.v2-slot-note .big { font-family: var(--font-caps); font-weight: 600; font-size: 40px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--o-grey-2); }
+.v2-slot-note .sub { margin-top: 12px; font-family: var(--font-data); font-size: 24px; color: var(--o-grey-2); }
+.v2-sheet { position: absolute; inset: 0; background: var(--o-black); display: grid;
+  grid-template-columns: 912px 912px; grid-template-rows: 513px 513px; gap: 24px 24px; padding: 15px 36px 0; }
+.v2-sheet[hidden], .frame[hidden] { display: none; }
+.v2-sheet figure { position: relative; margin: 0; width: 912px; height: 513px; overflow: hidden; }
+.v2-sheet iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0;
+  transform: scale(0.475); transform-origin: 0 0; }
+.v2-sheet figcaption { position: absolute; left: 0; bottom: 0; background: var(--color-plate); padding: 6px 12px;
+  font-family: var(--font-data); font-size: 20px; color: var(--o-grey-2); font-variant-numeric: tabular-nums; }
+
+/* Frame states for the transition sheet (static, so a screenshot is exact). */
+.v2-hidden .v2-plate, .v2-hidden .v2-dot-label { display: none; }
+.v2-midrise .v2-plate { animation: none; opacity: 0.55; transform: translateY(6px); }
+.v2-midrise .v2-plate > .v2-line { animation: none; }
+.v2-midrise .v2-dot-label { display: none; }
+
+@keyframes v2-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes v2-line { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes v2-ink { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes v2-mark { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-plate, .v2-plate > .v2-line, .v2-dot-label, .v2-map .ring, .v2-map-place { animation: none; }
+}

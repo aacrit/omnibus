@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>Brief strip v2</title>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="frame.css">
+<link rel="stylesheet" href="info-v2.css">
+<!-- Issue 37, brief 8 of 10 in episodes/37/rundown.json briefs_order:
+     "Militants Attack Reko Diq Mining Camp in Balochistan Leaving Eight Dead",
+     printed 2026-12-06 (episodes/37/desk.json; data/week-37.json
+     days[6]). The date is that printed row's, the one that names the place
+     and carries the headline; never the thread's first day (its 2 Dec row is
+     a different event and names no Reko Diq). ?state=tease drops the position (the tease is
+     four stories, not a run). No dot: the strip names no voice. -->
+</head>
+<body>
+<div class="frame">
+  <div class="slot" aria-label="Footage slot"><div class="slot-frame"></div>
+    <div class="v2-slot-note"><div class="big">Footage slot · the brief's picture</div>
+      <div class="sub">Issue 37 has 0 s of cleared footage (rundown notes). No picture is fetched for a mock.</div></div>
+  </div>
+  <div class="v2-plate v2-strip" role="img" aria-label="Reko Diq, Balochistan, Sunday 6 December 2026, brief 8 of 10">
+    <span class="v2-line v2-strip-place">Reko Diq, Balochistan</span>
+    <span class="v2-line"><span class="v2-strip-sep" aria-hidden="true"></span><span class="v2-strip-date">Sun 06 Dec 2026</span></span>
+    <span class="v2-line v2-strip-pos" id="pos">8 / 10</span>
+  </div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("state") === "tease") document.getElementById("pos").remove();
+</script>
+</body>
+</html>

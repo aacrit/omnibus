@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>SOT super v2</title>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="frame.css">
+<link rel="stylesheet" href="info-v2.css">
+<!-- Issue 37. Default: the Gaza package (rank 3). void news's headline of
+     2026-12-04, "US General Warns Gaza Deployment Is Risky as Winter Floods
+     Deepen Crisis", names no general, so the super sets the role only.
+     ?state=named: package 2, "Israeli Opposition Leader Gadi Eisenkot Nears
+     Coalition Government Deal": name and role are the headline's own words.
+     ?state=third: the named super with a third line; issue 37 has no
+     transcript, so its words are the slot's role, TRANSLATION · {SOURCE}.
+     The dot carries no label: a SOT is the speaker's own recorded voice. -->
+</head>
+<body>
+<div class="frame">
+  <div class="slot" aria-label="Footage slot"><div class="slot-frame"></div>
+    <div class="v2-slot-note"><div class="big">Footage slot · the speaker's own sound</div>
+      <div class="sub">Issue 37 has 0 s of cleared footage (rundown notes). No picture is fetched for a mock.</div></div>
+  </div>
+  <div class="v2-plate" id="plate" role="img" aria-label="US general">
+    <span class="v2-line v2-name" id="name">US general</span>
+    <span class="v2-dot" aria-hidden="true"></span>
+  </div>
+</div>
+<script>
+  (function () {
+    var s = new URLSearchParams(location.search).get("state");
+    if (s !== "named" && s !== "third") return;
+    var plate = document.getElementById("plate");
+    document.getElementById("name").textContent = "Gadi Eisenkot";
+    var role = document.createElement("span");
+    role.className = "v2-line v2-role";
+    role.textContent = "Israeli opposition leader";
+    plate.insertBefore(role, plate.querySelector(".v2-dot"));
+    var label = "Gadi Eisenkot, Israeli opposition leader";
+    if (s === "third") {
+      var third = document.createElement("span");
+      third.className = "v2-line v2-third";
+      third.textContent = "Translation · {source}";
+      document.querySelector(".v2-slot-note .sub").textContent = "Third line shown as its slot, TRANSLATION · {SOURCE}: issue 37 has no transcript to quote.";
+      plate.insertBefore(third, plate.querySelector(".v2-dot"));
+      label += ", translation";
+    }
+    plate.setAttribute("aria-label", label);
+  })();
+</script>
+</body>
+</html>
