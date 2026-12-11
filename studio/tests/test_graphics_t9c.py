@@ -323,21 +323,32 @@ def test_cut_runs_must_be_in_order_and_long_enough():
 DEAL = "The deal is unacceptable to the three parties and remains nonbinding for all of them. Talks resume in March."
 
 
-def test_runs_stand_as_whole_words_and_an_uncut_paragraph_is_a_whole_sentence():
+def test_runs_stand_as_whole_words_and_an_uncut_paragraph_is_whole():
     from studio.graphics import data
     recs = data.page_records({"items": [{"id": "d"}], "transcripts": [{"id": "t-d", "item_id": "d", "text": DEAL}]})
 
     def probs(para):
         return data.page_record_problems(data.page_spec(_page_shot([para], "d")), recs)
-    assert probs("acceptable to the three parties [\u2026] binding for all of them.")        # inside words: refused
+    assert probs("acceptable to the three parties [\u2026] binding for all of them. [\u2026]")   # inside words
     assert probs("The deal is unacceptable to the three parties and remains nonbinding for all of th")
-    assert probs("unacceptable to the three parties")                                      # uncut, not a sentence
-    assert probs("The deal is unacceptable [\u2026] nonbinding for all of them.") == []    # word-bounded cut
-    assert probs("The deal is unacceptable to the three parties and remains nonbinding for all of them.") == []
-    assert probs("Talks resume in March.") == [] and probs(DEAL) == []
+    assert probs("The deal is unacceptable to the three parties and remains nonbinding for all of them.")  # a part, uncut
+    assert probs("The deal is unacceptable [\u2026] nonbinding for all of them.")   # drops the end with no cut there
+    assert probs("The deal is unacceptable [\u2026] nonbinding for all of them. [\u2026]") == []   # word-bounded cuts
+    assert probs(DEAL) == []                                                               # the whole text
 
 
-def test_a_sentence_keeps_its_closing_quote():
+NAVY = "It is not true that the U.S. Navy struck the ship. The review continues."
+
+
+def test_a_part_without_a_visible_cut_or_a_cut_that_drops_a_negation_is_refused():
     from studio.graphics import data
-    text = 'He said "we will not sign." Then he left the hall.'
-    assert 'He said "we will not sign."' in data._whole_units(text) and "Then he left the hall." in data._whole_units(text)
+    recs = data.page_records({"items": [{"id": "n"}], "transcripts": [{"id": "t-n", "item_id": "n", "text": NAVY}]})
+
+    def probs(para):
+        return data.page_record_problems(data.page_spec(_page_shot([para], "n")), recs)
+    assert probs("Navy struck the ship.")
+    assert probs("Navy struck the ship. The review continues.")
+    assert "negation" in probs("[\u2026] the U.S. Navy struck the ship. [\u2026]")[0]
+    assert probs("[\u2026] the U.S. Navy struck the ship.")              # cut before it, the rest dropped unmarked
+    assert probs("It is not true that the U.S. Navy struck the ship. [\u2026]") == []
+    assert probs(NAVY) == []
