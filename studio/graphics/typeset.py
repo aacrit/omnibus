@@ -16,6 +16,7 @@ ledger, and only then injects the real ``file:///`` paths.
 from __future__ import annotations
 
 import html as _html
+import re
 
 from . import layout
 from . import svgparts
@@ -31,6 +32,7 @@ from .data import (
     EndBoardSpec,
     LocatorSpec,
     LowerThirdSpec,
+    PageSpec,
     SotSuperSpec,
     TestCardSpec,
     TitleMacroSpec,
@@ -640,4 +642,38 @@ def brief_strip_html(spec: BriefStripSpec, *, tokens_css: str, frame_css: str, g
         + '<div class="bstrip-rule"></div>'
         + f'<div class="bstrip-line bc-mono">{esc(line)}</div>'
         + "</div></div>\n" + _TAIL
+    )
+
+
+# ---- page (T9c): a primary document, typeset verbatim ------------------------
+
+_DIGIT_RUN = re.compile(r"\d(?:[\d,.:/\u2013-]*\d)?")
+
+
+def mono_digits(text: str) -> str:
+    """``text`` escaped, every run of figures in the data face (spec 1.2: every numeral in IBM Plex Mono), the
+    words around them as they are."""
+    out, at = [], 0
+    for m in _DIGIT_RUN.finditer(text):
+        out.append(esc(text[at:m.start()]) + f'<span class="bc-mono">{esc(m.group())}</span>')
+        at = m.end()
+    return "".join(out) + esc(text[at:])
+
+
+def page_html(spec: PageSpec, *, tokens_css: str, frame_css: str, graphics_css: str = "", body_px: int = 40) -> str:
+    """A primary document on the house paper: its own head lines (Barlow caps), the record's words verbatim
+    (Playfair), the source line (Inter), every numeral in the data face. No party label is set (T5: not on screen
+    until T6's party-label lint). The Echo's pages sit on the umber field. ``body_px`` is the body's size;
+    render.py steps it down until the page holds the words, never cutting one."""
+    title = "".join(f'<p class="pg-title-line bc-caps">{mono_digits(t)}</p>' for t in spec.title)
+    body = "".join(f'<p class="pg-para">{mono_digits(p)}</p>' for p in spec.body)
+    field = "field pg-field pg-field--echo" if spec.echo else "field pg-field"
+    return (
+        _head(f"Page, {spec.source_id}", tokens_css=tokens_css, frame_css=frame_css, graphics_css=graphics_css)
+        + f'<div class="frame"><div class="{field}">'
+        + f'<div class="pg-sheet" role="img" aria-label="{esc(spec.source_id)}" style="--pg-body:{int(body_px)}px">'
+        + f'<div class="pg-title">{title}</div>'
+        + f'<div class="pg-body">{body}</div>'
+        + f'<div class="pg-source">{mono_digits(spec.source)}</div>'
+        + "</div></div></div>\n" + _TAIL
     )

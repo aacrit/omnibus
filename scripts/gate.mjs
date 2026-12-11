@@ -91,6 +91,8 @@ const STEPS = [
           // show bible v2, ticket 4: bumper, locator, sot_super, brief_strip, render_episode's pure half.
           "studio/tests/test_graphics_verify.py",
           "studio/tests/test_graphics_render_episode.py",
+          // T9c (#45): clock, slates, credits, end board, page and title from a v2 screenplay, pure (<1 s)
+          "studio/tests/test_graphics_t9c.py",
           "-q", "-p", "no:cacheprovider",
         ],
         { cwd: repoRoot, stdio: "inherit", shell: false },
