@@ -354,6 +354,7 @@ const readOpt = (p: string) => (existsSync(p) ? { doc: JSON.parse(readText(p)), 
 for (const [label, dir, episodeDir] of [
   ["week 33 (regression fixture)", "tests/fixtures/rundown/week-33", "tests/fixtures/rundown/week-33"],
   ["issue 35", "episodes/35", "episodes/35"],
+  ["issue 37", "episodes/37", "episodes/37"],
 ] as const) {
   describe(label, () => {
     it("is rebuilt byte for byte from its own pin", { timeout: 240_000 }, () => {
@@ -376,6 +377,16 @@ for (const [label, dir, episodeDir] of [
     });
   });
 }
+
+describe("issue 37's ranking against its weekly edition", () => {
+  it("puts the weekly edition's cover at rank 1", () => {
+    const c = JSON.parse(readText(path.join(root, "episodes/37/weekly-crosscheck.json")));
+    expect(c.issue).toBe(37);
+    expect(c.weekly_edition_seen).toBe(true);
+    expect(c.covers.map((x: any) => x.our_rank)).toEqual([1]);
+    expect(c.agree).toBe(true);
+  });
+});
 
 describe("week 33's reproduced score against its weekly edition", () => {
   it("puts the weekly edition's two covers at ranks 1 and 2", () => {
