@@ -69,7 +69,7 @@ def rundown() -> dict:
 
 
 def echo_pick() -> dict:
-    return {"issue": ISSUE, "period_documents": [{"id": "src-1952", "date": "1952-11-04", "quote": READER_2,
+    return {"issue": ISSUE, "chosen": {"slug": "ward-count-1952"}, "period_documents": [{"id": "src-1952", "date": "1952-11-04", "quote": READER_2,
                                                   "quote_sha256": h(READER_2)}],
             "no_bridge": {"must_not_appear_in_echo_lines": ["Ruritania", "Strelsau", "Zenda", "Jane Doe", "Doe"]}}
 

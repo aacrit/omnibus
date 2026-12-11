@@ -620,6 +620,11 @@ def _render_title(run: "Run", shot: dict, tm, PH: dict) -> None:
     """The v1 typed-paper macro (3.2) from ``tm``: the same typesetting, measures and motion as week 33's."""
     gid = shot.get("asset") or shot["id"]
     rows = typeset.title_rows(tm)
+    # The DOM check below compares the page to these rows, so the rows themselves must be the title's lines: when
+    # no line needs wrapping, every row but the week line is a line, character for character (the segment lines'
+    # three-column indent included).
+    if all(len(ln) <= tm.columns for ln in tm.lines) and rows[:-1] != list(tm.lines):
+        raise ValueError(f"{gid}: title macro rows {rows[:-1]} are not the title's lines {list(tm.lines)}")
     t = typeset.title_macro_html(tm, **PH)
     with run.session(t, where=gid, check_bias=True) as page:
         if not page.evaluate("document.fonts.check('43px \"IBM Plex Mono\"')"):
@@ -688,6 +693,12 @@ def render_episode(rundown: dict, out_dir: Path, *, until_s: float | None = None
            "records": records if records is not None else data.page_records(rights, rundown2, echo),
            "cited": cited_ids(rundown, rights)}
     title = title_spec(rundown, rundown2, echo) if rundown2 is not None else None
+    if rundown2 is not None and TITLE.echo_bumpers(rundown):
+        # The Echo bumper's year is the title's (studio.news.title.echo_year), refused before any browser opens.
+        year = TITLE.echo_year(rundown2, echo)
+        bad = TITLE.echo_bumper_mismatches(rundown, year)
+        if bad:
+            raise ValueError(f"the Echo bumper draws {bad}, but the title's Echo year is {year}")
     groups: dict = {}
     for g in graphics_shots(rundown):
         subtype = g["shot"].get("subtype")

@@ -1,4 +1,6 @@
-# 2026-11-22: T7 does not touch `studio/graphics/render.py` (builder, coordinating with T9c)
+# 2026-11-22: the title's lint and recompositor live in `studio/news`; superseded on 2026-12-11 in what it says about `studio/graphics/render.py`, which now draws the recompositor's build (builder, coordinating with T9c)
+
+*As written on 2026-11-22, this file said T7 does not touch `studio/graphics/render.py`. That part no longer holds; see the amendment at the end.*
 
 Ticket 4 left the title unrendered in `render_episode` (its drawn shot, `kind: "drawn"`, is skipped by `graphics_shots`, which only walks `kind: "graphic"` shots; `V2_RENDERERS` has no title entry). T9c (branch `t9c/render-35`, open as PR #45) is concurrently wiring a basic title renderer into `V2_RENDERERS`, reusing the v1 title-macro renderer, so issue 35 can render on Actions without waiting on this ticket.
 

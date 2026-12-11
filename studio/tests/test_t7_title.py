@@ -38,7 +38,7 @@ ISSUE_35_RUNDOWN = {
     ],
     "echo": {"id": "yalta-conference-1945", "bank_commit": "e635665870796d6a37061be47f850260894f5565"},
 }
-ISSUE_35_ECHO_PICK = {"year": 1945}
+ISSUE_35_ECHO_PICK = {"year": 1945, "chosen": {"slug": "yalta-conference-1945"}}
 ISSUE_35_WANT = {
     "title_lines": [
         "1  KERCH      THE BRIDGE IS STRUCK THREE TIMES",
@@ -128,11 +128,41 @@ def test_week_line_spans_two_months_when_the_window_does():
 
 def test_echo_year_prefers_the_echo_pick_then_the_rundowns_own_then_the_bank_id():
     rundown = copy.deepcopy(ISSUE_35_RUNDOWN)
-    assert TITLE.echo_year(rundown, {"year": 1945}) == "1945"
+    yalta = {"slug": "yalta-conference-1945"}
+    assert TITLE.echo_year(rundown, {"year": 1945, "chosen": yalta}) == "1945"
     assert TITLE.echo_year(rundown, None) == "1945"             # falls back to the id's -YYYY suffix
-    assert TITLE.echo_year(rundown, {"year": 1962}) == "1962"   # the echo pick wins when it disagrees
+    assert TITLE.echo_year(rundown, {"year": 1944, "chosen": yalta}) == "1944"   # over the id: the pick's call
     rundown["echo"]["year"] = 1952
     assert TITLE.echo_year(rundown, None) == "1952"
+    assert TITLE.echo_year(rundown, {"chosen": yalta}) == "1952"     # a pick stating no year defers to the rundown
+
+
+def test_echo_year_refuses_a_pick_that_disagrees_with_the_rundown():
+    rundown = copy.deepcopy(ISSUE_35_RUNDOWN)
+    rundown["echo"]["year"] = 1952
+    with pytest.raises(ValueError, match="states 1962 but rundown.echo.year states 1952"):
+        TITLE.echo_year(rundown, {"year": 1962, "chosen": {"slug": "yalta-conference-1945"}})
+    rundown["echo"] = {"id": "yalta-conference-1945", "horizon": "1945-03-01"}
+    with pytest.raises(ValueError, match="rundown.echo.horizon"):
+        TITLE.echo_year(rundown, {"chosen": {"slug": "yalta-conference-1945", "as_of": "1946-01-01T00:00:00Z"}})
+
+
+def test_echo_year_refuses_a_pick_that_names_no_entry_when_the_rundown_does():
+    with pytest.raises(ValueError, match="names no entry"):
+        TITLE.echo_year(ISSUE_35_RUNDOWN, {"year": 1945})
+    assert TITLE.echo_year({"echo": {}}, {"year": 1945}) == "1945"   # with no rundown id, there is nothing to match
+
+
+@pytest.mark.parametrize("year", [True, -1274, 45, "c. 1956", 1956.0])
+def test_echo_year_refuses_a_year_field_that_is_not_a_plain_ad_year(year):
+    with pytest.raises(ValueError, match="four-digit AD year"):
+        TITLE.echo_year({"echo": {"year": year}}, None)
+
+
+@pytest.mark.parametrize("horizon", ["c. 1956", "-1274-01-01", "1956"])
+def test_echo_year_refuses_a_horizon_that_is_not_an_iso_date(horizon):
+    with pytest.raises(ValueError, match="ISO date"):
+        TITLE.echo_year({"echo": {"horizon": horizon}}, None)
 
 
 def test_echo_year_raises_with_none_of_the_three():
@@ -159,11 +189,61 @@ def test_echo_year_horizon_then_date_display_then_the_id():
     assert TITLE.echo_year(rundown, None) == "1940"
 
 
-def test_echo_year_refuses_a_span_with_two_years():
-    rundown = copy.deepcopy(ISSUE_35_RUNDOWN)
-    rundown["echo"] = {"id": "berlin-airlift", "date_display": "June 24, 1948 - May 12, 1949"}
-    with pytest.raises(ValueError, match="2 years"):
+@pytest.mark.parametrize("display", [
+    "June 24, 1948 - May 12, 1949",       # two years
+    "802-1431",                           # void news's angkor-khmer-empire at bb438244: a span, not 1431
+    "Winter 1814-15",                     # a span across a new year, not 1814
+    "c. 1956",                            # approximate
+    "circa 1956",
+    "1274 BCE",                           # an era: never printed as AD
+    "44 BC",
+    "15th century",
+    "1950s",                              # a decade
+    "1956?",
+    "300",                                # not four digits
+])
+def test_display_year_refuses_anything_but_one_plain_year(display):
+    with pytest.raises(ValueError):
+        TITLE.display_year(display)
+    rundown = {"echo": {"id": "an-entry", "date_display": display}}
+    with pytest.raises(ValueError):
         TITLE.echo_year(rundown, None)
+
+
+@pytest.mark.parametrize("display,year", [
+    ("July 26 - November 7, 1956", "1956"),       # issue 37's Suez, at void news bb438244
+    ("February 4 to 11, 1945", "1945"),           # a day range in one month
+    ("4 February 1945", "1945"),
+    ("1962", "1962"),
+    ("October 1962", "1962"),
+])
+def test_display_year_reads_one_plain_year(display, year):
+    assert TITLE.display_year(display) == year
+
+
+def test_display_year_is_none_with_no_number():
+    assert TITLE.display_year("undated") is None and TITLE.display_year(None) is None
+
+
+def test_a_span_id_has_no_year_suffix():
+    assert TITLE.ECHO_YEAR_RE.search("angkor-khmer-empire-802-1431") is None
+    with pytest.raises(ValueError, match="year"):
+        TITLE.echo_year({"echo": {"id": "angkor-khmer-empire-802-1431"}}, None)
+
+
+@pytest.mark.parametrize("rank", ["1", True, 1.0])
+def test_a_rank_that_is_not_an_integer_is_refused(rank):
+    rundown = copy.deepcopy(ISSUE_35_RUNDOWN)
+    rundown["stories"][0]["rank"] = rank
+    with pytest.raises(ValueError, match="not an integer"):
+        TITLE.packages_in_rank_order(rundown)
+
+
+def test_week_line_across_a_new_year_names_both_years():
+    rundown = copy.deepcopy(ISSUE_35_RUNDOWN)
+    rundown["edition"]["window"] = {"from": "2026-12-29", "to": "2027-01-04"}
+    rundown["edition"]["cutoff_utc"] = "2027-01-04T09:30:00Z"
+    assert TITLE.week_line(rundown) == "ISSUE 35   29 DEC 2026 TO 4 JAN 2027   CLOSED MON 4 JAN 09:30 UTC"
 
 
 def test_packages_with_a_rank_gap_are_refused():
@@ -248,9 +328,68 @@ def test_issue_37_title_once_slugs_are_written(tmp_path):
     assert list(tm.lines) == want["title_lines"] and tm.week_line == want["week_line"]
 
 
-def test_the_cli_says_why_issue_37_cannot_be_recomposited_yet(capsys):
-    assert TITLE.main([str(ISSUE_37)]) == 2
-    assert "cannot be recomposited yet" in capsys.readouterr().err
+def test_title_rows_keep_the_segment_lines_indent():
+    """PR #52 review: the paper's rows are the recompositor's lines verbatim, three-column indent included, then the
+    week line; the typeset HTML carries each row unchanged (.macro-rows prints with white-space: pre)."""
+    import re
+    from studio.graphics import data, render, typeset
+    want = TITLE.recompose(ISSUE_35_RUNDOWN, ISSUE_35_ECHO_PICK)
+    tm = data.TitleMacroSpec(lines=tuple(want["title_lines"]), week_line=want["week_line"], rate_cps=74.3)
+    rows = typeset.title_rows(tm)
+    assert rows == want["title_lines"] + [want["week_line"]]
+    assert "   AROUND THE WORLD" in rows and "   THE ECHO       1945" in rows
+    html = typeset.title_macro_html(tm, **{k: "" for k in render.PLACEHOLDERS})
+    assert re.findall(r'<div class="macro-row" data-row="\d+"><span>([^<]*)</span></div>', html) == rows
+
+
+def test_the_cli_says_why_issue_37_cannot_be_recomposited_yet(tmp_path, capsys):
+    """The CLI reads only what a screenplay names (news.rundown, news.echo_pick, through lints._resolve_path):
+    here the committed issue 37 rundown, by its repo path; it says which field the title still waits for."""
+    (tmp_path / "screenplay.json").write_text(json.dumps(
+        {"news": {"rundown": "episodes/37/rundown.json"}, "parts": []}), encoding="utf-8")
+    assert TITLE.main([str(tmp_path)]) == 2
+    err = capsys.readouterr().err
+    assert "cannot be recomposited yet" in err and "slot 'lead' has no place" in err
+
+
+def test_the_cli_reads_nothing_a_screenplay_does_not_name(tmp_path, capsys):
+    assert TITLE.main([str(ISSUE_37)]) == 2                      # issue 37 has a rundown.json but no screenplay
+    assert "no screenplay.json" in capsys.readouterr().err
+    (tmp_path / "rundown.json").write_text(json.dumps(ISSUE_35_RUNDOWN), encoding="utf-8")
+    (tmp_path / "echo-pick.json").write_text(json.dumps({"chosen": {"slug": "another-entry"}}), encoding="utf-8")
+    (tmp_path / "screenplay.json").write_text(json.dumps({"news": {"rundown": "rundown.json"}, "parts": []}),
+                                              encoding="utf-8")
+    assert TITLE.main([str(tmp_path)]) == 0                      # echo-pick.json is not named, so it is not read
+    assert "   THE ECHO       1945" in capsys.readouterr().out
+    (tmp_path / "screenplay.json").write_text(json.dumps({"parts": []}), encoding="utf-8")
+    assert TITLE.main([str(tmp_path)]) == 2
+    assert "names no rundown" in capsys.readouterr().err
+
+
+def _echo_bumper(play):
+    return next(s for p in play["parts"] if p["segment"] == "echo" for s in p["shots"] if s.get("subtype") == "bumper")
+
+
+def test_the_echo_bumpers_year_is_the_titles():
+    play, _, inputs = EP2.episode()
+    play = copy.deepcopy(play)
+    assert TITLE.echo_year(inputs["rundown"], inputs["echo"]) == "1952"
+    _echo_bumper(play)["shows"]["lines"] = ["THE ECHO", "ISSUE 99   2 TO 8 MAR 2026", "1952"]
+    res = NL.title_lines_checks(play, inputs)
+    assert any(c["unit"] == "part p-echo.G-BUMP-2.year" and c["ok"] for c in res)
+    _echo_bumper(play)["shows"]["lines"][2] = "1953"
+    bad = [c for c in NL.title_lines_checks(play, inputs) if not c["ok"]]
+    assert [(c["unit"], c["evidence"]) for c in bad] == [("part p-echo.G-BUMP-2.year", {"want": "1952", "got": "1953"})]
+
+
+def test_render_episode_refuses_an_echo_bumper_with_another_year(tmp_path, monkeypatch):
+    from studio.graphics import render
+    monkeypatch.setattr(render.shoot, "chromium", lambda: (_ for _ in ()).throw(AssertionError("a browser opened")))
+    play, _, inputs = EP2.episode()
+    play = copy.deepcopy(play)
+    _echo_bumper(play)["shows"]["lines"] = ["THE ECHO", "ISSUE 99   2 TO 8 MAR 2026", "1953"]
+    with pytest.raises(ValueError, match="Echo bumper draws"):
+        render.render_episode(play, tmp_path, rundown2=inputs["rundown"], echo=inputs["echo"])
 
 
 def test_render_episode_passes_the_echo_pick_to_the_title(tmp_path, monkeypatch):

@@ -45,8 +45,21 @@ MAX_SLUG_CHARS = 32                              # bible d: at most 32 character
 MAX_LINE_CHARS = 48                              # bible d: at most 48 characters, whole line
 PACKAGE_SLOT_RE = re.compile(r"^package_[1-9]\d*$")
 CUTOFF_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?Z$")
-ECHO_YEAR_RE = re.compile(r"-(\d{4})$")
-YEAR_IN_TEXT_RE = re.compile(r"(?<!\d)(\d{4})(?!\d)")
+# A bank id's trailing year: letters, then -YYYY (``yalta-conference-1945``). A span id (``...-802-1431``) does not
+# match: the character before the year's hyphen must be a letter.
+ECHO_YEAR_RE = re.compile(r"[a-z]-(\d{4})$")
+ISO_DATE_RE = re.compile(r"^(\d{4})-\d{2}-\d{2}")
+NUMBER_RE = re.compile(r"(?<!\d)\d{1,4}(?!\d)")
+_MONTH = (r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?"
+          r"|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?")
+# A day of the month written beside its month (``July 26``, ``7 November``, a range ``February 4 to 11``): a day,
+# not a candidate year.
+_DAY_RANGE = r"(?:\s*(?:-|–|to|and)\s*\d{1,2}(?!\d))?"
+DAY_OF_MONTH_RE = re.compile(rf"(?i)(?<![A-Za-z]){_MONTH}\s+\d{{1,2}}(?!\d){_DAY_RANGE}"
+                             rf"|(?<!\d)\d{{1,2}}{_DAY_RANGE}\s+{_MONTH}(?![A-Za-z])")
+# Era and approximation markers: a year beside one is not a plain AD year to print.
+ERA_MARKER_RE = re.compile(r"(?i)(?<![A-Za-z])(?:B\.?C\.?E?\.?|C\.?E\.?|A\.?D\.?|c\.|ca\.|circa|century|centuries)"
+                           r"(?![A-Za-z])|(?<!\d)\d{2,4}s(?![A-Za-z])|\?")
 
 BRIEFS_WORD = "AROUND THE WORLD"                 # graphic.BUMPER_WORDS["briefs"]; the segment line carries no rank
 ECHO_WORD = "THE ECHO"                           # graphic.BUMPER_WORDS["echo"]
@@ -110,6 +123,8 @@ def packages_in_rank_order(rundown: dict) -> list[dict]:
             for key in ("rank", "place", "slug"):
                 if s.get(key) in (None, ""):
                     raise ValueError(f"story in slot {slot!r} has no {key}")
+            if not isinstance(s["rank"], int) or isinstance(s["rank"], bool):
+                raise ValueError(f"story in slot {slot!r}: rank {s['rank']!r} is not an integer")
             out.append(s)
     out.sort(key=lambda s: s["rank"])
     ranks = [s["rank"] for s in out]
@@ -121,18 +136,46 @@ def packages_in_rank_order(rundown: dict) -> list[dict]:
     return out
 
 
-def _year_of(value, what: str) -> str | None:
-    """The one four-digit year ``value`` states (an int, an ISO date or time, or a display span such as
-    ``July 26 - November 7, 1956``); None when it states none. Raises when it states two different years: a span
-    across a new year has no single year to print, and choosing one is the echo pick's call, never this module's."""
+def _plain_year(value, what: str) -> str | None:
+    """A ``year`` field: an integer (or a string of four digits) from 1000 to 9999; None when absent. Anything
+    else (a bool, a negative year for BCE, a two-digit year) raises: it is not a year this title can print."""
     if value is None or value == "":
         return None
-    if isinstance(value, int) and not isinstance(value, bool):
-        return str(value)
-    years = sorted(set(YEAR_IN_TEXT_RE.findall(str(value))))
-    if len(years) > 1:
-        raise ValueError(f"{what} {value!r} states {len(years)} years ({', '.join(years)}); the echo pick names one")
-    return years[0] if years else None
+    if isinstance(value, bool) or not isinstance(value, (int, str)) or not re.fullmatch(r"\d{4}", str(value)):
+        raise ValueError(f"{what} {value!r} is not a four-digit AD year")
+    return str(value)
+
+
+def _iso_year(value, what: str) -> str | None:
+    """The year of an ISO date or time (a horizon: ``1945-03-01T23:59:00-04:00``); None when absent. A value that
+    is not ``YYYY-MM-DD...`` (``c. 1956``, ``-1274-01-01``) raises."""
+    if value is None or value == "":
+        return None
+    m = ISO_DATE_RE.match(str(value))
+    if not m:
+        raise ValueError(f"{what} {value!r} is not an ISO date (YYYY-MM-DD)")
+    return m.group(1)
+
+
+def display_year(value, what: str = "the date") -> str | None:
+    """The one year a display date states (void history's ``date_display``: ``July 26 - November 7, 1956``), or
+    None when it states no number at all. A day of the month written beside its month is a day, not a year; after
+    those, exactly one number may remain, of four digits, with no era or approximation marker (BCE, BC, CE, AD,
+    c., circa, century, a decade's -s, a question mark). Anything else raises rather than guess: ``802-1431``,
+    ``Winter 1814-15``, ``c. 1956`` and ``1274 BCE`` each state no single plain year to print."""
+    if value is None or value == "":
+        return None
+    text = str(value)
+    marker = ERA_MARKER_RE.search(text)
+    if marker:
+        raise ValueError(f"{what} {text!r} carries {marker.group(0)!r}: not a plain AD year; the echo pick states one")
+    numbers = NUMBER_RE.findall(DAY_OF_MONTH_RE.sub(" ", text))
+    if not numbers:
+        return None
+    if len(numbers) != 1 or len(numbers[0]) != 4:
+        raise ValueError(f"{what} {text!r} states {', '.join(numbers)}, not one four-digit year; the echo pick "
+                         "states the year")
+    return numbers[0]
 
 
 def _pick_id(echo_pick: dict) -> str | None:
@@ -147,32 +190,42 @@ def echo_year(rundown: dict, echo_pick: dict | None = None) -> str:
     it from ``rundown-edit.json``, where a late pick (issue 35's Yalta, issue 37's Suez) is written. In order:
 
     1. the echo pick (echo-pick.json, named by the screenplay's ``news.echo_pick``): its ``year``, else the year
-       of its ``chosen.as_of`` horizon. It counts only when it is for the rundown's echo: a pick whose id is not
-       ``rundown.echo.id`` is stale (written before a later pick in rundown-edit replaced it) and raises;
+       of its ``chosen.as_of`` horizon. It counts only when it is for the rundown's echo: when ``rundown.echo.id``
+       is set, the pick must name an id (``chosen.slug`` or ``id``) and it must be that one; a pick for another
+       entry is stale (written before a later pick in rundown-edit replaced it) and raises. Its year must also
+       agree with the rundown's own ``echo.year`` and ``echo.horizon`` where those state one;
     2. the rundown's own ``echo.year``;
     3. the year of the rundown's ``echo.horizon``, once the screenplay ticket sets it;
-    4. the one year the history record's ``echo.date_display`` states (a late pick from void's history bank,
-       ``July 26 - November 7, 1956``); two different years there raise;
-    5. the bank id's trailing ``-YYYY`` (``yalta-conference-1945``).
+    4. the one year the history record's ``echo.date_display`` states (``display_year``: a late pick from void's
+       history bank, ``July 26 - November 7, 1956``); a span, an era or an approximate date raises;
+    5. the bank id's trailing ``-YYYY`` after a word (``yalta-conference-1945``).
 
     Raises when none states a year: a title with a wrong year is worse than a lint that names the gap."""
     echo = rundown.get("echo") if isinstance(rundown.get("echo"), dict) else {}
+    stated = [(_plain_year(echo.get("year"), "rundown.echo.year"), "rundown.echo.year"),
+              (_iso_year(echo.get("horizon"), "rundown.echo.horizon"), "rundown.echo.horizon")]
     if isinstance(echo_pick, dict):
         pick_id, rundown_id = _pick_id(echo_pick), echo.get("id")
+        if rundown_id and not pick_id:
+            raise ValueError(f"the rundown's echo is {rundown_id!r} but the echo pick names no entry (chosen.slug): "
+                             "a pick that does not say what it is for cannot set the Echo's year")
         if pick_id and rundown_id and pick_id != rundown_id:
             raise ValueError(f"the echo pick is for {pick_id!r} but the rundown's echo is {rundown_id!r}: the pick "
                              "is stale; rewrite echo-pick.json for the rundown's echo")
         chosen = echo_pick.get("chosen") if isinstance(echo_pick.get("chosen"), dict) else {}
-        year = (_year_of(echo_pick.get("year"), "the echo pick's year")
-                or _year_of(str(chosen["as_of"])[:4] if chosen.get("as_of") else None, "the echo pick's chosen.as_of"))
+        year = (_plain_year(echo_pick.get("year"), "the echo pick's year")
+                or _iso_year(chosen.get("as_of"), "the echo pick's chosen.as_of"))
         if year:
-            return str(int(year))
-    for value, what in ((echo.get("year"), "rundown.echo.year"),
-                        (str(echo["horizon"])[:4] if echo.get("horizon") else None, "rundown.echo.horizon"),
-                        (echo.get("date_display"), "rundown.echo.date_display")):
-        year = _year_of(value, what)
+            for other, what in stated:
+                if other and other != year:
+                    raise ValueError(f"the echo pick states {year} but {what} states {other}: one of them is wrong")
+            return year
+    for year, _ in stated:
         if year:
-            return str(int(year))
+            return year
+    year = display_year(echo.get("date_display"), "rundown.echo.date_display")
+    if year:
+        return year
     m = ECHO_YEAR_RE.search(str(echo.get("id") or ""))
     if m:
         return m.group(1)
@@ -212,8 +265,10 @@ def week_line(rundown: dict) -> str:
     """The week line (bible d S3): ``ISSUE {n}   {d1} TO {d2} {MON} {year}   CLOSED {DOW} {d2} {MON} {HH:MM}
     UTC``. The CLOSED clause is the pinned archive commit's own timestamp, "whatever it was" (bible d): the
     cutoff truncated to the minute, never rounded, so a :37 second cutoff prints as :17, confirmed verbatim
-    against issue 35. ``{d1} TO {d2} {MON}`` reads the window's own month when ``to`` crosses into another
-    one (the bible's one example never does, so this is this ticket's own extension, not a bible formula)."""
+    against issue 35. When the window crosses a month, each day carries its month (``29 OCT TO 2 NOV 2026``);
+    when it crosses a year, each carries its year too (``29 DEC 2026 TO 4 JAN 2027``). The bible's one example
+    crosses neither, so both are this ticket's own extension, recorded in
+    docs/decisions/2026-12-11-p1-t7-title-spec-draws-the-recompositors-lines.md."""
     edition = rundown.get("edition")
     if not isinstance(edition, dict):
         raise ValueError("rundown.edition is missing or not a dict")
@@ -225,8 +280,12 @@ def week_line(rundown: dict) -> str:
         raise ValueError("rundown.edition.window.from/to is missing")
     d_from, d_to = _parse_date(window["from"]), _parse_date(window["to"])
     cutoff = _parse_cutoff(edition.get("cutoff_utc"))
-    span = (f"{d_from.day} TO {d_to.day} {_mon(d_to)} {d_to.year}" if _mon(d_from) == _mon(d_to) and d_from.year == d_to.year
-            else f"{d_from.day} {_mon(d_from)} TO {d_to.day} {_mon(d_to)} {d_to.year}")
+    if d_from.year != d_to.year:      # a window across the new year names both: 29 DEC 2026 TO 4 JAN 2027
+        span = f"{d_from.day} {_mon(d_from)} {d_from.year} TO {d_to.day} {_mon(d_to)} {d_to.year}"
+    elif d_from.month != d_to.month:
+        span = f"{d_from.day} {_mon(d_from)} TO {d_to.day} {_mon(d_to)} {d_to.year}"
+    else:
+        span = f"{d_from.day} TO {d_to.day} {_mon(d_to)} {d_to.year}"
     closed = f"CLOSED {cutoff.strftime('%a').upper()} {cutoff.day} {_mon(cutoff)} {cutoff.strftime('%H:%M')} UTC"
     return f"ISSUE {issue}   {span}   {closed}"
 
@@ -299,6 +358,27 @@ def drawn_mismatches(shot: dict, want: dict) -> list[tuple[str, object, object]]
     return out
 
 
+def echo_bumpers(play: dict) -> list[tuple[str, dict, object]]:
+    """(part id, shot, drawn year) for each Echo bumper: a ``bumper`` graphic in the ``echo`` segment, whose
+    ``shows.lines`` is ``[word, week_line, year]`` (data.bumper_spec). The year is None when the bumper states
+    none (the renderer refuses that one on its own). Its year and the title's ``THE ECHO`` line come from the
+    same ``echo_year``, so the two can never print different years."""
+    out = []
+    for p in play.get("parts") or []:
+        if not isinstance(p, dict) or p.get("segment") != "echo":
+            continue
+        for s in p.get("shots") or []:
+            if isinstance(s, dict) and s.get("kind") == "graphic" and s.get("subtype") == "bumper":
+                lines = (s.get("shows") or {}).get("lines") or []
+                out.append((p.get("id"), s, lines[2] if len(lines) > 2 else None))
+    return out
+
+
+def echo_bumper_mismatches(play: dict, year: str) -> list[tuple[str, object]]:
+    """(shot id, drawn year) for each Echo bumper whose stated year is not ``year``, as text."""
+    return [(s.get("id"), got) for _, s, got in echo_bumpers(play) if got is not None and str(got) != str(year)]
+
+
 # --------------------------------------------------------------------------
 # CLI: read an episode's rundown (and, where named, its echo pick) and a screenplay's title part; show, check
 # or write the recomposited content. No other function in this module touches a file.
@@ -312,22 +392,28 @@ def _load(path: Path) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m studio.news.title",
                                 description="the recompositor: rebuild the title's lines from the rundown")
-    ap.add_argument("episode", type=Path, help="the episode folder (its screenplay.json, rundown, echo pick)")
+    ap.add_argument("episode", type=Path, help="the episode folder (its screenplay.json, which names the rest)")
     ap.add_argument("--check", action="store_true", help="exit 1 if the screenplay's title part disagrees")
     ap.add_argument("--write", action="store_true", help="rewrite the screenplay's title part in place")
     a = ap.parse_args(argv)
 
-    # The screenplay names its rundown and echo pick (news.rundown, news.echo_pick), as the lint reads them; with
-    # no screenplay yet, the episode's own rundown.json and echo-pick.json are shown.
+    # Only the files the screenplay names (news.rundown, news.echo_pick), resolved as the lint resolves them
+    # (lints._resolve_path), so the CLI, the lint and the renderer read the same rundown and the same pick.
+    from studio.news.lints import _resolve_path     # lints imports this module: imported here, never at load
     screenplay_path = a.episode / "screenplay.json"
-    play = _load(screenplay_path) if screenplay_path.is_file() else {}
+    if not screenplay_path.is_file():
+        print(f"{a.episode}: no screenplay.json; the title is recomposited for a screenplay", file=sys.stderr)
+        return 2
+    play = _load(screenplay_path)
     news = play.get("news") if isinstance(play.get("news"), dict) else {}
-    rundown = _load(a.episode / (news.get("rundown") or "rundown.json"))
+    if not news.get("rundown"):
+        print(f"{a.episode}: the screenplay names no rundown (news.rundown)", file=sys.stderr)
+        return 2
+    rundown = _load(_resolve_path(news["rundown"], a.episode))
     if rundown.get("schema") != RUNDOWN_V2:
         print(f"{a.episode}: the rundown is not {RUNDOWN_V2}; nothing to recompose", file=sys.stderr)
         return 2
-    echo_pick_path = a.episode / (news.get("echo_pick") or "echo-pick.json")
-    echo_pick = _load(echo_pick_path) if echo_pick_path.is_file() else None
+    echo_pick = _load(_resolve_path(news["echo_pick"], a.episode)) if news.get("echo_pick") else None
     try:
         want = recompose(rundown, echo_pick)
     except ValueError as e:

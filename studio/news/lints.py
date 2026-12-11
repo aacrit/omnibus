@@ -1659,7 +1659,8 @@ def title_lines_checks(play: dict, inputs: dict) -> list[dict]:
     """``title-lines-from-rundown`` (bible d, o; ticket 7, replacing ``title-lines-verbatim``): the title
     part's drawn shot (``shows.title_lines``, ``shows.week_line``) and its ``signon`` line equal
     ``studio.news.title.recompose``'s own build of the rundown (and the echo pick, where the screenplay names
-    one), character for character. The frozen issue 33 (v1's rundown/1 has no ``stories``) and a v2
+    one), character for character; and each Echo bumper that states a year states the title's Echo year. The
+    frozen issue 33 (v1's rundown/1 has no ``stories``) and a v2
     screenplay with no title part (``segment-spine`` blocks that on its own) are left for their own rules."""
     rundown = inputs.get("rundown")
     if not isinstance(rundown, dict) or rundown.get("schema") != TITLE.RUNDOWN_V2:
@@ -1689,6 +1690,12 @@ def title_lines_checks(play: dict, inputs: dict) -> list[dict]:
         got_signon = signon.get("text")
         out.append(_check(TITLE_LINES_FROM_RUNDOWN, got_signon == want["signon"], unit=f"{unit}.{signon.get('id')}",
                           evidence={"want": want["signon"], "got": got_signon}))
+    # The Echo bumper's drawn year is the title's Echo year (studio.news.title.echo_year), never a second source.
+    year = TITLE.echo_year(rundown, inputs.get("echo"))
+    for part_id, bump, got in TITLE.echo_bumpers(play):
+        if got is not None:
+            out.append(_check(TITLE_LINES_FROM_RUNDOWN, str(got) == year, unit=f"part {part_id}.{bump.get('id')}.year",
+                              evidence={"want": year, "got": got}))
     return out
 
 
