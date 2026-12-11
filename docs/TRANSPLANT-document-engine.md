@@ -62,8 +62,8 @@ yet).
 | `studio/tests/test_placeholder_media.py` | **tweak** | One case, `test_publish_refuses_a_placeholder_poster`, imports `publish` locally; removed. Every other placeholder-media case (GRAMMAR 11.1) is unchanged. | same |
 | `studio/tests/test_narrator.py` | **tweak** | One case, `test_the_requirements_are_pinned_with_hashes`, reads `studio/requirements-tts.txt`, left behind; removed. Every other narrator case is unchanged. | same |
 | `studio/tests/test_e15.py` | **tweak** | Four "kit" cases read `studio/house/document/brand-kit/*` via `HOUSE_ROOT` instead of `design/brand-kit/*` (above). Every other case is unchanged. | same |
-| `studio/tests/test_render.py` | **tweak** | `test_brand_kit_reexports_the_engine_motion` reads `studio/house/document/brand-kit/motion.py` via `HOUSE_ROOT`. Every other case is unchanged. | same |
-| `studio/tests/test_a40_title_sequence.py` | **tweak** | `test_a40_the_lockup_ink_is_the_house_ink_token` reads `studio/house/document/tokens.css` via `HOUSE_ROOT`. Every other case is unchanged. | same |
+| `studio/tests/test_render.py` | **tweak** | `test_brand_kit_reexports_the_engine_motion` reads `studio/house/document/brand-kit/motion.py` via `HOUSE_ROOT`. The issue aacrit/document#9 cases changed in G0 (below); every other case is unchanged. | same |
+| `studio/tests/test_a40_title_sequence.py` | **tweak** | `test_a40_the_lockup_ink_is_the_house_ink_token` reads `studio/house/document/tokens.css` via `HOUSE_ROOT`. The issue aacrit/document#9 cases changed in G0 (below); every other case is unchanged. | same |
 | `studio/tests/test_a41_tour.py` | **tweak** | One case, `test_the_js_tour_helper_agrees_with_the_engine`, cross-checks `tour.py` against `studio/tour.mjs`, left behind; removed. Every other case is unchanged. | same |
 | `studio/tests/test_cine11_levels.py` | **tweak** | `test_the_copy_claims_exactly_what_the_map_does` no longer reads `web/src/film-data.ts` (document's own Sources page copy, no omnibus equivalent); the `LV.WHAT` claims check and the real black-floor math it shares the function with are unchanged. | same |
 | `pytest.ini` (repo root) | lift | Found by running the suite: `test_temp_roots.py` reads it (`tmp_path_retention_policy`), and `conftest.py`'s own temp-root pruning assumes it. Not under `studio/`, so not named in the ticket. | `pytest.ini` |
@@ -147,3 +147,9 @@ lifts that fix, document@cd21d2a, unchanged: `CLEAN_HISS_MIN_S`, `CLEAN_AUDIBLE_
 removed and asserting the refusal, plus two new cases (`test_issue9_extent_hiss_is_judged_never_resynthesised`,
 `test_issue9_session_cleanup_follows_the_founder_ruling`). RH-11's human-narrator class (document#112, #113) is
 not lifted; it is a later ticket. Both files keep their own provenance header, now noting this second lift inline.
+
+| Source path (document@cd21d2a) | Disposition | Why | Target path |
+|---|---|---|---|
+| `studio/engine/render.py` | lift | The extent-hiss check and `session_cleanup`, unchanged but for the issue's name. | same |
+| `studio/tests/test_render.py` | lift | The five former xfails assert the refusal; two new cases. | same |
+| `docs/ENGINE-LOG.md`, `films/GRAMMAR.md` | leave behind | Neither file exists in omnibus; this decision file and this section stand in for them. | none |
