@@ -27,6 +27,10 @@ export const AGENCIES = [
   { host: "archives.gov", agency: "the National Archives", re: /\bNational Archives\b/ },
   { host: "trumanlibrary.gov", agency: "the Harry S. Truman Library (National Archives)", re: /\bTruman (?:Presidential )?Library\b/ },
   { host: "eisenhowerlibrary.gov", agency: "the Eisenhower Presidential Library (National Archives)", re: /\bEisenhower (?:Presidential )?Library\b/ },
+  // Founder ruling 2026-12-11 (docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md).
+  { host: "supremecourt.gov", agency: "the Supreme Court of the United States", re: /\bSupreme Court of the United States\b/ },
+  { host: "army.mil", agency: "the US Army", re: /\b(?:U\.S\.|United States) Army\b/ },
+  { host: "justice.gov", agency: "the US Department of Justice", re: /\b(?:U\.S\. )?Department of Justice\b|\bJustice Department\b/ },
 ];
 
 export function agencyFor(host) {
@@ -156,8 +160,11 @@ export function thirdPartyEmbeds(html) {
   }))];
 }
 
-/** Whether a media address appears on the page as a src, href or content value (the page's own file, not a guess). */
-export function pageNames(html, url) {
+/**
+ * Whether a media address appears on the page as a src, href or content value (the page's own file, not a guess).
+ * With the page's own address, a relative link ("../transcripts/x.pdf") is resolved against it and counts too.
+ */
+export function pageNames(html, url, pageUrl = null) {
   const u = String(url);
   const path = (() => {
     try {
@@ -167,7 +174,23 @@ export function pageNames(html, url) {
     }
   })();
   const h = String(html);
-  return h.includes(u) || h.includes(u.replace(/^https:/, "")) || (path.length > 8 && h.includes(path));
+  if (h.includes(u) || h.includes(u.replace(/^https:/, "")) || (path.length > 8 && h.includes(path))) return true;
+  if (!pageUrl) return false;
+  let target;
+  try {
+    target = new URL(u);
+  } catch {
+    return false;
+  }
+  for (const m of h.matchAll(/\b(?:src|href|content)\s*=\s*["']([^"']+)["']/gi)) {
+    try {
+      const r = new URL(decodeEntities(m[1]), pageUrl);
+      if (r.host === target.host && r.pathname === target.pathname) return true;
+    } catch {
+      // not a URL
+    }
+  }
+  return false;
 }
 
 function pageVideo(html, base) {
@@ -206,7 +229,7 @@ export function parseFederalPage(html, { pageUrl, kind, media = null, capturedAt
   if (media) {
     if (!isAllowedUrl(media)) reasons.push(`media ${clip(media, 200)} is not on the fetcher's allowlist`);
     else if (agencyFor(hostOf(media))?.host !== body.host) reasons.push(`media ${clip(media, 200)} is not on ${body.host}: a third party's file`);
-    else if (!pageNames(html, media)) reasons.push(`media ${clip(media, 200)} is not named on the page`);
+    else if (!pageNames(html, media, pageUrl)) reasons.push(`media ${clip(media, 200)} is not named on the page`);
     mediaUrl = media;
   } else if (kind === "document") {
     // The document is the page itself: read live, or from the dated capture that witnesses it.

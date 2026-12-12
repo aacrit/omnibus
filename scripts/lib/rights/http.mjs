@@ -112,6 +112,11 @@ export const FEDERAL_HOSTS = [
   "archives.gov",
   "trumanlibrary.gov",
   "eisenhowerlibrary.gov",
+  // The Supreme Court, the Army and the Justice Department (founder ruling 2026-12-11,
+  // docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md).
+  "supremecourt.gov",
+  "army.mil",
+  "justice.gov",
 ];
 
 /**

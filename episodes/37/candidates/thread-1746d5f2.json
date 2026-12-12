@@ -4,13 +4,35 @@
   "source": "p1-sourcing-37",
   "story": "thread-1746d5f2",
   "note": "Sourcing pass P1 (issue 37), read 2026-12-11 against the pin 7401726 (cutoff 2026-12-06T09:06:29Z). Searches: the capture artifacts of the 23 runs from 30 Nov 02:56 to 8 Dec 16:57 UTC (index and report only; R2 is not configured, so there is no pool for issue 37), Wikimedia Commons uploads from 29 Nov to the cutoff by title, DVIDS images and video published 30 Nov to the cutoff, whitehouse.gov's presidential actions, releases, statements and videos feeds, VOA as captured, kremlin.ru's search. Fit first: a pin names the story key as its beat, why the item shows it, and the span that may air. Nothing here is a rights decision; the fetcher checks every candidate. A picture published after the cutoff is refused for a news part (decision 2026-11-22-t9a-rundown-assets-for-a-v2-rundown), and so is a picture of an event before the week (no FILMED exception yet).",
-  "pins": {},
+  "pins": {
+    "e37-b6-doj-release": [
+      {
+        "tier": 5,
+        "adapter": "gov",
+        "host": "justice.gov",
+        "window": {
+          "from": "2026-11-30",
+          "to": "2026-12-06T09:06:29Z"
+        },
+        "ref": "https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act",
+        "fit": {
+          "beat": "thread-1746d5f2",
+          "why": "The Justice Department's release of 4 Dec (20:30 UTC), 'Former U.S. National Security Advisor John R. Bolton II Sentenced for Violating Espionage Act': six months in prison and a $2.25 million fine. A document for the reader, attributed to the Justice Department. Founder ruling 2026-12-11 (docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md)."
+        }
+      }
+    ]
+  },
   "searched": [
     "Commons by title: Bolton: a portrait uploaded 7 Dec (after the cutoff, and not of the week).",
     "Capture artifacts (23 runs, 30 Nov to 8 Dec): no item for this story.",
     "DVIDS (with the API key), images and video published 30 Nov to the cutoff: nothing of this story."
   ],
-  "gaps": [
-    "The sentencing record is on justice.gov and the court's docket, neither a fetcher host."
-  ]
+  "gaps": [],
+  "ruling_1": {
+    "at": "2026-12-11",
+    "decision": "docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md",
+    "searched": [
+      "justice.gov (the release page loads; its listings serve a script check, so the page was found by web search): the 4 Dec Office of Public Affairs release; the same text is on the District of Maryland's page."
+    ]
+  }
 }

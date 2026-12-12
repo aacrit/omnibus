@@ -12,6 +12,34 @@
         "exclude": "File:Colonel provides update following the execution of Nidal Hasan.webm",
         "why": "a broadcaster's copy, not the Army's release: the sourcing pass's contact sheet (30 frames, one every 14 s over 0 to 411 s) shows KXXV 25 ABC's bug, its weather panel, a news ticker and QR-code calls to action in every frame. The Commons page credits 'COL' and a YouTube upload (vq3imBzTwxY); the station's marks are a laundering refusal (bible n), not a mask the sourcer may make. The Army's own record of the statement was not found on any fetcher host."
       }
+    ],
+    "e37-lead-army-release": [
+      {
+        "tier": 5,
+        "adapter": "gov",
+        "host": "army.mil",
+        "window": {
+          "from": "2026-11-30",
+          "to": "2026-12-06T09:06:29Z"
+        },
+        "ref": "https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan",
+        "fit": {
+          "beat": "thread-6a8aac34",
+          "why": "The Army's own release of 5 Dec (published 19:20 UTC): the Corrections Brigade carried out the sentence at Fort Hood, the time of death, the witnesses. A document for the reader, attributed to the Army; no picture, and none of the execution is shown. Founder ruling 2026-12-11 (docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md)."
+        }
+      }
+    ],
+    "e37-lead-court-order": [
+      {
+        "tier": 5,
+        "adapter": "wayback",
+        "ref": "https://web.archive.org/web/20261206000536/https://www.supremecourt.gov/orders/ordersofthecourt/26",
+        "media": "https://www.supremecourt.gov/orders/courtorders/120526zr_5h26.pdf",
+        "fit": {
+          "beat": "thread-6a8aac34",
+          "why": "The Court's miscellaneous order of 5 Dec, 'Order in pending case Hasan, Nidal M. v. Sergent, Commandant, USDB' (26-6325, 26A800): 'The application for stay of execution of sentence of death ... is denied. The petition for a writ of certiorari is denied.' Taken from supremecourt.gov; the Wayback capture of the orders page at 00:05 UTC on 6 Dec witnesses that the page named it before the cutoff. Founder ruling 2026-12-11 (docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md)."
+        }
+      }
     ]
   },
   "not_taken": [
@@ -38,7 +66,13 @@
   ],
   "gaps": [
     "No cleared moving picture: the Army's own record of the 5 Dec statement is on no fetcher host; the two Commons copies are a station's broadcast.",
-    "No primary document reachable: the Supreme Court's order (supremecourt.gov) and the Army's statement (army.mil) are not fetcher hosts; adding either is a founder decision.",
     "Dignity: no execution imagery was sought or taken, and none is wanted. The founder's rule that no music plays under accounts of violence binds the score, not the pictures."
-  ]
+  ],
+  "ruling_1": {
+    "at": "2026-12-11",
+    "decision": "docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md",
+    "searched": [
+      "army.mil (found by web search; its newsroom lists by script): the 5 Dec release, no picture of its own. supremecourt.gov orders: the 4 Dec order (26A785) and the 5 Dec order (26-6325, 26A800); the 5 Dec order is pinned."
+    ]
+  }
 }

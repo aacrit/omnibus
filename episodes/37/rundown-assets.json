@@ -2,7 +2,7 @@
   "schema": "omnibus.rundown-assets/1",
   "issue": 37,
   "written": "2026-12-11",
-  "by": "P1 sourcing pass for issue 37 (Forge builder): one request per item, ladders that name the file or page, for the slots of rundown.json at the pin 7401726 (cutoff 2026-12-06T09:06:29Z)",
+  "by": "P1 sourcing pass for issue 37 (Forge builder): one request per item, ladders that name the file or page, for the slots of rundown.json at the pin 7401726 (cutoff 2026-12-06T09:06:29Z); ruling 1 of 2026-12-11 (supremecourt.gov, army.mil, justice.gov)",
   "asset_requests": [
     {
       "id": "e37-lead-colonel",
@@ -93,6 +93,101 @@
           "host": "whitehouse.gov",
           "adapter": "gov-federal",
           "query": "the release page",
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 5: typeset from the release"
+    },
+    {
+      "id": "e37-lead-army-release",
+      "for": "lead",
+      "kind": "document",
+      "purpose": "Saturday 5 Dec: the Army's release 'Army Carries Out Lawful Sentence of Condemned Prisoner Nidal Hasan', the record of the execution in the Army's own words.",
+      "ladder": [
+        {
+          "tier": 5,
+          "host": "army.mil",
+          "adapter": "gov-federal",
+          "query": "the pinned page",
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 5: typeset from the Army's release"
+    },
+    {
+      "id": "e37-lead-court-order",
+      "for": "lead",
+      "kind": "document",
+      "purpose": "Friday 5 Dec: the Supreme Court's order in Hasan v. Sergent (26-6325, 26A800) denying the stay of execution and certiorari.",
+      "ladder": [
+        {
+          "tier": 5,
+          "host": "web.archive.org",
+          "adapter": "wayback-date-witness",
+          "query": "a capture of the Court's orders page inside the week",
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 5: typeset from the Court's order"
+    },
+    {
+      "id": "e37-b1-transcript",
+      "for": "brief_1",
+      "kind": "document",
+      "purpose": "Wednesday 2 Dec: the official transcript of the argument in Viramontes v. Cook County (25-238), as the Court published it.",
+      "ladder": [
+        {
+          "tier": 5,
+          "host": "web.archive.org",
+          "adapter": "wayback-date-witness",
+          "query": "a capture of the Court's transcripts page inside the week",
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 5: typeset from the transcript"
+    },
+    {
+      "id": "e37-b1-audio",
+      "for": "brief_1",
+      "kind": "sound",
+      "purpose": "Wednesday 2 Dec: the Court's own recording of the argument in Viramontes v. Cook County (25-238). The Court releases argument audio, never video.",
+      "ladder": [
+        {
+          "tier": 5,
+          "host": "web.archive.org",
+          "adapter": "wayback-date-witness",
+          "query": "a capture of the case's audio page inside the week",
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 5: the transcript, read"
+    },
+    {
+      "id": "e37-b6-doj-release",
+      "for": "brief_6",
+      "kind": "document",
+      "purpose": "Friday 4 Dec: the Justice Department's release on John Bolton's sentence.",
+      "ladder": [
+        {
+          "tier": 5,
+          "host": "justice.gov",
+          "adapter": "gov-federal",
+          "query": "the pinned page",
           "window": {
             "from": "2026-11-30",
             "to": "2026-12-06T09:06:29Z"
