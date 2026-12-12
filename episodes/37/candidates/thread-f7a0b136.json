@@ -19,7 +19,47 @@
         "file_footage": {
           "date": "2015-08-24",
           "place": "Riyadh"
-        }
+        },
+        "marks_checked": {
+          "marks": [],
+          "reviewed": {
+            "by": "verifier",
+            "at": "2026-12-11T19:40:00Z",
+            "frames": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30
+            ],
+            "contact_sheet": {
+              "path": "C:/omnibus-media/37/review/e37-b9-file-riyadh/contact_sheet.png",
+              "sha256": "5ba1f6252b04f9bed535b2d4286e3827d2e4f6b17cc037b0f166d4de962e6352"
+            },
+            "cuts": {
+              "times": [],
+              "threshold": 0.2,
+              "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+              "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev",
+              "span": [
+                0,
+                30.809
+              ]
+            }
+          }
+        },
+        "marks_note": "the verifier's review of 2026-12-11, relayed by the coordinator and recorded as given; the sourcer signed nothing"
       }
     ]
   },
@@ -37,42 +77,6 @@
   "gaps": [
     "No free picture of the interceptions on a fetcher host by the cutoff."
   ],
-  "awaiting_review": {
-    "e37-b9-file-riyadh": {
-      "for": "a checking role (verifier, cos or founder): a video2commons transfer, so the fetcher refuses it until the pin carries a signed marks_checked",
-      "staged": {
-        "file": "C:/omnibus-media/37/review/e37-b9-file-riyadh/e37-b9-file-riyadh.webm (the Commons original, sha1 f6aa3ad4416705c6832cfeed07a3b16b6779151e)",
-        "duration_s": 30.809,
-        "contact_sheet": {
-          "path": "C:/omnibus-media/37/review/e37-b9-file-riyadh/contact_sheet.png",
-          "sha256": "5ba1f6252b04f9bed535b2d4286e3827d2e4f6b17cc037b0f166d4de962e6352",
-          "frames": [
-            0,
-            2,
-            4,
-            6,
-            8,
-            10,
-            12,
-            14,
-            16,
-            18,
-            20,
-            22,
-            24,
-            26,
-            28,
-            30
-          ]
-        }
-      },
-      "cuts_found": {
-        "times": [],
-        "threshold": 0.2,
-        "method": "ffmpeg select=gt(scene,0.2) over the whole file, null output"
-      }
-    }
-  },
   "file_footage_pass": {
     "at": "2026-12-11",
     "decision": "docs/decisions/2026-12-11-p1-file-footage-is-labelled-b-roll.md"

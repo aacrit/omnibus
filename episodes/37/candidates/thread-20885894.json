@@ -19,7 +19,46 @@
         "file_footage": {
           "date": "2011-04-29",
           "place": "Beijing"
-        }
+        },
+        "marks_checked": {
+          "marks": [],
+          "reviewed": {
+            "by": "verifier",
+            "at": "2026-12-11T19:40:00Z",
+            "frames": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28
+            ],
+            "contact_sheet": {
+              "path": "C:/omnibus-media/37/review/e37-p4-file-tiananmen/contact_sheet.png",
+              "sha256": "be91ac06886a6f9d56f00ae9fbcacfd8461d041be0a69afbae3a7c2c11c0ed5e"
+            },
+            "cuts": {
+              "times": [],
+              "threshold": 0.2,
+              "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+              "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev",
+              "span": [
+                0,
+                15.3
+              ]
+            }
+          }
+        },
+        "marks_note": "the verifier's review of 2026-12-11, relayed by the coordinator and recorded as given; the sourcer signed nothing"
       }
     ],
     "e37-p4-file-pyongyang-drive": [
@@ -36,7 +75,46 @@
         "file_footage": {
           "date": "2012-10-27",
           "place": "Pyongyang"
-        }
+        },
+        "marks_checked": {
+          "marks": [],
+          "reviewed": {
+            "by": "verifier",
+            "at": "2026-12-11T19:40:00Z",
+            "frames": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28
+            ],
+            "contact_sheet": {
+              "path": "C:/omnibus-media/37/review/e37-p4-file-pyongyang-drive/contact_sheet.png",
+              "sha256": "bfb91cfc8686aa101b01e48d193467413de9f507507db2e40b4787f701562b19"
+            },
+            "cuts": {
+              "times": [],
+              "threshold": 0.2,
+              "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+              "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev",
+              "span": [
+                0,
+                28.122
+              ]
+            }
+          }
+        },
+        "marks_note": "the verifier's review of 2026-12-11, relayed by the coordinator and recorded as given; the sourcer signed nothing"
       }
     ],
     "e37-p4-file-pyongyang-streets": [
@@ -53,7 +131,39 @@
         "file_footage": {
           "date": "2017-02-27",
           "place": "Pyongyang"
-        }
+        },
+        "marks_checked": {
+          "marks": [],
+          "reviewed": {
+            "by": "verifier",
+            "at": "2026-12-11T19:40:00Z",
+            "frames": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ],
+            "contact_sheet": {
+              "path": "C:/omnibus-media/37/review/e37-p4-file-pyongyang-streets/contact_sheet.png",
+              "sha256": "1f1b876a0fac316de6d1637a17c31cde08f8bbe0a064de7b9b7a1af129fc86b8"
+            },
+            "cuts": {
+              "times": [],
+              "threshold": 0.2,
+              "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+              "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev",
+              "span": [
+                0,
+                14.864
+              ]
+            }
+          }
+        },
+        "marks_note": "the verifier's review of 2026-12-11, relayed by the coordinator and recorded as given; the sourcer signed nothing"
       }
     ]
   },
@@ -67,104 +177,6 @@
   "gaps": [
     "No free picture of the visit: Xinhua, CCTV and KCNA are not on the allowlist, and the bible refuses state media without reviewed terms."
   ],
-  "awaiting_review": {
-    "e37-p4-file-tiananmen": {
-      "for": "a checking role (verifier, cos or founder): a video2commons transfer, so the fetcher refuses it until the pin carries a signed marks_checked",
-      "staged": {
-        "file": "C:/omnibus-media/37/review/e37-p4-file-tiananmen/e37-p4-file-tiananmen.webm (the Commons original, sha1 5d9e25f5625e54c465f0cfd59d9097f873fc12b3)",
-        "duration_s": 29.029,
-        "contact_sheet": {
-          "path": "C:/omnibus-media/37/review/e37-p4-file-tiananmen/contact_sheet.png",
-          "sha256": "be91ac06886a6f9d56f00ae9fbcacfd8461d041be0a69afbae3a7c2c11c0ed5e",
-          "frames": [
-            0,
-            2,
-            4,
-            6,
-            8,
-            10,
-            12,
-            14,
-            16,
-            18,
-            20,
-            22,
-            24,
-            26,
-            28
-          ]
-        }
-      },
-      "cuts_found": {
-        "times": [
-          15.349,
-          16.417,
-          17.584
-        ],
-        "threshold": 0.2,
-        "method": "ffmpeg select=gt(scene,0.2) over the whole file, null output"
-      }
-    },
-    "e37-p4-file-pyongyang-drive": {
-      "for": "a checking role (verifier, cos or founder): a video2commons transfer, so the fetcher refuses it until the pin carries a signed marks_checked",
-      "staged": {
-        "file": "C:/omnibus-media/37/review/e37-p4-file-pyongyang-drive/e37-p4-file-pyongyang-drive.webm (the Commons original, sha1 4d22a5f842042f9b1ef2ed2fd478853cf9dbb398)",
-        "duration_s": 28.122,
-        "contact_sheet": {
-          "path": "C:/omnibus-media/37/review/e37-p4-file-pyongyang-drive/contact_sheet.png",
-          "sha256": "bfb91cfc8686aa101b01e48d193467413de9f507507db2e40b4787f701562b19",
-          "frames": [
-            0,
-            2,
-            4,
-            6,
-            8,
-            10,
-            12,
-            14,
-            16,
-            18,
-            20,
-            22,
-            24,
-            26,
-            28
-          ]
-        }
-      },
-      "cuts_found": {
-        "times": [],
-        "threshold": 0.2,
-        "method": "ffmpeg select=gt(scene,0.2) over the whole file, null output"
-      }
-    },
-    "e37-p4-file-pyongyang-streets": {
-      "for": "a checking role (verifier, cos or founder): a video2commons transfer, so the fetcher refuses it until the pin carries a signed marks_checked",
-      "staged": {
-        "file": "C:/omnibus-media/37/review/e37-p4-file-pyongyang-streets/e37-p4-file-pyongyang-streets.webm (the Commons original, sha1 ea555dc6f7f4d4294f35ff71fd90117cdf2532f6)",
-        "duration_s": 14.864,
-        "contact_sheet": {
-          "path": "C:/omnibus-media/37/review/e37-p4-file-pyongyang-streets/contact_sheet.png",
-          "sha256": "1f1b876a0fac316de6d1637a17c31cde08f8bbe0a064de7b9b7a1af129fc86b8",
-          "frames": [
-            0,
-            2,
-            4,
-            6,
-            8,
-            10,
-            12,
-            14
-          ]
-        }
-      },
-      "cuts_found": {
-        "times": [],
-        "threshold": 0.2,
-        "method": "ffmpeg select=gt(scene,0.2) over the whole file, null output"
-      }
-    }
-  },
   "file_footage_pass": {
     "at": "2026-12-11",
     "decision": "docs/decisions/2026-12-11-p1-file-footage-is-labelled-b-roll.md"

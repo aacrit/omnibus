@@ -3,7 +3,7 @@
   "issue": 37,
   "generated_by": "node scripts/rights.mjs packet <issue>",
   "note": "Generated from rights-ledger.json. Never edited by hand: the gate regenerates it and fails on any difference.",
-  "ledger_sha256": "8eb0d9a2280131d3b2fe2599a104145b6a24065ec4a556e8ec2c53b575769664",
+  "ledger_sha256": "eb883c0211ea0adba76cb8393d88652f1f44c446ab3bcb297f1bb38fcf1bf6b4",
   "credit_disclosures": [],
   "assets": [
     {
@@ -105,6 +105,122 @@
       "out_point": null,
       "placement": "Not placed yet: in and out points are filled from the master's edit list when the episode is rendered.",
       "dispute": "This episode uses \"Former U.S. National Security Advisor John R. Bolton II Sentenced for Violating the Espionage Act\" from https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act. It is in the public domain: Published on www.justice.gov by the US Department of Justice, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it. The licence was read at https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act on 2026-12-12, and the text read is kept with this packet. The file used has the SHA-256 fingerprint aa09e681a2ffaa6ee1aa813cf3f96bff84ef60415dedf77fd0414aad5cbb48e0. Its in and out points in the episode are listed in this packet once the episode is rendered. We are entitled to use it and ask that the claim be released."
+    },
+    {
+      "id": "e37-p4-file-tiananmen",
+      "title": "Touristing the Tiananmen Square - first look around",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Touristing_the_Tiananmen_Square_-_first_look_around.webm",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Touristing_the_Tiananmen_Square_-_first_look_around.webm",
+      "sha256": "80811c56964435df7e01242adf13999af827a7531ccb06493d918898dbc6b889",
+      "credit": "Rose Abrams, via Wikimedia Commons",
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "deed_url": "https://creativecommons.org/licenses/by/4.0/",
+        "legalcode_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "terms": "Anyone may copy, adapt and share the work, including commercially, provided the author is credited, the licence is named and changes are indicated."
+      },
+      "licence_evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Touristing_the_Tiananmen_Square_-_first_look_around.webm",
+        "captured_text": "Read from the Wikimedia Commons API (imageinfo extmetadata) for this file page.\nLicenseShortName: CC BY 4.0\nLicense: cc-by-4.0\nLicenseUrl: https://creativecommons.org/licenses/by/4.0\nUsageTerms: Creative Commons Attribution 4.0\nArtist: Rose Abrams\nCredit: Own work",
+        "captured_at": "2026-12-12T02:55:15Z"
+      },
+      "audio": {
+        "mode": "muted",
+        "reason": "record_kind unknown: not shown to be an unedited event record, so its own sound never airs (bible v2 section e, sot-raw-source); mute B-roll only"
+      },
+      "basis": "Wikimedia Commons file page: CC BY 4.0 (Creative Commons Attribution 4.0)",
+      "in_point": null,
+      "out_point": null,
+      "placement": "Not placed yet: in and out points are filled from the master's edit list when the episode is rendered.",
+      "dispute": "This episode uses \"Touristing the Tiananmen Square - first look around\" from https://commons.wikimedia.org/wiki/File:Touristing_the_Tiananmen_Square_-_first_look_around.webm. It is published under the CC BY 4.0 licence (https://creativecommons.org/licenses/by/4.0/), which permits reuse, including commercial reuse, with attribution. The credit it requires is \"Rose Abrams, via Wikimedia Commons\". The licence was read at https://commons.wikimedia.org/wiki/File:Touristing_the_Tiananmen_Square_-_first_look_around.webm on 2026-12-12, and the text read is kept with this packet. The file used has the SHA-256 fingerprint 80811c56964435df7e01242adf13999af827a7531ccb06493d918898dbc6b889. Its in and out points in the episode are listed in this packet once the episode is rendered. We are entitled to use it and ask that the claim be released."
+    },
+    {
+      "id": "e37-p4-file-pyongyang-drive",
+      "title": "Driving through Pyongyang",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Driving_through_Pyongyang.webm",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Driving_through_Pyongyang.webm",
+      "sha256": "cbaf14bb56e95584cf83ffe27a9cbe032b42aea580bde4fe0fb76685cf5fa6cd",
+      "credit": "Pedro Queiroz, via Wikimedia Commons",
+      "licence": {
+        "id": "cc-by-3.0",
+        "name": "CC BY 3.0",
+        "deed_url": "https://creativecommons.org/licenses/by/3.0/",
+        "legalcode_url": "https://creativecommons.org/licenses/by/3.0/legalcode",
+        "terms": "Anyone may copy, adapt and share the work, including commercially, provided the author is credited, the licence is named and changes are indicated."
+      },
+      "licence_evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Driving_through_Pyongyang.webm",
+        "captured_text": "Read from the Wikimedia Commons API (imageinfo extmetadata) for this file page.\nLicenseShortName: CC BY 3.0\nLicense: cc-by-3.0\nLicenseUrl: https://creativecommons.org/licenses/by/3.0\nUsageTerms: Creative Commons Attribution 3.0\nArtist: Pedro Queiroz\nCredit: YouTube: Driving through Pyongyang – View/save archived versions on archive.org",
+        "captured_at": "2026-12-12T02:55:20Z"
+      },
+      "audio": {
+        "mode": "muted",
+        "reason": "record_kind unknown: not shown to be an unedited event record, so its own sound never airs (bible v2 section e, sot-raw-source); mute B-roll only"
+      },
+      "basis": "Wikimedia Commons file page: CC BY 3.0 (Creative Commons Attribution 3.0)",
+      "in_point": null,
+      "out_point": null,
+      "placement": "Not placed yet: in and out points are filled from the master's edit list when the episode is rendered.",
+      "dispute": "This episode uses \"Driving through Pyongyang\" from https://commons.wikimedia.org/wiki/File:Driving_through_Pyongyang.webm. It is published under the CC BY 3.0 licence (https://creativecommons.org/licenses/by/3.0/), which permits reuse, including commercial reuse, with attribution. The credit it requires is \"Pedro Queiroz, via Wikimedia Commons\". The licence was read at https://commons.wikimedia.org/wiki/File:Driving_through_Pyongyang.webm on 2026-12-12, and the text read is kept with this packet. The file used has the SHA-256 fingerprint cbaf14bb56e95584cf83ffe27a9cbe032b42aea580bde4fe0fb76685cf5fa6cd. Its in and out points in the episode are listed in this packet once the episode is rendered. We are entitled to use it and ask that the claim be released."
+    },
+    {
+      "id": "e37-p4-file-pyongyang-streets",
+      "title": "Donny Ferguson - Streets of Pyongyang, North Korea 1 of 2",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Donny_Ferguson_-_Streets_of_Pyongyang,_North_Korea_1_of_2.webm",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Donny_Ferguson_-_Streets_of_Pyongyang%2C_North_Korea_1_of_2.webm",
+      "sha256": "2104a99e8e2bdfb26cf72b5819298fa46523f34c96847103c832e1ddbb6c2abb",
+      "credit": "Donny Ferguson, via Wikimedia Commons",
+      "licence": {
+        "id": "cc-by-3.0",
+        "name": "CC BY 3.0",
+        "deed_url": "https://creativecommons.org/licenses/by/3.0/",
+        "legalcode_url": "https://creativecommons.org/licenses/by/3.0/legalcode",
+        "terms": "Anyone may copy, adapt and share the work, including commercially, provided the author is credited, the licence is named and changes are indicated."
+      },
+      "licence_evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Donny_Ferguson_-_Streets_of_Pyongyang,_North_Korea_1_of_2.webm",
+        "captured_text": "Read from the Wikimedia Commons API (imageinfo extmetadata) for this file page.\nLicenseShortName: CC BY 3.0\nLicense: cc-by-3.0\nLicenseUrl: https://creativecommons.org/licenses/by/3.0\nUsageTerms: Creative Commons Attribution 3.0\nArtist: Donny Ferguson\nCredit: https://www.youtube.com/playlist?list=PLKvBRWfeEHDoil4HGWZbDkdm0HChstJ-C",
+        "captured_at": "2026-12-12T02:55:27Z"
+      },
+      "audio": {
+        "mode": "muted",
+        "reason": "record_kind unknown: not shown to be an unedited event record, so its own sound never airs (bible v2 section e, sot-raw-source); mute B-roll only"
+      },
+      "basis": "Wikimedia Commons file page: CC BY 3.0 (Creative Commons Attribution 3.0)",
+      "in_point": null,
+      "out_point": null,
+      "placement": "Not placed yet: in and out points are filled from the master's edit list when the episode is rendered.",
+      "dispute": "This episode uses \"Donny Ferguson - Streets of Pyongyang, North Korea 1 of 2\" from https://commons.wikimedia.org/wiki/File:Donny_Ferguson_-_Streets_of_Pyongyang,_North_Korea_1_of_2.webm. It is published under the CC BY 3.0 licence (https://creativecommons.org/licenses/by/3.0/), which permits reuse, including commercial reuse, with attribution. The credit it requires is \"Donny Ferguson, via Wikimedia Commons\". The licence was read at https://commons.wikimedia.org/wiki/File:Donny_Ferguson_-_Streets_of_Pyongyang,_North_Korea_1_of_2.webm on 2026-12-12, and the text read is kept with this packet. The file used has the SHA-256 fingerprint 2104a99e8e2bdfb26cf72b5819298fa46523f34c96847103c832e1ddbb6c2abb. Its in and out points in the episode are listed in this packet once the episode is rendered. We are entitled to use it and ask that the claim be released."
+    },
+    {
+      "id": "e37-b9-file-riyadh",
+      "title": "Wadi hanifah - Riyadh - ksa",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Wadi_hanifah_-_Riyadh_-_ksa.webm",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Wadi_hanifah_-_Riyadh_-_ksa.webm",
+      "sha256": "e6f38c1a0c6545d56e38848cd5e8cca8ec664114634b323a437f93f1cca7c93f",
+      "credit": "Abdulkwi, via Wikimedia Commons",
+      "licence": {
+        "id": "cc-by-3.0",
+        "name": "CC BY 3.0",
+        "deed_url": "https://creativecommons.org/licenses/by/3.0/",
+        "legalcode_url": "https://creativecommons.org/licenses/by/3.0/legalcode",
+        "terms": "Anyone may copy, adapt and share the work, including commercially, provided the author is credited, the licence is named and changes are indicated."
+      },
+      "licence_evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Wadi_hanifah_-_Riyadh_-_ksa.webm",
+        "captured_text": "Read from the Wikimedia Commons API (imageinfo extmetadata) for this file page.\nLicenseShortName: CC BY 3.0\nLicense: cc-by-3.0\nLicenseUrl: https://creativecommons.org/licenses/by/3.0\nUsageTerms: Creative Commons Attribution 3.0\nArtist: Abdulkwi\nCredit: Vimeo: wadi hanifah - Riyadh - ksa (view archived source)",
+        "captured_at": "2026-12-12T02:55:30Z"
+      },
+      "audio": {
+        "mode": "muted",
+        "reason": "record_kind unknown: not shown to be an unedited event record, so its own sound never airs (bible v2 section e, sot-raw-source); mute B-roll only"
+      },
+      "basis": "Wikimedia Commons file page: CC BY 3.0 (Creative Commons Attribution 3.0)",
+      "in_point": null,
+      "out_point": null,
+      "placement": "Not placed yet: in and out points are filled from the master's edit list when the episode is rendered.",
+      "dispute": "This episode uses \"Wadi hanifah - Riyadh - ksa\" from https://commons.wikimedia.org/wiki/File:Wadi_hanifah_-_Riyadh_-_ksa.webm. It is published under the CC BY 3.0 licence (https://creativecommons.org/licenses/by/3.0/), which permits reuse, including commercial reuse, with attribution. The credit it requires is \"Abdulkwi, via Wikimedia Commons\". The licence was read at https://commons.wikimedia.org/wiki/File:Wadi_hanifah_-_Riyadh_-_ksa.webm on 2026-12-12, and the text read is kept with this packet. The file used has the SHA-256 fingerprint e6f38c1a0c6545d56e38848cd5e8cca8ec664114634b323a437f93f1cca7c93f. Its in and out points in the episode are listed in this packet once the episode is rendered. We are entitled to use it and ask that the claim be released."
     }
   ]
 }

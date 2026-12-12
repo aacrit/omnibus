@@ -99,6 +99,75 @@
             "why": "The White House's own record of the signing at the Department of the Interior on Wednesday 3 Dec: from 2244 s Trump at the desk signs the Bipartisan American Affordability and Jobs Act with the bill's sponsors standing behind him, one continuous shot to 2304 s. The span starts after his remarks at the lectern and stops before the wide shots and the end card ('Thank you for joining', from about 2480 s). The burned-in call to action is masked under the founder's ruling of 2026-12-11 (docs/decisions/2026-12-11-p1-the-signing-videos-call-to-action-is-masked.md); the shot is alteration-marked.",
             "in_s": 2244,
             "out_s": 2304
+          },
+          "record_kind": {
+            "kind": "remarks",
+            "by": "verifier",
+            "at": "2026-12-11",
+            "why": "The White House's own uncut livestream, opening on a title card and closing on a sign-off card; one continuous camera from the lectern remarks through the signing (2244-2304s, no cuts, ffmpeg scene>0.2) into the post-signing handshakes; no cutaway, narration or music bed over the event."
+          },
+          "marks_checked": {
+            "marks": [
+              "TEXT \"POTUS\" TO 45470 FOR WHITE HOUSE UPDATES banner, lower third, with The White House and APP.GOV in its blue foot",
+              "QR code at the right end of the banner"
+            ],
+            "reviewed": {
+              "by": "verifier",
+              "at": "2026-12-11T19:40:00Z",
+              "frames": [
+                2244,
+                2246.5,
+                2249,
+                2251.5,
+                2254,
+                2256.5,
+                2259,
+                2261.5,
+                2264,
+                2266.5,
+                2269,
+                2271.5,
+                2274,
+                2276.5,
+                2279,
+                2281.5,
+                2284,
+                2286.5,
+                2289,
+                2291.5,
+                2294,
+                2296.5,
+                2299,
+                2301.5,
+                2304
+              ],
+              "contact_sheet": {
+                "path": "C:/omnibus-media/37/review/e37-b7-signing/contact_sheet.png",
+                "sha256": "829cd630937f0476de7fa8d813b26cf04e7ed546f4ffbdc740788cff383f22f6"
+              },
+              "cuts": {
+                "times": [],
+                "threshold": 0.2,
+                "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+                "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev",
+                "span": [
+                  2244,
+                  2304
+                ]
+              }
+            },
+            "mask": {
+              "covers": [
+                "TEXT \"POTUS\" TO 45470 FOR WHITE HOUSE UPDATES banner, lower third, with The White House and APP.GOV in its blue foot",
+                "QR code at the right end of the banner"
+              ],
+              "region": {
+                "x": 60,
+                "y": 875,
+                "w": 1800,
+                "h": 150
+              }
+            }
           }
         }
       ],
@@ -297,6 +366,44 @@
           "file_footage": {
             "date": "2011-04-29",
             "place": "Beijing"
+          },
+          "marks_checked": {
+            "marks": [],
+            "reviewed": {
+              "by": "verifier",
+              "at": "2026-12-11T19:40:00Z",
+              "frames": [
+                0,
+                2,
+                4,
+                6,
+                8,
+                10,
+                12,
+                14,
+                16,
+                18,
+                20,
+                22,
+                24,
+                26,
+                28
+              ],
+              "contact_sheet": {
+                "path": "C:/omnibus-media/37/review/e37-p4-file-tiananmen/contact_sheet.png",
+                "sha256": "be91ac06886a6f9d56f00ae9fbcacfd8461d041be0a69afbae3a7c2c11c0ed5e"
+              },
+              "cuts": {
+                "times": [],
+                "threshold": 0.2,
+                "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+                "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev",
+                "span": [
+                  0,
+                  15.3
+                ]
+              }
+            }
           }
         }
       ],
@@ -330,6 +437,44 @@
           "file_footage": {
             "date": "2012-10-27",
             "place": "Pyongyang"
+          },
+          "marks_checked": {
+            "marks": [],
+            "reviewed": {
+              "by": "verifier",
+              "at": "2026-12-11T19:40:00Z",
+              "frames": [
+                0,
+                2,
+                4,
+                6,
+                8,
+                10,
+                12,
+                14,
+                16,
+                18,
+                20,
+                22,
+                24,
+                26,
+                28
+              ],
+              "contact_sheet": {
+                "path": "C:/omnibus-media/37/review/e37-p4-file-pyongyang-drive/contact_sheet.png",
+                "sha256": "bfb91cfc8686aa101b01e48d193467413de9f507507db2e40b4787f701562b19"
+              },
+              "cuts": {
+                "times": [],
+                "threshold": 0.2,
+                "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+                "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev",
+                "span": [
+                  0,
+                  28.122
+                ]
+              }
+            }
           }
         }
       ],
@@ -363,6 +508,37 @@
           "file_footage": {
             "date": "2017-02-27",
             "place": "Pyongyang"
+          },
+          "marks_checked": {
+            "marks": [],
+            "reviewed": {
+              "by": "verifier",
+              "at": "2026-12-11T19:40:00Z",
+              "frames": [
+                0,
+                2,
+                4,
+                6,
+                8,
+                10,
+                12,
+                14
+              ],
+              "contact_sheet": {
+                "path": "C:/omnibus-media/37/review/e37-p4-file-pyongyang-streets/contact_sheet.png",
+                "sha256": "1f1b876a0fac316de6d1637a17c31cde08f8bbe0a064de7b9b7a1af129fc86b8"
+              },
+              "cuts": {
+                "times": [],
+                "threshold": 0.2,
+                "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+                "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev",
+                "span": [
+                  0,
+                  14.864
+                ]
+              }
+            }
           }
         }
       ],
@@ -429,6 +605,45 @@
           "file_footage": {
             "date": "2015-08-24",
             "place": "Riyadh"
+          },
+          "marks_checked": {
+            "marks": [],
+            "reviewed": {
+              "by": "verifier",
+              "at": "2026-12-11T19:40:00Z",
+              "frames": [
+                0,
+                2,
+                4,
+                6,
+                8,
+                10,
+                12,
+                14,
+                16,
+                18,
+                20,
+                22,
+                24,
+                26,
+                28,
+                30
+              ],
+              "contact_sheet": {
+                "path": "C:/omnibus-media/37/review/e37-b9-file-riyadh/contact_sheet.png",
+                "sha256": "5ba1f6252b04f9bed535b2d4286e3827d2e4f6b17cc037b0f166d4de962e6352"
+              },
+              "cuts": {
+                "times": [],
+                "threshold": 0.2,
+                "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+                "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev",
+                "span": [
+                  0,
+                  30.809
+                ]
+              }
+            }
           }
         }
       ],

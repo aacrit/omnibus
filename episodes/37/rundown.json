@@ -29,7 +29,7 @@
     },
     "rights_ledger": {
       "path": "episodes/37/rights-ledger.json",
-      "sha256": "8eb0d9a2280131d3b2fe2599a104145b6a24065ec4a556e8ec2c53b575769664"
+      "sha256": "eb883c0211ea0adba76cb8393d88652f1f44c446ab3bcb297f1bb38fcf1bf6b4"
     },
     "capture_pool": null,
     "desk_sha256": "b7bd2d289415a371d7fa05390fb4c41bf34bbe5ba7167f1ce68cf700062aced0"
@@ -369,7 +369,7 @@
       "weight": 0.731066,
       "rank": 4,
       "slot": "package_4",
-      "shape": "document",
+      "shape": "full",
       "category": "general",
       "days": [
         "2026-11-30",
@@ -389,9 +389,22 @@
       "parties": [],
       "entities": [],
       "primary_sources": [],
-      "footage_cleared_s": 0,
+      "footage_cleared_s": 58.286,
       "footage": {
-        "items": [],
+        "items": [
+          {
+            "id": "e37-p4-file-pyongyang-drive",
+            "seconds": 28.122
+          },
+          {
+            "id": "e37-p4-file-pyongyang-streets",
+            "seconds": 14.864
+          },
+          {
+            "id": "e37-p4-file-tiananmen",
+            "seconds": 15.3
+          }
+        ],
         "refused": [],
         "unconfirmed": [],
         "no_duration": []
@@ -798,9 +811,14 @@
       "parties": [],
       "entities": [],
       "primary_sources": [],
-      "footage_cleared_s": 0,
+      "footage_cleared_s": 30.809,
       "footage": {
-        "items": [],
+        "items": [
+          {
+            "id": "e37-b9-file-riyadh",
+            "seconds": 30.809
+          }
+        ],
         "refused": [],
         "unconfirmed": [],
         "no_duration": []
@@ -2236,7 +2254,6 @@
   "notes": [
     "lead thread-6a8aac34: 0 s of cleared moving picture, under the 30 s cap; a document package at its rank",
     "package_2 israel-coalition: 0 s of cleared moving picture, under the 30 s cap; a document package at its rank",
-    "package_3 gaza-stabilization-force: 0 s of cleared moving picture, under the 30 s cap; a document package at its rank",
-    "package_4 thread-20885894: 0 s of cleared moving picture, under the 30 s cap; a document package at its rank"
+    "package_3 gaza-stabilization-force: 0 s of cleared moving picture, under the 30 s cap; a document package at its rank"
   ]
 }

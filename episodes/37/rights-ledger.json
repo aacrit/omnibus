@@ -213,6 +213,424 @@
       },
       "released_by": "the US Department of Justice",
       "party_label": "RELEASED BY THE US DEPARTMENT OF JUSTICE"
+    },
+    {
+      "id": "e37-p4-file-tiananmen",
+      "request_id": "e37-p4-file-tiananmen",
+      "kind": "footage",
+      "adapter": "commons",
+      "title": "Touristing the Tiananmen Square - first look around",
+      "licence": "cc-by-4.0",
+      "licence_evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Touristing_the_Tiananmen_Square_-_first_look_around.webm",
+        "captured_text": "Read from the Wikimedia Commons API (imageinfo extmetadata) for this file page.\nLicenseShortName: CC BY 4.0\nLicense: cc-by-4.0\nLicenseUrl: https://creativecommons.org/licenses/by/4.0\nUsageTerms: Creative Commons Attribution 4.0\nArtist: Rose Abrams\nCredit: Own work",
+        "captured_at": "2026-12-12T02:55:15Z"
+      },
+      "basis": "Wikimedia Commons file page: CC BY 4.0 (Creative Commons Attribution 4.0)",
+      "rights_checked": {
+        "date": "2026-12-12",
+        "by": "void omnibus fetcher, metadata checks (scripts/rights.mjs)"
+      },
+      "item_url": "https://commons.wikimedia.org/wiki/File:Touristing_the_Tiananmen_Square_-_first_look_around.webm",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Touristing_the_Tiananmen_Square_-_first_look_around.webm",
+      "file": "e37-p4-file-tiananmen.webm",
+      "mime": "video/webm",
+      "sha256": "80811c56964435df7e01242adf13999af827a7531ccb06493d918898dbc6b889",
+      "bytes": 16356536,
+      "credit": "Rose Abrams, via Wikimedia Commons",
+      "date": "2011-04-29",
+      "published_at": "2026-03-16T17:48:40Z",
+      "content_date": null,
+      "source_tier": 1,
+      "ai_provenance_check": {
+        "status": "clear",
+        "method": "metadata",
+        "checked": [
+          "commons-categories",
+          "title",
+          "description",
+          "credit",
+          "licence",
+          "xmp-digital-source-type",
+          "c2pa-label"
+        ],
+        "findings": [],
+        "vision": "pending"
+      },
+      "laundering_check": {
+        "status": "clear",
+        "findings": []
+      },
+      "audio": {
+        "mode": "muted",
+        "reason": "record_kind unknown: not shown to be an unedited event record, so its own sound never airs (bible v2 section e, sot-raw-source); mute B-roll only"
+      },
+      "fit": {
+        "beat": "thread-20885894",
+        "why": "File footage, not this week's visit: Tiananmen Square in Beijing on 29 April 2011, a tourist's handheld walk (Rose Abrams, own work, no sound). Labelled FILE FOOTAGE · BEIJING, 2011. The span stops before the first cut at 15.349 s.",
+        "in_s": 0,
+        "out_s": 15.3
+      },
+      "youtube_source": "category \"Uploaded with video2commons\"",
+      "marks_checked": {
+        "marks": [],
+        "reviewed": {
+          "by": "verifier",
+          "at": "2026-12-11T19:40:00Z",
+          "frames": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28
+          ],
+          "contact_sheet": {
+            "path": "C:/omnibus-media/37/review/e37-p4-file-tiananmen/contact_sheet.png",
+            "sha256": "be91ac06886a6f9d56f00ae9fbcacfd8461d041be0a69afbae3a7c2c11c0ed5e"
+          },
+          "cuts": {
+            "times": [],
+            "threshold": 0.2,
+            "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+            "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+            "span": [
+              0,
+              15.3
+            ]
+          }
+        }
+      },
+      "file_footage": {
+        "date": "2011-04-29",
+        "place": "Beijing"
+      },
+      "record_kind": "unknown",
+      "record_kind_evidence": {
+        "source": "adapter",
+        "text": "the source's own record does not state what kind of record this is, and no checking role has reviewed it"
+      }
+    },
+    {
+      "id": "e37-p4-file-pyongyang-drive",
+      "request_id": "e37-p4-file-pyongyang-drive",
+      "kind": "footage",
+      "adapter": "commons",
+      "title": "Driving through Pyongyang",
+      "licence": "cc-by-3.0",
+      "licence_evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Driving_through_Pyongyang.webm",
+        "captured_text": "Read from the Wikimedia Commons API (imageinfo extmetadata) for this file page.\nLicenseShortName: CC BY 3.0\nLicense: cc-by-3.0\nLicenseUrl: https://creativecommons.org/licenses/by/3.0\nUsageTerms: Creative Commons Attribution 3.0\nArtist: Pedro Queiroz\nCredit: YouTube: Driving through Pyongyang – View/save archived versions on archive.org",
+        "captured_at": "2026-12-12T02:55:20Z"
+      },
+      "basis": "Wikimedia Commons file page: CC BY 3.0 (Creative Commons Attribution 3.0)",
+      "rights_checked": {
+        "date": "2026-12-12",
+        "by": "void omnibus fetcher, metadata checks (scripts/rights.mjs)"
+      },
+      "item_url": "https://commons.wikimedia.org/wiki/File:Driving_through_Pyongyang.webm",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Driving_through_Pyongyang.webm",
+      "file": "e37-p4-file-pyongyang-drive.webm",
+      "mime": "video/webm",
+      "sha256": "cbaf14bb56e95584cf83ffe27a9cbe032b42aea580bde4fe0fb76685cf5fa6cd",
+      "bytes": 34589711,
+      "credit": "Pedro Queiroz, via Wikimedia Commons",
+      "date": "2012-10-27",
+      "published_at": "2017-12-26T12:20:04Z",
+      "content_date": null,
+      "source_tier": 1,
+      "ai_provenance_check": {
+        "status": "clear",
+        "method": "metadata",
+        "checked": [
+          "commons-categories",
+          "title",
+          "description",
+          "credit",
+          "licence",
+          "xmp-digital-source-type",
+          "c2pa-label"
+        ],
+        "findings": [],
+        "vision": "pending"
+      },
+      "laundering_check": {
+        "status": "clear",
+        "findings": []
+      },
+      "audio": {
+        "mode": "muted",
+        "reason": "record_kind unknown: not shown to be an unedited event record, so its own sound never airs (bible v2 section e, sot-raw-source); mute B-roll only"
+      },
+      "fit": {
+        "beat": "thread-20885894",
+        "why": "File footage, not this week's visit: a drive through Pyongyang on 27 October 2012 (Pedro Queiroz, CC BY 3.0, licence reviewed on Commons). Labelled FILE FOOTAGE · PYONGYANG, 2012. One shot.",
+        "in_s": 0,
+        "out_s": 28.122
+      },
+      "youtube_source": "category \"Uploaded with video2commons\"",
+      "marks_checked": {
+        "marks": [],
+        "reviewed": {
+          "by": "verifier",
+          "at": "2026-12-11T19:40:00Z",
+          "frames": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28
+          ],
+          "contact_sheet": {
+            "path": "C:/omnibus-media/37/review/e37-p4-file-pyongyang-drive/contact_sheet.png",
+            "sha256": "bfb91cfc8686aa101b01e48d193467413de9f507507db2e40b4787f701562b19"
+          },
+          "cuts": {
+            "times": [],
+            "threshold": 0.2,
+            "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+            "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+            "span": [
+              0,
+              28.122
+            ]
+          }
+        }
+      },
+      "file_footage": {
+        "date": "2012-10-27",
+        "place": "Pyongyang"
+      },
+      "record_kind": "unknown",
+      "record_kind_evidence": {
+        "source": "adapter",
+        "text": "the source's own record does not state what kind of record this is, and no checking role has reviewed it"
+      }
+    },
+    {
+      "id": "e37-p4-file-pyongyang-streets",
+      "request_id": "e37-p4-file-pyongyang-streets",
+      "kind": "footage",
+      "adapter": "commons",
+      "title": "Donny Ferguson - Streets of Pyongyang, North Korea 1 of 2",
+      "licence": "cc-by-3.0",
+      "licence_evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Donny_Ferguson_-_Streets_of_Pyongyang,_North_Korea_1_of_2.webm",
+        "captured_text": "Read from the Wikimedia Commons API (imageinfo extmetadata) for this file page.\nLicenseShortName: CC BY 3.0\nLicense: cc-by-3.0\nLicenseUrl: https://creativecommons.org/licenses/by/3.0\nUsageTerms: Creative Commons Attribution 3.0\nArtist: Donny Ferguson\nCredit: https://www.youtube.com/playlist?list=PLKvBRWfeEHDoil4HGWZbDkdm0HChstJ-C",
+        "captured_at": "2026-12-12T02:55:27Z"
+      },
+      "basis": "Wikimedia Commons file page: CC BY 3.0 (Creative Commons Attribution 3.0)",
+      "rights_checked": {
+        "date": "2026-12-12",
+        "by": "void omnibus fetcher, metadata checks (scripts/rights.mjs)"
+      },
+      "item_url": "https://commons.wikimedia.org/wiki/File:Donny_Ferguson_-_Streets_of_Pyongyang,_North_Korea_1_of_2.webm",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Donny_Ferguson_-_Streets_of_Pyongyang%2C_North_Korea_1_of_2.webm",
+      "file": "e37-p4-file-pyongyang-streets.webm",
+      "mime": "video/webm",
+      "sha256": "2104a99e8e2bdfb26cf72b5819298fa46523f34c96847103c832e1ddbb6c2abb",
+      "bytes": 4237321,
+      "credit": "Donny Ferguson, via Wikimedia Commons",
+      "date": "2017-02-27",
+      "published_at": "2025-04-04T10:09:55Z",
+      "content_date": null,
+      "source_tier": 1,
+      "ai_provenance_check": {
+        "status": "clear",
+        "method": "metadata",
+        "checked": [
+          "commons-categories",
+          "title",
+          "description",
+          "credit",
+          "licence",
+          "xmp-digital-source-type",
+          "c2pa-label"
+        ],
+        "findings": [],
+        "vision": "pending"
+      },
+      "laundering_check": {
+        "status": "clear",
+        "findings": []
+      },
+      "audio": {
+        "mode": "muted",
+        "reason": "record_kind unknown: not shown to be an unedited event record, so its own sound never airs (bible v2 section e, sot-raw-source); mute B-roll only"
+      },
+      "fit": {
+        "beat": "thread-20885894",
+        "why": "File footage, not this week's visit: streets of Pyongyang on 27 February 2017 (Donny Ferguson, CC BY 3.0). Labelled FILE FOOTAGE · PYONGYANG, 2017. One shot.",
+        "in_s": 0,
+        "out_s": 14.864
+      },
+      "youtube_source": "category \"Videos from YouTube\"",
+      "marks_checked": {
+        "marks": [],
+        "reviewed": {
+          "by": "verifier",
+          "at": "2026-12-11T19:40:00Z",
+          "frames": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "contact_sheet": {
+            "path": "C:/omnibus-media/37/review/e37-p4-file-pyongyang-streets/contact_sheet.png",
+            "sha256": "1f1b876a0fac316de6d1637a17c31cde08f8bbe0a064de7b9b7a1af129fc86b8"
+          },
+          "cuts": {
+            "times": [],
+            "threshold": 0.2,
+            "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+            "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+            "span": [
+              0,
+              14.864
+            ]
+          }
+        }
+      },
+      "file_footage": {
+        "date": "2017-02-27",
+        "place": "Pyongyang"
+      },
+      "record_kind": "unknown",
+      "record_kind_evidence": {
+        "source": "adapter",
+        "text": "the source's own record does not state what kind of record this is, and no checking role has reviewed it"
+      }
+    },
+    {
+      "id": "e37-b9-file-riyadh",
+      "request_id": "e37-b9-file-riyadh",
+      "kind": "footage",
+      "adapter": "commons",
+      "title": "Wadi hanifah - Riyadh - ksa",
+      "licence": "cc-by-3.0",
+      "licence_evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Wadi_hanifah_-_Riyadh_-_ksa.webm",
+        "captured_text": "Read from the Wikimedia Commons API (imageinfo extmetadata) for this file page.\nLicenseShortName: CC BY 3.0\nLicense: cc-by-3.0\nLicenseUrl: https://creativecommons.org/licenses/by/3.0\nUsageTerms: Creative Commons Attribution 3.0\nArtist: Abdulkwi\nCredit: Vimeo: wadi hanifah - Riyadh - ksa (view archived source)",
+        "captured_at": "2026-12-12T02:55:30Z"
+      },
+      "basis": "Wikimedia Commons file page: CC BY 3.0 (Creative Commons Attribution 3.0)",
+      "rights_checked": {
+        "date": "2026-12-12",
+        "by": "void omnibus fetcher, metadata checks (scripts/rights.mjs)"
+      },
+      "item_url": "https://commons.wikimedia.org/wiki/File:Wadi_hanifah_-_Riyadh_-_ksa.webm",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Wadi_hanifah_-_Riyadh_-_ksa.webm",
+      "file": "e37-b9-file-riyadh.webm",
+      "mime": "video/webm",
+      "sha256": "e6f38c1a0c6545d56e38848cd5e8cca8ec664114634b323a437f93f1cca7c93f",
+      "bytes": 11507410,
+      "credit": "Abdulkwi, via Wikimedia Commons",
+      "date": "2015-08-24",
+      "published_at": "2016-08-27T07:43:13Z",
+      "content_date": null,
+      "source_tier": 1,
+      "ai_provenance_check": {
+        "status": "clear",
+        "method": "metadata",
+        "checked": [
+          "commons-categories",
+          "title",
+          "description",
+          "credit",
+          "licence",
+          "xmp-digital-source-type",
+          "c2pa-label"
+        ],
+        "findings": [],
+        "vision": "pending"
+      },
+      "laundering_check": {
+        "status": "clear",
+        "findings": []
+      },
+      "audio": {
+        "mode": "muted",
+        "reason": "record_kind unknown: not shown to be an unedited event record, so its own sound never airs (bible v2 section e, sot-raw-source); mute B-roll only"
+      },
+      "fit": {
+        "beat": "thread-f7a0b136",
+        "why": "File footage, not this week's interceptions: Wadi Hanifah in Riyadh on 24 August 2015 (Abdulkwi, CC BY 3.0 from Vimeo, licence reviewed on Commons). Labelled FILE FOOTAGE · RIYADH, 2015. One shot.",
+        "in_s": 0,
+        "out_s": 30.809
+      },
+      "youtube_source": "category \"Uploaded with video2commons\"",
+      "marks_checked": {
+        "marks": [],
+        "reviewed": {
+          "by": "verifier",
+          "at": "2026-12-11T19:40:00Z",
+          "frames": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30
+          ],
+          "contact_sheet": {
+            "path": "C:/omnibus-media/37/review/e37-b9-file-riyadh/contact_sheet.png",
+            "sha256": "5ba1f6252b04f9bed535b2d4286e3827d2e4f6b17cc037b0f166d4de962e6352"
+          },
+          "cuts": {
+            "times": [],
+            "threshold": 0.2,
+            "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+            "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+            "span": [
+              0,
+              30.809
+            ]
+          }
+        }
+      },
+      "file_footage": {
+        "date": "2015-08-24",
+        "place": "Riyadh"
+      },
+      "record_kind": "unknown",
+      "record_kind_evidence": {
+        "source": "adapter",
+        "text": "the source's own record does not state what kind of record this is, and no checking role has reviewed it"
+      }
     }
   ],
   "rejected": [
@@ -230,7 +648,7 @@
       "adapter": "commons",
       "ref": "File:President Trump Signs the Bipartisan American Affordability and Jobs Act into Law.webm",
       "reasons": [
-        "a YouTube copy (category \"Uploaded with video2commons\") needs a reviewed marks_checked record (the on-screen marks in its frames) until a frame reader exists"
+        "the video's cuts could not be found in the file: ffmpeg scene detection failed: spawnSync ffmpeg ETIMEDOUT"
       ]
     },
     {
@@ -258,43 +676,11 @@
       ]
     },
     {
-      "request_id": "e37-p4-file-tiananmen",
-      "adapter": "commons",
-      "ref": "File:Touristing the Tiananmen Square - first look around.webm",
-      "reasons": [
-        "a YouTube copy (category \"Uploaded with video2commons\") needs a reviewed marks_checked record (the on-screen marks in its frames) until a frame reader exists"
-      ]
-    },
-    {
-      "request_id": "e37-p4-file-pyongyang-drive",
-      "adapter": "commons",
-      "ref": "File:Driving through Pyongyang.webm",
-      "reasons": [
-        "a YouTube copy (category \"Uploaded with video2commons\") needs a reviewed marks_checked record (the on-screen marks in its frames) until a frame reader exists"
-      ]
-    },
-    {
-      "request_id": "e37-p4-file-pyongyang-streets",
-      "adapter": "commons",
-      "ref": "File:Donny Ferguson - Streets of Pyongyang, North Korea 1 of 2.webm",
-      "reasons": [
-        "a YouTube copy (category \"Videos from YouTube\") needs a reviewed marks_checked record (the on-screen marks in its frames) until a frame reader exists"
-      ]
-    },
-    {
       "request_id": "e37-b5-file-kinshasa",
       "adapter": "commons",
       "ref": "File:Hyperlapse Kinshasa mars 2020.webm",
       "reasons": [
         "laundering suspicion: claimed as own work by an account 0 days old at upload with 4 edits"
-      ]
-    },
-    {
-      "request_id": "e37-b9-file-riyadh",
-      "adapter": "commons",
-      "ref": "File:Wadi hanifah - Riyadh - ksa.webm",
-      "reasons": [
-        "a YouTube copy (category \"Uploaded with video2commons\") needs a reviewed marks_checked record (the on-screen marks in its frames) until a frame reader exists"
       ]
     }
   ],
@@ -323,7 +709,7 @@
       "fallback_tier": 4,
       "fallback": "tier 4: the locator, Washington",
       "reasons": [
-        "tier 1 commons File:President Trump Signs the Bipartisan American Affordability and Jobs Act into Law.webm: a YouTube copy (category \"Uploaded with video2commons\") needs a reviewed marks_checked record (the on-screen marks in its frames) until a frame reader exists"
+        "tier 1 commons File:President Trump Signs the Bipartisan American Affordability and Jobs Act into Law.webm: the video's cuts could not be found in the file: ffmpeg scene detection failed: spawnSync ffmpeg ETIMEDOUT"
       ]
     },
     {
@@ -354,48 +740,12 @@
       ]
     },
     {
-      "request_id": "e37-p4-file-tiananmen",
-      "kind": "footage",
-      "fallback_tier": 4,
-      "fallback": "tier 4: the locator, Beijing",
-      "reasons": [
-        "tier 1 commons File:Touristing the Tiananmen Square - first look around.webm: a YouTube copy (category \"Uploaded with video2commons\") needs a reviewed marks_checked record (the on-screen marks in its frames) until a frame reader exists"
-      ]
-    },
-    {
-      "request_id": "e37-p4-file-pyongyang-drive",
-      "kind": "footage",
-      "fallback_tier": 4,
-      "fallback": "tier 4: the locator, Pyongyang",
-      "reasons": [
-        "tier 1 commons File:Driving through Pyongyang.webm: a YouTube copy (category \"Uploaded with video2commons\") needs a reviewed marks_checked record (the on-screen marks in its frames) until a frame reader exists"
-      ]
-    },
-    {
-      "request_id": "e37-p4-file-pyongyang-streets",
-      "kind": "footage",
-      "fallback_tier": 4,
-      "fallback": "tier 4: the locator, Pyongyang",
-      "reasons": [
-        "tier 1 commons File:Donny Ferguson - Streets of Pyongyang, North Korea 1 of 2.webm: a YouTube copy (category \"Videos from YouTube\") needs a reviewed marks_checked record (the on-screen marks in its frames) until a frame reader exists"
-      ]
-    },
-    {
       "request_id": "e37-b5-file-kinshasa",
       "kind": "footage",
       "fallback_tier": 4,
       "fallback": "tier 4: the locator, Kinshasa",
       "reasons": [
         "tier 1 commons File:Hyperlapse Kinshasa mars 2020.webm: laundering suspicion: claimed as own work by an account 0 days old at upload with 4 edits"
-      ]
-    },
-    {
-      "request_id": "e37-b9-file-riyadh",
-      "kind": "footage",
-      "fallback_tier": 4,
-      "fallback": "tier 4: the locator, Riyadh",
-      "reasons": [
-        "tier 1 commons File:Wadi hanifah - Riyadh - ksa.webm: a YouTube copy (category \"Uploaded with video2commons\") needs a reviewed marks_checked record (the on-screen marks in its frames) until a frame reader exists"
       ]
     }
   ]
