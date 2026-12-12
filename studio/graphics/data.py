@@ -796,12 +796,20 @@ def brief_story(rundown2: dict | None, place: str) -> tuple[dict, tuple[int, int
     return (stories[hits[0]], (order.index(hits[0]) + 1, len(order))) if len(hits) == 1 else None
 
 
-def desk_rows(desk: dict | None, key: str) -> list[dict]:
-    """A desk thread's printed rows, by its rundown key."""
+def desk_rows(desk: dict | None, story: dict | str) -> list[dict]:
+    """Every printed row the desk holds for a rundown story: the desk thread with the story's key, and every desk
+    thread sharing one of its `thread_ids` (a merged story, such as issue 37's drc-ebola, carries a key of its own
+    that is no desk thread's)."""
+    if isinstance(story, str):
+        story = {"key": story}
+    ids = set(story.get("thread_ids") or [])
+    out: list[dict] = []
     for t in (desk or {}).get("threads") or []:
-        if isinstance(t, dict) and t.get("key") == key:
-            return list(t.get("rows") or [])
-    return []
+        if not isinstance(t, dict):
+            continue
+        if t.get("key") == story.get("key") or ids & set(t.get("thread_ids") or []):
+            out.extend(r for r in t.get("rows") or [] if r not in out)
+    return out
 
 
 # ---- slate (design/spec-info-graphics.md section 3): the v2 lower third -------

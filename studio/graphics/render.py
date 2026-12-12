@@ -527,12 +527,14 @@ def brief_positions(graphics: list[dict], rundown2: dict | None, desk: dict | No
                              "briefs_order; a strip is placed and dated by its brief, never by guess")
         story, position = hit
         out[gid] = position
-        if desk is not None:
-            want = data.brief_strip_date(data.desk_rows(desk, story["key"]), headline=story.get("desk_title") or "",
-                                         place=spec.place)
-            if " ".join(spec.date.upper().split()) != want:
-                raise ValueError(f"{gid}: the strip is dated {spec.date!r}; the printed row that names "
-                                 f"{spec.place!r} and carries the brief's headline is {want}")
+        if desk is None:
+            raise ValueError(f"{gid}: the strip's date can only be held to its printed row with the episode's "
+                             "desk.json, and there is none: a strip is never dated unchecked")
+        want = data.brief_strip_date(data.desk_rows(desk, story), headline=story.get("desk_title") or "",
+                                     place=spec.place)
+        if " ".join(spec.date.upper().split()) != want:
+            raise ValueError(f"{gid}: the strip is dated {spec.date!r}; the printed row that names "
+                             f"{spec.place!r} and carries the brief's headline is {want}")
     return out
 
 
@@ -959,7 +961,7 @@ def issue37_info_graphics() -> list[dict]:
     week_line = (f"ISSUE {week['issue']}   {int(ws[8:10])} {data.MONTHS[int(ws[5:7]) - 1]} TO "
                  f"{int(we[8:10])} {data.MONTHS[int(we[5:7]) - 1]} {we[:4]}")
     story, _ = data.brief_story(rundown2, "Reko Diq, Balochistan")
-    reko = data.brief_strip_date(data.desk_rows(desk, story["key"]), headline=story["desk_title"],
+    reko = data.brief_strip_date(data.desk_rows(desk, story), headline=story["desk_title"],
                                  place="Reko Diq, Balochistan")
     card = {"kind": "graphic", "start_s": 0.0, "end_s": 4.16}
     shots = [

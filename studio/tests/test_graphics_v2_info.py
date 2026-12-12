@@ -256,6 +256,22 @@ def test_brief_positions_places_and_dates_the_strip_by_its_brief():
         render.brief_positions(_strip("WED 02 DEC 2026"), RUNDOWN37, DESK37)
 
 
+def test_a_merged_storys_strip_is_dated_from_its_threads_rows():
+    # drc-ebola is a merged story: its key is no desk thread's, its thread_ids are two desk threads'
+    story, position = data.brief_story(RUNDOWN37, "Democratic Republic of Congo")
+    assert story["key"] == "drc-ebola" and position == (5, 10)
+    rows = data.desk_rows(DESK37, story)
+    assert data.brief_strip_date(rows, headline=story["desk_title"], place="Democratic Republic of Congo") \
+        == "MON 30 NOV 2026"
+    shot = {"id": "BS", "subtype": "brief_strip", "shows": {"lines": ["Democratic Republic of Congo · MON 30 NOV 2026"]}}
+    assert render.brief_positions([{"shot": shot, "segment": "briefs"}], RUNDOWN37, DESK37) == {"BS": (5, 10)}
+
+
+def test_a_strip_with_a_rundown_but_no_desk_is_refused():
+    with pytest.raises(ValueError, match="desk.json"):
+        render.brief_positions(_strip("SUN 06 DEC 2026"), RUNDOWN37, None)
+
+
 def test_brief_positions_without_a_rundown_counts_the_briefs_strips_and_skips_the_tease():
     g = [{"shot": {"id": f"B{i}", "subtype": "brief_strip", "shows": {"lines": ["X · Y"]}}, "segment": seg}
          for i, seg in enumerate(("tease", "briefs", "briefs"))]
