@@ -4,11 +4,11 @@ to ffmpeg. Not part of the fast test gate (the pure-Python coverage is in
 `studio/tests/test_graphics_*.py`); it needs `studio/requirements-graphics.txt`
 and `playwright install chromium`. Run it directly:
 
-    python -m studio.graphics.render week33 --out D:/omnibus-media/33/graphics \\
+    python -m studio.graphics.render week33 --out C:/omnibus-media/33/graphics \\
         --release 2026-11-16T21:00:00Z --release-nominal
-    python -m studio.graphics.render week900 --out D:/omnibus-media/900/graphics --fixture
+    python -m studio.graphics.render week900 --out C:/omnibus-media/900/graphics --fixture
     python -m studio.graphics.render week<N> --out <dir>    # a v2 episode: episodes/<n>/screenplay.json
-    python -m studio.graphics.render regression32 --out D:/omnibus-media/33/graphics/regression-32
+    python -m studio.graphics.render regression32 --out C:/omnibus-media/33/graphics/regression-32
     python -m studio.graphics.render framesheet --out <reports dir> [--issue <n>]
     python -m studio.graphics.render infosheet --out <reports dir>    # issue 37's v2 info graphics as stills
 

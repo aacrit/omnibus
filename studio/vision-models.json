@@ -1,6 +1,6 @@
 {
   "_note": "A45: the house vision stack, pinned. Model files live outside git (DOCUMENT_VISION_MODELS, default model_dir); each is checked against its sha256 before use, and a mismatch is a missing model (the pipeline degrades, never blocks). The VL is pinned by its Ollama digest. Bump a pin only with a new sha256 and a rulebook note: every cached measurement is keyed by these.",
-  "model_dir": "D:/document-media/models/mediapipe",
+  "model_dir": "C:/document-media/models/mediapipe",
   "mediapipe": {
     "package": "mediapipe==1.1.1",
     "object": {
