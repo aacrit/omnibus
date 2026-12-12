@@ -40,7 +40,7 @@ The narrator binds the package and stays out of it (bible e). The bed is the nar
 - **One span across the hard cuts.** Every picture cut and every `brief_strip` stays hard (bible f). The bed does not cut with them: it is the run's one continuous ground, so the stories change in the picture and the strip, not in the music. A new bed or a new phrase at each cut would turn every brief into a sting. A brief's line starts within 0.5 s of its cut and the gaps between lines are under 1.2 s, so the duck holds through the run: the bed sits at -39 from the first brief's first word to the ending, never lifts between briefs, and holds still.
 - **The gate, brief by brief.** A brief closes the bed for its whole length, cut to cut, when it is an account of violence (row 23) or when its picture has its own sound up (row 22: bible f's footage brief, whose nat comes up at the cut). A closed brief's door out runs over the last 1.5 s of the brief before it and ends on the cut into it. If the closed brief's first word comes within 0.25 s of the cut, the door out instead ends 0.25 s before that word (the quote rule's lead, section 3, wins). Its door in starts on the cut out of it and runs over the first 1.5 s of the next open brief, under that brief's voice. Adjacent closed briefs make one closure. Briefs are 8 to 15 s, so even a single open brief between two closed ones is open for at least 8 - 2 x 1.5 = 5 s, over section 3's 4.0 s no-flutter floor. No brief is too short to open.
 - **Violence inside the run (ruled 2026-12-11).** The closure is per brief, as above. The run has no bed at all when its open briefs hold less than half of its narrator time: a bed reduced to fragments between closures would be heard as the music reacting to the news. In issue 37 six of ten briefs are open. At equal lengths they hold 60% of the run, and the rule holds unless the open briefs average under two thirds of the closed briefs' length (`episodes/37/score/SPOTTING.md`).
-- **The ending, and whether it fits.** An ending is never paused (section 6, step 3). It lands only in an open stretch at least as long as its time to -60 dBFS plus one door (1.5 s). Measured unducked from each ending's start, with its 2.0 s join included, the times to -60 dBFS are 14.78 s and 14.48 s for the record's endings and 11.28 s and 14.13 s for the ledger's. So a stretch needs about 16.3 s for the record and up to 15.6 s for the ledger. The ending lands in the last open stretch of the run that fits. If that stretch ends the run, the ending reaches -60 dBFS by the Echo bumper's first frame. Otherwise it reaches -60 dBFS by the cut into the closure that follows the stretch, or 0.25 s before that brief's first word if that is sooner, and the bed stays out for the rest of the run. One brief (8 to 15 s) may not be long enough on its own; two always reach 16 s. The bumper's sting always enters over room tone.
+- **The ending, and whether it fits.** An ending is never paused (section 6, step 3). It lands only in an open stretch at least as long as its time to -60 dBFS plus one door (1.5 s). Measured unducked from each ending's start, with its 2.0 s join included, the times to -60 dBFS are 14.78 s and 14.48 s for the record's endings and 11.28 s and 12.53 s for the ledger's (ledger-end-2 as re-rendered on 2026-12-11, section 8). So a stretch needs about 16.3 s for the record and up to 14.0 s for the ledger. The ending lands in the last open stretch of the run that fits. If that stretch ends the run, the ending reaches -60 dBFS by the Echo bumper's first frame. Otherwise it reaches -60 dBFS by the cut into the closure that follows the stretch, or 0.25 s before that brief's first word if that is sooner, and the bed stays out for the rest of the run. One brief (8 to 15 s) may not be long enough on its own; two always reach 16 s. The bumper's sting always enters over room tone.
 
 ## 3. Levels, doors and the room
 
@@ -128,7 +128,7 @@ Measured on the final take, the fifth render. The work stopped there under the i
 - The highest true peak is -12.97 dBTP (record.wav, unshaped), against a ceiling of -1.5.
 - Short-term (3 s) steadiness of each body: the record's median is -31.8, with 82.6% of windows within +-2 dB; the ledger's is -31.6 (86.8%); the open's is -31.8 (72.7%).
 
-**Bands (the mid, shaped).** The low-mid (150 to 400 Hz) share is 3.5% for the record, 5.3% for the ledger, 0.9% for the open, and 0.3 to 3.2% for the endings, against a limit of 10%. The treble (over 5 kHz) is at most 1.1% (ledger-end-2), against a limit of 2%.
+**Bands (the mid, shaped).** The low-mid (150 to 400 Hz) share is 3.5% for the record, 5.3% for the ledger, 0.9% for the open, and 0.3 to 4.2% for the endings, against a limit of 10%. The treble (over 5 kHz) is at most 0.86% (ledger-end-2), against a limit of 2%.
 
 **Stereo (`hall.py check`, A58 (3)).**
 - Correlation over each take: record 0.835, ledger 0.720, open 0.843, endings 0.70 to 0.88. The lowest section is 0.700 (ledger-end-1).
@@ -142,7 +142,7 @@ Measured on the final take, the fifth render. The work stopped there under the i
   - vibraphone: +21.0 deg, -3.2 dB, -174 us.
 
 **Repetition (score-repetition).**
-- No cue has a tiled loop. The strongest back-to-back recurrence in each cue scores 0.611 (ledger-end-2), 0.607 (ledger), 0.600 (record) and 0.493 (open), where 1.0 is near-identical.
+- No cue has a tiled loop. The strongest back-to-back recurrence in each cue scores 0.607 (ledger), 0.600 (record), 0.493 (open) and 0.422 (ledger-end-2, re-rendered), where 1.0 is near-identical.
 - Across beds, the highest matches are open x record 0.933, ledger x record 0.897 and ledger x open 0.851. None is a duplicate.
 - Within a bed, a body against its own ending scores 0.92 to 0.98 at the join. This is by design: an ending starts on its body's exit sonority.
 
@@ -169,6 +169,33 @@ Measured on the final take, the fifth render. The work stopped there under the i
 - The ledger widens in level (-32.3 to -31.4) and in brightness (centroid 1117 to 1377 Hz, top note B5), then holds.
 - The open is brightest in its middle (centroid 774 Hz, B5) and settles to 502 Hz on F#5.
 
+### ledger-end-2, re-rendered for the mono bus (2026-12-11)
+
+The engine (PR #58) plays the beds as their mono mid, raised by each file's played-minus-mid. On that reading the first ledger-end-2 rang out in 1.35 s, under the 1.5 s floor, so `news-bed-ending` would block any render that placed it (issue 37's package 4).
+
+**The cause.** The last 3 s before -60 dBFS held only the violins' G5 release. A swell in it (vibrato or the sustain loop's seam, -47 dBFS at 12.0 s on the mono mid) reset the closing level. A cosine release can't ring out much past 1.5 s on this measure alone: it stays within 6 dB of its closing level for most of its length, then plunges.
+
+**The fix, written.** The contrabass C2 now holds 7.5 beats instead of 5, and lets go over 3.5 s instead of 4.5 s, inside the last 3 s. The violins' G5 holds 5 beats instead of 6, keeps its 6.5 s release, and sits more than 6 dB under the pedal. The fall to -60 dBFS is now the pedal's release over the violins' quieter tail, the shape the record's endings already have. The ending still "stays open", and the violins still outlast the pedal.
+
+Only this cue was re-rendered (one render, one audit, under HEAVY.lock), at the ledger body's recorded gain (+21.57 dB), so its joins stay level-true. The body and every other cue are untouched. The new file is louder in its middle, because the pedal holds longer: -33.61 LUFS played against -34.71 before, still under the body's -32.
+
+| ledger-end-2 | Before (mono mid) | Before (stereo) | Now (mono mid) | Now (stereo) |
+|---|---|---|---|---|
+| Ring-out, from within 6 dB of the closing level to -60 dBFS | 1.35 s (fail) | 1.65 s | **2.00 s** | **2.05 s** |
+| Time to -60 dBFS from the ending's start | 13.43 s | 14.12 s | 12.38 s | 12.53 s |
+| Closing level | -44.0 dBFS | -45.2 dBFS | -31.8 dBFS | -32.1 dBFS |
+| Every join to the ledger body (9 exits): ring-out | 1.35 s | 1.65 s | 2.00 s at every exit | 2.05 s at every exit |
+
+Also measured on the new files:
+- **Fit:** the time to -60 dBFS is 1.6 s earlier, so the fit rule's budget for this ending falls from 15.6 s to 14.0 s with its door. Every stretch that fitted before still fits.
+- **Levels:** true peak -16.81 dBTP (`.wav`) and -20.01 dBTP (`.mix.wav`).
+- **Bands:** low-mid 4.2%, treble 0.86%.
+- **Stereo:** correlation 0.728, mono fold-down loss 0.74 dB.
+- **Joins:** the momentary level rises at most +2.00 LU stereo and +2.15 LU on the mono mid, at the exit at 68.9 s (W3).
+- **Repetition:** no tiled loop (its strongest recurrence is 0.422). Across cues, the highest match is ledger x ledger-end-2 at 0.958 (by design: the ending starts on the body's exit sonority). Against ledger-end-1 it is 0.916. None is a duplicate.
+
+The take record holds the old and new sha256 and decoded sha256 (`cues.ledger-end-2.rerendered`) and both readings (`audit.cues.ledger-end-2`: `ring_out`, `ring_out_mono`, `niente_s`).
+
 ### Open findings, for the founder (waiver list)
 
 These four still failed the audit (`news-bed/audit.py`) after the one permitted fix batch. None is a phone-check margin under 8 dB. The lowest margin is 14.8 dB, 0.2 dB under the house's 15 dB limit.
@@ -177,7 +204,7 @@ These four still failed the audit (`news-bed/audit.py`) after the one permitted 
 |---|---|---|---|---|
 | W1 | The phone check in the record package | Minimum 14.8 dB (median 24.5), in the probe voice's two softest speech windows, about 9 dB under their line's mean | 15 dB | It can be waived: the 8 dB floor is far off. The fix batch raised it from 13.7 dB. Measure it again on the founder's own read. If it still fails, the next fix is to play the F1 and G1 pedals from the C2 recording, which has a strong fundamental, instead of the E1 recording, whose energy is in its harmonics (section 11). |
 | W2 | The record package's ending rings out too fast | 1.35 s from the closing level to -60 dBFS | 1.5 s | The cause is the reference placement, not the deadline. `audit.py`'s `duck_curve` holds the 7 dB duck through the written ending (`gdb[t >= b] = -DUCK_DB`), so the whole ending plays 7 dB down. Its decay then crosses the absolute -60 dBFS line 7 dB earlier. `record-end-1` alone rings out for 2.15 s; 7 dB down, it rings out for the placed 1.35 s. The deadline was met with room to spare: the placed ending reached -60 dBFS 0.9 s after the last word, against 2.0 s. Fixes, for the implementing ticket to choose one: (a) release the duck after the last narrator word to the gap level over 1.5 s, as section 3 does in any gap of 1.2 s or more, and never above the gap level (the music director's preference: the ending is then heard at its written level, and this is the gap rule, not a lift for emphasis); (b) measure ring-out from the ending's unducked closing level; or (c) write longer hall releases into the endings. With (a), the niente moves later by the 7 dB of decay. That is estimated, not measured, to stay inside the 2.0 s deadline. The reference code still holds the duck until the ticket changes it. |
-| W3 | The join level at the record's last exit (150 s) and at the ledger's exit at 68.9 s | +2.09 LU and +2.01 LU across the crossfade | 2.0 LU (the audit's own limit) | Do not use the record's exit at 150 s; the placement can always reach an earlier one. The ledger's exit at 68.9 s is 0.01 LU over. |
+| W3 | The join level at the record's last exit (150 s) and at the ledger's exit at 68.9 s | +2.09 LU, and +2.00 LU (stereo) or +2.15 LU (mono mid) with the re-rendered ledger-end-2, across the crossfade | 2.0 LU (the audit's own limit) | Do not use the record's exit at 150 s; the placement can always reach an earlier one. The ledger's exit at 68.9 s is 0.01 LU over. |
 | W5 | Not measured: a tease with no open stretch that fits an ending | `open-end` needs 11.68 s to -60 dBFS, so 13.2 s with its door; one beat has 7 to 10 s | the fit rule | The library lacks a short tease ending (about 6 s to -60 dBFS). Until the next render writes one, such a tease has no bed, which falls short of the founder's tease ruling. Issue 37's tease fits if beats 2 to 4 stay open, and does not if beat 3 closes (`episodes/37/score/SPOTTING.md`). |
 | W4 | `record-end-1` and `record-end-2` are near-duplicates | Score 1.003 over the first 4 s of both (chroma 0.973, spectrum 0.966, rhythm 0.909) | Under 1.0 | By design, both endings begin on the same 2.0 s of the record's exit sonority, so either can join any exit. They diverge after the join: one falls, the other rises. Only one ending plays in a span, and a programme's second span takes the other ending. |
 

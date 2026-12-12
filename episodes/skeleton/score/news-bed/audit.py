@@ -355,11 +355,98 @@ def simulate(name: str, spec: list, body: np.ndarray, ending: np.ndarray, exits:
 
 # --------------------------------------------------------------------------- the audit
 
+def mono_bus(x: np.ndarray, rec: dict) -> np.ndarray:
+    """A stereo take as PR #58's mono bus plays it: the mid, raised by the file's played-minus-mid (its `played`
+    level, the founder's numbers), as one channel."""
+    off = float(rec["loudness"]["played"]) - float(rec["loudness"]["mid"])
+    return (x.mean(axis=1) * 10 ** (off / 20))[:, None]
+
+
+def cue_audit(name: str) -> int:
+    """One re-rendered ending, both files, on the stereo mix and on the mono mid: loudness, true peak, bands, the
+    stereo check, ring-out and time to -60 dBFS, every join to its body on both readings, and repetition against its
+    bed's other cues. Writes the cue's rows of the take record's `audit`; the rest of the audit is kept."""
+    take = json.loads(B.TAKE.read_text(encoding="utf-8"))
+    m = yaml.safe_load(B.SCORE.read_text(encoding="utf-8"))
+    media = Path(take["media_dir"])
+    bed = take["cues"][name]["bed"]
+    b = m["beds"][bed]
+    au = take["audit"]
+    fails = []
+    for fn in (f"{name}.wav", f"{name}.mix.wav"):
+        o = take["outputs"][fn]
+        x = read(media / fn)
+        assert B.sha_file(media / fn) == o["sha256"], f"{fn}: sha256 differs from the take record"
+        au["files"][fn] = {"loudness": {k: (None if v is None else round(v, 2)) for k, v in B.loudness(x).items()},
+                           "true_peak_dbtp": round(true_peak(x), 2), "sample_peak_dbfs": o["peak_dbfs"]}
+        if au["files"][fn]["true_peak_dbtp"] > -1.5:
+            fails.append(f"{fn}: true peak {au['files'][fn]['true_peak_dbtp']}")
+    x = read(media / f"{name}.mix.wav")
+    xm = mono_bus(x, take["outputs"][f"{name}.mix.wav"])
+    mid = 0.5 * (x[:, 0] + x[:, 1])
+    row = {"bands": OSC.band_shares(mid)}
+    row["bands"]["ok"] = row["bands"]["lowmid_share"] <= OSC.STANDARD["bed_lowmid_max_share"] and \
+        row["bands"]["treble_share"] <= OSC.STANDARD["music_treble_max_share"]
+    n = len(x)
+    row["stereo"] = stereo_measure(x, [{"id": "ending", "start_s": 0.0, "end_s": n / RATE}],
+                                   [{"id": "after", "start_s": n / RATE - 1.0, "end_s": n / RATE}])
+    row["ring_out"] = ring_out(x)
+    row["ring_out_mono"] = ring_out(xm)
+    row["niente_s"] = {"stereo": row["ring_out"].get("t_minus60_s"), "mono": row["ring_out_mono"].get("t_minus60_s")}
+    au["cues"][name] = row
+    for k, ok in (("bands", row["bands"]["ok"]), ("stereo", row["stereo"]["ok"]),
+                  ("ring-out (stereo)", row["ring_out"].get("ok")), ("ring-out (mono mid)", row["ring_out_mono"].get("ok"))):
+        if not ok:
+            fails.append(f"{name}: {k}")
+    body = read(media / f"{b['body']}.mix.wav")
+    bm = mono_bus(body, take["outputs"][f"{b['body']}.mix.wav"])
+    rows = []
+    for e in take["beds"][bed]["exits_s"]:
+        r = {"exit_s": e}
+        for tag, bb, ee in (("stereo", body, x), ("mono", bm, xm)):
+            j = equal_power_join(bb if bb.shape[1] == 2 else np.repeat(bb, 2, axis=1),
+                                 ee if ee.shape[1] == 2 else np.repeat(ee, 2, axis=1), e)
+            if tag == "mono":
+                j = j[:, :1]
+            kp = kpow(j)
+            pre = -0.691 + db(float(np.mean(kp[max(0, int((e - XFADE_S - 3.0) * RATE)):int((e - XFADE_S) * RATE)])))
+            _, mom = window_lufs(kp[int((e - XFADE_S) * RATE):int((e + 0.5) * RATE)], 0.4, 0.1)
+            ro = ring_out(j[int((e - XFADE_S) * RATE):])
+            r[tag] = {"join_momentary_max_lu": round(float(mom.max()) - pre, 2), "ring_s": ro.get("ring_s"),
+                      "ring_ok": ro.get("ok")}
+            if not ro.get("ok"):
+                fails.append(f"{b['body']} + {name} at {e} ({tag}): ring {ro.get('ring_s')} s")
+        rows.append(r)
+    au["joins"][f"{b['body']} + {name}"] = rows
+    feats = {c: OSC.rep_features(0.5 * read(media / f"{c}.mix.wav").sum(axis=1)) for c in [b["body"]] + b["endings"]}
+    au["repetition"]["self"][name] = OSC.self_repetition(feats[name])
+    if au["repetition"]["self"][name]["loop"]:
+        fails.append(f"{name}: tiled loop")
+    for c in feats:
+        if c == name:
+            continue
+        p, q = sorted((c, name))
+        r = OSC.cross_repetition(feats[p], feats[q])
+        au["repetition"]["cross"][f"{p} x {q}"] = {k: r[k] for k in ("duplicate", "score", "chroma", "env", "onset",
+                                                                      "a_at_s", "b_at_s")}
+    au.setdefault("rerendered", {})[name] = {"fails": fails, "ok": not fails,
+                                             "mono_reading": "PR #58: the mid raised by the file's played-minus-mid"}
+    B.TAKE.write_text(json.dumps(take, indent=1, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
+    print(json.dumps({"files": {k: au["files"][k] for k in (f"{name}.wav", f"{name}.mix.wav")}, "cue": row,
+                      "joins": rows, "self": au["repetition"]["self"][name]["best"],
+                      "cross": {k: v for k, v in au["repetition"]["cross"].items() if name in k}, "fails": fails},
+                     indent=1, default=str))
+    return 0 if not fails else 1
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--voice", type=Path, default=VOICE_DEFAULT)
     ap.add_argument("--demo", action="store_true")
+    ap.add_argument("--cue", default="", help="audit one re-rendered ending only (stereo and mono mid)")
     a = ap.parse_args(argv)
+    if a.cue:
+        return cue_audit(a.cue)
     take = json.loads(B.TAKE.read_text(encoding="utf-8"))
     m = yaml.safe_load(B.SCORE.read_text(encoding="utf-8"))
     media = Path(take["media_dir"])
