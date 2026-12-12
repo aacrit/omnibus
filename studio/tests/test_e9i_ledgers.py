@@ -728,6 +728,27 @@ def test_render_scene_cuts_on_a_synthetic_clip(tmp_path, monkeypatch):
     assert R.file_cuts({"_path": str(tmp_path / "missing.mp4")}, (0, 1)) is None
 
 
+def test_render_scene_cuts_seek_finds_what_decoding_from_zero_finds(tmp_path):
+    """P1 (CoS go-ahead 2026-12-11): seeking on input to the span's start gives the decode-from-0 times exactly, on a
+    hard-cut clip and a soft-cut clip, over every span (edges included); it seeks only when the span starts after 0."""
+    import shutil
+    import subprocess
+    import pytest
+    if not shutil.which("ffmpeg"):
+        pytest.skip("no ffmpeg on this runner")
+    src = lambda s: ["-f", "lavfi", "-i", f"{s}s=64x48:r=10:d=1"]
+    hard = tmp_path / "three.mp4"
+    subprocess.run(["ffmpeg", "-hide_banner", "-v", "error", "-y", *src("color=c=red:"), *src("color=c=blue:"),
+                    *src("testsrc="), "-filter_complex", "[0:v][1:v][2:v]concat=n=3:v=1:a=0", "-c:v", "mpeg4",
+                    "-threads", "1", str(hard)], check=True)
+    soft = tmp_path / "soft.mkv"
+    subprocess.run(["ffmpeg", "-hide_banner", "-v", "error", "-y", *src("color=c=0x404040:"), *src("color=c=0x626262:"),
+                    "-filter_complex", "[0:v][1:v]concat=n=2:v=1:a=0", "-c:v", "ffv1", "-threads", "1", str(soft)], check=True)
+    for f in (hard, soft):
+        for span in ((0, None), (0.5, None), (0.95, 2.5), (1, 3), (1.5, 3), (1.05, 1.95), (2.2, None)):
+            assert R.scene_cuts(f, span) == R.scene_cuts(f, span, seek=False), (f.name, span)
+
+
 def test_a_file_with_bodies_airs_only_clear_of_them():
     from studio.engine import policy as POL
     it = _day2(shows_bodies=True, bodies_excluded={"from_s": 14.533, "to_s": 29.2, "note": "covered remains"})

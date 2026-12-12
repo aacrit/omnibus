@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { cutsDisagree, detectCuts, ffmpegVersion, parseShowinfo } from "../scripts/lib/rights/scenes.mjs";
+import { cutArgs, cutsDisagree, detectCuts, ffmpegVersion, parseShowinfo } from "../scripts/lib/rights/scenes.mjs";
 import { dignityHit, fetchRequests, spanLeftOut } from "../scripts/lib/rights/fetcher.mjs";
 import { bodiesProblems, marksProblems, sparseShots } from "../scripts/lib/rights/licences.mjs";
 import { lintLicenceAllowlist } from "../scripts/lib/rights/lints.mjs";
@@ -35,6 +35,33 @@ function threeShotClip(dir: string) {
   if (r.status !== 0) throw new Error(r.stderr);
   return out;
 }
+
+describe("P1 (2026-12-11): seeking on input finds exactly the cuts decoding from 0 finds", () => {
+  it("seeks only for a span that starts after 0, keeping the file's clock", () => {
+    const late = cutArgs("x.webm", { fromS: 2244, toS: 2304 });
+    expect(late.slice(late.indexOf("-ss"), late.indexOf("-ss") + 4)).toEqual(["-ss", "2244", "-copyts", "-start_at_zero"]);
+    expect(late.indexOf("-ss")).toBeLessThan(late.indexOf("-i"));
+    expect(late.join(" ")).toMatch(/trim=start=2244,select='gt\(scene,0\.2\)',showinfo/);
+    expect(cutArgs("x.webm", { fromS: 0 })).not.toContain("-ss");
+    expect(cutArgs("x.webm", { fromS: 5, seek: false })).not.toContain("-ss");
+  });
+  it("gives identical times on every fixture clip and span, the span's edges included", () => {
+    if (!HAVE_FFMPEG) return;
+    const dir = mkdtempSync(path.join(tmpdir(), "omnibus-seek-"));
+    try {
+      for (const f of [threeShotClip(dir), softCutClip(dir)]) {
+        for (const [a, b] of [[0, null], [0.5, null], [0.95, 2.5], [1, 3], [1.5, 3], [1.05, 1.95], [2.2, null]] as [number, number | null][]) {
+          const old = detectCuts(f, { fromS: a, toS: b, seek: false });
+          const neu = detectCuts(f, { fromS: a, toS: b });
+          expect(neu.times, `${path.basename(f)} [${a}, ${b}]`).toEqual(old.times);
+          expect(neu.span).toEqual(old.span);
+        }
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
 
 describe("rights fix 4: the cuts come from the file", () => {
   it("parses showinfo's pts_time lines", () => {

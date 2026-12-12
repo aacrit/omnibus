@@ -799,12 +799,17 @@ _FILE_CUTS: dict = {}
 SCENE_THRESHOLD = 0.2
 
 
-def scene_cuts(path: Path, span) -> list[float]:
+def scene_cuts(path: Path, span, seek: bool = True) -> list[float]:
     """The cuts ffmpeg's scene filter finds in a video over ``span`` [a, b] (b None: to the end), seconds into the file:
-    ``-to b -i file -vf trim=start=a,select='gt(scene,0.3)',showinfo -f null -``, nothing encoded (mirrors
-    scripts/lib/rights/scenes.mjs detectCuts). Raises Refused when ffmpeg fails."""
+    ``-to b -i file -vf trim=start=a,select='gt(scene,0.2)',showinfo -f null -``, nothing encoded (mirrors
+    scripts/lib/rights/scenes.mjs detectCuts). With ``seek`` (the default; CoS go-ahead 2026-12-11,
+    docs/decisions/2026-12-11-p1-scene-cuts-seek-on-input.md) decoding starts at the keyframe before ``a``
+    (``-ss a -copyts -start_at_zero`` on input) instead of at 0, on the same clock; trim still drops the frames before
+    ``a``, so the times are the decode-from-0 times. Raises Refused when ffmpeg fails."""
     a, b = float(span[0]), span[1]
     cmd = [ffmpeg(), "-hide_banner", "-nostats", "-v", "info", "-threads", "2"]   # gentle: two threads, one process
+    if seek and a > 0:
+        cmd += ["-ss", f"{a:g}", "-copyts", "-start_at_zero"]
     if b is not None:
         cmd += ["-to", f"{float(b):g}"]
     cmd += ["-i", str(path), "-an", "-sn", "-threads", "2", "-filter_threads", "1", "-vf", f"trim=start={a:g},select='gt(scene,{SCENE_THRESHOLD})',showinfo",
