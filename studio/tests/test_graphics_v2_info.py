@@ -482,6 +482,16 @@ def test_a_locator_without_geonames_positions_credits_natural_earth_only():
     assert att["licence_note"] == "Natural Earth public domain"
 
 
+def test_a_frame_across_the_antimeridian_is_refused():
+    fiji = data.LocatorSpec(places=(data.LocatorPlace(name="Suva", lat=-18.14, lon=178.44),), scale_km=100.0,
+                            span_deg=12.0)
+    with pytest.raises(ValueError, match="antimeridian"):
+        typeset.locator_html(fiji, **CSS)
+    inside = data.LocatorSpec(places=(data.LocatorPlace(name="Suva", lat=-18.14, lon=178.44),), scale_km=100.0,
+                              centre=(173.0, -18.0), span_deg=12.0)
+    assert "Suva" in typeset.locator_html(inside, **CSS)
+
+
 def test_an_unknown_country_is_refused():
     spec = data.LocatorSpec(places=(data.LocatorPlace(name="A", lat=0, lon=0),), scale_km=1.0,
                             countries=(data.LocatorCountry(adm0="ZZZ", name=""),))

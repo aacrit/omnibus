@@ -671,6 +671,10 @@ def locator_view(spec: LocatorSpec, doc: dict) -> geodata.View:
     span = spec.span_deg or max(12.0, min(120.0, 3.4 * (max(lons) - min(lons))))
     if abs(lat0) > 75:
         raise ValueError("locator: a plate carree centred past 75 degrees of latitude is refused (no polar maps)")
+    if abs(lon0) + span / 2 > 180:
+        # The vendored land is not split at 180 degrees; a frame across it would draw the far side's land wrongly.
+        raise ValueError(f"locator: a frame centred at {lon0:g} E, {span:g} degrees across, crosses the antimeridian; "
+                         "it is refused (set locator.centre and span_deg to keep it within -180..180)")
     return geodata.View(lon0=lon0, lat0=lat0, span_lon=span)
 
 
