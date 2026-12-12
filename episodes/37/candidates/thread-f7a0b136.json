@@ -4,7 +4,25 @@
   "source": "p1-sourcing-37",
   "story": "thread-f7a0b136",
   "note": "Sourcing pass P1 (issue 37), read 2026-12-11 against the pin 7401726 (cutoff 2026-12-06T09:06:29Z). Searches: the capture artifacts of the 23 runs from 30 Nov 02:56 to 8 Dec 16:57 UTC (index and report only; R2 is not configured, so there is no pool for issue 37), Wikimedia Commons uploads from 29 Nov to the cutoff by title, DVIDS images and video published 30 Nov to the cutoff, whitehouse.gov's presidential actions, releases, statements and videos feeds, VOA as captured, kremlin.ru's search. Fit first: a pin names the story key as its beat, why the item shows it, and the span that may air. Nothing here is a rights decision; the fetcher checks every candidate. A picture published after the cutoff is refused for a news part (decision 2026-11-22-t9a-rundown-assets-for-a-v2-rundown), and so is a picture of an event before the week (no FILMED exception yet).",
-  "pins": {},
+  "pins": {
+    "e37-b9-file-riyadh": [
+      {
+        "tier": 1,
+        "adapter": "commons",
+        "ref": "File:Wadi hanifah - Riyadh - ksa.webm",
+        "fit": {
+          "beat": "thread-f7a0b136",
+          "why": "File footage, not this week's interceptions: Wadi Hanifah in Riyadh on 24 August 2015 (Abdulkwi, CC BY 3.0 from Vimeo, licence reviewed on Commons). Labelled FILE FOOTAGE · RIYADH, 2015. One shot.",
+          "in_s": 0,
+          "out_s": 30.809
+        },
+        "file_footage": {
+          "date": "2015-08-24",
+          "place": "Riyadh"
+        }
+      }
+    ]
+  },
   "not_taken": [
     {
       "ref": "File:Riyadh's Al Faisaliah Tower damaged by drone December 6, 2026.webp",
@@ -18,5 +36,45 @@
   ],
   "gaps": [
     "No free picture of the interceptions on a fetcher host by the cutoff."
-  ]
+  ],
+  "awaiting_review": {
+    "e37-b9-file-riyadh": {
+      "for": "a checking role (verifier, cos or founder): a video2commons transfer, so the fetcher refuses it until the pin carries a signed marks_checked",
+      "staged": {
+        "file": "C:/omnibus-media/37/review/e37-b9-file-riyadh/e37-b9-file-riyadh.webm (the Commons original, sha1 f6aa3ad4416705c6832cfeed07a3b16b6779151e)",
+        "duration_s": 30.809,
+        "contact_sheet": {
+          "path": "C:/omnibus-media/37/review/e37-b9-file-riyadh/contact_sheet.png",
+          "sha256": "5ba1f6252b04f9bed535b2d4286e3827d2e4f6b17cc037b0f166d4de962e6352",
+          "frames": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30
+          ]
+        }
+      },
+      "cuts_found": {
+        "times": [],
+        "threshold": 0.2,
+        "method": "ffmpeg select=gt(scene,0.2) over the whole file, null output"
+      }
+    }
+  },
+  "file_footage_pass": {
+    "at": "2026-12-11",
+    "decision": "docs/decisions/2026-12-11-p1-file-footage-is-labelled-b-roll.md"
+  }
 }

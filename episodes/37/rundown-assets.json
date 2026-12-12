@@ -2,7 +2,7 @@
   "schema": "omnibus.rundown-assets/1",
   "issue": 37,
   "written": "2026-12-11",
-  "by": "P1 sourcing pass for issue 37 (Forge builder): one request per item, ladders that name the file or page, for the slots of rundown.json at the pin 7401726 (cutoff 2026-12-06T09:06:29Z); ruling 1 of 2026-12-11 (supremecourt.gov, army.mil, justice.gov)",
+  "by": "P1 sourcing pass for issue 37 (Forge builder): one request per item, ladders that name the file or page, for the slots of rundown.json at the pin 7401726 (cutoff 2026-12-06T09:06:29Z); ruling 1 of 2026-12-11 (supremecourt.gov, army.mil, justice.gov); ruling 4 of 2026-12-11 (labelled file b-roll)",
   "asset_requests": [
     {
       "id": "e37-lead-colonel",
@@ -195,6 +195,106 @@
         }
       ],
       "fallback": "tier 5: typeset from the release"
+    },
+    {
+      "id": "e37-p4-file-tiananmen",
+      "for": "package_4",
+      "kind": "footage",
+      "purpose": "File b-roll of Beijing, 2011, labelled as file (founder ruling 2026-12-11): never this week's event.",
+      "must_show": "Beijing; a date on the record; no mark of a third party",
+      "ladder": [
+        {
+          "tier": 1,
+          "host": "commons.wikimedia.org",
+          "adapter": "commons",
+          "query": "File:Touristing the Tiananmen Square - first look around.webm",
+          "window": {
+            "from": "2000-01-01",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 4: the locator, Beijing"
+    },
+    {
+      "id": "e37-p4-file-pyongyang-drive",
+      "for": "package_4",
+      "kind": "footage",
+      "purpose": "File b-roll of Pyongyang, 2012, labelled as file (founder ruling 2026-12-11): never this week's event.",
+      "must_show": "Pyongyang; a date on the record; no mark of a third party",
+      "ladder": [
+        {
+          "tier": 1,
+          "host": "commons.wikimedia.org",
+          "adapter": "commons",
+          "query": "File:Driving through Pyongyang.webm",
+          "window": {
+            "from": "2000-01-01",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 4: the locator, Pyongyang"
+    },
+    {
+      "id": "e37-p4-file-pyongyang-streets",
+      "for": "package_4",
+      "kind": "footage",
+      "purpose": "File b-roll of Pyongyang, 2017, labelled as file (founder ruling 2026-12-11): never this week's event.",
+      "must_show": "Pyongyang; a date on the record; no mark of a third party",
+      "ladder": [
+        {
+          "tier": 1,
+          "host": "commons.wikimedia.org",
+          "adapter": "commons",
+          "query": "File:Donny Ferguson - Streets of Pyongyang, North Korea 1 of 2.webm",
+          "window": {
+            "from": "2000-01-01",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 4: the locator, Pyongyang"
+    },
+    {
+      "id": "e37-b5-file-kinshasa",
+      "for": "brief_5",
+      "kind": "footage",
+      "purpose": "File b-roll of Kinshasa, 2020, labelled as file (founder ruling 2026-12-11): never this week's event.",
+      "must_show": "Kinshasa; a date on the record; no mark of a third party",
+      "ladder": [
+        {
+          "tier": 1,
+          "host": "commons.wikimedia.org",
+          "adapter": "commons",
+          "query": "File:Hyperlapse Kinshasa mars 2020.webm",
+          "window": {
+            "from": "2000-01-01",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 4: the locator, Kinshasa"
+    },
+    {
+      "id": "e37-b9-file-riyadh",
+      "for": "brief_9",
+      "kind": "footage",
+      "purpose": "File b-roll of Riyadh, 2015, labelled as file (founder ruling 2026-12-11): never this week's event.",
+      "must_show": "Riyadh; a date on the record; no mark of a third party",
+      "ladder": [
+        {
+          "tier": 1,
+          "host": "commons.wikimedia.org",
+          "adapter": "commons",
+          "query": "File:Wadi hanifah - Riyadh - ksa.webm",
+          "window": {
+            "from": "2000-01-01",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 4: the locator, Riyadh"
     }
   ]
 }

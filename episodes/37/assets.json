@@ -84,14 +84,25 @@
         "tier": 4,
         "text": "tier 4: the locator, Washington"
       },
-      "candidates": [],
-      "not_fetched": [
+      "candidates": [
         {
+          "adapter": "commons",
+          "ref": "File:President Trump Signs the Bipartisan American Affordability and Jobs Act into Law.webm",
           "tier": 1,
-          "host": "commons",
-          "reason": "excluded on review: File:President Trump Signs the Bipartisan American Affordability and Jobs Act into Law.webm: every sampled frame (a contact sheet of 31 frames, one every 80 s over 0 to 2488 s, read from Commons' 480p transcode) carries the burned-in call to action 'TEXT \"POTUS\" TO 45470 FOR WHITE HOUSE UPDATES' and a QR code, which bible n refuses unless masked and alteration-marked. Masking it is a rul..."
+          "pinned": true,
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "fit": {
+            "beat": "us-permitting-act",
+            "why": "The White House's own record of the signing at the Department of the Interior on Wednesday 3 Dec: from 2244 s Trump at the desk signs the Bipartisan American Affordability and Jobs Act with the bill's sponsors standing behind him, one continuous shot to 2304 s. The span starts after his remarks at the lectern and stops before the wide shots and the end card ('Thank you for joining', from about 2480 s). The burned-in call to action is masked under the founder's ruling of 2026-12-11 (docs/decisions/2026-12-11-p1-the-signing-videos-call-to-action-is-masked.md); the shot is alteration-marked.",
+            "in_s": 2244,
+            "out_s": 2304
+          }
         }
-      ]
+      ],
+      "not_fetched": []
     },
     {
       "id": "e37-b7-release",
@@ -115,6 +126,309 @@
           "fit": {
             "beat": "us-permitting-act",
             "why": "The White House's release 'President Trump Signs Landmark Permitting Reform to Cut Energy Bills and Get America Building Again', published 4 Dec at 01:39 UTC (a US federal work): the record that the act was signed, for the reader; its claims are the White House's and are attributed as such."
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-lead-army-release",
+      "kind": "document",
+      "for": "lead",
+      "title": "Saturday 5 Dec: the Army's release 'Army Carries Out Lawful Sentence of Condemned Prisoner Nidal Hasan', the record of the execution in the Army's own words.",
+      "fallback": {
+        "tier": 5,
+        "text": "tier 5: typeset from the Army's release"
+      },
+      "candidates": [
+        {
+          "adapter": "gov",
+          "ref": "https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan",
+          "tier": 5,
+          "pinned": true,
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "fit": {
+            "beat": "thread-6a8aac34",
+            "why": "The Army's own release of 5 Dec (published 19:20 UTC): the Corrections Brigade carried out the sentence at Fort Hood, the time of death, the witnesses. A document for the reader, attributed to the Army; no picture, and none of the execution is shown. Founder ruling 2026-12-11 (docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md)."
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-lead-court-order",
+      "kind": "document",
+      "for": "lead",
+      "title": "Friday 5 Dec: the Supreme Court's order in Hasan v. Sergent (26-6325, 26A800) denying the stay of execution and certiorari.",
+      "fallback": {
+        "tier": 5,
+        "text": "tier 5: typeset from the Court's order"
+      },
+      "candidates": [
+        {
+          "adapter": "wayback",
+          "ref": "https://web.archive.org/web/20261206000536/https://www.supremecourt.gov/orders/ordersofthecourt/26",
+          "tier": 5,
+          "pinned": true,
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "media": "https://www.supremecourt.gov/orders/courtorders/120526zr_5h26.pdf",
+          "fit": {
+            "beat": "thread-6a8aac34",
+            "why": "The Court's miscellaneous order of 5 Dec, 'Order in pending case Hasan, Nidal M. v. Sergent, Commandant, USDB' (26-6325, 26A800): 'The application for stay of execution of sentence of death ... is denied. The petition for a writ of certiorari is denied.' Taken from supremecourt.gov; the Wayback capture of the orders page at 00:05 UTC on 6 Dec witnesses that the page named it before the cutoff. Founder ruling 2026-12-11 (docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md)."
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-b1-transcript",
+      "kind": "document",
+      "for": "brief_1",
+      "title": "Wednesday 2 Dec: the official transcript of the argument in Viramontes v. Cook County (25-238), as the Court published it.",
+      "fallback": {
+        "tier": 5,
+        "text": "tier 5: typeset from the transcript"
+      },
+      "candidates": [
+        {
+          "adapter": "wayback",
+          "ref": "https://web.archive.org/web/20261205122554/https://www.supremecourt.gov/oral_arguments/argument_transcript/2026",
+          "tier": 5,
+          "pinned": true,
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "media": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-238_jiek.pdf",
+          "fit": {
+            "beat": "scotus-ar15-bans",
+            "why": "The official transcript of the argument in Viramontes v. Cook County (25-238), argued 2 Dec: the justices' questions in their own words, for the reader. Taken from supremecourt.gov; the capture of the transcripts page at 12:25 UTC on 5 Dec witnesses it was public before the cutoff (the PDF's Last-Modified is 3 Dec 15:18 UTC). Founder ruling 2026-12-11 (docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md)."
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-b1-audio",
+      "kind": "sound",
+      "for": "brief_1",
+      "title": "Wednesday 2 Dec: the Court's own recording of the argument in Viramontes v. Cook County (25-238). The Court releases argument audio, never video.",
+      "fallback": {
+        "tier": 5,
+        "text": "tier 5: the transcript, read"
+      },
+      "candidates": [
+        {
+          "adapter": "wayback",
+          "ref": "https://web.archive.org/web/20261205112939/https://www.supremecourt.gov/oral_arguments/audio/2026/25-238",
+          "tier": 5,
+          "pinned": true,
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "media": "https://www.supremecourt.gov/media/audio/mp3files/25-238.mp3",
+          "fit": {
+            "beat": "scotus-ar15-bans",
+            "why": "The Court's own recording of the 2 Dec argument in Viramontes v. Cook County. The Court releases argument audio, never video: a brief may play a justice's question over a still or the transcript, attributed SUPREME COURT AUDIO. The capture of the case's audio page at 11:29 UTC on 5 Dec witnesses it was public before the cutoff. Founder ruling 2026-12-11 (docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md)."
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-b6-doj-release",
+      "kind": "document",
+      "for": "brief_6",
+      "title": "Friday 4 Dec: the Justice Department's release on John Bolton's sentence.",
+      "fallback": {
+        "tier": 5,
+        "text": "tier 5: typeset from the release"
+      },
+      "candidates": [
+        {
+          "adapter": "gov",
+          "ref": "https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act",
+          "tier": 5,
+          "pinned": true,
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "fit": {
+            "beat": "thread-1746d5f2",
+            "why": "The Justice Department's release of 4 Dec (20:30 UTC), 'Former U.S. National Security Advisor John R. Bolton II Sentenced for Violating Espionage Act': six months in prison and a $2.25 million fine. A document for the reader, attributed to the Justice Department. Founder ruling 2026-12-11 (docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md)."
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-p4-file-tiananmen",
+      "kind": "footage",
+      "for": "package_4",
+      "title": "File b-roll of Beijing, 2011, labelled as file (founder ruling 2026-12-11): never this week's event.",
+      "fallback": {
+        "tier": 4,
+        "text": "tier 4: the locator, Beijing"
+      },
+      "candidates": [
+        {
+          "adapter": "commons",
+          "ref": "File:Touristing the Tiananmen Square - first look around.webm",
+          "tier": 1,
+          "pinned": true,
+          "window": {
+            "from": "2000-01-01",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "fit": {
+            "beat": "thread-20885894",
+            "why": "File footage, not this week's visit: Tiananmen Square in Beijing on 29 April 2011, a tourist's handheld walk (Rose Abrams, own work, no sound). Labelled FILE FOOTAGE · BEIJING, 2011. The span stops before the first cut at 15.349 s.",
+            "in_s": 0,
+            "out_s": 15.3
+          },
+          "file_footage": {
+            "date": "2011-04-29",
+            "place": "Beijing"
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-p4-file-pyongyang-drive",
+      "kind": "footage",
+      "for": "package_4",
+      "title": "File b-roll of Pyongyang, 2012, labelled as file (founder ruling 2026-12-11): never this week's event.",
+      "fallback": {
+        "tier": 4,
+        "text": "tier 4: the locator, Pyongyang"
+      },
+      "candidates": [
+        {
+          "adapter": "commons",
+          "ref": "File:Driving through Pyongyang.webm",
+          "tier": 1,
+          "pinned": true,
+          "window": {
+            "from": "2000-01-01",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "fit": {
+            "beat": "thread-20885894",
+            "why": "File footage, not this week's visit: a drive through Pyongyang on 27 October 2012 (Pedro Queiroz, CC BY 3.0, licence reviewed on Commons). Labelled FILE FOOTAGE · PYONGYANG, 2012. One shot.",
+            "in_s": 0,
+            "out_s": 28.122
+          },
+          "file_footage": {
+            "date": "2012-10-27",
+            "place": "Pyongyang"
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-p4-file-pyongyang-streets",
+      "kind": "footage",
+      "for": "package_4",
+      "title": "File b-roll of Pyongyang, 2017, labelled as file (founder ruling 2026-12-11): never this week's event.",
+      "fallback": {
+        "tier": 4,
+        "text": "tier 4: the locator, Pyongyang"
+      },
+      "candidates": [
+        {
+          "adapter": "commons",
+          "ref": "File:Donny Ferguson - Streets of Pyongyang, North Korea 1 of 2.webm",
+          "tier": 1,
+          "pinned": true,
+          "window": {
+            "from": "2000-01-01",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "fit": {
+            "beat": "thread-20885894",
+            "why": "File footage, not this week's visit: streets of Pyongyang on 27 February 2017 (Donny Ferguson, CC BY 3.0). Labelled FILE FOOTAGE · PYONGYANG, 2017. One shot.",
+            "in_s": 0,
+            "out_s": 14.864
+          },
+          "file_footage": {
+            "date": "2017-02-27",
+            "place": "Pyongyang"
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-b5-file-kinshasa",
+      "kind": "footage",
+      "for": "brief_5",
+      "title": "File b-roll of Kinshasa, 2020, labelled as file (founder ruling 2026-12-11): never this week's event.",
+      "fallback": {
+        "tier": 4,
+        "text": "tier 4: the locator, Kinshasa"
+      },
+      "candidates": [
+        {
+          "adapter": "commons",
+          "ref": "File:Hyperlapse Kinshasa mars 2020.webm",
+          "tier": 1,
+          "pinned": true,
+          "window": {
+            "from": "2000-01-01",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "fit": {
+            "beat": "drc-ebola",
+            "why": "File footage, not this week's outbreak: a hyperlapse over Kinshasa at dusk on 7 March 2020 (Mamadou sacko, own work, CC BY-SA 4.0, Wiki Loves Africa 2020). Kinshasa is the DRC's capital, not Ituri where the outbreak is: the label says so. Labelled FILE FOOTAGE · KINSHASA, 2020. The span stops at 6 s, before the frame goes dark.",
+            "in_s": 0,
+            "out_s": 6
+          },
+          "file_footage": {
+            "date": "2020-03-07",
+            "place": "Kinshasa"
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-b9-file-riyadh",
+      "kind": "footage",
+      "for": "brief_9",
+      "title": "File b-roll of Riyadh, 2015, labelled as file (founder ruling 2026-12-11): never this week's event.",
+      "fallback": {
+        "tier": 4,
+        "text": "tier 4: the locator, Riyadh"
+      },
+      "candidates": [
+        {
+          "adapter": "commons",
+          "ref": "File:Wadi hanifah - Riyadh - ksa.webm",
+          "tier": 1,
+          "pinned": true,
+          "window": {
+            "from": "2000-01-01",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "fit": {
+            "beat": "thread-f7a0b136",
+            "why": "File footage, not this week's interceptions: Wadi Hanifah in Riyadh on 24 August 2015 (Abdulkwi, CC BY 3.0 from Vimeo, licence reviewed on Commons). Labelled FILE FOOTAGE · RIYADH, 2015. One shot.",
+            "in_s": 0,
+            "out_s": 30.809
+          },
+          "file_footage": {
+            "date": "2015-08-24",
+            "place": "Riyadh"
           }
         }
       ],
