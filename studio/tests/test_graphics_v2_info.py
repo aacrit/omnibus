@@ -143,9 +143,18 @@ def _v2_rules() -> list[tuple[str, str]]:
 def test_chrome_marks_only_the_dot_and_the_ring_and_no_v2_rule_reads_paper():
     chrome = [sel for sel, body in _v2_rules() if "--o-chrome" in body]
     assert chrome == [".v2-dot", ".v2-map .ring"]
+    literal = re.compile(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(\s*[-\d.]", re.I)
     for sel, body in _v2_rules():
-        for token in ("--o-paper", "--o-chrome-deep", "--o-ink", "--bias-", "--spectrum-", "--rung-ink-", "#", "rgb("):
+        for token in ("--o-paper", "--o-chrome-deep", "--o-ink", "--bias-", "--spectrum-", "--rung-ink-"):
             assert token not in body, (sel, token)
+        assert not literal.search(body), (sel, literal.search(body).group(0))
+
+
+def test_the_colour_literal_check_catches_each_form():
+    literal = re.compile(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(\s*[-\d.]", re.I)
+    for bad in ("#fff", "#1c1a17", "rgb(1, 2, 3)", "rgba(0,0,0,.5)", "hsl(20 30% 40%)", "oklch(0.5 0.1 20)"):
+        assert literal.search(f"color: {bad};"), bad
+    assert not literal.search("color: oklab(from var(--o-white) l a b / 0.2);")
 
 
 def test_no_v2_rule_sets_grey_3_type():
@@ -186,6 +195,12 @@ def test_slate_sets_the_place_in_sentence_case_from_an_all_caps_shot_line():
     assert data.place_case("GULF OF ADEN") == "Gulf of Aden"
     assert data.place_case("WASHINGTON, DC") == "Washington, DC"
     assert data.place_case("AL-FASHIR") == "Al-Fashir"
+    assert data.place_case("EL FASHER") == "El Fasher"
+    assert data.place_case("ST. PETERSBURG") == "St. Petersburg"
+    assert data.place_case("LA PAZ") == "La Paz"
+    assert data.place_case("HO CHI MINH CITY") == "Ho Chi Minh City"
+    assert data.place_case("AL QUSAYR") == "Al Qusayr"
+    assert data.place_case("UN HEADQUARTERS, NEW YORK") == "UN Headquarters, New York"
     assert data.place_case("Kherson") == "Kherson"          # a place with its own capitals keeps them
 
 
@@ -254,6 +269,14 @@ def test_brief_positions_places_and_dates_the_strip_by_its_brief():
     assert render.brief_positions(_strip("SUN 06 DEC 2026"), RUNDOWN37, DESK37) == {"BS": (8, 10)}
     with pytest.raises(ValueError, match="SUN 06 DEC 2026"):
         render.brief_positions(_strip("WED 02 DEC 2026"), RUNDOWN37, DESK37)
+
+
+@pytest.mark.parametrize("text,place,named", [
+    ("Clashes in Somalia", "Mali", False), ("Mali Votes", "Mali", True), ("Floods in Nigeria", "Niger", False),
+    ("Talks in South Sudan", "Sudan", False), ("Sudan Army Advances", "Sudan", True),
+    ("Talks in South Sudan", "South Sudan", True), ("Strike in Reko Diq", "Reko Diq, Balochistan", True)])
+def test_a_place_is_matched_as_a_whole_name(text, place, named):
+    assert data.names_place(text, place) is named
 
 
 def test_a_merged_storys_strip_is_dated_from_its_threads_rows():
@@ -422,6 +445,8 @@ def test_vendored_geodata_is_natural_earth_at_the_pinned_commit_and_inside_lint_
     doc = geodata.load()
     prov = doc["provenance"]
     assert prov["commit"] == "ca96624a56bd078437bca8184e78163e5039ad19" and "public domain" in prov["licence"]
+    assert prov["urls"]["ne_10m_land.geojson"] == ("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/"
+                                                  "ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_land.geojson")
     assert set(prov["files"]) == {"ne_10m_land.geojson", "ne_10m_admin_0_countries.geojson",
                                   "ne_10m_admin_0_boundary_lines_land.geojson"}
     assert geodata.VENDORED.stat().st_size < 5 * 1024 * 1024
@@ -490,6 +515,30 @@ def test_a_frame_across_the_antimeridian_is_refused():
     inside = data.LocatorSpec(places=(data.LocatorPlace(name="Suva", lat=-18.14, lon=178.44),), scale_km=100.0,
                               centre=(173.0, -18.0), span_deg=12.0)
     assert "Suva" in typeset.locator_html(inside, **CSS)
+
+
+def test_an_abbreviated_natural_earth_name_is_refused_unless_the_shot_names_the_country():
+    cod = data.LocatorSpec(places=(data.LocatorPlace(name="Goma", lat=-1.68, lon=29.22),), scale_km=100.0,
+                           countries=(data.LocatorCountry(adm0="COD", name="", focus=True),))
+    with pytest.raises(ValueError, match="Dem. Rep. Congo"):
+        typeset.locator_html(cod, **CSS)
+    named = data.LocatorSpec(places=cod.places, scale_km=100.0,
+                             countries=(data.LocatorCountry(adm0="COD", name="DR Congo", focus=True),))
+    assert "CONGO" in typeset.locator_html(named, **CSS)
+
+
+def test_only_international_boundaries_are_drawn_as_borders():
+    doc = geodata.load()
+    classes = {b["cls"] for b in doc["borders"]}
+    assert {"Disputed (please verify)", "Line of control (please verify)"} <= classes   # held, with their class
+    assert len(geodata.border_lines(doc)) == sum(b["cls"] == geodata.DRAWN_BORDER for b in doc["borders"])
+    kashmir = data.LocatorSpec(places=(data.LocatorPlace(name="Srinagar", lat=34.08, lon=74.80),), scale_km=100.0,
+                               span_deg=8.0)
+    view = typeset.locator_view(kashmir, doc)
+    loc = [b["line"] for b in doc["borders"] if b["cls"].startswith("Line of control")]
+    assert geodata.lines_path(loc, view)                                      # the line of control is in frame
+    drawn = re.search(r'<path class="border" d="([^"]*)"', typeset.locator_html(kashmir, **CSS)).group(1)
+    assert geodata.lines_path(loc, view)[:40] not in drawn                    # and it is not drawn as a border
 
 
 def test_an_unknown_country_is_refused():

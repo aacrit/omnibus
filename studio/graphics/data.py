@@ -780,6 +780,24 @@ def _fold(text: str) -> str:
     return " ".join(str(text).casefold().split())
 
 
+_COMPASS = ("south", "north", "east", "west", "new")
+
+
+def names_place(text: str, place: str) -> bool:
+    """`text` names the strip's place (its first comma part) as a whole name: on word boundaries (Mali is not
+    Somalia, Niger is not Nigeria), and not as the tail of a longer name (Sudan is not South Sudan)."""
+    key = _place_key(place)
+    if not key:
+        return False
+    folded = _fold(text)
+    for m in re.finditer(rf"(?<![\w'-]){re.escape(key)}(?![\w'-])", folded):
+        before = folded[:m.start()].split()
+        if before and before[-1] in _COMPASS and not key.startswith(before[-1] + " "):
+            continue
+        return True
+    return False
+
+
 def _place_key(place: str) -> str:
     """The part of a strip's place a printed headline must name: its first comma part (``Reko Diq`` of ``Reko
     Diq, Balochistan``), the place itself rather than its region."""
@@ -795,7 +813,7 @@ def brief_strip_date(rows: list[dict], *, headline: str, place: str) -> str:
     key = _place_key(place)
     hits = sorted(str(r["printed_on"])[:10] for r in rows
                   if isinstance(r, dict) and r.get("printed_on") and str(r.get("title") or "") == headline
-                  and key in _fold(r.get("title") or ""))
+                  and names_place(r.get("title") or "", place))
     if not key or not hits:
         raise ValueError(f"brief_strip: no printed row carries {headline!r} and names {place!r}; the strip's date "
                          "is that row's, never the thread's first day")
@@ -810,7 +828,7 @@ def brief_story(rundown2: dict | None, place: str) -> tuple[dict, tuple[int, int
     key = _place_key(place)
     order = list(rundown2.get("briefs_order") or [])
     stories = {s.get("key"): s for s in rundown2.get("stories") or [] if isinstance(s, dict)}
-    hits = [k for k in order if key and key in _fold((stories.get(k) or {}).get("desk_title") or "")]
+    hits = [k for k in order if key and names_place((stories.get(k) or {}).get("desk_title") or "", place)]
     return (stories[hits[0]], (order.index(hits[0]) + 1, len(order))) if len(hits) == 1 else None
 
 
@@ -841,13 +859,14 @@ class SlateSpec:
 
 
 _KEEP_LOWER = {"of", "the", "and", "on", "in", "upon", "de", "del", "la", "le", "du", "des", "da"}
+KEEP_CAPS = {"US", "UK", "UN", "EU", "DC"}   # the only short words kept in capitals (never EL, AL, HO, ST)
 
 
 def place_case(place: str) -> str:
     """Spec 3: the slate's place in sentence case, as the screenplay's PLACE field is written. A place with any
     lower-case letter already keeps its own capitals. An all-caps shot line (``GAZA``, ``REKO DIQ,
     BALOCHISTAN``) is title-cased word by word; a joining word (of, the, de...) stays lower inside the name, and
-    a standalone word of one or two letters (``US``, ``DC``) keeps its capitals."""
+    only an allowlisted abbreviation (KEEP_CAPS: ``US``, ``DC``...) keeps its capitals."""
     s = str(place).strip()
     if any(ch.islower() for ch in s):
         return s
@@ -856,7 +875,7 @@ def place_case(place: str) -> str:
         bare = word.strip(",.;:()")
         if i and bare.lower() in _KEEP_LOWER:
             out.append(word.lower())
-        elif bare.isalpha() and len(bare) <= 2:
+        elif bare in KEEP_CAPS:
             out.append(word)
         else:
             out.append("-".join(p[:1].upper() + p[1:].lower() for p in word.split("-")))

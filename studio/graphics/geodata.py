@@ -14,7 +14,11 @@ keeps the whole world's land, coast, countries and land borders inside lint-size
 the outline to about half a kilometre, finer than one pixel on any locator wider than 20 degrees of longitude.
 No shape here is traced by hand: a locator draws only what this file holds.
 
-Nothing in this module opens a browser; `studio/tests/test_graphics_geodata.py` covers it.
+Nothing in this module opens a browser; `studio/tests/test_graphics_v2_info.py` covers it.
+
+Land borders keep Natural Earth's FEATURECLA. The locator draws only `International boundary (verify)` lines;
+a disputed line, a line of control, an indefinite or unrecognised frontier, a lease or overlay limit is held in
+the file but never drawn as a border (a dashed line there would assert one).
 """
 
 from __future__ import annotations
@@ -27,7 +31,8 @@ from functools import lru_cache
 from pathlib import Path
 
 VENDORED = Path(__file__).resolve().parent / "geodata" / "ne_10m_locator.json"
-SCHEMA = "omnibus.locator-geodata/1"
+SCHEMA = "omnibus.locator-geodata/2"
+DRAWN_BORDER = "International boundary (verify)"   # the one FEATURECLA the locator draws as a border
 Q = 1000                 # coordinates stored as round(degrees * Q)
 TOLERANCE_DEG = 0.005    # Douglas-Peucker tolerance, degrees (about 0.55 km at the equator)
 
@@ -37,6 +42,8 @@ SOURCE = {
     "mirror": "https://github.com/nvkelso/natural-earth-vector",
     "commit": "ca96624a56bd078437bca8184e78163e5039ad19",
     "version": "5.2.0-pre",
+    "raw": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/"
+           "geojson/{name}",
     "files": {
         "ne_10m_land.geojson": "1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416",
         "ne_10m_admin_0_countries.geojson": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
@@ -171,16 +178,18 @@ def build(src: Path, *, tol: float = TOLERANCE_DEG) -> dict:
     for f in read("ne_10m_admin_0_boundary_lines_land.geojson")["features"]:
         if not f.get("geometry"):
             continue
+        cls = str((f.get("properties") or {}).get("FEATURECLA") or "")
         for line in _lines(f["geometry"]):
             s = simplify([(float(x), float(y)) for x, y, *_ in line], tol)
             if len(s) >= 2:
-                borders.append(encode(s))
+                borders.append({"cls": cls, "line": encode(s)})
     return {
         "schema": SCHEMA,
-        "provenance": dict(SOURCE, derivation=(
+        "provenance": dict(SOURCE, urls={n: SOURCE["raw"].format(name=n) for n in SOURCE["files"]}, derivation=(
             f"Douglas-Peucker at {tol} degrees on every ring and line; coordinates as integers of 1/{Q} degree, "
             "delta-encoded ([x0, y0, dx1, dy1, ...]); rings that simplify below 4 points dropped. Built by "
-            "`python -m studio.graphics.geodata build`. Countries keep NAME, ADMIN and LABEL_X/LABEL_Y only.")),
+            "`python -m studio.graphics.geodata build`. Countries keep NAME, ADMIN and LABEL_X/LABEL_Y only; land "
+            "borders keep FEATURECLA (cls).")),
         "q": Q,
         "land": land,
         "countries": dict(sorted(countries.items())),
@@ -360,6 +369,11 @@ def polygons_path(polys: list[list[list[int]]], view: View, *, min_px: float = 0
             if len(clipped) >= 3:
                 rings.append(_thin(clipped, min_px))
     return _path(rings)
+
+
+def border_lines(doc: dict) -> list[list[int]]:
+    """The land borders a locator draws: international boundaries only (see the module's docstring)."""
+    return [b["line"] for b in doc["borders"] if b.get("cls") == DRAWN_BORDER]
 
 
 def lines_path(lines: list[list[int]], view: View, *, min_px: float = 0.6) -> str:

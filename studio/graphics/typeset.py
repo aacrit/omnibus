@@ -655,6 +655,17 @@ def _country(spec: LocatorSpec, c, doc: dict) -> dict:
     return nc
 
 
+def country_name(c, nc: dict) -> str:
+    """The name a country is shown by: the shot's own, else Natural Earth's NAME. An abbreviated NAME (``Dem. Rep.
+    Congo``, ``S. Sudan``) is refused: the shot names the country in full itself, never a guessed expansion."""
+    if c.name:
+        return c.name
+    name = str(nc.get("name") or "")
+    if not name or "." in name:
+        raise ValueError(f"locator: Natural Earth names {c.adm0} {name!r}; give locator.countries[].name for it")
+    return name
+
+
 def locator_view(spec: LocatorSpec, doc: dict) -> geodata.View:
     """Spec 5's regional plate carree. The shot may fix its centre and span; else the centre falls between the
     hero place and the other things the story names (a second place, the named countries' label points), and
@@ -688,7 +699,7 @@ def locator_layout(spec: LocatorSpec, view: geodata.View, doc: dict) -> dict:
         nc = _country(spec, c, doc)
         lon, lat = c.at or tuple(nc["label"])
         x, y = view.xy(lon, lat)
-        words = (c.name or str(nc.get("name") or c.adm0)).upper().split()
+        words = country_name(c, nc).upper().split()
         countries.append({"adm0": c.adm0, "focus": c.focus, "x": x, "y": y, "words": words})
         others.append(x)
     if others:
@@ -716,7 +727,7 @@ def locator_html(spec: LocatorSpec, *, tokens_css: str, frame_css: str, graphics
     focus = [c for c in spec.countries if c.focus]
     focus_svg = (f'<path class="land-focus" d="{geodata.polygons_path(_country(spec, focus[0], doc)["polys"], view)}"/>'
                  if focus else "")
-    borders = geodata.lines_path(doc["borders"], view)
+    borders = geodata.lines_path(geodata.border_lines(doc), view)
     parts = ['<rect class="sea" width="1920" height="1080"/>', f'<path class="land" d="{land}"/>', focus_svg,
              f'<path class="border" d="{borders}"/>' if borders else ""]
     for s in lay["second"]:
@@ -784,7 +795,7 @@ def v2_texts(spec) -> dict[str, str]:
             out[".v2-map-place.second"] = spec.places[1].name
         for c in spec.countries:
             nc = _country(spec, c, doc)
-            out[f'.country[data-adm0="{c.adm0}"]'] = "".join((c.name or str(nc.get("name") or c.adm0)).upper().split())
+            out[f'.country[data-adm0="{c.adm0}"]'] = "".join(country_name(c, nc).upper().split())
         return out
     raise TypeError(f"no v2 read-back for {type(spec).__name__}")
 

@@ -4,8 +4,12 @@
 
 **What the file is:** derived, never hand-edited, by `python -m studio.graphics.geodata build --src <dir>` from three public-domain Natural Earth 1:10m GeoJSON files (`ne_10m_land`, `ne_10m_admin_0_countries`, `ne_10m_admin_0_boundary_lines_land`) at nvkelso/natural-earth-vector commit `ca96624a56bd078437bca8184e78163e5039ad19` (VERSION 5.2.0-pre). The build refuses any input whose sha256 is not the pinned one. Every ring and line is simplified with Douglas-Peucker at 0.005 degrees (about 0.55 km) and stored as delta-encoded integers of 1/1000 degree; countries keep only NAME, ADMIN and LABEL_X/LABEL_Y. The file's own `provenance` block states all of this.
 
-**Size:** 3.89 MB, inside lint-size's 5 MB per file. The full 1:10m sources are 25.7 MB. At the issue 37 locator's scale (36 degrees across 1920 px) the simplification is under 0.3 px.
+**Size:** 4.28 MB, inside lint-size's 5 MB per file. The full 1:10m sources are 25.7 MB. At the issue 37 locator's scale (36 degrees across 1920 px) the simplification is under 0.3 px. The provenance block carries each input's raw URL at the pinned commit.
+
+**Borders:** each land border keeps Natural Earth's FEATURECLA. The locator draws only `International boundary (verify)` lines, dashed. A disputed line, a line of control, an indefinite or unrecognised frontier, a lease or an overlay limit is kept in the file with its class but never drawn as a border: a dashed line there would assert a border the record does not.
+
+**Deviation from spec 5 and 9 ("one marker"):** a locator whose shot names two places draws the second as a plain white pin with its name on a small Barlow plate, and no chrome ring; the ring, the leader and the Playfair plate are the hero's alone. The spec defines one hero place and shows a second place the record names only as a country as that country (`locator.countries`), which the build does. The second-place pin exists because `data.locator_spec` already accepted two places (issue 900's fixture: Kerch Strait and Kyiv); to be put to the designer, and removed if the spec's one-marker rule is to hold literally.
 
 **Not hand-traced:** the mock's placeholder outline never enters an episode. A locator draws only what this file holds, and it names Natural Earth on its source line (GeoNames too, when a place's position is GeoNames').
 
-**Limits:** no antimeridian handling (a locator spanning 180 degrees of longitude is not drawn correctly), and centres past 75 degrees of latitude are refused.
+**Limits:** a frame that crosses the antimeridian is refused (the land is not split at 180 degrees), and so is a centre past 75 degrees of latitude. A country whose Natural Earth NAME is abbreviated (`Dem. Rep. Congo`) is refused unless the shot names it.
