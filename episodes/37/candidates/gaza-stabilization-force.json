@@ -1,0 +1,30 @@
+{
+  "schema": "omnibus.asset-candidates/1",
+  "issue": 37,
+  "source": "p1-sourcing-37",
+  "story": "gaza-stabilization-force",
+  "note": "Sourcing pass P1 (issue 37), read 2026-12-11 against the pin 7401726 (cutoff 2026-12-06T09:06:29Z). Searches: the capture artifacts of the 23 runs from 30 Nov 02:56 to 8 Dec 16:57 UTC (index and report only; R2 is not configured, so there is no pool for issue 37), Wikimedia Commons uploads from 29 Nov to the cutoff by title, DVIDS images and video published 30 Nov to the cutoff, whitehouse.gov's presidential actions, releases, statements and videos feeds, VOA as captured, kremlin.ru's search. Fit first: a pin names the story key as its beat, why the item shows it, and the span that may air. Nothing here is a rights decision; the fetcher checks every candidate. A picture published after the cutoff is refused for a news part (decision 2026-11-22-t9a-rundown-assets-for-a-v2-rundown), and so is a picture of an event before the week (no FILMED exception yet).",
+  "pins": {
+    "e37-p3-echo-map": [
+      {
+        "tier": 5,
+        "adapter": "commons",
+        "ref": "File:20261130 Gaza UCPM EU humanitarian aid response DM.pdf",
+        "fit": {
+          "beat": "gaza-stabilization-force",
+          "why": "The European Commission's ECHO Daily Map of 30 Nov, its own title 'Gaza | UCPM and EU humanitarian aid response': the EU's record of the humanitarian response in Gaza on the day Israel approved the stabilization force's pilot deployment. A document, for the rostrum or the reader; it says nothing of the force itself."
+        }
+      }
+    ]
+  },
+  "searched": [
+    "Commons by title: Gaza, Stabilization, CMCC, the week's ECHO Daily Maps: the 30 Nov Gaza map only.",
+    "DVIDS: Gaza, Civil-Military Coordination Center, stabilization force, CENTCOM commander, Israel: nothing of this story (CENTCOM's 4 Dec sea-drone video is the Gulf, not Gaza).",
+    "VOA as captured: 'State Department tells VOA it supports Israel's inherent right to self-defense' (30 Nov) was refused by the capture (no VOA-produced video).",
+    "Capture artifacts (23 runs, 30 Nov to 8 Dec): no item for this story."
+  ],
+  "gaps": [
+    "No moving picture of the floods, the strikes or the US general's statement on any fetcher host. centcom.mil answers 403.",
+    "UN agencies' and UNRWA's pictures are not adapted; adding one is a founder decision."
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema": "omnibus.rundown-assets/1",
+  "issue": 37,
+  "written": "2026-12-11",
+  "by": "P1 sourcing pass for issue 37 (Forge builder): one request per item, ladders that name the file or page, for the slots of rundown.json at the pin 7401726 (cutoff 2026-12-06T09:06:29Z)",
+  "asset_requests": [
+    {
+      "id": "e37-lead-colonel",
+      "for": "lead",
+      "kind": "footage",
+      "purpose": "Friday 5 Dec: a US Army colonel's statement to the press after Nidal Hasan's execution, at the lectern.",
+      "must_show": "the colonel at the lectern; no execution imagery; no station bug, ticker or call to action",
+      "ladder": [
+        {
+          "tier": 1,
+          "host": "commons.wikimedia.org",
+          "adapter": "commons",
+          "query": "File:Colonel provides update following the execution of Nidal Hasan.webm",
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 4: the locator, Fort Hood; the narrator attributes"
+    },
+    {
+      "id": "e37-p3-echo-map",
+      "for": "package_3",
+      "kind": "document",
+      "purpose": "Monday 30 Nov: the European Commission's ECHO Daily Map of the EU's civil protection and humanitarian aid response in Gaza.",
+      "ladder": [
+        {
+          "tier": 5,
+          "host": "commons.wikimedia.org",
+          "adapter": "commons",
+          "query": "File:20261130 Gaza UCPM EU humanitarian aid response DM.pdf",
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 4: the locator, Gaza; the narrator attributes"
+    },
+    {
+      "id": "e37-b3-order",
+      "for": "brief_3",
+      "kind": "document",
+      "purpose": "Thursday 4 Dec (US time): the executive order renaming geographic features in California for John Wayne, as the White House published it.",
+      "ladder": [
+        {
+          "tier": 5,
+          "host": "whitehouse.gov",
+          "adapter": "gov-federal",
+          "query": "the executive order page",
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 5: typeset from the text the White House published"
+    },
+    {
+      "id": "e37-b7-signing",
+      "for": "brief_7",
+      "kind": "footage",
+      "purpose": "Wednesday 3 Dec: Trump signs the Bipartisan American Affordability and Jobs Act at the Department of the Interior (the White House's record of the event).",
+      "must_show": "the signing at the desk, the bill's sponsors around it; no call to action on screen",
+      "ladder": [
+        {
+          "tier": 1,
+          "host": "commons.wikimedia.org",
+          "adapter": "commons",
+          "query": "File:President Trump Signs the Bipartisan American Affordability and Jobs Act into Law.webm",
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 4: the locator, Washington"
+    },
+    {
+      "id": "e37-b7-release",
+      "for": "brief_7",
+      "kind": "document",
+      "purpose": "The White House's release on the signing of the Bipartisan American Affordability and Jobs Act, published 4 Dec at 01:39 UTC.",
+      "ladder": [
+        {
+          "tier": 5,
+          "host": "whitehouse.gov",
+          "adapter": "gov-federal",
+          "query": "the release page",
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 5: typeset from the release"
+    }
+  ]
+}

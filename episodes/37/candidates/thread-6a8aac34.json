@@ -1,0 +1,44 @@
+{
+  "schema": "omnibus.asset-candidates/1",
+  "issue": 37,
+  "source": "p1-sourcing-37",
+  "story": "thread-6a8aac34",
+  "note": "Sourcing pass P1 (issue 37), read 2026-12-11 against the pin 7401726 (cutoff 2026-12-06T09:06:29Z). Searches: the capture artifacts of the 23 runs from 30 Nov 02:56 to 8 Dec 16:57 UTC (index and report only; R2 is not configured, so there is no pool for issue 37), Wikimedia Commons uploads from 29 Nov to the cutoff by title, DVIDS images and video published 30 Nov to the cutoff, whitehouse.gov's presidential actions, releases, statements and videos feeds, VOA as captured, kremlin.ru's search. Fit first: a pin names the story key as its beat, why the item shows it, and the span that may air. Nothing here is a rights decision; the fetcher checks every candidate. A picture published after the cutoff is refused for a news part (decision 2026-11-22-t9a-rundown-assets-for-a-v2-rundown), and so is a picture of an event before the week (no FILMED exception yet).",
+  "pins": {
+    "e37-lead-colonel": [
+      {
+        "tier": 1,
+        "adapter": "commons",
+        "exclude": "File:Colonel provides update following the execution of Nidal Hasan.webm",
+        "why": "a broadcaster's copy, not the Army's release: the sourcing pass's contact sheet (30 frames, one every 14 s over 0 to 411 s) shows KXXV 25 ABC's bug, its weather panel, a news ticker and QR-code calls to action in every frame. The Commons page credits 'COL' and a YouTube upload (vq3imBzTwxY); the station's marks are a laundering refusal (bible n), not a mask the sourcer may make. The Army's own record of the statement was not found on any fetcher host."
+      }
+    ]
+  },
+  "not_taken": [
+    {
+      "ref": "File:Press conference after execution by firing squad for 2009 Fort Hood massacre - FOX 5 DC.webm",
+      "why": "FOX 5 DC's live stream (2615 s) marked PD-USA on Commons: a broadcaster's copy, refused under the laundering rule; not pinned."
+    },
+    {
+      "ref": "File:Nidal Hassan Mugshot - April 2010.webp",
+      "why": "No licence on Commons (tagged without a licence on 6 Dec), its source 'Google Images'; and dated 2010, outside the week. Not pinned."
+    },
+    {
+      "ref": "File:Nidal Hasan after being shot.webp",
+      "why": "Dignity: a wounded man on the day of the 2009 shooting. Also uploaded 8 Dec, after the cutoff, and dated 2009. Excluded; not pinned."
+    }
+  ],
+  "searched": [
+    "Commons by title, 29 Nov to the cutoff: Hasan, Fort Hood, Cavazos, Leavenworth, firing squad, execution: two video2commons transfers of the 5 Dec press statements (both broadcaster copies), a mugshot without a licence, and a 2009 photograph uploaded after the cutoff.",
+    "DVIDS: Hasan, Leavenworth: nothing. Fort Hood: the 1st Cavalry Division's own events of the week (a change of command, a holiday video), which do not show this story.",
+    "whitehouse.gov feeds: no statement on the execution. war.gov and centcom.mil answer 403 to the honest request (not retried). army.mil and supremecourt.gov are not fetcher hosts.",
+    "senate.gov and house.gov: Senator Cornyn's site search and Representative Carter's releases (Fort Hood's district): no statement in the week.",
+    "Capture artifacts (23 runs, 30 Nov to 8 Dec): no item for this story.",
+    "DVIDS (with the API key), images and video published 30 Nov to the cutoff: nothing of this story."
+  ],
+  "gaps": [
+    "No cleared moving picture: the Army's own record of the 5 Dec statement is on no fetcher host; the two Commons copies are a station's broadcast.",
+    "No primary document reachable: the Supreme Court's order (supremecourt.gov) and the Army's statement (army.mil) are not fetcher hosts; adding either is a founder decision.",
+    "Dignity: no execution imagery was sought or taken, and none is wanted. The founder's rule that no music plays under accounts of violence binds the score, not the pictures."
+  ]
+}

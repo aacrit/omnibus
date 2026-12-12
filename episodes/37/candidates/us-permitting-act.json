@@ -1,0 +1,42 @@
+{
+  "schema": "omnibus.asset-candidates/1",
+  "issue": 37,
+  "source": "p1-sourcing-37",
+  "story": "us-permitting-act",
+  "note": "Sourcing pass P1 (issue 37), read 2026-12-11 against the pin 7401726 (cutoff 2026-12-06T09:06:29Z). Searches: the capture artifacts of the 23 runs from 30 Nov 02:56 to 8 Dec 16:57 UTC (index and report only; R2 is not configured, so there is no pool for issue 37), Wikimedia Commons uploads from 29 Nov to the cutoff by title, DVIDS images and video published 30 Nov to the cutoff, whitehouse.gov's presidential actions, releases, statements and videos feeds, VOA as captured, kremlin.ru's search. Fit first: a pin names the story key as its beat, why the item shows it, and the span that may air. Nothing here is a rights decision; the fetcher checks every candidate. A picture published after the cutoff is refused for a news part (decision 2026-11-22-t9a-rundown-assets-for-a-v2-rundown), and so is a picture of an event before the week (no FILMED exception yet).",
+  "pins": {
+    "e37-b7-signing": [
+      {
+        "tier": 1,
+        "adapter": "commons",
+        "exclude": "File:President Trump Signs the Bipartisan American Affordability and Jobs Act into Law.webm",
+        "why": "every sampled frame (a contact sheet of 31 frames, one every 80 s over 0 to 2488 s, read from Commons' 480p transcode) carries the burned-in call to action 'TEXT \"POTUS\" TO 45470 FOR WHITE HOUSE UPDATES' and a QR code, which bible n refuses unless masked and alteration-marked. Masking it is a ruling for the CoS, not a sourcing call (as for issue 35's 20 Nov news conference). The signing itself runs from about 2240 s to the end; its fit waits on that ruling."
+      }
+    ],
+    "e37-b7-release": [
+      {
+        "tier": 5,
+        "adapter": "gov",
+        "host": "whitehouse.gov",
+        "window": {
+          "from": "2026-11-30",
+          "to": "2026-12-06T09:06:29Z"
+        },
+        "ref": "https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/",
+        "fit": {
+          "beat": "us-permitting-act",
+          "why": "The White House's release 'President Trump Signs Landmark Permitting Reform to Cut Energy Bills and Get America Building Again', published 4 Dec at 01:39 UTC (a US federal work): the record that the act was signed, for the reader; its claims are the White House's and are attributed as such."
+        }
+      }
+    ]
+  },
+  "searched": [
+    "Commons by title: Permitting, Trump Signs: the White House's video of the signing (uploaded 6 Dec at 07:49 UTC, before the cutoff) and ten White House photographs of it (uploaded 8 Dec, after the cutoff, so refused for a news part).",
+    "whitehouse.gov releases feed: the 1, 2 and 4 Dec releases on the act; the 4 Dec release is pinned.",
+    "Capture artifacts: the same video and releases as locators; the capture kept no media of them.",
+    "DVIDS: permitting: nothing of the act."
+  ],
+  "gaps": [
+    "The signing's moving picture waits on the CoS's ruling on masking the call to action; the in-week stills were uploaded after the cutoff."
+  ]
+}
