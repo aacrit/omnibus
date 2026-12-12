@@ -243,3 +243,42 @@ export function ourTranscript({ id, item_id, lang, span, engines, capturedAt }) 
     captured_at: capturedAt,
   };
 }
+
+// file_footage (P1, founder ruling 2026-12-11, docs/decisions/2026-12-11-p1-file-footage-is-labelled-b-roll.md).
+// File b-roll may air, clearly labelled ("File footage · <place>, <year>", a graphics ticket). The item records
+// the footage's own date and place; it is never this week's event, so its date lies before the week's window,
+// its date is the one on the record, and its fit says it is file.
+const FILE_DATE = /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/;
+
+/** The first and last ISO day a YYYY, YYYY-MM or YYYY-MM-DD date can mean (a timestamp is read as its day). */
+function daySpan(d) {
+  const s = String(d ?? "");
+  let m;
+  if ((m = s.match(/^(\d{4})-(\d{2})-(\d{2})/))) return [m[0], m[0]];
+  if ((m = s.match(/^(\d{4})-(\d{2})$/))) {
+    const last = new Date(Date.UTC(Number(m[1]), Number(m[2]), 0)).getUTCDate();
+    return [`${s}-01`, `${s}-${String(last).padStart(2, "0")}`];
+  }
+  if ((m = s.match(/^(\d{4})$/))) return [`${s}-01-01`, `${s}-12-31`];
+  return null;
+}
+
+/** Why a file_footage record does not stand, or [] (an item without one names nothing). window: the week's { from, to }. Pure. */
+export function fileFootageProblems(item, { window = null } = {}) {
+  const ff = item?.file_footage;
+  if (ff === undefined || ff === null) return [];
+  const out = [];
+  if (item.kind !== "footage" && item.kind !== "still") out.push(`file_footage is for footage or a still, not a ${item.kind}`);
+  const date = String(ff.date ?? "");
+  if (!FILE_DATE.test(date)) out.push("file_footage.date must be the footage's own date (YYYY, YYYY-MM or YYYY-MM-DD)");
+  if (!String(ff.place ?? "").trim()) out.push("file_footage.place must name where the footage was filmed");
+  const own = daySpan(date);
+  const rec = daySpan(item.date);
+  if (!rec) out.push("file footage needs a date on the record: the item has no date on the record");
+  else if (own && (own[0] > rec[1] || own[1] < rec[0])) out.push(`file_footage.date ${date} does not match the record's date ${item.date}`);
+  const from = daySpan(window?.from)?.[0];
+  if (own && from && own[1] >= from) out.push(`file_footage.date ${date} is not before the week's window (from ${window.from}): file footage is never this week's event`);
+  if (!/\bfile\b/i.test(String(item.fit?.why ?? ""))) out.push("its fit.why must say it is file footage (the word file), never this week's event");
+  if (item.fit?.shows_days_event === true) out.push("file footage never states shows_days_event: it is not the day's own event");
+  return out;
+}

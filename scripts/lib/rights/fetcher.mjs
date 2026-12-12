@@ -366,6 +366,8 @@ export function ledgerEntry({ request, candidate: c, tier, check, media, file, c
     ...(c.published_by_edition ? { published_by_edition: { ...c.published_by_edition } } : {}),
     // A dot label the shot must carry wherever the item airs (ruling A's, or a sourcing pass's: an Echo film of another place and day).
     ...(c.dot_label ? { dot_label: { text: clip(c.dot_label.text, 120), why: clip(c.dot_label.why, 600) } } : {}),
+    // Labelled file b-roll (P1, founder ruling 2026-12-11): its own date and place; the file-footage lint holds it.
+    ...(c.file_footage ? { file_footage: { date: String(c.file_footage.date), place: clip(c.file_footage.place, 120) } } : {}),
     // T5 (bible v2 sections e and n): what kind of record the footage is, and who released it.
     ...(c.record_kind ? { record_kind: c.record_kind, record_kind_evidence: { ...c.record_kind_evidence, text: clip(c.record_kind_evidence?.text, 600) } } : {}),
     ...(c.released_by ? { released_by: clip(c.released_by, 120), party_label: clip(c.party_label, 160) } : {}),
@@ -527,6 +529,7 @@ export async function fetchRequests(requestsDoc, ledgerIn, opts) {
       }
       // A pin's own dot label (a sourcing pass's requirement), when ruling A has not set one.
       if (cand.dot_label && !c.dot_label) c.dot_label = cand.dot_label;
+      if (cand.file_footage) c.file_footage = cand.file_footage;
       // A video's cuts are found in the file after the download (below); before it, the reported list counts for nothing.
       const videoReview = c.marks_checked?.reviewed && (request.kind === "footage" || /^video\//i.test(String(c.mime ?? "")));
       const check = checkCandidate(videoReview ? { ...c, marks_checked: { ...c.marks_checked, reviewed: { ...c.marks_checked.reviewed, resign_required: "pending: the review is held to the file's own cuts after the download" } } } : c);
