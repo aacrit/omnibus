@@ -7,7 +7,9 @@ no WAV is read or written; the bodies are seeded noise levelled to the delivered
 
 from __future__ import annotations
 
+import json
 import math
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -224,7 +226,7 @@ def test_an_ending_is_never_paused_and_needs_its_time_plus_one_door(library):
     assert NB.sheet(_play(pkg), None, lib, ["package"])["spans"][0]["dropped"] is None
     pkg["lines"][0]["dur_s"] -= 0.31
     warn = [c for c in NB.checks(_play(pkg), None, lib, ["package"]) if c["rule"] == "news-bed-ending-fit"]
-    assert warn[0]["severity"] == "warn" and warn[0]["ok"]
+    assert warn[0]["severity"] == "warn" and not warn[0]["ok"]
 
 
 def test_a_pinned_ending_that_would_be_paused_is_refused(library):
@@ -402,3 +404,45 @@ def test_hostile_ids_pass_through_as_data():
     pkg["cues"][0]["id"] = bad
     sh = NB.sheet(_play(pkg), None, NB.library(), ["package"])
     assert sh["spans"][0]["cue"] == bad and sh["spans"][0]["part"] == bad
+
+
+# --------------------------------------------------------------------------- the library's takes, and the journal
+
+def test_the_bed_library_is_checked_by_sha256_and_decoded_sha256(tmp_path):
+    from studio.news import score_check as SCK
+    take = {"media_dir": "C:/omnibus-media/score/news-bed", "outputs": {
+        "record.mix.wav": {"sha256": "a" * 64, "decoded_sha256": "b" * 64}}}
+    tp = tmp_path / "news-bed.take.json"
+    tp.write_text(json.dumps(take), encoding="utf-8")
+    media = tmp_path / "media"
+    (media / "score" / "news-bed").mkdir(parents=True)
+    (media / "score" / "news-bed" / "record.mix.wav").write_bytes(b"x")
+    env = {"OMNIBUS_MEDIA_ROOT": str(media), "OMNIBUS_MEDIA_ROOT_FROM": "C:/omnibus-media"}
+    ok = SCK.bed_check(env, sha=lambda p: "a" * 64, decoded=lambda p: "b" * 64, take_path=tp)
+    assert ok["ok"], ok
+    bad = SCK.bed_check(env, sha=lambda p: "a" * 64, decoded=lambda p: "c" * 64, take_path=tp)
+    assert not bad["ok"] and "decoded samples" in bad["problems"][0]
+    gone = SCK.bed_check({"OMNIBUS_MEDIA_ROOT": str(tmp_path / "none"), "OMNIBUS_MEDIA_ROOT_FROM": "C:/omnibus-media"},
+                         sha=lambda p: "a" * 64, decoded=None, take_path=tp)
+    assert not gone["ok"] and "missing" in gone["problems"][0]
+
+
+@pytest.mark.skipif(not Path(NB.library()["media_dir"]).is_dir(),
+                    reason="the bed library's WAVs live on the laptop's C: only, never in git")
+def test_the_laptops_bed_library_matches_its_take_record():
+    from studio.news import score_check as SCK
+    res = SCK.bed_check()
+    assert res["ok"], res["problems"]
+
+
+def test_the_journal_check_holds_v2_to_the_news_beds_closures_and_v1_to_its_old_rule():
+    from studio.news import score_check as SCK
+    q = {"kind": "lint", "rule": "no-music-under-quote", "status": "pass", "severity": "block"}
+    v2 = [q, dict(q, rule="no-music-under-archival"), dict(q, rule="news-bed-violence"),
+          dict(q, rule="news-bed-ending-fit", status="fail", severity="warn")]          # a span with no bed: advisory
+    assert SCK.journal_check(v2)["ok"], SCK.journal_check(v2)
+    assert not SCK.journal_check(v2[:1])["ok"]                                     # the closures never checked
+    assert not SCK.journal_check(v2 + [dict(q, rule="news-bed-gap", status="fail")])["ok"]
+    v1 = [q, dict(q, rule="no-music-under-news")]
+    assert SCK.journal_check(v1)["ok"]
+    assert not SCK.journal_check([q, dict(q, rule="no-music-under-news", status="fail")])["ok"]

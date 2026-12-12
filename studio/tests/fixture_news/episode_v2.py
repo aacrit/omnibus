@@ -5,7 +5,8 @@ that each fail one (studio/news/schema.py's v2 spine, section o).
 ``episode()`` returns ``(play, assets, inputs)``: a screenplay (show omnibus, issue 99, 150 s, every v2 segment:
 clock, tease, title, lead, three packages, the briefs, The Echo, the sign-off, the credits), its ledger items, and
 the inputs its ``news`` names (a week record, a rundown in the omnibus.rundown/2 shape and an echo pick), built in
-code so every sha256 is the real hash of its text. Nothing here is real news: the people and the places are
+code so every sha256 is the real hash of its text, plus a news bed library (``bed_library``) whose endings are short
+enough for this small programme: package 4 and the brief run carry a placed news bed (P1). Nothing here is real news: the people and the places are
 invented (Ruritania), so no lint can pass by accident on real data.
 
 ``FAIL`` maps a case name to (mutation, the rules it must fail). Each mutation changes the pass fixture in one
@@ -72,6 +73,22 @@ def echo_pick() -> dict:
     return {"issue": ISSUE, "chosen": {"slug": "ward-count-1952"}, "period_documents": [{"id": "src-1952", "date": "1952-11-04", "quote": READER_2,
                                                   "quote_sha256": h(READER_2)}],
             "no_bridge": {"must_not_appear_in_echo_lines": ["Ruritania", "Strelsau", "Zenda", "Jane Doe", "Doe"]}}
+
+
+def bed_library() -> dict:
+    """The news bed library as newsbed.library() shapes it, with the take's exits and endings 3.0 s to -60 dBFS (the
+    real ones need 11 to 15 s, more than this fixture's parts hold)."""
+    exits = {"record": [13.75, 26.25, 41.25, 53.75, 67.5, 82.5, 95.0, 110.0, 125.0, 138.75],
+             "ledger": [22.222, 34.444, 45.556, 57.778, 68.889, 81.111, 94.444, 106.667, 120.0],
+             "open": [10.0, 18.75, 37.5, 50.0]}
+    ends = {"record": ["record-end-1", "record-end-2"], "ledger": ["ledger-end-1", "ledger-end-2"], "open": ["open-end"]}
+    return {"path": "fixture", "media_dir": None, "files": {},
+            "beds": {b: {"body": b, "exits_s": exits[b], "endings": [{"cue": e, "niente_s": 3.0} for e in ends[b]]}
+                     for b in exits}}
+
+
+def _bed(cid, bed, ending=1):
+    return {"id": cid, "kind": "music", "role": "news_bed", "bed": bed, "ending": ending}
 
 
 def _graphic_item(gid: str, content_date: str, frames: int = 180, alpha: str | None = "straight") -> dict:
@@ -152,6 +169,7 @@ def play() -> dict:
              "shots": [_shot("S-TEASE", "archive_video", 6, 8, asset="v-council", mark="ARCHIVE", sound=dict(NAT))],
              "text": [{"id": "T-STRIP", "kind": "graphic", "subtype": "brief_strip", "asset": "g-strip-tease",
                        "start_s": 6.0, "end_s": 14.0, "shows": {"lines": ["STRELSAU · THU 5 MAR"]}}],
+             "beats": [{"id": "B-1", "start_s": 6.0, "end_s": 14.0, "violence": False}],
              "lines": [_vo("L-tease", 8.5, 4.0, "In Strelsau, the council voted on water rights.")]},
             {"id": "p-title", "kind": "chapter", "segment": "title",
              "shots": [_shot("T-MACRO", "drawn", 14, 14, asset="dr-title", mark="DRAWN",
@@ -159,7 +177,7 @@ def play() -> dict:
                        _shot("T-LOCKUP", "card", 28, 4, mark="CARD", card="lockup", text=[])],
              "lines": [{"id": "L-signon", "kind": "signon", "start_s": 28.5, "dur_s": 3.0, "read_by": "v-narrator",
                         "text": title_["signon"]}]},
-            {"id": "p-lead", "kind": "chapter", "segment": "lead", "shape": "full",
+            {"id": "p-lead", "kind": "chapter", "segment": "lead", "shape": "full", "violence": False,
              "shots": [_shot("S-LEAD-1", "archive_video", 32, 10, asset="v-council", mark="ARCHIVE", sound=dict(NAT)),
                        _shot("S-LEAD-2", "archive_video", 42, 12, asset="v-doe", mark="ARCHIVE",
                              sound={"role": "sot", "lang": "en", "translation": "none", "transcript_ref": "tr-doe"})],
@@ -170,25 +188,26 @@ def play() -> dict:
                        {"id": "L-SOT", "kind": "sot", "speaker": "sp-doe", "shot_ref": "S-LEAD-2", "start_s": 42.5,
                         "dur_s": 10.0, "in_s": 12.0, "out_s": 22.0, "transcript_ref": "tr-doe",
                         "text": "The contract will be published in full."}]},
-            {"id": "p-pkg-2", "kind": "chapter", "segment": "package", "shape": "document",
+            {"id": "p-pkg-2", "kind": "chapter", "segment": "package", "shape": "document", "violence": False,
              "shots": [_shot("G-PAGE", "graphic", 54, 10, subtype="page", asset="g-page", mark="DRAWN"),
                        _shot("C-QUOTE", "card", 64, 6, mark="CARD", card="quote", quote=True,
                              source_date="2026-03-04", text=[READER_1, "The contract, 4 March"])],
              "lines": [_vo("L-p2", 54.5, 3.0, "On Wednesday, the ministry published the contract."),
                        {"id": "R1", "kind": "read", "start_s": 58.0, "dur_s": 4.0, "date": "2026-03-04",
                         "read_by": "v-reader", "text": READER_1, "quote_sha256": h(READER_1)}]},
-            {"id": "p-pkg-3", "kind": "chapter", "segment": "package",
+            {"id": "p-pkg-3", "kind": "chapter", "segment": "package", "violence": False,
              "shots": [_shot("S-WARDS", "archive_video", 70, 8, asset="v-wards", mark="ARCHIVE", sound=dict(NAT)),
                        _shot("C-COUNT", "card", 78, 4, mark="CARD", card="count", text=["12 wards"],
                              figures=[{"value": 12, "field": "facts.wards"}])],
              "lines": [_vo("L-p3", 71.0, 4.0, "On Saturday, the wards were counted by hand.")]},
-            {"id": "p-pkg-4", "kind": "chapter", "segment": "package",
+            {"id": "p-pkg-4", "kind": "chapter", "segment": "package", "violence": False,
              "shots": [_shot("S-RAIL", "archive_video", 82, 8, asset="v-rail", mark="ARCHIVE",
                              sound={"role": "muted", "translation": "none",
                                     "mute_reason": "The source carries a music bed under its own sound."}),
                        _shot("G-LOC", "graphic", 90, 5, subtype="locator", asset="g-locator", mark="DRAWN",
                              shows={"lines": ["ZENDA"]})],
-             "lines": [_vo("L-p4", 83.0, 4.0, "On Friday, in Zenda, the rail strike ended.")]},
+             "lines": [_vo("L-p4", 83.0, 4.0, "On Friday, in Zenda, the rail strike ended.")],
+             "cues": [_bed("NB-P4", "record")]},
             {"id": "p-briefs", "kind": "chapter", "segment": "briefs",
              "shots": [_shot("G-BUMP-1", "graphic", 95, 2, subtype="bumper", asset="g-bump-briefs", mark="DRAWN",
                              shows={"lines": ["AROUND THE WORLD"]}),
@@ -196,7 +215,9 @@ def play() -> dict:
                              alterations=["text composited"])],
              "text": [{"id": "T-STRIP-2", "kind": "graphic", "subtype": "brief_strip", "asset": "g-strip-brief",
                        "start_s": 97.0, "end_s": 107.0, "shows": {"lines": ["ZENDA · FRI 6 MAR"]}}],
-             "lines": [_vo("L-br1", 97.5, 4.0, "In Zenda, an inspection found cracks in a bridge.")]},
+             "briefs": [{"id": "BR-1", "start_s": 97.0, "end_s": 107.0, "violence": False}],
+             "lines": [_vo("L-br1", 97.5, 4.0, "In Zenda, an inspection found cracks in a bridge.")],
+             "cues": [_bed("NB-RUN", "ledger")]},
             {"id": "p-echo", "kind": "chapter", "segment": "echo", "as_of": "1952-11-05T12:00:00-05:00",
              "shots": [_shot("G-BUMP-2", "graphic", 107, 2, subtype="bumper", asset="g-bump-echo", mark="DRAWN",
                              shows={"lines": ["THE ECHO"]}),
@@ -217,7 +238,7 @@ def play() -> dict:
 
 
 def episode():
-    return play(), assets(), {"record": record(), "rundown": rundown(), "echo": echo_pick()}
+    return play(), assets(), {"record": record(), "rundown": rundown(), "echo": echo_pick(), "bed_library": bed_library()}
 
 
 # --------------------------------------------------------------------------
@@ -299,7 +320,7 @@ FAIL = {
                                                      {"segment-spine", "part-shape", "card-kind"}),
     "the briefs before the packages": (
         lambda p, a, i: p["parts"].insert(4, p["parts"].pop(next(k for k, x in enumerate(p["parts"]) if x["id"] == "p-briefs"))),
-        {"segment-spine", "graphic-schema"}),
+        {"segment-spine", "graphic-schema", "news-bed-only"}),   # P1: its bed is then in an untrusted part
     "the Echo without its own horizon": (lambda p, a, i: part(p, "p-echo").pop("as_of"), {"part-as-of-declared"}),
     "a news part's horizon that does not read": (lambda p, a, i: part(p, "p-pkg-3").update(as_of="Saturday"),
                                                  {"part-as-of-declared"}),
@@ -429,10 +450,28 @@ FAIL = {
                                {"hindsight-language"}),
     "the Echo names this week's person": (lambda p, a, i: line(p, "L-echo").update(text="October 1952. Jane Doe voted."),
                                           {"no-bridge"}),
+    # P1: no-music-under-news is retired for v2; under the news the one music is the news bed, never over own sound
     "music under the lead": (lambda p, a, i: part(p, "p-lead").setdefault("cues", []).append(
-        {"id": "M2", "kind": "music", "source": "bed-2", "start_s": 33.0, "end_s": 40.0}), {"no-music-under-news"}),
+        {"id": "M2", "kind": "music", "source": "bed-2", "start_s": 33.0, "end_s": 40.0}),
+        {"news-bed-only", "no-music-under-archival"}),
     "music under the briefs": (lambda p, a, i: part(p, "p-briefs").setdefault("cues", []).append(
-        {"id": "M3", "kind": "music", "source": "bed-2", "start_s": 98.0, "end_s": 104.0}), {"no-music-under-news"}),
+        {"id": "M3", "kind": "music", "source": "bed-2", "start_s": 98.0, "end_s": 104.0}), {"news-bed-only"}),
+    "a news bed in The Echo": (lambda p, a, i: part(p, "p-echo")["cues"].append(_bed("NB-E", "record", 2)),
+                               {"news-bed-only"}),
+    "a package that does not say whether it is violence": (lambda p, a, i: part(p, "p-pkg-3").pop("violence"),
+                                                           {"news-bed-violence"}),
+    "a brief that does not say whether it is violence": (lambda p, a, i: part(p, "p-briefs")["briefs"][0].pop("violence"),
+                                                         {"news-bed-violence"}),
+    "a tease narrator line in no beat": (lambda p, a, i: part(p, "p-tease")["beats"][0].update(start_s=9.0),
+                                         {"news-bed-violence"}),
+    "the briefs undeclared": (lambda p, a, i: part(p, "p-briefs").pop("briefs"),
+                              {"news-bed-violence", "news-bed-briefs"}),
+    "the tease's bed on the record": (lambda p, a, i: part(p, "p-tease").setdefault("cues", []).append(
+        _bed("NB-T", "record")), {"news-bed-tease"}),
+    "a pinned ending that outlasts its stretch": (lambda p, a, i: part(p, "p-pkg-4")["cues"][0].update(ending_at_s=88.0),
+                                                  {"news-bed-ending-fit"}),
+    "a bed's ending taken twice": (lambda p, a, i: part(p, "p-briefs")["cues"][0].update(bed="record"),
+                                   {"news-bed-no-replay"}),
     "music under a read line": (lambda p, a, i: part(p, "p-echo")["cues"][0].update(end_s=131.0),
                                 {"no-music-under-quote"}),
     "a count card the record lacks": (lambda p, a, i: shot(p, "C-COUNT").update(text=["13 wards"]), {"counts-match"}),
@@ -481,13 +520,18 @@ FAIL = {
 
 def _five_packages(p, a, i):
     for k in (5, 6):
-        p["parts"].insert(7, dict(copy.deepcopy(part(p, "p-pkg-4")), id=f"p-pkg-{k}"))
+        p["parts"].insert(7, dict(copy.deepcopy(part(p, "p-pkg-4")), id=f"p-pkg-{k}", cues=[]))   # no second bed
         i["rundown"]["stories"].append(dict(copy.deepcopy(story(i, "package_4")), slot=f"package_{k}", rank=k))
     _resync_title(p, a, i)
 
 
 WARN = {
     "two packages": (_pop_part("p-pkg-4"), {"package-count"}),
+    # P1: a span with no open stretch that holds its ending has no bed (NEWS-BED.md W5), a warning, never a block
+    "a package bed with no stretch that fits": (lambda p, a, i: part(p, "p-pkg-2").setdefault("cues", []).append(
+        _bed("NB-P2", "ledger", 2)), {"news-bed-ending-fit"}),
+    "the run on the last package's bed": (lambda p, a, i: part(p, "p-briefs")["cues"][0].update(bed="record", ending=2),
+                                          {"news-bed-briefs"}),
     "five packages": (_five_packages, {"package-count"}),
 }
 

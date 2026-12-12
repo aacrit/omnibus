@@ -240,7 +240,22 @@ def _flutter_merge(closures: list[dict]) -> list[dict]:
     return out
 
 
-def _span(cue: dict, p: dict, seg: str, durations: dict | None, lib: dict) -> dict:
+def _programme(play: dict, durations: dict | None) -> tuple[list[dict], list[tuple[float, float, str]]]:
+    """Every voice line of the programme (timed) and every clip with its own sound up: a quote or a clip of another
+    part that reaches into a span closes it too."""
+    lines, snd = [], []
+    for p in play.get("parts") or []:
+        if not isinstance(p, dict):
+            continue
+        for ln in p.get("lines") or []:
+            a, b = line_time(ln, durations)
+            lines.append({"id": ln.get("id"), "kind": ln.get("kind"), "from_s": a, "to_s": b, "part": p.get("id"),
+                          "violence": ln.get("violence") is True})
+        snd += own_sound(p)
+    return lines, snd
+
+
+def _span(cue: dict, p: dict, seg: str, durations: dict | None, lib: dict, programme=None) -> dict:
     """One bed span's cue sheet, before the programme's clock (exits and no replay) is applied."""
     t = part_span(p) or (0.0, 0.0)
     t0, t1 = t
@@ -249,11 +264,8 @@ def _span(cue: dict, p: dict, seg: str, durations: dict | None, lib: dict) -> di
     sp = {"cue": cue.get("id"), "part": p.get("id"), "segment": seg, "bed": bed, "ending_index": ending_i,
           "t0": t0, "t1": t1, "units": [], "closures": [], "stretches": [], "lines": [], "narrator": [],
           "dropped": None}
-    lines = []
-    for ln in p.get("lines") or []:
-        a, b = line_time(ln, durations)
-        lines.append({"id": ln.get("id"), "kind": ln.get("kind"), "from_s": a, "to_s": b,
-                      "violence": ln.get("violence") is True})
+    all_lines, all_snd = programme if programme is not None else _programme({"parts": [p]}, durations)
+    lines = [x for x in all_lines if _overlap(x["from_s"], x["to_s"], t0, t1) > EPS]
     sp["lines"] = lines
     narr = [x for x in lines if x["kind"] == "vo"]
     sp["narrator"] = [(x["from_s"], x["to_s"]) for x in narr]
@@ -266,7 +278,7 @@ def _span(cue: dict, p: dict, seg: str, durations: dict | None, lib: dict) -> di
         elif x["violence"]:
             closures.append({"from_s": x["from_s"] - QUOTE_LEAD_S, "to_s": x["to_s"] + QUOTE_TAIL_S,
                              "reasons": ["account of violence"], "what": [x["id"]]})
-    snd = own_sound(p)
+    snd = [x for x in all_snd if _overlap(x[0], x[1], t0, t1) > EPS]
     for a, b, sid in snd:
         closures.append({"from_s": a, "to_s": b, "reasons": ["archival sound"], "what": [sid]})
     # unit level: the tease's beats and the run's briefs, cut to cut
@@ -405,6 +417,7 @@ def sheet(play: dict, durations: dict | None = None, lib: dict | None = None, se
     lib = lib if lib is not None else library()
     segs = segments if segments is not None else SC.segments(play)
     spans, problems = [], []
+    prog = _programme(play, durations)
     for p, seg in zip(play.get("parts") or [], segs):
         if not isinstance(p, dict):
             continue
@@ -421,7 +434,7 @@ def sheet(play: dict, durations: dict | None = None, lib: dict | None = None, se
             if len(cues) > 1:
                 problems.append({"unit": c.get("id"), "why": f"one bed span per part ({p.get('id')} has {len(cues)})"})
                 continue
-            spans.append(_span(c, p, seg, durations, lib))
+            spans.append(_span(c, p, seg, durations, lib, prog))
     for x in play.get("music") or []:
         if is_bed_cue(x):
             problems.append({"unit": x.get("id"), "why": "a news bed is a cue of its part, never a top-level music cue"})
@@ -730,10 +743,10 @@ def checks(play: dict, durations: dict | None = None, lib: dict | None = None, s
     for sp in spans:
         bad = []
         for u in sp["units"]:
-            if "account of violence" in u["reasons"] and _sounds(sp, u["from_s"], u["to_s"]):
+            if "account of violence" in u["reasons"] and sounds(sp, u["from_s"], u["to_s"]):
                 bad.append(u["id"])
         for x in sp["lines"]:
-            if x["violence"] and _sounds(sp, x["from_s"], x["to_s"]):
+            if x["violence"] and sounds(sp, x["from_s"], x["to_s"]):
                 bad.append(x["id"])
         if bad:
             out.append(_check("news-bed-violence", False, unit=sp["cue"], evidence={"sounds_over": bad}))
@@ -760,7 +773,7 @@ def checks(play: dict, durations: dict | None = None, lib: dict | None = None, s
             continue
         for a, b, sid in own_sound(p):
             for sp in spans:
-                if _sounds(sp, a, b):
+                if sounds(sp, a, b):
                     arch.append(_check("no-music-under-archival", False, unit=sid, evidence={"bed": sp["cue"]}))
             for c in music or []:
                 ov = _overlap(a, b, float(c["start_s"]), float(c["end_s"]))
@@ -776,7 +789,7 @@ def checks(play: dict, durations: dict | None = None, lib: dict | None = None, s
                 "fix": "move ending_at_s into an open stretch that holds the ending whole, or drop the pin and let the "
                        "engine place it"}))
         elif sp["dropped"] and sp["dropped"].startswith("no open stretch fits"):
-            out.append(_check("news-bed-ending-fit", True, unit=sp["cue"], severity="warn", evidence={
+            out.append(_check("news-bed-ending-fit", False, unit=sp["cue"], severity="warn", evidence={
                 "dropped": sp["dropped"], "fit_needs_s": sp.get("fit_needs_s")}))
         elif not sp["dropped"]:
             s = sp["stretches"][-1]
@@ -798,7 +811,7 @@ def checks(play: dict, durations: dict | None = None, lib: dict | None = None, s
             rows.setdefault(sp["bed"], []).append(sp)
     rep = []
     for bed, ss in rows.items():
-        endings = [s["ending_index"] for s in ss]
+        endings = [s["ending_index"] for s in ss if not s["dropped"]]      # a span with no bed takes no ending
         if len(set(endings)) != len(endings):
             rep.append(_check("news-bed-no-replay", False, unit=bed, evidence={
                 "spans": [s["cue"] for s in ss], "endings": endings,
@@ -814,7 +827,7 @@ def checks(play: dict, durations: dict | None = None, lib: dict | None = None, s
     seq = [sp for sp in spans if sp["segment"] in ("lead", "package")]
     for a, b in zip(seq, seq[1:]):
         if a["bed"] == b["bed"]:
-            rep.append(_check("news-bed-no-replay", True, unit=b["cue"], severity="warn", evidence={
+            rep.append(_check("news-bed-no-replay", False, unit=b["cue"], severity="warn", evidence={
                 "why": "adjacent packages alternate beds, so a story change is heard as a change of home",
                 "beds": [a["bed"], b["bed"]]}))
     out += rep or [_check("news-bed-no-replay", True, evidence={"beds": {k: len(v) for k, v in rows.items()}})]
@@ -828,7 +841,7 @@ def _placed(spans):
     return [sp for sp in spans if not sp["dropped"]]
 
 
-def _sounds(sp: dict, a: float, b: float) -> bool:
+def sounds(sp: dict, a: float, b: float) -> bool:
     """Whether the span's bed can sound anywhere in [a, b] (an open stretch, up to its ending's -60 dBFS)."""
     if sp["dropped"]:
         return False
@@ -877,7 +890,7 @@ def _segment_checks(seg: str, spans, by_seg, parts, segs, play) -> list[dict]:
             if _overlap(sp["t0"], sp["niente_by_s"], float(c["start_s"]), float(c["end_s"])) > EPS:
                 probs.append(f"the theme ({c.get('id')}) overlaps the bed")
         for u in sp["units"]:
-            if u["closed"] and _sounds(sp, u["from_s"], u["to_s"]):
+            if u["closed"] and sounds(sp, u["from_s"], u["to_s"]):
                 probs.append(f"{u['id']} is closed ({', '.join(u['reasons'])}) but the bed sounds in it")
         if seg == "briefs":
             ev_share = sp.get("open_share")
@@ -889,7 +902,7 @@ def _segment_checks(seg: str, spans, by_seg, parts, segs, play) -> list[dict]:
     if seg == "briefs":
         pk = [sp for sp in spans if sp["segment"] == "package"]
         if pk and mine and mine[0]["bed"] == pk[-1]["bed"]:
-            out.append(_check(rule, True, unit=mine[0]["cue"], severity="warn", evidence={
+            out.append(_check(rule, False, unit=mine[0]["cue"], severity="warn", evidence={
                 "why": "the run takes the bed the last package did not use, continuing its clock (NEWS-BED.md 2)",
                 "run_bed": mine[0]["bed"], "last_package_bed": pk[-1]["bed"]}))
     return out
