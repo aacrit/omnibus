@@ -727,7 +727,7 @@ class SotSuperSpec:
     third_line: str | None = None   # a translation or transcript credit (graphic.SOT_SUPER_LABELS), never a party
 
 
-SOT_THIRD_ON_SCREEN = ("TRANSLATION · ", "OUR TRANSLATION")   # spec 2.5 and 4: no RELEASED BY until T6
+SOT_THIRD_ON_SCREEN = G.SOT_THIRD_ON_SCREEN   # spec 2.5 and 4: no RELEASED BY until T6 (the schema's own list)
 
 
 def sot_super_spec(shot: dict) -> SotSuperSpec:
