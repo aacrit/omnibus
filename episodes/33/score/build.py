@@ -1,6 +1,6 @@
 """void omnibus issue 33, E8: render the score (theme, credits theme, Echo bed, sting) from score.yaml.
 
-    python episodes/33/score/build.py --engine <document studio/engine/score.py> [--out D:/omnibus-media/33/score]
+    python episodes/33/score/build.py --engine <document studio/engine/score.py> [--out C:/omnibus-media/33/score]
 
 The notes are played by void document's pinned sampler, unchanged: score-tools whole.py (its seeded humaniser and its
 block overlap-add convolution) over render.py and void-history's score.py (render_note: the nearest pinned sample,
@@ -249,7 +249,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--engine", type=Path, required=True, help="document's studio/engine/score.py (origin/main)")
     ap.add_argument("--engine-rev", default="", help="the document commit the engine file was read from")
-    ap.add_argument("--out", type=Path, default=Path("D:/omnibus-media/33/score"))
+    ap.add_argument("--out", type=Path, default=Path(os.environ.get("OMNIBUS_MEDIA_ROOT", "C:/omnibus-media")) / "33" / "score")
     a = ap.parse_args(argv)
     t_start = time.time()
     SC = load_engine(a.engine)

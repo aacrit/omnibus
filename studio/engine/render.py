@@ -119,6 +119,7 @@ from studio.engine.journal import Journal, sha256_file
 from studio.news import graphic as NG
 from studio.news import graphics_ledger as GL
 from studio.news import lints as NL
+from studio.news import newsbed as NB
 from studio.news import profile as SHOW
 from studio.news import vision_manifest as NVM
 from studio.news import voicing_manifest as NVO
@@ -513,37 +514,20 @@ def _existing(p: Path) -> Path:
     return p
 
 
-_HEALTH = {0: "Healthy", 1: "Warning", 2: "Unhealthy", 5: "Unknown"}
-_OPSTATUS = {2: "OK", 0: "Unknown", 53264: "Online"}
-
-
-def volume_health(letter: str) -> dict | None:
-    """``Get-Volume`` health of a drive letter, read without elevation (fsutil's
-    dirty query needs an elevated shell). None when it cannot be read."""
-    cmd = f"Get-Volume -DriveLetter {letter} | Select-Object HealthStatus,OperationalStatus | ConvertTo-Json -Compress"
-    for exe in ("powershell.exe", "pwsh"):
-        if not shutil.which(exe):
-            continue
-        try:
-            r = subprocess.run([exe, "-NoProfile", "-NonInteractive", "-Command", cmd], capture_output=True, text=True, timeout=30)
-            data = json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else None
-        except Exception:
-            data = None
-        if isinstance(data, dict):
-            hs, op = data.get("HealthStatus"), data.get("OperationalStatus")
-            hs = _HEALTH.get(hs, hs) if isinstance(hs, int) else hs
-            if isinstance(op, list):
-                op = op[0] if op else None
-            op = _OPSTATUS.get(op, op) if isinstance(op, int) else op
-            return {"health": str(hs), "operational": str(op), "via": exe}
-    return None
+D_DRIVE_DECISION = "docs/decisions/2026-12-11-omnibus-media-on-c-only-d-off.md"
 
 
 def preflight(out: Path, journal: Journal, *, min_free_gb: float = MIN_FREE_GB, disk_usage=shutil.disk_usage,
-              health=volume_health, drive: str | None = None, allow_unverified: bool | None = None) -> dict:
-    """Refuse a render that would fill the output drive, or that writes to a D:
-    whose volume is not Healthy and OK. An unreadable D: is refused too unless
-    DOCUMENT_ALLOW_UNVERIFIED_DISK=1 (journaled as a human override)."""
+              drive: str | None = None) -> dict:
+    """Refuse a render that would fill the output drive, or that writes to D: at all: D: stands refused
+    outright while ``D_DRIVE_DECISION`` stands (not only when unhealthy), checked from ``drive`` or ``out``'s
+    own text before either is resolved or stat'd, so a dead D: is never touched."""
+    checked = drive if drive is not None else str(out)
+    if drive_letter(checked) == "D:":
+        journal.lint("preflight-d-refused", False, stage="scout", unit="preflight", phase="preflight",
+                     evidence={"drive": "D:"})
+        raise Refused(f"output drive D: is refused while {D_DRIVE_DECISION} stands (D: is not read or written "
+                      "until a new drive arrives, or the cable or port is proven)")
     root = _existing(out)
     drive = drive or root.anchor
     floor = drive_floor_gb(drive, min_free_gb)
@@ -556,26 +540,7 @@ def preflight(out: Path, journal: Journal, *, min_free_gb: float = MIN_FREE_GB, 
     if floor < MIN_FREE_GB:
         journal.human("scout", f"free-disk floor lowered to {floor:g} GB from {MIN_FREE_GB:g} GB", unit="preflight",
                       override="min_free_gb")
-    result = {"drive": drive, "free_gb": round(free_gb, 2), "volume": None}
-    if drive_letter(drive) == "D:":
-        if allow_unverified is None:
-            allow_unverified = os.environ.get("DOCUMENT_ALLOW_UNVERIFIED_DISK") == "1"
-        v = health("D")
-        result["volume"] = v
-        healthy = bool(v) and v["health"] == "Healthy" and v["operational"] == "OK"
-        if v is None and allow_unverified:
-            journal.lint("preflight-d-health", False, stage="scout", unit="preflight", severity="warn", phase="preflight",
-                         evidence={"volume": None, "override": "DOCUMENT_ALLOW_UNVERIFIED_DISK=1"})
-            journal.human("scout", "rendered to D: with its volume health unverified", unit="preflight",
-                          override="DOCUMENT_ALLOW_UNVERIFIED_DISK=1")
-            return result
-        journal.lint("preflight-d-health", healthy, stage="scout", unit="preflight", evidence={"volume": v}, phase="preflight")
-        if v is None:
-            raise Refused("D: volume health could not be read (Get-Volume); set DOCUMENT_ALLOW_UNVERIFIED_DISK=1 to "
-                          "render anyway, or run chkdsk D: first")
-        if not healthy:
-            raise Refused(f"D: is {v['health']} / {v['operational']}; run chkdsk D: /f before rendering to it")
-    return result
+    return {"drive": drive, "free_gb": round(free_gb, 2)}
 
 
 def decodes_a_frame(path: Path | str) -> str | None:
@@ -3460,6 +3425,10 @@ def build_plan(film: Path, *, W: int, H: int, burn_subtitles: bool, journal: Jou
         texts += [dict(x, _part=part["id"]) for x in part.get("text", [])]
     # A19: underscore. Top-level `music` cues may span scenes and parts; a cue anywhere may fade in and out.
     cues += [dict(x, _part=None) for x in play.get("music", [])]     # A29(0): kind is stated, here as in a part
+    # P1: a news bed (role news_bed) is placed by studio/news/newsbed.py from the screenplay, not as an A29 cue: it
+    # states no times, its library is the take record's, and its lints are the news bed's
+    bed_cues = [c for c in cues if NB.is_bed_cue(c)] if prof["news"] else []
+    cues = [c for c in cues if not NB.is_bed_cue(c)] if bed_cues else cues
     if not shots:
         raise Refused("the screenplay has no shots")
     if prof["news"]:
@@ -4189,6 +4158,20 @@ def build_plan(film: Path, *, W: int, H: int, burn_subtitles: bool, journal: Jou
             lint(c["rule"], c["ok"], unit=c["unit"], severity=c["severity"], evidence=c["evidence"], grammar=c["grammar"])
     if lint_fail:
         raise Refused("lint failed: " + "; ".join(lint_fail))
+    # P1: the news bed's cue sheet (NEWS-BED.md section 6, step 5), from the screenplay as written and each line's
+    # measured length; the frozen issue 33 (v1) has none
+    news_beds = []
+    if bed_cues and NL.SC.spine(play, film) is NL.SC.V2:
+        nplay = NL.SC.settled(NL.SC.news_play(play), film)
+        news_beds = NB.sheet(nplay, {v["id"]: v["dur"] for v in vl}, NL.bed_library(None), NL.SC.segments(nplay))["spans"]
+        for sp in news_beds:
+            journal.decision("plan", f"{sp['cue']}: the news bed " + (f"has no bed ({sp['dropped']})" if sp["dropped"] else
+                             f"{sp['bed']} from {sp['body_from_s']:g} s, {sp['ending']} at {sp['ending_at_s']:.2f} s, "
+                             f"-60 dBFS by {sp['niente_by_s']:.2f} s"), "NEWS-BED.md section 6: the reference placement, "
+                             "the fit rule and the programme clock", unit=sp["cue"],
+                             evidence={k: sp.get(k) for k in ("part", "segment", "bed", "ending", "exit_s", "body_from_s",
+                                                               "ending_at_s", "niente_by_s", "closures", "stretches",
+                                                               "dropped")})
 
     # A19: where digital silence is meant (a shot, a part, a cue or a top-level moment marked silence: intended)
     silences = []
@@ -4254,6 +4237,7 @@ def build_plan(film: Path, *, W: int, H: int, burn_subtitles: bool, journal: Jou
         "cadence": {k: cadence[k] for k in ("name", "from", "tally", "conformed", "titles")},
         "shots": shots, "assets": {k: {kk: vv for kk, vv in v.items()} for k, v in assets.items()},
         "lines": lines, "cues": cues, "speakers": speakers, "narrator_voice": narrator_voice(play), "silences": sorted(silences),
+        "news_beds": news_beds,
         # RH-11: a human narrator's timing manifest (durations, extents, word times, hashes; never audio) and its
         # session's cleanup (the founder's ruling of 2026-12-04: spectral subtraction, or none on a quiet room)
         "human_timing": human_timing(play, film), "human_session": human_session(human_timing(play, film)),
@@ -7259,6 +7243,18 @@ SOUND_LINTS: dict[str, dict] = {
                                                    "threshold, on the placed mix"},
     "room-tone-floor": {"class": "needs full mix", "why": "show bible v2 j (omnibus only): the amb bus's own level "
                                                           "and coverage, which only the mix measures"},
+    # P1 (omnibus only): the news bed as placed, on its own bus (NEWS-BED.md sections 3 and 9)
+    "news-bed-under-voice": {"class": "needs full mix", "why": "the bed's short-term level under the narrator's lines "
+                                                               "as placed"},
+    "news-bed-gap": {"class": "needs full mix", "why": "the bed's lift in the voices' gaps as placed"},
+    "news-bed-doors": {"class": "needs full mix", "why": "the bed's gate as rendered"},
+    "news-bed-ending": {"class": "needs full mix", "why": "the written ending's -60 dBFS and ring-out on the bed bus"},
+    "no-music-under-archival": {"class": "needs full mix", "why": "digital zero on the bed bus over every clip with "
+                                                                  "its own sound up"},
+    "no-music-under-quote": {"class": "needs full mix", "why": "digital zero on the bed bus under every quote (the "
+                                                               "plan's own check is studio/news/lints.py's)"},
+    "news-bed-violence": {"class": "needs full mix", "why": "digital zero on the bed bus under every account of "
+                                                            "violence"},
     "title-audio-level": {"class": "needs full mix", "why": "A40 title level: the title's gain is held by its true peak "
                                                            "after the programme gain, which only the mix measures"},
     "voiceless-floor": {"class": "needs full mix", "why": "6.1, the voice shares as placed"},
@@ -7951,6 +7947,9 @@ def build_mix(plan: dict, film: Path, journal: Journal, *, draft: bool = False,
                                                  "marks_moment": c.get("marks_moment"),
                                                  "an": SC.analyse_cue(y, role, fi, fo,
                                                                       unfaded=unfaded[:k] * np.float32(10 ** (gain / 20)))})
+    # P1: the news bed, on its own bus: gated and ducked by its own curves (NEWS-BED.md section 3), never by the
+    # house duck below; None when the programme places none, so every other film mixes exactly as before
+    bed = news_bed_bus(plan, film, journal, n, placed, draft=draft, stems=stems)
     # bible v2 j (ticket 3): a VO span, for judging whether a nat clip's own span falls under the narrator
     # (NAT_UNDER_VO_LUFS) or in the clear (NAT_FULL_LUFS); computed once, from the lines already placed above.
     vo_spans = [(ln["at_s"], ln["at_s"] + ln["dur_s"]) for ln in placed["lines"] if ln["kind"] == "narration"]
@@ -8014,18 +8013,21 @@ def build_mix(plan: dict, film: Path, journal: Journal, *, draft: bool = False,
         stems["duck100"] = stems["duck_grid"][: m // k * k].reshape(-1, k).mean(axis=1)
         stems["voice100"] = stems["voice_grid"][: m // k * k].reshape(-1, k).any(axis=1)
         # A29 refined: phone-check, on pass 1's voice (pass 2 only re-peaks the same lines) against the score as heard
-        stems["phone"] = SC.phone_check(voice, music * duck + amb, spans)
+        stems["phone"] = SC.phone_check(voice, music * duck + amb if bed is None else music * duck + bed + amb, spans)
     # bible v2 j (ticket 3): the sot bus is a fifth, fixed own-sound bus, exactly like clips/nat; title audio still
     # lands on clips/nat specifically (level_title_audio mutates it in place), so it is passed as it was before.
-    t_off = level_title_audio(placed["titles"], t_ys, (voice + clips + sot + music * duck + amb).astype(np.float32),
+    amb_bed = amb if bed is None else (amb + bed).astype(np.float32)   # the bed sums like a fixed bus from here on
+    t_off = level_title_audio(placed["titles"], t_ys, (voice + clips + sot + music * duck + amb_bed).astype(np.float32),
                               clips, journal, draft=draft)
     del t_ys
     if t_off:
         raise Refused(f"title-audio-level (A40): {'; '.join(t_off)}")
-    mix = (voice + clips + sot + music * duck + amb).astype(np.float32)
+    mix = (voice + clips + sot + music * duck + amb_bed).astype(np.float32)
     final: dict | None = {} if bus_capture is not None else None
     own_sound = (clips + sot).astype(np.float32)   # held fixed across every voice-ceiling pass, like clips alone was
-    lifted = voice_ceiling_pass(mix, parts, own_sound, music, amb, placed, journal, draft=draft, work=work, duck=duck,
+    if bed is not None and stems is not None:
+        stems["own_sound"] = own_sound              # P1: no-music-under-archival, digital zero wherever it sounds
+    lifted = voice_ceiling_pass(mix, parts, own_sound, music, amb_bed, placed, journal, draft=draft, work=work, duck=duck,
                                 capture=final)
     if bus_capture is not None:
         # voice_ceiling_pass only ever re-places the voice bus (clips, sot, music, duck and amb are pass 1's, held
@@ -8034,11 +8036,118 @@ def build_mix(plan: dict, film: Path, journal: Journal, *, draft: bool = False,
         # the mix.
         last = final.get("got") if lifted is not None else None
         bus_capture.update(voice=voice if lifted is None else final["voice"], clips=clips, sot=sot, music_preduck=music,
-                           music_ducked=(music * duck).astype(np.float32), amb=amb, duck=duck,
-                           lines=_placed_lines(parts, placed, last, n))
+                           music_ducked=(music * duck if bed is None else music * duck + bed).astype(np.float32), amb=amb,
+                           duck=duck, lines=_placed_lines(parts, placed, last, n))
+        if bed is not None:
+            bus_capture["news_bed"] = bed
     if stems is not None:
         stems["amb"] = amb   # bible v2 j: the room-tone-floor lint (sound_lints) measures the rendered amb bus
+        if bed is not None:
+            stems["news_bed"] = bed   # P1: news_bed_lints measures the bed bus as placed
     return (mix if lifted is None else lifted), placed
+
+
+def news_bed_files(lib: dict, sp: dict) -> tuple[Path, Path]:
+    """The delivered takes a span plays (NEWS-BED.md section 3: ``<cue>.mix.wav``, shaped at 500 Hz, at the gap
+    level), under this machine's media root."""
+    from studio.engine import mediaroot as MR
+    media = Path(MR.remap(lib["media_dir"]))
+    body = (lib["beds"][sp["bed"]] or {}).get("body") or sp["bed"]
+    return media / NB.delivered(body), media / NB.delivered(sp["ending"])
+
+
+def _bed_take(path: Path, lib: dict) -> np.ndarray:
+    """A stereo take as the mono bus plays it at its ``played`` level (the founder's numbers): the mid, raised by the
+    take record's played-minus-mid for that file."""
+    import soundfile as sf
+    x, rate = sf.read(str(path), dtype="float32", always_2d=True)
+    if rate != AUDIO_RATE:
+        raise Refused(f"news bed: {path.name} is {rate} Hz, not {AUDIO_RATE}")
+    rec = (lib.get("files") or {}).get(path.name) or {}
+    off = (float(rec["played"]) - float(rec["mid"])) if rec.get("played") is not None and rec.get("mid") is not None else 0.0
+    return (x.mean(axis=1) * np.float32(10 ** (off / 20))).astype(np.float32)
+
+
+def news_bed_bus(plan: dict, film: Path, journal: Journal, n: int, placed: dict, *, draft: bool = False,
+                 stems: dict | None = None) -> np.ndarray | None:
+    """P1: the news bed bus (studio/news/newsbed.py render_span) for every placed span of ``plan["news_beds"]``,
+    ducked under the voices as placed (their speech spans) and played from the library's delivered takes; None when
+    the plan places no bed. A missing take refuses a final render (a draft plays room tone there)."""
+    spans = [sp for sp in plan.get("news_beds") or [] if not sp.get("dropped")]
+    if not spans:
+        return None
+    lib = NL.bed_library(None)
+    bed = np.zeros(n, np.float32)
+    speech = [(ln["speech_from_s"], ln["speech_to_s"], ln) for ln in placed["lines"] if ln.get("speech_from_s") is not None]
+    rows = []
+    for sp in spans:
+        bp, ep = news_bed_files(lib, sp)
+        missing = [str(p) for p in (bp, ep) if not p.is_file()]
+        if missing:
+            journal.lint("audio-present", False, stage="assembly", phase="preflight", unit=sp["cue"],
+                         severity="warn" if draft else "block", evidence={"wav": missing, "kind": "news bed",
+                                                                          "result": "silence (draft)" if draft else "refused"})
+            if not draft:
+                raise Refused(f"news bed {sp['cue']}: {', '.join(missing)} missing (python -m studio.news.score_check)")
+            continue
+        t0, t1 = sp["t0"], sp["t1"]
+        voice = [(a, b) for a, b, _ in speech if b > t0 and a < t1]
+        narr = [(a, b) for a, b, ln in speech if b > t0 and a < t1 and ln["kind"] == "narration"]
+        i0, y, how = NB.render_span(sp, _bed_take(bp, lib), _bed_take(ep, lib), voice)
+        k = _place(bed, y, i0 / AUDIO_RATE)
+        rows.append({"span": sp, "i0": i0, "len": k, "voice": voice, "narrator": narr})
+        journal.decision("assembly", f"{sp['cue']}: the news bed placed ({sp['bed']}, {sp['ending']})",
+                         "NEWS-BED.md sections 3 and 6: the body on the paused clock, the ending joined, gated and ducked "
+                         "(W2 (a): released to the gap level after the last word)", unit=sp["cue"],
+                         evidence=dict(how, files=[bp.name, ep.name]))
+    if stems is not None:
+        stems["news_bed_spans"] = rows
+    return bed
+
+
+def news_bed_lints(journal: Journal, plan: dict, stems: dict, *, draft: bool = False) -> list[str]:
+    """P1, omnibus only: the news bed as the mix placed it (newsbed.measure on the bed bus): news-bed-under-voice
+    (-39 LUFS short-term +-2 under the narrator, holding still), news-bed-gap (the lift toward -32 in a gap, never
+    above it), news-bed-doors (1.5 s each way, no flutter), news-bed-ending (-60 dBFS by its deadline, a performed
+    ring-out) and digital zero in every closure (no-music-under-archival, no-music-under-quote, news-bed-violence).
+    Returns the reasons to refuse."""
+    bed = stems.get("news_bed")
+    rows = stems.get("news_bed_spans") or []
+    if bed is None or not rows:
+        return []
+    sev = "warn" if draft else "block"
+    bad = []
+    for r in rows:
+        sp = r["span"]
+        own = stems.get("own_sound")
+        got = {c["rule"]: c for c in NB.measure(sp, bed[r["i0"]:r["i0"] + r["len"]], r["voice"], r["narrator"],
+                                                own=None if own is None else own[r["i0"]:r["i0"] + r["len"]])}
+        for rule, c in got.items():
+            if not c["ok"] and c["severity"] == "block":
+                bad.append(f"{rule} ({sp['cue']})")
+        c = got["news-bed-under-voice"]
+        journal.lint("news-bed-under-voice", c["ok"], stage="assembly", phase="preflight", unit=sp["cue"],
+                     severity=sev if c["severity"] == "block" else "warn",
+                     grammar=NB.GRAMMAR, evidence=c["evidence"])
+        c = got["news-bed-gap"]
+        journal.lint("news-bed-gap", c["ok"], stage="assembly", phase="preflight", unit=sp["cue"], severity=sev,
+                     grammar=NB.GRAMMAR, evidence=c["evidence"])
+        c = got["news-bed-doors"]
+        journal.lint("news-bed-doors", c["ok"], stage="assembly", phase="preflight", unit=sp["cue"], severity=sev,
+                     grammar=NB.GRAMMAR, evidence=c["evidence"])
+        c = got["news-bed-ending"]
+        journal.lint("news-bed-ending", c["ok"], stage="assembly", phase="preflight", unit=sp["cue"], severity=sev,
+                     grammar=NB.GRAMMAR, evidence=c["evidence"])
+        c = got["no-music-under-archival"]
+        journal.lint("no-music-under-archival", c["ok"], stage="assembly", phase="preflight", unit=sp["cue"],
+                     severity=sev, grammar=NB.GRAMMAR, evidence=c["evidence"])
+        c = got["no-music-under-quote"]
+        journal.lint("no-music-under-quote", c["ok"], stage="assembly", phase="preflight", unit=sp["cue"],
+                     severity=sev, grammar=NB.GRAMMAR, evidence=c["evidence"])
+        c = got["news-bed-violence"]
+        journal.lint("news-bed-violence", c["ok"], stage="assembly", phase="preflight", unit=sp["cue"], severity=sev,
+                     grammar=NB.GRAMMAR, evidence=c["evidence"])
+    return [] if draft else bad
 
 
 def _placed_lines(parts: list[dict], placed: dict, got: dict | None, n: int) -> list[dict]:
@@ -8102,6 +8211,7 @@ def stem_bytes(bus: dict) -> int:
     """What ``write_stem_files`` puts on disk, to within the JSON: every bus and
     line as float32 samples plus a header each."""
     arrays = [bus[k] for _, k in STEM_BUSES] + [ln["audio"] for ln in bus.get("lines") or []]
+    arrays += [bus["news_bed"]] if bus.get("news_bed") is not None else []
     return sum(4 * len(a) + STEM_WAV_HEADER_BYTES for a in arrays)
 
 
@@ -8189,6 +8299,9 @@ def write_stem_files(run_dir: Path, bus: dict, loud: dict, journal: Journal, *, 
 
     for rel, key in STEM_BUSES:
         put(rel, bus[key])
+    if bus.get("news_bed") is not None:           # P1: the news bed, already gated and ducked, inside music_ducked
+        put("news_bed.wav", bus["news_bed"])
+        manifest["sums"]["music"] = "music_preduck * duck + news_bed = music_ducked"
     index, used = [], set()
     for ln in lines:
         rel = f"lines/{stem_file_name(ln['id'], used)}.wav"
@@ -8604,8 +8717,13 @@ def plan_edges(segs: list[dict], plan: dict, film: Path) -> None:
         tk = c.get("_take")              # A29 take: the take plays music only in its spans; its rests are the room
         music += [(s["start_s"], s["end_s"]) for s in tk["spans"]] if tk else [(float(c["start_s"]), float(c["end_s"]))]
 
+    # P1: the news bed's open stretches are placed sound too, so a clip's own sound never carries past its cut under
+    # the bed's door (the bed is room tone over every clip with its own sound, edges included)
+    beds = [(st["from_s"], sp["niente_by_s"] if st.get("ends_bed") else st["to_s"])
+            for sp in plan.get("news_beds") or [] if not sp.get("dropped") for st in sp.get("stretches") or []]
+
     def others(g: dict) -> list[tuple[float, float]]:
-        return [(v[0], v[1]) for v in voices] + [(h["t_in"], h["t_out"]) for h in segs if h is not g]
+        return [(v[0], v[1]) for v in voices] + [(h["t_in"], h["t_out"]) for h in segs if h is not g] + beds
 
     def quiet(a: float, b: float, g: dict) -> bool:
         return not any(x0 < b and x1 > a for x0, x1 in others(g) + music)
@@ -10697,6 +10815,7 @@ def render(film: Path | str, out: Path | str | None = None, *, height: int = 108
         if share_refusals:
             raise Refused(f"voice shares (pre-flight): {'; '.join(share_refusals)} (GRAMMAR 6.1; render with --draft to accept it)")
         news_refusals = dead_air_lints(journal, plan, mix, draft=draft) + room_tone_lints(journal, plan, stems.get("amb"), draft=draft)
+        news_refusals += news_bed_lints(journal, plan, stems, draft=draft)
         if news_refusals:
             raise Refused(f"omnibus audio (bible v2 j, pre-flight): {'; '.join(news_refusals)} (render with --draft to accept it)")
         score_refusals = score_lints(journal, plan, stems, draft=advisory)

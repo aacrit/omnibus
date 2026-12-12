@@ -51,9 +51,19 @@ the frozen issue 33 (V1 ONLY paths below read The Week's day parts and the board
   pass's: another place or day than the line names, or a montage dated only by its upload day, "WHITE HOUSE VIDEO ·
   PUBLISHED 6 NOV 2026") carries that label's text as its own ``dot_label``; ruling A's label is checked by
   ``picture_published_by_edition``.
-- ``no-music-under-news``: no music cue over a news part (the spine's news segments: v2's tease, lead, packages and
-  briefs).
-- ``no-music-under-quote`` (founder ruling): no music cue under any reader line.
+- ``no-music-under-news`` (V1 ONLY, frozen issue 33): no music cue over a news part (v1's news segments). Retired for
+  every v2 screenplay by the founder's rulings of 2026-12-10 and 2026-12-11 (a low bed under news narration) and
+  replaced by the news bed's checks (studio/news/newsbed.py, NEWS-BED.md section 9): ``news-bed-violence`` (every
+  lead, package, tease beat and brief states ``violence``, never guessed, and no bed sounds over one),
+  ``news-bed-tease`` (on ``the open``, closed beat by beat, -60 dBFS by the title's first frame, after the clock's
+  sting, never under the theme), ``news-bed-briefs`` (one span across the run, closed brief by brief, no bed when the
+  open briefs hold under half its narrator time, -60 dBFS by the Echo bumper's first frame), ``news-bed-ending-fit``
+  (an ending never paused, in an open stretch at least its time to -60 dBFS plus one door), ``news-bed-no-replay``,
+  ``no-music-under-archival`` (no bed and no other music over a clip with its own sound up, nat under VO included)
+  and ``news-bed-only`` (under the news the one music is the news bed). The levels, the doors and digital zero in
+  every closure are measured on the mix (newsbed.MIX_RULES, journaled by the render).
+- ``no-music-under-quote`` (founder ruling): no music cue under any reader line, and no news bed sounding under any
+  quote (a read line or a bite).
 - ``fair-use-refused`` (bible o, replacing ``fair-use-excerpt`` and ``fair-use-on-timeline``): no shot, overlay, cue
   or clip whose ledger item rests on fair use (its licence class, a ``fair_use`` record, or a basis citing it).
 - ``narration-ceiling`` (V1 ONLY, frozen issue 33): at most 55% of the runtime voiced. Bible v2 o replaces it, for
@@ -106,6 +116,7 @@ from studio.engine import aswas as AW
 from studio.engine import narrator as NR
 from studio.engine import score as SCORE
 from studio.news import graphic as G
+from studio.news import newsbed as NB
 from studio.news import rundown_shape as RS
 from studio.news import schema as SC
 from studio.news import title as TITLE
@@ -428,8 +439,27 @@ def voiced(play: dict, durations: dict | None) -> list[dict]:
 
 
 def music_cues(play: dict) -> list[dict]:
+    """Every timed music cue but a news bed (role news_bed: it states no times; newsbed places it)."""
     cues = [c for p in play.get("parts") or [] for c in p.get("cues") or []] + list(play.get("music") or [])
-    return [c for c in cues if c.get("kind") == "music" and c.get("start_s") is not None and c.get("end_s") is not None]
+    return [c for c in cues if c.get("kind") == "music" and c.get("start_s") is not None and c.get("end_s") is not None
+            and not NB.is_bed_cue(c)]
+
+
+def bed_cues(play: dict) -> list[dict]:
+    return ([c for p in play.get("parts") or [] for c in p.get("cues") or [] if NB.is_bed_cue(c)]
+            + [c for c in play.get("music") or [] if NB.is_bed_cue(c)])
+
+
+def bed_library(inputs: dict | None) -> dict:
+    """The news bed library the placement reads: the inputs' ``bed_library`` when given (a test's), else the take
+    record's (newsbed.LIBRARY_PATH)."""
+    lib = (inputs or {}).get("bed_library")
+    return lib if lib is not None else _default_bed_library()
+
+
+@lru_cache(maxsize=1)
+def _default_bed_library() -> dict:
+    return NB.library()
 
 
 def _overlap(a0, a1, b0, b1) -> float:
@@ -1197,35 +1227,86 @@ def _own_screen_lines(play: dict):
                     yield f"{t.get('id')}.shows.lines[{k}]", str(x), False
 
 
-def music_checks(play: dict, durations: dict | None) -> list[dict]:
+def music_checks(play: dict, durations: dict | None, inputs: dict | None = None) -> list[dict]:
+    """``no-music-under-quote`` for every screenplay; ``no-music-under-news`` for the frozen issue 33 only (V1 ONLY:
+    retired for v2, where the news bed's checks hold the music under the news)."""
     cues = music_cues(play)
-    out, news = [], []
-    for p, seg in parts(play):
-        if seg is not None and seg not in SC.spine(play).news:
-            continue                          # a part the checked order does not trust is news
-        sp = part_span(p)
-        if sp is None:
-            continue
-        for c in cues:
-            ov = _overlap(sp[0], sp[1], float(c["start_s"]), float(c["end_s"]))
-            if ov > OVERLAP_EPS:
-                news.append(_check("no-music-under-news", False, unit=c.get("id"), evidence={
-                    "part": p.get("id"), "segment": p.get("segment"), "trusted_segment": seg, "overlap_s": round(ov, 3),
-                    "why": "footage's own sound is the only bed under the news (bible g)"}))
-    out += _summary("no-music-under-news", news, len(cues))
+    out = []
+    v1 = SC.spine(play) is SC.V1
+    if v1:
+        news = []
+        for c in bed_cues(play):              # v1 has no news bed: one is music over the news
+            news.append(_check("no-music-under-news", False, unit=c.get("id"), evidence={
+                "why": "the frozen v1 spine has no news bed"}))
+        for p, seg in parts(play):
+            if seg is not None and seg not in SC.spine(play).news:
+                continue                          # a part the checked order does not trust is news
+            sp = part_span(p)
+            if sp is None:
+                continue
+            for c in cues:
+                ov = _overlap(sp[0], sp[1], float(c["start_s"]), float(c["end_s"]))
+                if ov > OVERLAP_EPS:
+                    news.append(_check("no-music-under-news", False, unit=c.get("id"), evidence={
+                        "part": p.get("id"), "segment": p.get("segment"), "trusted_segment": seg,
+                        "overlap_s": round(ov, 3), "why": "footage's own sound is the only bed under the news (bible g)"}))
+        out += _summary("no-music-under-news", news, len(cues))
     quotes = []
     readers = {ln.get("id") for _, ln in SC.reader_lines(play)}
+    spans = [] if v1 or not bed_cues(play) else [
+        sp for sp in NB.sheet(play, durations, bed_library(inputs), SC.segments(play))["spans"] if not sp["dropped"]]
     for v in voiced(play, durations):
-        if v["id"] not in readers:
-            continue
-        for c in cues:
-            ov = _overlap(v["start"], v["end"], float(c["start_s"]), float(c["end_s"]))
-            if ov > OVERLAP_EPS:
-                quotes.append(_check("no-music-under-quote", False, unit=v["id"], evidence={
-                    "cue": c.get("id"), "overlap_s": round(ov, 3), "timed": v["how"],
-                    "why": "no music under any quotation (founder ruling): close the cue, and declare the window "
-                           "silence: intended with its reason"}))
+        if v["id"] in readers:
+            for c in cues:
+                ov = _overlap(v["start"], v["end"], float(c["start_s"]), float(c["end_s"]))
+                if ov > OVERLAP_EPS:
+                    quotes.append(_check("no-music-under-quote", False, unit=v["id"], evidence={
+                        "cue": c.get("id"), "overlap_s": round(ov, 3), "timed": v["how"],
+                        "why": "no music under any quotation (founder ruling): close the cue, and declare the window "
+                               "silence: intended with its reason"}))
+        if v["id"] in readers or v["kind"] == "sot":
+            for sp in spans:
+                if NB.sounds(sp, v["start"], v["end"]):
+                    quotes.append(_check("no-music-under-quote", False, unit=v["id"], evidence={
+                        "bed": sp["cue"], "timed": v["how"], "why": "the news bed is room tone under every quote"}))
     out += _summary("no-music-under-quote", quotes, len(readers))
+    return out
+
+
+def news_bed_checks(play: dict, durations: dict | None, inputs: dict | None = None) -> list[dict]:
+    """The news bed's plan checks (newsbed.checks, NEWS-BED.md section 9), for a v2 screenplay; none for the frozen
+    issue 33, whose spine has no news bed."""
+    if SC.spine(play) is SC.V1:
+        return []
+    out = NB.checks(play, durations, bed_library(inputs), SC.segments(play), music=music_cues(play))
+    return out + conflict_checks(play, inputs)
+
+
+def conflict_checks(play: dict, inputs: dict | None) -> list[dict]:
+    """A warning (never a block, never a guess) where the rundown files a story under ``category: conflict`` and the
+    writer states ``violence: false``: the lead and packages by their slot (rundown_shape.slots), the k-th brief by
+    the rundown's ``briefs_order``."""
+    rundown = (inputs or {}).get("rundown") or {}
+    stories = [x for x in rundown.get("stories") or [] if isinstance(x, dict)]
+    by_slot = {x.get("slot"): x for x in stories}
+    by_slug = {x.get("slug"): x for x in stories}
+    out = []
+    for part, slot in RS.slots(play):
+        st = by_slot.get(slot) or {}
+        if st.get("category") == "conflict" and part.get("violence") is False:
+            out.append(_check("news-bed-violence", False, unit=f"part {part.get('id')}", severity="warn", evidence={
+                "slot": slot, "category": "conflict", "why": "the rundown files this story under conflict and the part "
+                                                             "says violence: false; the writer confirms it"}))
+    order = rundown.get("briefs_order") or []
+    for p, seg in parts(play):
+        if seg != "briefs":
+            continue
+        for k, u in enumerate(p.get("briefs") or []):
+            st = by_slug.get(order[k]) if k < len(order) else None
+            if isinstance(u, dict) and (st or {}).get("category") == "conflict" and u.get("violence") is False:
+                out.append(_check("news-bed-violence", False, unit=u.get("id"), severity="warn", evidence={
+                    "brief": order[k], "category": "conflict", "why": "the rundown files this brief under conflict and "
+                                                                     "it says violence: false; the writer confirms it"}))
     return out
 
 
@@ -1699,6 +1780,24 @@ def title_lines_checks(play: dict, inputs: dict) -> list[dict]:
     return out
 
 
+CARD_CLEAR_OF_CUTS = "v2-card-clear-of-cuts"
+
+
+def card_cut_checks(play: dict) -> list[dict]:
+    """``v2-card-clear-of-cuts`` (design/spec-info-graphics.md 1): a v2 card (a slate, an SOT super, a brief strip)
+    starts and ends at least 12 frames clear of any cut, a slate or super sits inside one shot of 2.4 s or more,
+    and a slate holds at most 4 s. The same rule ``studio.graphics.render.render_episode`` refuses to draw on
+    (``studio.graphics.motion.overlay_timing_problems``), so the lint never passes a card the renderer refuses. The
+    frozen issue 33's v1 lower thirds are not v2 cards."""
+    if SC.spine(play) is not SC.V2:
+        return [_check(CARD_CLEAR_OF_CUTS, True, evidence={"checked": 0, "why": "v1 lower thirds are not v2 cards"})]
+    from studio.graphics import motion as GM      # pure: frame math, no browser
+    probs = GM.overlay_timing_problems(play)
+    found = [_check(CARD_CLEAR_OF_CUTS, False, unit=p.split(":", 1)[0], evidence={
+        "why": p, "fix": "move the card's start_s/end_s at least 0.4 s (12 frames) clear of the cut"}) for p in probs]
+    return _summary(CARD_CLEAR_OF_CUTS, found, sum(1 for p in play.get("parts") or [] for _ in p.get("text") or []))
+
+
 def deferred_checks() -> list[dict]:
     return [_check(rule, True, severity="not_implemented", evidence={"deferred_to": to, "what": what})
             for rule, (to, what) in DEFERRED.items()]
@@ -1740,7 +1839,8 @@ def checks(play: dict, assets: dict | None = None, *, film: Path | None = None, 
     out += _guarded("no-bridge", bridge_checks, play, inputs)
     out += _guarded("counts-match", counts_checks, play, inputs)
     out += _guarded("quote-verbatim", quote_checks, play, inputs)
-    out += _guarded("no-music-under-news", music_checks, play, durations)
+    out += _guarded("no-music-under-quote", music_checks, play, durations, inputs)
+    out += _guarded("news-bed-violence", news_bed_checks, play, durations, inputs)
     out += _guarded("echo-bed-ending", echo_bed_ending_checks, play)
     out += _guarded("narration-ceiling", ceiling_checks, play, durations)
     out += _guarded("voice-disclosed", disclosure_checks, play)
@@ -1750,6 +1850,7 @@ def checks(play: dict, assets: dict | None = None, *, film: Path | None = None, 
     out += _guarded("tour-window-inside", tour_checks, play, assets, inputs)
     out += _guarded(RS.RULE, RS.shape_checks, play, inputs)   # T2: a part's shape is its rundown/2 story's
     out += _guarded(TITLE_LINES_FROM_RUNDOWN, title_lines_checks, play, inputs)   # T7: the title, from the rundown
+    out += _guarded(CARD_CLEAR_OF_CUTS, card_cut_checks, play)   # P1: the v2 cards, 12 frames clear of a cut
     return out + deferred_checks()
 
 
@@ -1758,10 +1859,10 @@ RULES = (RS.RULE, "show-profile", "news-fields", "segment-spine", "package-count
          "reader-quote-sha", "reader-read-by", "silence-reason", "news-inputs", "as-of", PUBLISHED_BY_EDITION,
          FAIR_USE_REFUSED, DOT_LABEL_CARRIED, "never-tell", "hindsight-language", "no-outlet-characterisation",
          "no-bridge", "counts-match", "quote-verbatim", "no-music-under-news", "no-music-under-quote",
-         "echo-bed-ending", "narration-ceiling", "voice-disclosed", "voice-scope", "one-narrator", "black-share",
-         "tour-window-inside", TITLE_LINES_FROM_RUNDOWN, *DEFERRED)
+         *NB.RULES, "echo-bed-ending", "narration-ceiling", "voice-disclosed", "voice-scope", "one-narrator", "black-share",
+         "tour-window-inside", TITLE_LINES_FROM_RUNDOWN, CARD_CLEAR_OF_CUTS, *DEFERRED)
 ADVISORY = ("narration-share",)          # bible v2 o: advisory rules this module checks (a warning, never a block)
-V1_ONLY = ("narration-ceiling",)         # the frozen issue 33's; a v2 screenplay is never held to them
+V1_ONLY = ("narration-ceiling", "no-music-under-news")   # the frozen issue 33's; a v2 screenplay is never held to them
 # Show bible v2 section o's die list, gone from every screenplay (the frozen issue 33 included): never a rule here.
 DIED = ("board-rule", "tour-no-claim-before-board", "ladder-labels-derived", "ending-question", "fair-use-excerpt",
         "fair-use-on-timeline", "title-lines-verbatim")
