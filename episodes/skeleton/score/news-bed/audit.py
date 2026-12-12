@@ -68,6 +68,7 @@ QUOTE_LEAD_S, QUOTE_TAIL_S = 0.25, 0.5
 HOLD_CLOSED_GAP_S, MIN_OPEN_S = 3.0, 4.0
 DUCK_DB = B.GAP_LUFS - B.UNDER_VOICE_LUFS          # 7 dB
 DUCK_HOLD_S, LIFT_S, DUCK_LEAD_S = 1.2, 1.5, 0.25
+JOIN_RISE_MAX_LU = 2.0              # a join's momentary level over the 3 s before it, at most (the full audit's limit)
 NIENTE_AFTER_LAST_WORD_S = 2.0
 
 
@@ -412,13 +413,17 @@ def cue_audit(name: str) -> int:
             pre = -0.691 + db(float(np.mean(kp[max(0, int((e - XFADE_S - 3.0) * RATE)):int((e - XFADE_S) * RATE)])))
             _, mom = window_lufs(kp[int((e - XFADE_S) * RATE):int((e + 0.5) * RATE)], 0.4, 0.1)
             ro = ring_out(j[int((e - XFADE_S) * RATE):])
-            r[tag] = {"join_momentary_max_lu": round(float(mom.max()) - pre, 2), "ring_s": ro.get("ring_s"),
-                      "ring_ok": ro.get("ok")}
+            rise = float(mom.max()) - pre                  # judged before rounding (the full audit's limit)
+            r[tag] = {"join_momentary_max_lu": round(rise, 3), "ring_s": ro.get("ring_s"),
+                      "ring_ok": ro.get("ok"), "join_ok": rise <= JOIN_RISE_MAX_LU}
+            if rise > JOIN_RISE_MAX_LU:
+                fails.append(f"{b['body']} + {name} at {e} ({tag}): the join rises {rise:.3f} LU")
             if not ro.get("ok"):
                 fails.append(f"{b['body']} + {name} at {e} ({tag}): ring {ro.get('ring_s')} s")
         rows.append(r)
     au["joins"][f"{b['body']} + {name}"] = rows
-    feats = {c: OSC.rep_features(0.5 * read(media / f"{c}.mix.wav").sum(axis=1)) for c in [b["body"]] + b["endings"]}
+    every = sorted({o["cue"] for o in take["outputs"].values()})       # every cue of the library: each cross row
+    feats = {c: OSC.rep_features(0.5 * read(media / f"{c}.mix.wav").sum(axis=1)) for c in every}
     au["repetition"]["self"][name] = OSC.self_repetition(feats[name])
     if au["repetition"]["self"][name]["loop"]:
         fails.append(f"{name}: tiled loop")
@@ -429,8 +434,14 @@ def cue_audit(name: str) -> int:
         r = OSC.cross_repetition(feats[p], feats[q])
         au["repetition"]["cross"][f"{p} x {q}"] = {k: r[k] for k in ("duplicate", "score", "chroma", "env", "onset",
                                                                       "a_at_s", "b_at_s")}
+    for k, r in au["repetition"]["cross"].items():
+        if name in k.split(" x ") and r["duplicate"]:
+            fails.append(f"{k}: near-duplicate")
     au.setdefault("rerendered", {})[name] = {"fails": fails, "ok": not fails,
                                              "mono_reading": "PR #58: the mid raised by the file's played-minus-mid"}
+    # the whole audit's verdict, refreshed: every earlier finding about this cue is replaced by this audit's
+    au["fails"] = [f for f in (au.get("fails") or []) if name not in f] + fails
+    au["ok"] = not au["fails"]
     B.TAKE.write_text(json.dumps(take, indent=1, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
     print(json.dumps({"files": {k: au["files"][k] for k in (f"{name}.wav", f"{name}.mix.wav")}, "cue": row,
                       "joins": rows, "self": au["repetition"]["self"][name]["best"],
@@ -575,7 +586,7 @@ def main(argv=None) -> int:
         for r in rows:
             if not r["ring_ok"]:
                 fails.append(f"{k} at {r['exit_s']}: ring {r['ring_s']} s")
-            if r["join_momentary_max_lu"] > 2.0:
+            if r["join_momentary_max_lu"] > JOIN_RISE_MAX_LU:
                 fails.append(f"{k} at {r['exit_s']}: the join rises {r['join_momentary_max_lu']} LU")
     for k, r in audit["placed"].items():
         if not all(q["digital_zero"] for q in r["under_quotes"]):

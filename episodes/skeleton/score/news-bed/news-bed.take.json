@@ -3109,105 +3109,121 @@
     {
      "exit_s": 22.222,
      "stereo": {
-      "join_momentary_max_lu": 1.49,
+      "join_momentary_max_lu": 1.486,
       "ring_s": 2.05,
-      "ring_ok": true
+      "ring_ok": true,
+      "join_ok": true
      },
      "mono": {
-      "join_momentary_max_lu": 1.74,
+      "join_momentary_max_lu": 1.738,
       "ring_s": 2.0,
-      "ring_ok": true
+      "ring_ok": true,
+      "join_ok": true
      }
     },
     {
      "exit_s": 34.444,
      "stereo": {
-      "join_momentary_max_lu": -0.99,
+      "join_momentary_max_lu": -0.987,
       "ring_s": 2.05,
-      "ring_ok": true
+      "ring_ok": true,
+      "join_ok": true
      },
      "mono": {
-      "join_momentary_max_lu": -0.79,
+      "join_momentary_max_lu": -0.785,
       "ring_s": 2.0,
-      "ring_ok": true
+      "ring_ok": true,
+      "join_ok": true
      }
     },
     {
      "exit_s": 45.556,
      "stereo": {
-      "join_momentary_max_lu": 1.68,
+      "join_momentary_max_lu": 1.684,
       "ring_s": 2.05,
-      "ring_ok": true
+      "ring_ok": true,
+      "join_ok": true
      },
      "mono": {
-      "join_momentary_max_lu": 1.94,
+      "join_momentary_max_lu": 1.938,
       "ring_s": 2.0,
-      "ring_ok": true
+      "ring_ok": true,
+      "join_ok": true
      }
     },
     {
      "exit_s": 57.778,
      "stereo": {
-      "join_momentary_max_lu": -1.12,
+      "join_momentary_max_lu": -1.116,
       "ring_s": 2.05,
-      "ring_ok": true
+      "ring_ok": true,
+      "join_ok": true
      },
      "mono": {
-      "join_momentary_max_lu": -0.95,
+      "join_momentary_max_lu": -0.949,
       "ring_s": 2.0,
-      "ring_ok": true
+      "ring_ok": true,
+      "join_ok": true
      }
     },
     {
      "exit_s": 68.889,
      "stereo": {
-      "join_momentary_max_lu": 2.0,
+      "join_momentary_max_lu": 2.003,
       "ring_s": 2.05,
-      "ring_ok": true
+      "ring_ok": true,
+      "join_ok": false
      },
      "mono": {
-      "join_momentary_max_lu": 2.15,
+      "join_momentary_max_lu": 2.148,
       "ring_s": 2.0,
-      "ring_ok": true
+      "ring_ok": true,
+      "join_ok": false
      }
     },
     {
      "exit_s": 81.111,
      "stereo": {
-      "join_momentary_max_lu": -1.08,
+      "join_momentary_max_lu": -1.083,
       "ring_s": 2.05,
-      "ring_ok": true
+      "ring_ok": true,
+      "join_ok": true
      },
      "mono": {
-      "join_momentary_max_lu": -0.85,
+      "join_momentary_max_lu": -0.849,
       "ring_s": 2.0,
-      "ring_ok": true
+      "ring_ok": true,
+      "join_ok": true
      }
     },
     {
      "exit_s": 94.444,
      "stereo": {
-      "join_momentary_max_lu": -0.6,
+      "join_momentary_max_lu": -0.602,
       "ring_s": 2.05,
-      "ring_ok": true
+      "ring_ok": true,
+      "join_ok": true
      },
      "mono": {
-      "join_momentary_max_lu": -0.41,
+      "join_momentary_max_lu": -0.413,
       "ring_s": 2.0,
-      "ring_ok": true
+      "ring_ok": true,
+      "join_ok": true
      }
     },
     {
      "exit_s": 106.667,
      "stereo": {
-      "join_momentary_max_lu": -0.56,
+      "join_momentary_max_lu": -0.557,
       "ring_s": 2.05,
-      "ring_ok": true
+      "ring_ok": true,
+      "join_ok": true
      },
      "mono": {
-      "join_momentary_max_lu": -0.41,
+      "join_momentary_max_lu": -0.407,
       "ring_s": 2.0,
-      "ring_ok": true
+      "ring_ok": true,
+      "join_ok": true
      }
     },
     {
@@ -3215,12 +3231,14 @@
      "stereo": {
       "join_momentary_max_lu": -0.82,
       "ring_s": 2.05,
-      "ring_ok": true
+      "ring_ok": true,
+      "join_ok": true
      },
      "mono": {
-      "join_momentary_max_lu": -0.39,
+      "join_momentary_max_lu": -0.393,
       "ring_s": 2.0,
-      "ring_ok": true
+      "ring_ok": true,
+      "join_ok": true
      }
     }
    ],
@@ -4154,9 +4172,10 @@
    "record-end-1 x record-end-2: near-duplicate",
    "record + record-end-1 at 150.0: the join rises 2.09 LU",
    "record + record-end-2 at 150.0: the join rises 2.09 LU",
-   "ledger + ledger-end-2 at 68.889: the join rises 2.01 LU",
    "package (the record, ending 1): phone margin {'min': 14.8, 'median': 24.5, 'windows': 105, 'ok': False}",
-   "package (the record, ending 1): ring-out {'judged': True, 'closing_dbfs': -39.1, 't_close_s': 12.33, 't_minus60_s': 13.68, 'ring_s': 1.35, 'ok': False, 'ends_before_file_end': True}"
+   "package (the record, ending 1): ring-out {'judged': True, 'closing_dbfs': -39.1, 't_close_s': 12.33, 't_minus60_s': 13.68, 'ring_s': 1.35, 'ok': False, 'ends_before_file_end': True}",
+   "ledger + ledger-end-2 at 68.889 (stereo): the join rises 2.003 LU",
+   "ledger + ledger-end-2 at 68.889 (mono): the join rises 2.148 LU"
   ],
   "probe_voice": {
    "dir": "C:/Users/aacri/document-media-c/black-sunday-narration/lines-tara",
@@ -4164,11 +4183,14 @@
   },
   "rerendered": {
    "ledger-end-2": {
-    "fails": [],
-    "ok": true,
+    "fails": [
+     "ledger + ledger-end-2 at 68.889 (stereo): the join rises 2.003 LU",
+     "ledger + ledger-end-2 at 68.889 (mono): the join rises 2.148 LU"
+    ],
+    "ok": false,
     "mono_reading": "PR #58: the mid raised by the file's played-minus-mid"
    }
   }
  },
- "pins_note": "score.yaml, build.py and notecheck.py are pinned at omnibus@ec29bed, the commit holding the versions that rendered this take (their sha256s match). build.py was edited after it (review of PR #56) only in how it writes pins sources and sample credit lines; no audio-making line changed."
+ "pins_note": "score.yaml, build.py and notecheck.py are pinned at omnibus@ec29bed, the commit holding the versions that rendered this take (their sha256s match). build.py was edited after it (review of PR #56) only in how it writes pins sources and sample credit lines; no audio-making line changed. ledger-end-2 was re-rendered later (PR #60) from the score.yaml and build.py whose sha256s are in cues.ledger-end-2.rerendered.pins; the pins above are the rest of the take's."
 }
