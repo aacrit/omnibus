@@ -60,7 +60,7 @@ describe("P1 (2026-12-11): seeking on input finds exactly the cuts decoding from
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
-  });
+  }, 120_000); // 28 ffmpeg runs over two clips: seconds alone, longer under the gate's parallel load
 });
 
 describe("rights fix 4: the cuts come from the file", () => {
