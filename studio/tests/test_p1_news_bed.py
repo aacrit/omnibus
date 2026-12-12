@@ -406,6 +406,66 @@ def test_hostile_ids_pass_through_as_data():
     assert sh["spans"][0]["cue"] == bad and sh["spans"][0]["part"] == bad
 
 
+# --------------------------------------------------------------------------- issue 33, frozen (v1)
+
+# Every news check of episodes/33 as (rule, ok, unit, severity), sorted, hashed: taken on origin/main before this
+# ticket (169 checks) and unchanged by it. no-music-under-news stays V1 ONLY there; no news-bed rule binds.
+ISSUE_33_CHECKS = (169, "e49b023abd80a61738cc9d3d65cae234fc803441d4539f07d04e956361bbc5e7")
+
+
+def test_issue_33_is_unchanged_by_the_news_bed():
+    import hashlib
+    from studio.engine.render import load_ledgers
+    from studio.news import lints as NL
+    film = NB.REPO / "episodes" / "33"
+    play = json.loads((film / "screenplay.json").read_text(encoding="utf-8"))
+    res = NL.checks(play, load_ledgers(film, play), film=film)
+    rows = sorted(json.dumps([c["rule"], c["ok"], c["unit"], c["severity"]]) for c in res)
+    assert (len(rows), hashlib.sha256("\n".join(rows).encode()).hexdigest()) == ISSUE_33_CHECKS
+    assert {c["rule"] for c in res if c["rule"] in ("no-music-under-news", "no-music-under-quote")} == {
+        "no-music-under-news", "no-music-under-quote"}
+    assert not {c["rule"] for c in res} & set(NB.RULES)
+    assert not [c for p in play["parts"] for c in p.get("cues") or [] if NB.is_bed_cue(c)]   # its mix places no bed
+
+
+# --------------------------------------------------------------------------- the engine's mix
+
+class _Journal:
+    def __init__(self):
+        self.lints, self.decisions = [], []
+
+    def lint(self, rule, ok, **kw):
+        self.lints.append(dict(kw, rule=rule, ok=ok))
+
+    def decision(self, *a, **kw):
+        self.decisions.append(a)
+
+
+def test_the_engine_mixes_the_bed_from_its_takes_and_journals_the_mix_lints(library, tmp_path, monkeypatch):
+    import soundfile as sf
+    from studio.engine import render as R
+    from studio.news import lints as NL
+    lib, audio = library
+    files = {}
+    for cue in ("record", "record-end-1"):
+        x = audio[cue][: int(60 * RATE)] if cue == "record" else audio[cue]
+        sf.write(str(tmp_path / NB.delivered(cue)), np.stack([x, x], axis=1).astype(np.float32), RATE, subtype="FLOAT")
+        files[NB.delivered(cue)] = {"played": -32.0, "mid": -32.0}
+    monkeypatch.setattr(NL, "bed_library", lambda inputs: dict(lib, media_dir=str(tmp_path), files=files))
+    lib2 = dict(lib, beds={**lib["beds"], "record": {**lib["beds"]["record"], "exits_s": [13.75, 26.25, 41.25, 53.75]}})
+    sp = NB.sheet(_play(_package()), None, lib2, ["package"])["spans"][0]
+    plan = {"news_beds": [sp]}
+    placed = {"lines": [{"speech_from_s": x["from_s"], "speech_to_s": x["to_s"],
+                         "kind": "narration" if x["kind"] == "vo" else "reading"} for x in sp["lines"]]}
+    j, stems = _Journal(), {}
+    bed = R.news_bed_bus(plan, tmp_path, j, int(50 * RATE), placed, stems=stems)
+    assert bed is not None and np.any(bed) and not np.any(bed[int(17.75 * RATE):int(22.5 * RATE)])
+    stems["news_bed"] = bed
+    assert R.news_bed_lints(j, plan, stems) == [], [x for x in j.lints if not x["ok"]]
+    assert {x["rule"] for x in j.lints} == set(NB.MIX_RULES)
+    assert R.news_bed_bus({"news_beds": []}, tmp_path, j, 10, placed) is None     # no bed: the mix is as before
+
+
 # --------------------------------------------------------------------------- the library's takes, and the journal
 
 def test_the_bed_library_is_checked_by_sha256_and_decoded_sha256(tmp_path):
