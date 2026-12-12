@@ -369,7 +369,7 @@
       "weight": 0.731066,
       "rank": 4,
       "slot": "package_4",
-      "shape": "full",
+      "shape": "document",
       "category": "general",
       "days": [
         "2026-11-30",
@@ -389,9 +389,14 @@
       "parties": [],
       "entities": [],
       "primary_sources": [],
-      "footage_cleared_s": 58.286,
+      "footage_cleared_s": 0,
+      "file_footage_s": 58.286,
       "footage": {
-        "items": [
+        "items": [],
+        "refused": [],
+        "unconfirmed": [],
+        "no_duration": [],
+        "file_footage": [
           {
             "id": "e37-p4-file-pyongyang-drive",
             "seconds": 28.122
@@ -404,10 +409,7 @@
             "id": "e37-p4-file-tiananmen",
             "seconds": 15.3
           }
-        ],
-        "refused": [],
-        "unconfirmed": [],
-        "no_duration": []
+        ]
       },
       "mechanisms": [],
       "coi": false
@@ -816,17 +818,19 @@
       "parties": [],
       "entities": [],
       "primary_sources": [],
-      "footage_cleared_s": 30.809,
+      "footage_cleared_s": 0,
+      "file_footage_s": 30.809,
       "footage": {
-        "items": [
+        "items": [],
+        "refused": [],
+        "unconfirmed": [],
+        "no_duration": [],
+        "file_footage": [
           {
             "id": "e37-b9-file-riyadh",
             "seconds": 30.809
           }
-        ],
-        "refused": [],
-        "unconfirmed": [],
-        "no_duration": []
+        ]
       },
       "mechanisms": [],
       "coi": false
@@ -2259,6 +2263,7 @@
   "notes": [
     "lead thread-6a8aac34: 0 s of cleared moving picture, under the 30 s cap; a document package at its rank",
     "package_2 israel-coalition: 0 s of cleared moving picture, under the 30 s cap; a document package at its rank",
-    "package_3 gaza-stabilization-force: 0 s of cleared moving picture, under the 30 s cap; a document package at its rank"
+    "package_3 gaza-stabilization-force: 0 s of cleared moving picture, under the 30 s cap; a document package at its rank",
+    "package_4 thread-20885894: 0 s of cleared moving picture, under the 30 s cap; a document package at its rank"
   ]
 }
