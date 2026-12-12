@@ -9,8 +9,13 @@
       {
         "tier": 1,
         "adapter": "commons",
-        "exclude": "File:President Trump Signs the Bipartisan American Affordability and Jobs Act into Law.webm",
-        "why": "every sampled frame (a contact sheet of 31 frames, one every 80 s over 0 to 2488 s, read from Commons' 480p transcode) carries the burned-in call to action 'TEXT \"POTUS\" TO 45470 FOR WHITE HOUSE UPDATES' and a QR code, which bible n refuses unless masked and alteration-marked. Masking it is a ruling for the CoS, not a sourcing call (as for issue 35's 20 Nov news conference). The signing itself runs from about 2240 s to the end; its fit waits on that ruling."
+        "ref": "File:President Trump Signs the Bipartisan American Affordability and Jobs Act into Law.webm",
+        "fit": {
+          "beat": "us-permitting-act",
+          "why": "The White House's own record of the signing at the Department of the Interior on Wednesday 3 Dec: from 2244 s Trump at the desk signs the Bipartisan American Affordability and Jobs Act with the bill's sponsors standing behind him, one continuous shot to 2304 s. The span starts after his remarks at the lectern and stops before the wide shots and the end card ('Thank you for joining', from about 2480 s). The burned-in call to action is masked under the founder's ruling of 2026-12-11 (docs/decisions/2026-12-11-p1-the-signing-videos-call-to-action-is-masked.md); the shot is alteration-marked.",
+          "in_s": 2244,
+          "out_s": 2304
+        }
       }
     ],
     "e37-b7-release": [
@@ -38,5 +43,75 @@
   ],
   "gaps": [
     "The signing's moving picture waits on the CoS's ruling on masking the call to action; the in-week stills were uploaded after the cutoff."
-  ]
+  ],
+  "awaiting_review": {
+    "e37-b7-signing": {
+      "for": "a checking role (verifier, cos or founder): the fetcher refuses this item until its pin carries a signed marks_checked (with the mask) and, for its own sound, a signed record_kind",
+      "staged": {
+        "file": "C:/omnibus-media/37/review/e37-b7-signing.480p.webm (Commons' 480p VP9 transcode of the file; the fetch takes the original and finds the cuts again in it)",
+        "contact_sheet": {
+          "path": "C:/omnibus-media/37/review/e37-b7-signing/contact_sheet.png",
+          "sha256": "829cd630937f0476de7fa8d813b26cf04e7ed546f4ffbdc740788cff383f22f6",
+          "frames": [
+            2244,
+            2246.5,
+            2249,
+            2251.5,
+            2254,
+            2256.5,
+            2259,
+            2261.5,
+            2264,
+            2266.5,
+            2269,
+            2271.5,
+            2274,
+            2276.5,
+            2279,
+            2281.5,
+            2284,
+            2286.5,
+            2289,
+            2291.5,
+            2294,
+            2296.5,
+            2299,
+            2301.5,
+            2304
+          ]
+        }
+      },
+      "cuts_found": {
+        "times": [],
+        "threshold": 0.2,
+        "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+        "span": [
+          2244,
+          2304
+        ],
+        "note": "found by scripts/lib/rights/scenes.mjs on the 480p transcode; one shot"
+      },
+      "proposed_marks": [
+        "TEXT \"POTUS\" TO 45470 FOR WHITE HOUSE UPDATES banner, lower third, with The White House and APP.GOV in its blue foot",
+        "QR code at the right end of the banner"
+      ],
+      "proposed_mask": {
+        "covers": [
+          "TEXT \"POTUS\" TO 45470 FOR WHITE HOUSE UPDATES banner, lower third, with The White House and APP.GOV in its blue foot",
+          "QR code at the right end of the banner"
+        ],
+        "region": {
+          "x": 60,
+          "y": 875,
+          "w": 1800,
+          "h": 150
+        },
+        "region_units": "pixels of the 1920x1080 original; measured on the 480p transcode (banner x 31..823, y 393..453 of 854x480) and scaled by 2.2484 with a margin; the banner sits in the same place in all 25 frames"
+      },
+      "proposed_record_kind": {
+        "kind": "remarks",
+        "why_to_check": "the White House's own feed of the President's event (remarks at the lectern, then the signing at the desk), no cutaway or music bed seen in the span; the reviewer confirms or sets unknown, which mutes it"
+      }
+    }
+  }
 }
