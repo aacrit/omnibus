@@ -18,7 +18,9 @@ from __future__ import annotations
 import html as _html
 import re
 
+from . import geodata
 from . import layout
+from . import motion
 from . import svgparts
 from .data import (
     BoardRow,
@@ -33,6 +35,7 @@ from .data import (
     LocatorSpec,
     LowerThirdSpec,
     PageSpec,
+    SlateSpec,
     SotSuperSpec,
     TestCardSpec,
     TitleMacroSpec,
@@ -544,7 +547,10 @@ def bumper_html(spec: BumperSpec, *, tokens_css: str, frame_css: str, graphics_c
         + svgparts.centre_disc()
         + f'<text class="tc-word" x="720" y="{word_y}" text-anchor="middle" font-size="76">{esc(spec.word)}</text>'
         + year_svg
-        + f'<text class="tc-line" x="720" y="772" text-anchor="middle" font-size="30">{esc(spec.week_line)}</text>'
+        # xml:space="preserve": the week line's runs of spaces (``ISSUE 37   30 NOV TO 6 DEC 2026``) are its own
+        # spacing; SVG collapses them to one without it (spec-info-graphics 7).
+        + f'<text class="tc-line" x="720" y="772" text-anchor="middle" font-size="30" xml:space="preserve">'
+          f'{esc(spec.week_line)}</text>'
         + svgparts.staircase_rects()
         + "</g></svg>"
     )
@@ -556,93 +562,240 @@ def bumper_html(spec: BumperSpec, *, tokens_css: str, frame_css: str, graphics_c
     )
 
 
-# ---- locator (section i: exercised for the first time) -------------------
+# ===========================================================================
+# v2 information graphics (design/spec-info-graphics.md, signed off 2026-12-11; mocks
+# design/mocks/broadcast/{lower-third,sot-super,locator,brief-strip}.v2.html): the slate, the SOT super, the
+# brief strip and the locator as void news's card on a picture. Each page carries the mock's own class names
+# (graphics.css holds the engine's copy of info-v2.css), each line of a card is a `.v2-line` with its index
+# (`data-line`, the order compose.card_frames staggers them in), and every numeral sits in a Mono element.
+# `v2_texts` states what each graphic must show; render.py reads the drawn page back against it.
+# ===========================================================================
 
-# Offsets (dx, dy) from a place's dot to its label box, field-local px: the first place sits above-right of its
-# dot, a second place below-right, so two labels never overlap (render.py measures the real boxes and can still
-# move one, the same self-heal habit the lower third uses, if a future issue's place names are long).
-_LOCATOR_LABEL_OFFSETS = ((26, -54), (26, 40))
-
-
-def locator_html(spec: LocatorSpec, *, tokens_css: str, frame_css: str, graphics_css: str = "") -> str:
-    """A plate-carree graticule (`layout.graticule_lines`; no coastline - see `layout.LOCATOR_BOX`'s own
-    comment), each place a chrome-ruled label on a leader line from its dot, and a Mono scale bar true at the
-    primary place's own latitude. No globe, no 3D, no relief (section i)."""
-    box = layout.LOCATOR_BOX
-    grid_svg = "".join(
-        f'<line class="loc-grid" x1="{a.x:.1f}" y1="{a.y:.1f}" x2="{b.x:.1f}" y2="{b.y:.1f}"/>'
-        for a, b in layout.graticule_lines(box=box)
-    )
-    marks, labels = [grid_svg], []
-    for i, place in enumerate(spec.places):
-        pt = layout.locator_point(place.lat, place.lon, box=box)
-        dx, dy = _LOCATOR_LABEL_OFFSETS[i % len(_LOCATOR_LABEL_OFFSETS)]
-        lx, ly = pt.x + dx, pt.y + dy
-        marks.append(f'<circle class="loc-dot" cx="{pt.x:.1f}" cy="{pt.y:.1f}" r="7"/>')
-        marks.append(f'<line class="loc-leader" x1="{pt.x:.1f}" y1="{pt.y:.1f}" x2="{lx:.1f}" y2="{ly:.1f}"/>')
-        labels.append(
-            f'<div class="loc-label" data-place="{i}" style="left:{lx:g}px; top:{ly:g}px">'
-            f'<span class="loc-label-text bc-caps">{esc(place.name)}</span></div>'
-        )
-    primary = spec.places[0]
-    bar_px = layout.locator_scale_bar_px(spec.scale_km, lat=primary.lat, box=box)
-    bar_x, bar_y = box[0] + 24, box[1] + box[3] - 30
-    scale_km_label = f"{round(spec.scale_km):g} KM"
-    scale_html = (
-        f'<div class="loc-scale" style="left:{bar_x:g}px; top:{bar_y:g}px">'
-        f'<span class="loc-scale-label bc-mono">{esc(scale_km_label)}</span>'
-        f'<span class="loc-scale-bar" style="width:{bar_px:.1f}px"></span></div>'
-    )
-    places_label = ", ".join(p.name for p in spec.places)
-    svg = (
-        '<svg class="tc-svg loc-svg" viewBox="0 0 1440 1080" role="img" '
-        f'aria-label="Locator: {esc(places_label)}">'
-        '<rect class="tc-field" width="1440" height="1080"/>' + "".join(marks) + "</svg>"
-    )
-    return (
-        _head(f"Locator, {places_label}", tokens_css=tokens_css, frame_css=frame_css, graphics_css=graphics_css)
-        + f'<div class="frame"><div class="field">{svg}{"".join(labels)}{scale_html}</div></div>\n'
-        + _TAIL
-    )
+def _mono_svg(text: str) -> str:
+    """``text`` escaped for an SVG <text>, every run of figures in a Mono <tspan>."""
+    out, at = [], 0
+    for m in _DIGIT_RUN.finditer(text):
+        out.append(esc(text[at:m.start()]) + f'<tspan class="bc-mono">{esc(m.group())}</tspan>')
+        at = m.end()
+    return "".join(out) + esc(text[at:])
 
 
-# ---- sot_super (section i: new) -------------------------------------------
+def _card(cls: str, label: str, lines: list[tuple[str, str]], extra: str = "") -> str:
+    """A plate holding `lines` ((class, inner html), in order), then `extra` (the dot, its label)."""
+    body = "".join(f'<span class="v2-line {c}" data-line="{i}">{inner}</span>' for i, (c, inner) in enumerate(lines))
+    return f'<div class="v2-plate {cls}" role="img" aria-label="{esc(label)}">{body}{extra}</div>'
+
+
+def slate_html(spec: SlateSpec, *, tokens_css: str, frame_css: str, graphics_css: str = "",
+               compact: bool = False, label_above: bool = False) -> str:
+    """Spec 3, the slate: the place in Playfair 600 (sentence case; italic in the Echo), the date in Plex Mono
+    beneath, the chrome dot (umber in the Echo) and its label in Plex Mono lowercase on its own small plate. An
+    overlay: only the plate, dot and label keep pixels. `label_above` and `compact` are spec 3's self-heals for a
+    long place (render.py measures and asks for them in that order)."""
+    if not spec.dot_label.strip():
+        raise ValueError("a slate needs its provenance dot label")
+    cls = "v2-slate" + (" v2-echo" if spec.echo else "") + (" v2-compact" if compact else "")
+    label_cls = "v2-dot-label above" if label_above else "v2-dot-label"
+    card = _card(cls, f"{spec.place}, {spec.date}",
+                 [("v2-place", mono_digits(spec.place)), ("v2-date", esc(spec.date))],
+                 '<span class="v2-dot" aria-hidden="true"></span>'
+                 f'<span class="{label_cls}">{esc(spec.dot_label)}</span>')
+    return (_head(f"Slate, {spec.place}", tokens_css=tokens_css, frame_css=frame_css, graphics_css=graphics_css,
+                  body_class="overlay")
+            + f'<div class="frame">{card}</div>\n' + _TAIL)
+
 
 def sot_super_html(spec: SotSuperSpec, *, tokens_css: str, frame_css: str, graphics_css: str = "") -> str:
-    """The speaker lower third: name then role, always; a third, optional line (a translation or party label)
-    grows the bar by one line, never replacing the first two. An overlay, like the Echo's lower third: the
-    frame, field and slot stay transparent, only the bar, rule, type and dot keep pixels."""
-    t3 = (f'<div class="ss-t3"><span class="ss-third bc-caps">{esc(spec.third_line)}</span></div>'
-          if spec.third_line else "")
-    return (
-        _head(f"SOT super, {spec.name}", tokens_css=tokens_css, frame_css=frame_css, graphics_css=graphics_css,
-              body_class="overlay")
-        + '<div class="frame">'
-        + f'<div class="ss" role="img" aria-label="{esc(spec.name)}, {esc(spec.role)}">'
-        + '<div class="ss-rule"></div>'
-        + f'<div class="ss-t1"><span class="ss-name">{esc(spec.name)}</span></div>'
-        + f'<div class="ss-t2"><span class="ss-role bc-caps">{esc(spec.role)}</span></div>'
-        + t3
-        + '<span class="ss-dot" style="left:calc(100% + 18px)"></span>'
-        + "</div></div>\n" + _TAIL
-    )
+    """Spec 4: the speaker's name in Inter 700, the role beneath in Barlow caps, an optional third line (a
+    translation) below a hairline that grows the plate. When the record names no one the role stands in line 1
+    and line 2 is dropped. The dot carries no label: a SOT is the speaker's own recorded voice."""
+    lines = [("v2-name", mono_digits(spec.name if spec.name else spec.role))]
+    if spec.name:
+        lines.append(("v2-role", mono_digits(spec.role)))
+    if spec.third_line:
+        lines.append(("v2-third", mono_digits(spec.third_line)))
+    label = ", ".join(x for x in (spec.name, spec.role, spec.third_line) if x)
+    card = _card("v2-super", label, lines, '<span class="v2-dot" aria-hidden="true"></span>')
+    return (_head(f"SOT super, {spec.name or spec.role}", tokens_css=tokens_css, frame_css=frame_css,
+                  graphics_css=graphics_css, body_class="overlay")
+            + f'<div class="frame">{card}</div>\n' + _TAIL)
 
 
-# ---- brief_strip (section i: new) ------------------------------------------
+def strip_position(position: tuple[int, int] | None) -> str:
+    return f"{position[0]} / {position[1]}" if position else ""
+
 
 def brief_strip_html(spec: BriefStripSpec, *, tokens_css: str, frame_css: str, graphics_css: str = "") -> str:
-    """One line, place and date, Mono caps, the only persistent super in the programme outside a story's own
-    lower third (section f, section i)."""
-    line = f"{spec.place.upper()} · {spec.date.upper()}"
+    """Spec 6: one line, never wrapping: the place in Barlow caps, a hairline, the date in Plex Mono, and, in the
+    briefs' run, the brief's position (``8 / 10``). No dot: the strip names no voice."""
+    lines = [("v2-strip-place", mono_digits(spec.place)),
+             ("", f'<span class="v2-strip-sep" aria-hidden="true"></span><span class="v2-strip-date">'
+                  f"{esc(spec.date)}</span>")]
+    label = f"{spec.place}, {spec.date}"
+    if spec.position:
+        lines.append(("v2-strip-pos", esc(strip_position(spec.position))))
+        label += f", brief {spec.position[0]} of {spec.position[1]}"
+    card = _card("v2-strip", label, lines)
+    return (_head(f"Brief strip, {spec.place}", tokens_css=tokens_css, frame_css=frame_css,
+                  graphics_css=graphics_css, body_class="overlay")
+            + f'<div class="frame">{card}</div>\n' + _TAIL)
+
+
+# ---- locator (spec 5) -------------------------------------------------------------------------------------------
+
+LEADER_DX, LEADER_DY = 64.0, 34.0    # the mock's leader: 64 px across, 34 px up, from the ring's edge
+RING_R, PIN_R = 24.0, 6.5
+COUNTRY_LINE_PX = 32.0
+
+
+def _country(spec: LocatorSpec, c, doc: dict) -> dict:
+    nc = (doc.get("countries") or {}).get(c.adm0)
+    if nc is None:
+        raise ValueError(f"locator: Natural Earth has no country {c.adm0!r} (ADM0_A3)")
+    return nc
+
+
+def country_name(c, nc: dict) -> str:
+    """The name a country is shown by: the shot's own, else Natural Earth's NAME. An abbreviated NAME (``Dem. Rep.
+    Congo``, ``S. Sudan``) is refused: the shot names the country in full itself, never a guessed expansion."""
+    if c.name:
+        return c.name
+    name = str(nc.get("name") or "")
+    if not name or "." in name:
+        raise ValueError(f"locator: Natural Earth names {c.adm0} {name!r}; give locator.countries[].name for it")
+    return name
+
+
+def locator_view(spec: LocatorSpec, doc: dict) -> geodata.View:
+    """Spec 5's regional plate carree. The shot may fix its centre and span; else the centre falls between the
+    hero place and the other things the story names (the named countries' label points), and
+    the span is 3.4 times their spread in longitude, 12 degrees at least."""
+    pts = [(p.lon, p.lat) for p in spec.places]
+    for c in spec.countries:
+        nc = _country(spec, c, doc)
+        pts.append(c.at or tuple(nc["label"]))
+    lons, lats = [x for x, _ in pts], [y for _, y in pts]
+    if spec.centre:
+        lon0, lat0 = spec.centre
+    else:
+        lon0, lat0 = (min(lons) + max(lons)) / 2, (min(lats) + max(lats)) / 2
+    span = spec.span_deg or max(12.0, min(120.0, 3.4 * (max(lons) - min(lons))))
+    if abs(lat0) > 75:
+        raise ValueError("locator: a plate carree centred past 75 degrees of latitude is refused (no polar maps)")
+    if abs(lon0) + span / 2 > 180:
+        # The vendored land is not split at 180 degrees; a frame across it would draw the far side's land wrongly.
+        raise ValueError(f"locator: a frame centred at {lon0:g} E, {span:g} degrees across, crosses the antimeridian; "
+                         "it is refused (set locator.centre and span_deg to keep it within -180..180)")
+    return geodata.View(lon0=lon0, lat0=lat0, span_lon=span)
+
+
+def locator_layout(spec: LocatorSpec, view: geodata.View, doc: dict) -> dict:
+    """Where the marks go, in frame pixels: the hero, its leader and label side, each country
+    name's lines. Pure, so the gate tests it."""
+    hx, hy = view.xy(spec.hero.lon, spec.hero.lat)
+    others = [view.xy(p.lon, p.lat)[0] for p in spec.places[1:]]
+    countries = []
+    for c in spec.countries:
+        nc = _country(spec, c, doc)
+        lon, lat = c.at or tuple(nc["label"])
+        x, y = view.xy(lon, lat)
+        words = country_name(c, nc).upper().split()
+        countries.append({"adm0": c.adm0, "focus": c.focus, "x": x, "y": y, "words": words})
+        others.append(x)
+    if others:
+        dx = -1.0 if sum(others) / len(others) > hx else 1.0
+    else:
+        dx = 1.0 if hx < view.width / 2 else -1.0
+    sy = 1.0 if hy < 108 + 200 else -1.0
+    start = (hx + dx * (RING_R - 2), hy + sy * 10)
+    end = (start[0] + dx * LEADER_DX, start[1] + sy * LEADER_DY)
+    return {"hero": (hx, hy), "leader": (start, end), "side": dx, "countries": countries}
+
+
+def locator_html(spec: LocatorSpec, *, tokens_css: str, frame_css: str, graphics_css: str = "",
+                 doc: dict | None = None) -> str:
+    """Spec 5, full bleed: sea, Natural Earth 1:10m land with its coastline (the vendored subset,
+    `geodata.VENDORED`), the focus country in --color-land-focus, land borders dashed; the hero place a white
+    pin in a chrome ring with a leader to its Playfair name on a plate, the one marker (spec 9);
+    each named country in Barlow caps (cream on the focus country); a scale bar true at the hero's latitude
+    and the source line. No graticule, no relief, no globe."""
+    doc = doc if doc is not None else geodata.load()
+    view = locator_view(spec, doc)
+    lay = locator_layout(spec, view, doc)
+    land = geodata.polygons_path(doc["land"], view)
+    focus = [c for c in spec.countries if c.focus]
+    focus_svg = (f'<path class="land-focus" d="{geodata.polygons_path(_country(spec, focus[0], doc)["polys"], view)}"/>'
+                 if focus else "")
+    borders = geodata.lines_path(geodata.border_lines(doc), view)
+    parts = ['<rect class="sea" width="1920" height="1080"/>', f'<path class="land" d="{land}"/>', focus_svg,
+             f'<path class="border" d="{borders}"/>' if borders else ""]
+    for c in lay["countries"]:
+        n = len(c["words"])
+        tspans = "".join(
+            f'<tspan x="{c["x"]:.1f}" y="{c["y"] + 8 + (k - (n - 1) / 2) * COUNTRY_LINE_PX:.1f}">{_mono_svg(w)}</tspan>'
+            for k, w in enumerate(c["words"]))
+        cls = "country on-focus" if c["focus"] else "country"
+        parts.append(f'<text class="{cls}" data-adm0="{esc(c["adm0"])}" text-anchor="middle">{tspans}</text>')
+    hx, hy = lay["hero"]
+    (sx, sy), (ex, ey) = lay["leader"]
+    parts.append(f'<g class="mark-ring mark"><circle class="ring" cx="{hx:.1f}" cy="{hy:.1f}" r="{RING_R:g}"/>'
+                 f'<circle class="pin" cx="{hx:.1f}" cy="{hy:.1f}" r="{PIN_R}"/></g>')
+    parts.append(f'<g class="hero mark"><line class="leader" x1="{sx:.1f}" y1="{sy:.1f}" x2="{ex:.1f}" y2="{ey:.1f}"/></g>')
+    side = (f"right:{view.width - ex:.1f}px" if lay["side"] < 0 else f"left:{ex:.1f}px")
+    hero_html = f'<div class="v2-map-place hero mark" style="{side}; top:{ey:.1f}px">{mono_digits(spec.hero.name)}</div>'
+    # True on the settled frame: the map is pushed to motion.ROSTRUM_ZOOM before the scale is shown, and the scale
+    # itself is laid on after the push (compose.locator_frames), so it is never magnified twice.
+    bar_px = spec.scale_km / view.km_per_px(spec.hero.lat) * motion.ROSTRUM_ZOOM
+    scale = (f'<div class="v2-scale"><span class="v2-scale-label">{esc(f"{spec.scale_km:g} km")}</span>'
+             f'<span class="v2-scale-bar" style="width:{bar_px:.1f}px"></span></div>')
+    source = f'<div class="v2-source">{esc(" · ".join(spec.sources))}</div>'
+    named = ", ".join(p.name for p in spec.places)
+    countries_label = "; ".join(" ".join(c["words"]).title() + (" (the story's country)" if c["focus"] else "")
+                                for c in lay["countries"])
+    label = f"Locator: {named}" + (f"; {countries_label}" if countries_label else "")
     return (
-        _head(f"Brief strip, {spec.place}", tokens_css=tokens_css, frame_css=frame_css, graphics_css=graphics_css,
-              body_class="overlay")
-        + '<div class="frame">'
-        + f'<div class="bstrip" role="img" aria-label="{esc(line)}">'
-        + '<div class="bstrip-rule"></div>'
-        + f'<div class="bstrip-line bc-mono">{esc(line)}</div>'
-        + "</div></div>\n" + _TAIL
+        _head(f"Locator, {named}", tokens_css=tokens_css, frame_css=frame_css, graphics_css=graphics_css)
+        + f'<div class="frame" role="img" aria-label="{esc(label)}">'
+        + f'<svg class="v2-map" viewBox="0 0 1920 1080" aria-hidden="true">{"".join(parts)}</svg>'
+        + hero_html + scale + source + "</div>\n" + _TAIL
     )
+
+
+# ---- read-back: what each v2 graphic must show ------------------------------------------------------------------
+
+def v2_texts(spec) -> dict[str, str]:
+    """Selector -> the exact text (DOM text content, before CSS case) the drawn page must hold for `spec`, as the
+    page renderer holds its paragraphs: render.py reads each back from the real page and refuses a mismatch;
+    `studio/tests/test_graphics_v2_info.py` holds the typeset markup to it."""
+    if isinstance(spec, SlateSpec):
+        return {".v2-place": spec.place, ".v2-date": spec.date, ".v2-dot-label": spec.dot_label}
+    if isinstance(spec, SotSuperSpec):
+        out = {".v2-name": spec.name or spec.role}
+        if spec.name:
+            out[".v2-role"] = spec.role
+        if spec.third_line:
+            out[".v2-third"] = spec.third_line
+        return out
+    if isinstance(spec, BriefStripSpec):
+        out = {".v2-strip-place": spec.place, ".v2-strip-date": spec.date}
+        if spec.position:
+            out[".v2-strip-pos"] = strip_position(spec.position)
+        return out
+    if isinstance(spec, LocatorSpec):
+        doc = geodata.load()
+        out = {".v2-map-place.hero": spec.hero.name, ".v2-scale-label": f"{spec.scale_km:g} km",
+               ".v2-source": " · ".join(spec.sources)}
+        for c in spec.countries:
+            nc = _country(spec, c, doc)
+            out[f'.country[data-adm0="{c.adm0}"]'] = "".join(country_name(c, nc).upper().split())
+        return out
+    raise TypeError(f"no v2 read-back for {type(spec).__name__}")
+
+
+V2_TEXT_CLASSES = ("v2-place", "v2-date", "v2-dot-label", "v2-name", "v2-role", "v2-third", "v2-strip-place",
+                   "v2-strip-date", "v2-strip-pos", "v2-map-place", "v2-scale-label", "v2-source", "country")
+V2_MONO_CLASSES = ("bc-mono", "v2-date", "v2-dot-label", "v2-strip-date", "v2-strip-pos", "v2-scale-label",
+                   "v2-source")
 
 
 # ---- page (T9c): a primary document, typeset verbatim ------------------------

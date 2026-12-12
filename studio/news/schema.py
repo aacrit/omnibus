@@ -315,12 +315,14 @@ def graphic_problems(x: dict, item: dict | None, *, overlay: bool, sp: Spine = V
             elif not lines or str(lines[0]) != word:
                 out.append(f"a bumper in {segment} shows its segment's word {word!r} as its first line (shows.lines)")
         if sub == "sot_super":
-            if not 2 <= len(lines) <= 3 or not all(isinstance(v, str) and v.strip() for v in lines):
-                out.append("an SOT super shows the speaker's name and role, and an optional third line (shows.lines: "
-                           "two or three lines)")
-            elif len(lines) == 3 and not str(lines[2]).startswith(G.SOT_SUPER_LABELS):
-                out.append(f"an SOT super's third line is a translation or party label, starting one of "
-                           f"{list(G.SOT_SUPER_LABELS)}, not {lines[2]!r}")
+            if not 1 <= len(lines) <= 3 or not all(isinstance(v, str) and v.strip() for v in lines):
+                out.append("an SOT super shows the speaker's name and role, and an optional third line, or the role "
+                           "alone when the record names no one (shows.lines: one to three lines; "
+                           "design/spec-info-graphics.md 4)")
+            elif len(lines) == 3 and not str(lines[2]).startswith(G.SOT_THIRD_ON_SCREEN):
+                out.append(f"an SOT super's third line is a translation or transcript credit, starting one of "
+                           f"{list(G.SOT_THIRD_ON_SCREEN)}, not {lines[2]!r}: no RELEASED BY party label is set on "
+                           "screen until T6's party-label lint (design/spec-info-graphics.md 2.5)")
         if sub == "brief_strip":
             if len(lines) != 1 or not (isinstance(lines[0], str) and lines[0].strip()):
                 out.append("a brief strip shows one line, the place and date (shows.lines)")

@@ -410,7 +410,9 @@ def test_hostile_ids_pass_through_as_data():
 
 # Every news check of episodes/33 as (rule, ok, unit, severity), sorted, hashed: taken on origin/main before this
 # ticket (169 checks) and unchanged by it. no-music-under-news stays V1 ONLY there; no news-bed rule binds.
-ISSUE_33_CHECKS = (169, "e49b023abd80a61738cc9d3d65cae234fc803441d4539f07d04e956361bbc5e7")
+# #55 then added one v1 row (v2-card-clear-of-cuts, a pass): 170 with it; the 169 without it are the pre-ticket hash.
+ISSUE_33_CHECKS = (170, "916474afc99873da9b816886702794e210ce9aa6e690873b2c23d0e492a788d4")
+ISSUE_33_BEFORE = (169, "e49b023abd80a61738cc9d3d65cae234fc803441d4539f07d04e956361bbc5e7", "v2-card-clear-of-cuts")
 
 
 def test_issue_33_is_unchanged_by_the_news_bed():
@@ -422,6 +424,9 @@ def test_issue_33_is_unchanged_by_the_news_bed():
     res = NL.checks(play, load_ledgers(film, play), film=film)
     rows = sorted(json.dumps([c["rule"], c["ok"], c["unit"], c["severity"]]) for c in res)
     assert (len(rows), hashlib.sha256("\n".join(rows).encode()).hexdigest()) == ISSUE_33_CHECKS
+    before = sorted(json.dumps([c["rule"], c["ok"], c["unit"], c["severity"]]) for c in res
+                    if c["rule"] != ISSUE_33_BEFORE[2])
+    assert (len(before), hashlib.sha256("\n".join(before).encode()).hexdigest()) == ISSUE_33_BEFORE[:2]
     assert {c["rule"] for c in res if c["rule"] in ("no-music-under-news", "no-music-under-quote")} == {
         "no-music-under-news", "no-music-under-quote"}
     assert not {c["rule"] for c in res} & set(NB.RULES)

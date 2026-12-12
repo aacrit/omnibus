@@ -168,7 +168,7 @@ def play() -> dict:
             {"id": "p-tease", "kind": "chapter", "segment": "tease",
              "shots": [_shot("S-TEASE", "archive_video", 6, 8, asset="v-council", mark="ARCHIVE", sound=dict(NAT))],
              "text": [{"id": "T-STRIP", "kind": "graphic", "subtype": "brief_strip", "asset": "g-strip-tease",
-                       "start_s": 6.0, "end_s": 14.0, "shows": {"lines": ["STRELSAU · THU 5 MAR"]}}],
+                       "start_s": 6.4, "end_s": 13.6, "shows": {"lines": ["STRELSAU · THU 5 MAR"]}}],
              "beats": [{"id": "B-1", "start_s": 6.0, "end_s": 14.0, "violence": False}],
              "lines": [_vo("L-tease", 8.5, 4.0, "In Strelsau, the council voted on water rights.")]},
             {"id": "p-title", "kind": "chapter", "segment": "title",
@@ -182,8 +182,8 @@ def play() -> dict:
                        _shot("S-LEAD-2", "archive_video", 42, 12, asset="v-doe", mark="ARCHIVE",
                              sound={"role": "sot", "lang": "en", "translation": "none", "transcript_ref": "tr-doe"})],
              "text": [{"id": "G-SUPER", "kind": "graphic", "subtype": "sot_super", "asset": "g-super",
-                       "start_s": 42.0, "end_s": 46.0,
-                       "shows": {"lines": ["JANE DOE", "WATER MINISTER", "RELEASED BY THE WATER MINISTRY"]}}],
+                       "start_s": 42.4, "end_s": 46.4,
+                       "shows": {"lines": ["JANE DOE", "WATER MINISTER", "TRANSLATION · WATER MINISTRY TRANSCRIPT"]}}],
              "lines": [_vo("L-lead", 33.0, 6.0, "On Thursday, in Strelsau, the council voted on water rights."),
                        {"id": "L-SOT", "kind": "sot", "speaker": "sp-doe", "shot_ref": "S-LEAD-2", "start_s": 42.5,
                         "dur_s": 10.0, "in_s": 12.0, "out_s": 22.0, "transcript_ref": "tr-doe",
@@ -214,7 +214,7 @@ def play() -> dict:
                        _shot("S-BRIDGE", "archive_still", 97, 10, asset="st-bridge", mark="RECONSTRUCTED",
                              alterations=["text composited"])],
              "text": [{"id": "T-STRIP-2", "kind": "graphic", "subtype": "brief_strip", "asset": "g-strip-brief",
-                       "start_s": 97.0, "end_s": 107.0, "shows": {"lines": ["ZENDA · FRI 6 MAR"]}}],
+                       "start_s": 97.4, "end_s": 106.6, "shows": {"lines": ["ZENDA · FRI 6 MAR"]}}],
              "briefs": [{"id": "BR-1", "start_s": 97.0, "end_s": 107.0, "violence": False}],
              "lines": [_vo("L-br1", 97.5, 4.0, "In Zenda, an inspection found cracks in a bridge.")],
              "cues": [_bed("NB-RUN", "ledger")]},
@@ -423,13 +423,22 @@ FAIL = {
     "a bumper with another segment's word": (lambda p, a, i: shot(p, "G-BUMP-1").update(shows={"lines": ["THE ECHO"]}),
                                              {"graphic-schema"}),
     "a bumper after the brief it heads": (lambda p, a, i: part(p, "p-briefs")["shots"].reverse(), {"graphic-schema"}),
-    "an SOT super with one line": (lambda p, a, i: text(p, "G-SUPER")["shows"].update(lines=["JANE DOE"]),
-                                   {"graphic-schema"}),
+    # one line is now the role standing in for an unnamed speaker (design/spec-info-graphics.md 4); four is too many
+    "an SOT super with four lines": (
+        lambda p, a, i: text(p, "G-SUPER")["shows"].update(lines=["JANE DOE", "MAYOR", "TRANSLATION · X", "MORE"]),
+        {"graphic-schema"}),
     "an SOT super's third line not a label": (
         lambda p, a, i: text(p, "G-SUPER")["shows"]["lines"].__setitem__(2, "RESIGNED IN DISGRACE"), {"graphic-schema"}),
+    "an SOT super's third line a party label": (
+        lambda p, a, i: text(p, "G-SUPER")["shows"]["lines"].__setitem__(2, "RELEASED BY THE WATER MINISTRY"),
+        {"graphic-schema"}),
+    "a brief strip on its shot's cut": (
+        lambda p, a, i: text(p, "T-STRIP-2").update(start_s=97.0), {"v2-card-clear-of-cuts"}),
+    "an SOT super gone 0.1 s before the next cut": (
+        lambda p, a, i: text(p, "G-SUPER").update(end_s=53.9), {"v2-card-clear-of-cuts"}),
     "an SOT super full frame": (lambda p, a, i: shot(p, "G-LOC").update(subtype="sot_super"), {"graphic-schema"}),
     "a brief strip in a package": (lambda p, a, i: part(p, "p-pkg-3").setdefault("text", []).append(
-        {"id": "T-STRIP-3", "kind": "graphic", "subtype": "brief_strip", "asset": "g-strip-brief", "start_s": 70.0,
+        {"id": "T-STRIP-3", "kind": "graphic", "subtype": "brief_strip", "asset": "g-strip-brief", "start_s": 70.4,
          "end_s": 76.0, "shows": {"lines": ["STRELSAU · SAT 7 MAR"]}}), {"graphic-schema"}),
     "a brief strip of two lines": (lambda p, a, i: text(p, "T-STRIP")["shows"].update(lines=["STRELSAU", "THU 5 MAR"]),
                                    {"graphic-schema"}),

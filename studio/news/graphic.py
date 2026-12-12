@@ -40,6 +40,9 @@ DATA_SUBTYPES = ("clock", "count")               # each draws figures from the r
 FIGURE_SUBTYPES = ("count",)                     # each declares the figures it draws (shows.figures), checked to the record
 BUMPER_WORDS = {"briefs": "AROUND THE WORLD", "echo": "THE ECHO"}   # bible b: the bumper heads its segment, sting under
 SOT_SUPER_LABELS = ("TRANSLATION · ", "OUR TRANSLATION", "RELEASED BY ")   # the optional third line (section i)
+# What may be set on screen today (design/spec-info-graphics.md 2.5, 4): a translation or a transcript credit. No
+# RELEASED BY party label until T6's party-label lint holds it to the rundown's parties.
+SOT_THIRD_ON_SCREEN = ("TRANSLATION · ", "OUR TRANSLATION")
 BRIEF_STRIP_SEGMENTS = ("tease", "briefs")      # place and date, persistent for a brief's or a tease beat's duration
 ALPHA_MODES = ("straight",)
 
