@@ -2351,15 +2351,15 @@
  "pins": {
   "score.yaml": {
    "sha256": "997a6db1a036881feba45995db76199a99c9aa637ed66ac17b02b7a1240d710f",
-   "source": "omnibus:episodes/skeleton/score/news-bed/score.yaml"
+   "source": "omnibus@ec29bed:episodes/skeleton/score/news-bed/score.yaml"
   },
   "build.py": {
    "sha256": "3683b44cb743e5abd352a3ea3182b8e88ae2ce3645666da7ced92d3b6cf23b5f",
-   "source": "omnibus:episodes/skeleton/score/news-bed/build.py"
+   "source": "omnibus@ec29bed:episodes/skeleton/score/news-bed/build.py"
   },
   "notecheck.py": {
    "sha256": "3973c1d5910b875ae099da4103320af05621d82625c4d5d01b384f23a41f8fac",
-   "source": "omnibus:episodes/skeleton/score/news-bed/notecheck.py"
+   "source": "omnibus@ec29bed:episodes/skeleton/score/news-bed/notecheck.py"
   },
   "score-tools cues_stereo.py": {
    "sha256": "4918b88266dac2005c9920602aeb95061cfb11819eb76cd069ace2fddef4536b",
@@ -4089,5 +4089,5 @@
    "what": "a synthetic narrator's lines from another film, levelled to -20 LUFS each: a probe for the levels and the phone check only. The founder's own read is lower in pitch; re-run with --voice on issue 37's takes once they exist."
   }
  },
- "pins_note": "build.py's sha256 above is the version that rendered this take. It was edited after the render (review of PR #56, 2026-12-11) only in how it writes `pins` sources and sample credit lines; no audio-making line changed."
+ "pins_note": "score.yaml, build.py and notecheck.py are pinned at omnibus@ec29bed, the commit holding the versions that rendered this take (their sha256s match). build.py was edited after it (review of PR #56) only in how it writes pins sources and sample credit lines; no audio-making line changed."
 }
