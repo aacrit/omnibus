@@ -319,6 +319,14 @@ def test_bumper_week_line_preserves_its_runs_of_spaces():
     assert m.group(1) == "ISSUE 37   30 NOV TO 6 DEC 2026"
 
 
+def test_read_back_refuses_a_frame_whose_faces_did_not_load():
+    class Page:
+        def evaluate(self, js, arg=None):
+            return ['600 24px "Barlow Condensed"']      # e.g. node_modules/@fontsource not installed
+    with pytest.raises(RuntimeError, match="Barlow Condensed"):
+        render.read_back(Page(), data.SotSuperSpec(name=None, role="US general"), where="s")
+
+
 def test_render_refuses_a_collapsed_week_line():
     class Page:
         def evaluate(self, js):

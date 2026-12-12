@@ -403,9 +403,19 @@ TITLE_SAFE = (192, 108, 1728, 972)      # 16:9 title-safe (10%): x0, y0, x1, y1
 PLATE_LEFT, PLATE_BOTTOM = 192, 972
 
 
+V2_FACES = ('600 56px "Playfair Display"', 'italic 600 56px "Playfair Display"', '700 44px "Inter"',
+            '600 24px "Barlow Condensed"', '400 24px "IBM Plex Mono"')
+
+
 def read_back(page, spec, *, where: str) -> None:
     """Each v2 graphic's drawn text equals its spec (`typeset.v2_texts`), read from the real page, the way the
     page renderer holds its paragraphs: a graphic that does not show the record's words is refused."""
+    # The four faces, loaded, or the frame is refused: a fallback face is not the house type (a first sheet of
+    # these frames drew Barlow's caps in a system sans before this check).
+    loaded = page.evaluate("""(faces) => Promise.all(faces.map(f => document.fonts.load(f)))
+        .then(() => faces.filter(f => !document.fonts.check(f)))""", list(V2_FACES))
+    if loaded:
+        raise RuntimeError(f"{where}: faces not loaded: {loaded}")
     bad = []
     for sel, want in typeset.v2_texts(spec).items():
         got = page.text(sel)
@@ -963,6 +973,9 @@ def issue37_info_graphics() -> list[dict]:
     story, _ = data.brief_story(rundown2, "Reko Diq, Balochistan")
     reko = data.brief_strip_date(data.desk_rows(desk, story), headline=story["desk_title"],
                                  place="Reko Diq, Balochistan")
+    drc_story, _ = data.brief_story(rundown2, "Democratic Republic of Congo")    # a merged story (drc-ebola)
+    drc = data.brief_strip_date(data.desk_rows(desk, drc_story), headline=drc_story["desk_title"],
+                                place="Democratic Republic of Congo")
     card = {"kind": "graphic", "start_s": 0.0, "end_s": 4.16}
     shots = [
         ("briefs", {"id": "bumper-briefs", "kind": "graphic", "subtype": "bumper", "dur_s": 1.8,
@@ -984,6 +997,8 @@ def issue37_info_graphics() -> list[dict]:
                      "shows": {"lines": ["Beijing"]}}),
         ("briefs", dict(card, id="strip-reko-diq", subtype="brief_strip",
                         shows={"lines": [f"Reko Diq, Balochistan · {reko}"]})),
+        ("briefs", dict(card, id="strip-drc", subtype="brief_strip",
+                        shows={"lines": [f"Democratic Republic of Congo · {drc}"]})),
     ]
     graphics = [{"shot": s, "part_id": f"p-{seg}", "segment": seg, "overlay": s["subtype"] != "bumper"
                  and s["subtype"] != "locator", "first": s["subtype"] == "bumper"} for seg, s in shots]
