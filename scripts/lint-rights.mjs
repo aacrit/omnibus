@@ -70,7 +70,17 @@ export function lintRepo(root, { now = new Date() } = {}) {
     }
     items += Array.isArray(ledger?.items) ? ledger.items.length : 0;
     const disputesText = existsSync(disputesPath) ? readFileSync(disputesPath, "utf8") : null;
-    for (const f of lintEpisode({ ledger, ledgerText, disputesText, now })) findings.push({ ...f, where: rel });
+    // The week's window, from a rundown/2's edition (file-footage holds file b-roll to a date before it).
+    let window = null;
+    const rundownPath = path.join(path.dirname(ledgerPath), "rundown.json");
+    if (existsSync(rundownPath)) {
+      try {
+        window = JSON.parse(readFileSync(rundownPath, "utf8"))?.edition?.window ?? null;
+      } catch {
+        window = null;
+      }
+    }
+    for (const f of lintEpisode({ ledger, ledgerText, disputesText, now, window })) findings.push({ ...f, where: rel });
   }
   return { findings, ledgers, items };
 }
@@ -95,7 +105,7 @@ export async function lintAll({ root = repoRoot, log = console.log, error = cons
     return 1;
   }
   if (ledgers === 0) log("lint-rights: no episode has a rights ledger yet, so there was nothing to check");
-  else log(`lint-rights: ${ledgers} ledger(s), ${items} item(s): rights-ledger-schema, licence-allowlist (with on-screen marks), licence-evidence, ai-generated-share-zero, fair-use-refused, published-by-edition, record-kind, party-label-recorded, transcript-class and disputes-generated pass`);
+  else log(`lint-rights: ${ledgers} ledger(s), ${items} item(s): rights-ledger-schema, licence-allowlist (with on-screen marks), licence-evidence, ai-generated-share-zero, fair-use-refused, published-by-edition, record-kind, party-label-recorded, transcript-class, file-footage and disputes-generated pass`);
   return 0;
 }
 

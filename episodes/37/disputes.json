@@ -1,0 +1,251 @@
+{
+  "schema": "omnibus.disputes/1",
+  "issue": 37,
+  "generated_by": "node scripts/rights.mjs packet <issue>",
+  "note": "Generated from rights-ledger.json. Never edited by hand: the gate regenerates it and fails on any difference.",
+  "ledger_sha256": "d3115293357394355fd4430d3f41896c65bd4a11990e09f9a589ab65baa4e591",
+  "credit_disclosures": [],
+  "assets": [
+    {
+      "id": "e37-b3-order",
+      "title": "RENAMING GEOGRAPHIC FEATURES IN THE STATE OF CALIFORNIA TO PRESERVE THE LEGACY OF AMERICAN ICON JOHN WAYNE",
+      "source_url": "https://www.whitehouse.gov/presidential-actions/2026/12/renaming-geographic-features-in-the-state-of-california-to-preserve-the-legacy-of-american-icon-john-wayne-5f4c/",
+      "media_url": "https://www.whitehouse.gov/presidential-actions/2026/12/renaming-geographic-features-in-the-state-of-california-to-preserve-the-legacy-of-american-icon-john-wayne-5f4c/",
+      "sha256": "2053a70a67b3d176a9bfb7ae8b2b86f763ab1b205bdf04b130ed0a2eb3b4ea2c",
+      "credit": "The White House",
+      "licence": {
+        "id": "pd-us-federal",
+        "name": "Public domain (US federal government work)",
+        "deed_url": "https://www.copyright.gov/title17/92chap1.html#105",
+        "legalcode_url": "https://www.law.cornell.edu/uscode/text/17/105",
+        "terms": "A work prepared by an officer or employee of the United States Government as part of their official duties is not protected by copyright in the United States (17 U.S.C. 105)."
+      },
+      "licence_evidence": {
+        "url": "https://www.whitehouse.gov/presidential-actions/2026/12/renaming-geographic-features-in-the-state-of-california-to-preserve-the-legacy-of-american-icon-john-wayne-5f4c/",
+        "captured_text": "Read from the page https://www.whitehouse.gov/presidential-actions/2026/12/renaming-geographic-features-in-the-state-of-california-to-preserve-the-legacy-of-american-icon-john-wayne-5f4c/.\nHost www.whitehouse.gov belongs to The White House, a body of the US federal government.\nThe page names it: \"The White House\"; og:site_name \"The White House\".\nCredits stated on the page: (none).\nEmbeds from other hosts: (none).\nNo credit outside The White House: a work of the US federal government, public domain (17 U.S.C. 105).",
+        "captured_at": "2026-12-12T01:19:30Z"
+      },
+      "basis": "Published on www.whitehouse.gov by The White House, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it",
+      "in_point": null,
+      "out_point": null,
+      "placement": "Not placed yet: in and out points are filled from the master's edit list when the episode is rendered.",
+      "dispute": "This episode uses \"RENAMING GEOGRAPHIC FEATURES IN THE STATE OF CALIFORNIA TO PRESERVE THE LEGACY OF AMERICAN ICON JOHN WAYNE\" from https://www.whitehouse.gov/presidential-actions/2026/12/renaming-geographic-features-in-the-state-of-california-to-preserve-the-legacy-of-american-icon-john-wayne-5f4c/. It is in the public domain: Published on www.whitehouse.gov by The White House, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it. The licence was read at https://www.whitehouse.gov/presidential-actions/2026/12/renaming-geographic-features-in-the-state-of-california-to-preserve-the-legacy-of-american-icon-john-wayne-5f4c/ on 2026-12-12, and the text read is kept with this packet. The file used has the SHA-256 fingerprint 2053a70a67b3d176a9bfb7ae8b2b86f763ab1b205bdf04b130ed0a2eb3b4ea2c. Its in and out points in the episode are listed in this packet once the episode is rendered. We are entitled to use it and ask that the claim be released."
+    },
+    {
+      "id": "e37-b7-release",
+      "title": "President Trump Signs Landmark Permitting Reform to Cut Energy Bills and Get America Building Again",
+      "source_url": "https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/",
+      "media_url": "https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/",
+      "sha256": "d9a8b91194709c92dc9fa9e82b9228f17240103941094832cdae95ccd00c8812",
+      "credit": "The White House",
+      "licence": {
+        "id": "pd-us-federal",
+        "name": "Public domain (US federal government work)",
+        "deed_url": "https://www.copyright.gov/title17/92chap1.html#105",
+        "legalcode_url": "https://www.law.cornell.edu/uscode/text/17/105",
+        "terms": "A work prepared by an officer or employee of the United States Government as part of their official duties is not protected by copyright in the United States (17 U.S.C. 105)."
+      },
+      "licence_evidence": {
+        "url": "https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/",
+        "captured_text": "Read from the page https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/.\nHost www.whitehouse.gov belongs to The White House, a body of the US federal government.\nThe page names it: \"The White House\"; og:site_name \"The White House\".\nCredits stated on the page: (none).\nEmbeds from other hosts: (none).\nNo credit outside The White House: a work of the US federal government, public domain (17 U.S.C. 105).",
+        "captured_at": "2026-12-12T01:19:30Z"
+      },
+      "basis": "Published on www.whitehouse.gov by The White House, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it",
+      "in_point": null,
+      "out_point": null,
+      "placement": "Not placed yet: in and out points are filled from the master's edit list when the episode is rendered.",
+      "dispute": "This episode uses \"President Trump Signs Landmark Permitting Reform to Cut Energy Bills and Get America Building Again\" from https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/. It is in the public domain: Published on www.whitehouse.gov by The White House, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it. The licence was read at https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/ on 2026-12-12, and the text read is kept with this packet. The file used has the SHA-256 fingerprint d9a8b91194709c92dc9fa9e82b9228f17240103941094832cdae95ccd00c8812. Its in and out points in the episode are listed in this packet once the episode is rendered. We are entitled to use it and ask that the claim be released."
+    },
+    {
+      "id": "e37-lead-army-release",
+      "title": "Army Carries Out Lawful Sentence of Condemned Prisoner Nidal Hasan",
+      "source_url": "https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan",
+      "media_url": "https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan",
+      "sha256": "f1b3b05b5f25963a9d13502607fa0adfa821d7edb815b816c765e5d04196a3df",
+      "credit": "US Army",
+      "licence": {
+        "id": "pd-us-federal",
+        "name": "Public domain (US federal government work)",
+        "deed_url": "https://www.copyright.gov/title17/92chap1.html#105",
+        "legalcode_url": "https://www.law.cornell.edu/uscode/text/17/105",
+        "terms": "A work prepared by an officer or employee of the United States Government as part of their official duties is not protected by copyright in the United States (17 U.S.C. 105)."
+      },
+      "licence_evidence": {
+        "url": "https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan",
+        "captured_text": "Read from the page https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan.\nHost www.army.mil belongs to the US Army, a body of the US federal government.\nThe page names it: \"United States Army\"; og:site_name \"www.army.mil\".\nCredits stated on the page: (none).\nEmbeds from other hosts: (none).\nNo credit outside the US Army: a work of the US federal government, public domain (17 U.S.C. 105).",
+        "captured_at": "2026-12-12T02:24:04Z"
+      },
+      "basis": "Published on www.army.mil by the US Army, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it",
+      "in_point": null,
+      "out_point": null,
+      "placement": "Not placed yet: in and out points are filled from the master's edit list when the episode is rendered.",
+      "dispute": "This episode uses \"Army Carries Out Lawful Sentence of Condemned Prisoner Nidal Hasan\" from https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan. It is in the public domain: Published on www.army.mil by the US Army, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it. The licence was read at https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan on 2026-12-12, and the text read is kept with this packet. The file used has the SHA-256 fingerprint f1b3b05b5f25963a9d13502607fa0adfa821d7edb815b816c765e5d04196a3df. Its in and out points in the episode are listed in this packet once the episode is rendered. We are entitled to use it and ask that the claim be released."
+    },
+    {
+      "id": "e37-b6-doj-release",
+      "title": "Former U.S. National Security Advisor John R. Bolton II Sentenced for Violating the Espionage Act",
+      "source_url": "https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act",
+      "media_url": "https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act",
+      "sha256": "aa09e681a2ffaa6ee1aa813cf3f96bff84ef60415dedf77fd0414aad5cbb48e0",
+      "credit": "US Department of Justice",
+      "licence": {
+        "id": "pd-us-federal",
+        "name": "Public domain (US federal government work)",
+        "deed_url": "https://www.copyright.gov/title17/92chap1.html#105",
+        "legalcode_url": "https://www.law.cornell.edu/uscode/text/17/105",
+        "terms": "A work prepared by an officer or employee of the United States Government as part of their official duties is not protected by copyright in the United States (17 U.S.C. 105)."
+      },
+      "licence_evidence": {
+        "url": "https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act",
+        "captured_text": "Read from the page https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act.\nHost www.justice.gov belongs to the US Department of Justice, a body of the US federal government.\nThe page names it: \"Department of Justice\".\nCredits stated on the page: (none).\nEmbeds from other hosts: (none).\nNo credit outside the US Department of Justice: a work of the US federal government, public domain (17 U.S.C. 105).",
+        "captured_at": "2026-12-12T02:24:26Z"
+      },
+      "basis": "Published on www.justice.gov by the US Department of Justice, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it",
+      "in_point": null,
+      "out_point": null,
+      "placement": "Not placed yet: in and out points are filled from the master's edit list when the episode is rendered.",
+      "dispute": "This episode uses \"Former U.S. National Security Advisor John R. Bolton II Sentenced for Violating the Espionage Act\" from https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act. It is in the public domain: Published on www.justice.gov by the US Department of Justice, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it. The licence was read at https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act on 2026-12-12, and the text read is kept with this packet. The file used has the SHA-256 fingerprint aa09e681a2ffaa6ee1aa813cf3f96bff84ef60415dedf77fd0414aad5cbb48e0. Its in and out points in the episode are listed in this packet once the episode is rendered. We are entitled to use it and ask that the claim be released."
+    },
+    {
+      "id": "e37-p4-file-tiananmen",
+      "title": "Touristing the Tiananmen Square - first look around",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Touristing_the_Tiananmen_Square_-_first_look_around.webm",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Touristing_the_Tiananmen_Square_-_first_look_around.webm",
+      "sha256": "80811c56964435df7e01242adf13999af827a7531ccb06493d918898dbc6b889",
+      "credit": "Rose Abrams, via Wikimedia Commons",
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "deed_url": "https://creativecommons.org/licenses/by/4.0/",
+        "legalcode_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "terms": "Anyone may copy, adapt and share the work, including commercially, provided the author is credited, the licence is named and changes are indicated."
+      },
+      "licence_evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Touristing_the_Tiananmen_Square_-_first_look_around.webm",
+        "captured_text": "Read from the Wikimedia Commons API (imageinfo extmetadata) for this file page.\nLicenseShortName: CC BY 4.0\nLicense: cc-by-4.0\nLicenseUrl: https://creativecommons.org/licenses/by/4.0\nUsageTerms: Creative Commons Attribution 4.0\nArtist: Rose Abrams\nCredit: Own work",
+        "captured_at": "2026-12-12T02:55:15Z"
+      },
+      "audio": {
+        "mode": "muted",
+        "reason": "record_kind unknown: not shown to be an unedited event record, so its own sound never airs (bible v2 section e, sot-raw-source); mute B-roll only"
+      },
+      "basis": "Wikimedia Commons file page: CC BY 4.0 (Creative Commons Attribution 4.0)",
+      "in_point": null,
+      "out_point": null,
+      "placement": "Not placed yet: in and out points are filled from the master's edit list when the episode is rendered.",
+      "dispute": "This episode uses \"Touristing the Tiananmen Square - first look around\" from https://commons.wikimedia.org/wiki/File:Touristing_the_Tiananmen_Square_-_first_look_around.webm. It is published under the CC BY 4.0 licence (https://creativecommons.org/licenses/by/4.0/), which permits reuse, including commercial reuse, with attribution. The credit it requires is \"Rose Abrams, via Wikimedia Commons\". The licence was read at https://commons.wikimedia.org/wiki/File:Touristing_the_Tiananmen_Square_-_first_look_around.webm on 2026-12-12, and the text read is kept with this packet. The file used has the SHA-256 fingerprint 80811c56964435df7e01242adf13999af827a7531ccb06493d918898dbc6b889. Its in and out points in the episode are listed in this packet once the episode is rendered. We are entitled to use it and ask that the claim be released."
+    },
+    {
+      "id": "e37-p4-file-pyongyang-drive",
+      "title": "Driving through Pyongyang",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Driving_through_Pyongyang.webm",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Driving_through_Pyongyang.webm",
+      "sha256": "cbaf14bb56e95584cf83ffe27a9cbe032b42aea580bde4fe0fb76685cf5fa6cd",
+      "credit": "Pedro Queiroz, via Wikimedia Commons",
+      "licence": {
+        "id": "cc-by-3.0",
+        "name": "CC BY 3.0",
+        "deed_url": "https://creativecommons.org/licenses/by/3.0/",
+        "legalcode_url": "https://creativecommons.org/licenses/by/3.0/legalcode",
+        "terms": "Anyone may copy, adapt and share the work, including commercially, provided the author is credited, the licence is named and changes are indicated."
+      },
+      "licence_evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Driving_through_Pyongyang.webm",
+        "captured_text": "Read from the Wikimedia Commons API (imageinfo extmetadata) for this file page.\nLicenseShortName: CC BY 3.0\nLicense: cc-by-3.0\nLicenseUrl: https://creativecommons.org/licenses/by/3.0\nUsageTerms: Creative Commons Attribution 3.0\nArtist: Pedro Queiroz\nCredit: YouTube: Driving through Pyongyang – View/save archived versions on archive.org",
+        "captured_at": "2026-12-12T02:55:20Z"
+      },
+      "audio": {
+        "mode": "muted",
+        "reason": "record_kind unknown: not shown to be an unedited event record, so its own sound never airs (bible v2 section e, sot-raw-source); mute B-roll only"
+      },
+      "basis": "Wikimedia Commons file page: CC BY 3.0 (Creative Commons Attribution 3.0)",
+      "in_point": null,
+      "out_point": null,
+      "placement": "Not placed yet: in and out points are filled from the master's edit list when the episode is rendered.",
+      "dispute": "This episode uses \"Driving through Pyongyang\" from https://commons.wikimedia.org/wiki/File:Driving_through_Pyongyang.webm. It is published under the CC BY 3.0 licence (https://creativecommons.org/licenses/by/3.0/), which permits reuse, including commercial reuse, with attribution. The credit it requires is \"Pedro Queiroz, via Wikimedia Commons\". The licence was read at https://commons.wikimedia.org/wiki/File:Driving_through_Pyongyang.webm on 2026-12-12, and the text read is kept with this packet. The file used has the SHA-256 fingerprint cbaf14bb56e95584cf83ffe27a9cbe032b42aea580bde4fe0fb76685cf5fa6cd. Its in and out points in the episode are listed in this packet once the episode is rendered. We are entitled to use it and ask that the claim be released."
+    },
+    {
+      "id": "e37-p4-file-pyongyang-streets",
+      "title": "Donny Ferguson - Streets of Pyongyang, North Korea 1 of 2",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Donny_Ferguson_-_Streets_of_Pyongyang,_North_Korea_1_of_2.webm",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Donny_Ferguson_-_Streets_of_Pyongyang%2C_North_Korea_1_of_2.webm",
+      "sha256": "2104a99e8e2bdfb26cf72b5819298fa46523f34c96847103c832e1ddbb6c2abb",
+      "credit": "Donny Ferguson, via Wikimedia Commons",
+      "licence": {
+        "id": "cc-by-3.0",
+        "name": "CC BY 3.0",
+        "deed_url": "https://creativecommons.org/licenses/by/3.0/",
+        "legalcode_url": "https://creativecommons.org/licenses/by/3.0/legalcode",
+        "terms": "Anyone may copy, adapt and share the work, including commercially, provided the author is credited, the licence is named and changes are indicated."
+      },
+      "licence_evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Donny_Ferguson_-_Streets_of_Pyongyang,_North_Korea_1_of_2.webm",
+        "captured_text": "Read from the Wikimedia Commons API (imageinfo extmetadata) for this file page.\nLicenseShortName: CC BY 3.0\nLicense: cc-by-3.0\nLicenseUrl: https://creativecommons.org/licenses/by/3.0\nUsageTerms: Creative Commons Attribution 3.0\nArtist: Donny Ferguson\nCredit: https://www.youtube.com/playlist?list=PLKvBRWfeEHDoil4HGWZbDkdm0HChstJ-C",
+        "captured_at": "2026-12-12T02:55:27Z"
+      },
+      "audio": {
+        "mode": "muted",
+        "reason": "record_kind unknown: not shown to be an unedited event record, so its own sound never airs (bible v2 section e, sot-raw-source); mute B-roll only"
+      },
+      "basis": "Wikimedia Commons file page: CC BY 3.0 (Creative Commons Attribution 3.0)",
+      "in_point": null,
+      "out_point": null,
+      "placement": "Not placed yet: in and out points are filled from the master's edit list when the episode is rendered.",
+      "dispute": "This episode uses \"Donny Ferguson - Streets of Pyongyang, North Korea 1 of 2\" from https://commons.wikimedia.org/wiki/File:Donny_Ferguson_-_Streets_of_Pyongyang,_North_Korea_1_of_2.webm. It is published under the CC BY 3.0 licence (https://creativecommons.org/licenses/by/3.0/), which permits reuse, including commercial reuse, with attribution. The credit it requires is \"Donny Ferguson, via Wikimedia Commons\". The licence was read at https://commons.wikimedia.org/wiki/File:Donny_Ferguson_-_Streets_of_Pyongyang,_North_Korea_1_of_2.webm on 2026-12-12, and the text read is kept with this packet. The file used has the SHA-256 fingerprint 2104a99e8e2bdfb26cf72b5819298fa46523f34c96847103c832e1ddbb6c2abb. Its in and out points in the episode are listed in this packet once the episode is rendered. We are entitled to use it and ask that the claim be released."
+    },
+    {
+      "id": "e37-b9-file-riyadh",
+      "title": "Wadi hanifah - Riyadh - ksa",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Wadi_hanifah_-_Riyadh_-_ksa.webm",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Wadi_hanifah_-_Riyadh_-_ksa.webm",
+      "sha256": "e6f38c1a0c6545d56e38848cd5e8cca8ec664114634b323a437f93f1cca7c93f",
+      "credit": "Abdulkwi, via Wikimedia Commons",
+      "licence": {
+        "id": "cc-by-3.0",
+        "name": "CC BY 3.0",
+        "deed_url": "https://creativecommons.org/licenses/by/3.0/",
+        "legalcode_url": "https://creativecommons.org/licenses/by/3.0/legalcode",
+        "terms": "Anyone may copy, adapt and share the work, including commercially, provided the author is credited, the licence is named and changes are indicated."
+      },
+      "licence_evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Wadi_hanifah_-_Riyadh_-_ksa.webm",
+        "captured_text": "Read from the Wikimedia Commons API (imageinfo extmetadata) for this file page.\nLicenseShortName: CC BY 3.0\nLicense: cc-by-3.0\nLicenseUrl: https://creativecommons.org/licenses/by/3.0\nUsageTerms: Creative Commons Attribution 3.0\nArtist: Abdulkwi\nCredit: Vimeo: wadi hanifah - Riyadh - ksa (view archived source)",
+        "captured_at": "2026-12-12T02:55:30Z"
+      },
+      "audio": {
+        "mode": "muted",
+        "reason": "record_kind unknown: not shown to be an unedited event record, so its own sound never airs (bible v2 section e, sot-raw-source); mute B-roll only"
+      },
+      "basis": "Wikimedia Commons file page: CC BY 3.0 (Creative Commons Attribution 3.0)",
+      "in_point": null,
+      "out_point": null,
+      "placement": "Not placed yet: in and out points are filled from the master's edit list when the episode is rendered.",
+      "dispute": "This episode uses \"Wadi hanifah - Riyadh - ksa\" from https://commons.wikimedia.org/wiki/File:Wadi_hanifah_-_Riyadh_-_ksa.webm. It is published under the CC BY 3.0 licence (https://creativecommons.org/licenses/by/3.0/), which permits reuse, including commercial reuse, with attribution. The credit it requires is \"Abdulkwi, via Wikimedia Commons\". The licence was read at https://commons.wikimedia.org/wiki/File:Wadi_hanifah_-_Riyadh_-_ksa.webm on 2026-12-12, and the text read is kept with this packet. The file used has the SHA-256 fingerprint e6f38c1a0c6545d56e38848cd5e8cca8ec664114634b323a437f93f1cca7c93f. Its in and out points in the episode are listed in this packet once the episode is rendered. We are entitled to use it and ask that the claim be released."
+    },
+    {
+      "id": "e37-b7-signing",
+      "title": "President Trump Signs the Bipartisan American Affordability and Jobs Act into Law",
+      "source_url": "https://commons.wikimedia.org/wiki/File:President_Trump_Signs_the_Bipartisan_American_Affordability_and_Jobs_Act_into_Law.webm",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/President_Trump_Signs_the_Bipartisan_American_Affordability_and_Jobs_Act_into_Law.webm",
+      "sha256": "051cddb1a72bb2dc9f57dea7adcc453296583a955c50a22fb1f60aa184cc1563",
+      "credit": "The White House, via Wikimedia Commons",
+      "licence": {
+        "id": "pd-us-federal",
+        "name": "Public domain (US federal government work)",
+        "deed_url": "https://www.copyright.gov/title17/92chap1.html#105",
+        "legalcode_url": "https://www.law.cornell.edu/uscode/text/17/105",
+        "terms": "A work prepared by an officer or employee of the United States Government as part of their official duties is not protected by copyright in the United States (17 U.S.C. 105)."
+      },
+      "licence_evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:President_Trump_Signs_the_Bipartisan_American_Affordability_and_Jobs_Act_into_Law.webm",
+        "captured_text": "Read from the Wikimedia Commons API (imageinfo extmetadata) for this file page.\nLicenseShortName: Public domain\nLicense: pd\nLicenseUrl: (none)\nUsageTerms: Public domain\nArtist: The White House\nCredit: YouTube: President Trump Signs the Bipartisan American Affordability and Jobs Act into Law – View/save archived versions on archive.org\nBasis category: PD-USGov missing SDC copyright status",
+        "captured_at": "2026-12-12T03:08:48Z"
+      },
+      "basis": "Wikimedia Commons marks the file public domain (category \"PD-USGov missing SDC copyright status\"): a work of the US federal government (17 U.S.C. 105)",
+      "in_point": null,
+      "out_point": null,
+      "placement": "Not placed yet: in and out points are filled from the master's edit list when the episode is rendered.",
+      "dispute": "This episode uses \"President Trump Signs the Bipartisan American Affordability and Jobs Act into Law\" from https://commons.wikimedia.org/wiki/File:President_Trump_Signs_the_Bipartisan_American_Affordability_and_Jobs_Act_into_Law.webm. It is in the public domain: Wikimedia Commons marks the file public domain (category \"PD-USGov missing SDC copyright status\"): a work of the US federal government (17 U.S.C. 105). The licence was read at https://commons.wikimedia.org/wiki/File:President_Trump_Signs_the_Bipartisan_American_Affordability_and_Jobs_Act_into_Law.webm on 2026-12-12, and the text read is kept with this packet. The file used has the SHA-256 fingerprint 051cddb1a72bb2dc9f57dea7adcc453296583a955c50a22fb1f60aa184cc1563. Its in and out points in the episode are listed in this packet once the episode is rendered. We are entitled to use it and ask that the claim be released."
+    }
+  ]
+}

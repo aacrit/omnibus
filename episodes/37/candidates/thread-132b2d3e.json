@@ -1,0 +1,16 @@
+{
+  "schema": "omnibus.asset-candidates/1",
+  "issue": 37,
+  "source": "p1-sourcing-37",
+  "story": "thread-132b2d3e",
+  "note": "Sourcing pass P1 (issue 37), read 2026-12-11 against the pin 7401726 (cutoff 2026-12-06T09:06:29Z). Searches: the capture artifacts of the 23 runs from 30 Nov 02:56 to 8 Dec 16:57 UTC (index and report only; R2 is not configured, so there is no pool for issue 37), Wikimedia Commons uploads from 29 Nov to the cutoff by title, DVIDS images and video published 30 Nov to the cutoff, whitehouse.gov's presidential actions, releases, statements and videos feeds, VOA as captured, kremlin.ru's search. Fit first: a pin names the story key as its beat, why the item shows it, and the span that may air. Nothing here is a rights decision; the fetcher checks every candidate. A picture published after the cutoff is refused for a news part (decision 2026-11-22-t9a-rundown-assets-for-a-v2-rundown), and so is a picture of an event before the week (no FILMED exception yet).",
+  "pins": {},
+  "searched": [
+    "Commons by title: Reko Diq, Balochistan: nothing in the week.",
+    "Capture artifacts (23 runs, 30 Nov to 8 Dec): no item for this story.",
+    "DVIDS (with the API key), images and video published 30 Nov to the cutoff: nothing of this story."
+  ],
+  "gaps": [
+    "No free picture of the attack; ISPR and Pakistan's state media are not adapted."
+  ]
+}

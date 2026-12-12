@@ -1,0 +1,67 @@
+{
+  "schema": "omnibus.asset-candidates/1",
+  "issue": 37,
+  "source": "p1-sourcing-37",
+  "story": "drc-ebola",
+  "note": "Sourcing pass P1 (issue 37), read 2026-12-11 against the pin 7401726 (cutoff 2026-12-06T09:06:29Z). Searches: the capture artifacts of the 23 runs from 30 Nov 02:56 to 8 Dec 16:57 UTC (index and report only; R2 is not configured, so there is no pool for issue 37), Wikimedia Commons uploads from 29 Nov to the cutoff by title, DVIDS images and video published 30 Nov to the cutoff, whitehouse.gov's presidential actions, releases, statements and videos feeds, VOA as captured, kremlin.ru's search. Fit first: a pin names the story key as its beat, why the item shows it, and the span that may air. Nothing here is a rights decision; the fetcher checks every candidate. A picture published after the cutoff is refused for a news part (decision 2026-11-22-t9a-rundown-assets-for-a-v2-rundown), and so is a picture of an event before the week (no FILMED exception yet).",
+  "pins": {
+    "e37-b5-file-kinshasa": [
+      {
+        "tier": 1,
+        "adapter": "commons",
+        "ref": "File:Hyperlapse Kinshasa mars 2020.webm",
+        "fit": {
+          "beat": "drc-ebola",
+          "why": "File footage, not this week's outbreak: a hyperlapse over Kinshasa at dusk on 7 March 2020 (Mamadou sacko, own work, CC BY-SA 4.0, Wiki Loves Africa 2020). Kinshasa is the DRC's capital, not Ituri where the outbreak is: the label says so. Labelled FILE FOOTAGE · KINSHASA, 2020. The span stops at 6 s, before the frame goes dark.",
+          "in_s": 0,
+          "out_s": 6
+        },
+        "file_footage": {
+          "date": "2020-03-07",
+          "place": "Kinshasa"
+        }
+      }
+    ]
+  },
+  "searched": [
+    "Commons by title: Ebola: two maps, both uploaded 7 Dec, after the cutoff.",
+    "cdc.gov's current-situation page: last updated 11 Dec, after the cutoff (a Wayback capture inside the week would be its date witness; none was pinned in this pass).",
+    "Capture artifacts (23 runs, 30 Nov to 8 Dec): no item for this story.",
+    "DVIDS (with the API key), images and video published 30 Nov to the cutoff: nothing of this story."
+  ],
+  "gaps": [
+    "No picture of the outbreak or the vaccine trial on a fetcher host in the week. WHO's pictures are not adapted."
+  ],
+  "awaiting_review": {
+    "e37-b5-file-kinshasa": {
+      "for": "none for the fetcher (own work, not a YouTube or Vimeo transfer); the fetch itself waits on C: space",
+      "staged": {
+        "file": "C:/omnibus-media/37/review/e37-b5-file-kinshasa/e37-b5-file-kinshasa.webm (the Commons original, sha1 a13d780316547342abb8c5809d2aa5ac897083d6)",
+        "duration_s": 15.2,
+        "contact_sheet": {
+          "path": "C:/omnibus-media/37/review/e37-b5-file-kinshasa/contact_sheet.png",
+          "sha256": "5911819254ab0a43e619132e694d2b96fa17c134cb9712b74a27f6cff39e668d",
+          "frames": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ]
+        }
+      },
+      "cuts_found": {
+        "times": [],
+        "threshold": 0.2,
+        "method": "ffmpeg select=gt(scene,0.2) over the whole file, null output"
+      }
+    }
+  },
+  "file_footage_pass": {
+    "at": "2026-12-11",
+    "decision": "docs/decisions/2026-12-11-p1-file-footage-is-labelled-b-roll.md"
+  }
+}

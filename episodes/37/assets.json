@@ -1,0 +1,653 @@
+{
+  "schema": "omnibus.asset-requests/1",
+  "issue": 37,
+  "source": "rundown.json asset_requests, resolved by node scripts/rights.mjs resolve",
+  "requests": [
+    {
+      "id": "e37-lead-colonel",
+      "kind": "footage",
+      "for": "lead",
+      "title": "Friday 5 Dec: a US Army colonel's statement to the press after Nidal Hasan's execution, at the lectern.",
+      "fallback": {
+        "tier": 4,
+        "text": "tier 4: the locator, Fort Hood; the narrator attributes"
+      },
+      "candidates": [],
+      "not_fetched": [
+        {
+          "tier": 1,
+          "host": "commons",
+          "reason": "excluded on review: File:Colonel provides update following the execution of Nidal Hasan.webm: a broadcaster's copy, not the Army's release: the sourcing pass's contact sheet (30 frames, one every 14 s over 0 to 411 s) shows KXXV 25 ABC's bug, its weather panel, a news ticker and QR-code calls to action in every frame. The Commons page credits 'COL' and a YouTube upload (vq3imBzTwxY); the ..."
+        }
+      ]
+    },
+    {
+      "id": "e37-p3-echo-map",
+      "kind": "document",
+      "for": "package_3",
+      "title": "Monday 30 Nov: the European Commission's ECHO Daily Map of the EU's civil protection and humanitarian aid response in Gaza.",
+      "fallback": {
+        "tier": 4,
+        "text": "tier 4: the locator, Gaza; the narrator attributes"
+      },
+      "candidates": [
+        {
+          "adapter": "commons",
+          "ref": "File:20261130 Gaza UCPM EU humanitarian aid response DM.pdf",
+          "tier": 5,
+          "pinned": true,
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "fit": {
+            "beat": "gaza-stabilization-force",
+            "why": "The European Commission's ECHO Daily Map of 30 Nov, its own title 'Gaza | UCPM and EU humanitarian aid response': the EU's record of the humanitarian response in Gaza on the day Israel approved the stabilization force's pilot deployment. A document, for the rostrum or the reader; it says nothing of the force itself."
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-b3-order",
+      "kind": "document",
+      "for": "brief_3",
+      "title": "Thursday 4 Dec (US time): the executive order renaming geographic features in California for John Wayne, as the White House published it.",
+      "fallback": {
+        "tier": 5,
+        "text": "tier 5: typeset from the text the White House published"
+      },
+      "candidates": [
+        {
+          "adapter": "gov",
+          "ref": "https://www.whitehouse.gov/presidential-actions/2026/12/renaming-geographic-features-in-the-state-of-california-to-preserve-the-legacy-of-american-icon-john-wayne-5f4c/",
+          "tier": 5,
+          "pinned": true,
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "fit": {
+            "beat": "thread-12df5baf",
+            "why": "The executive order itself, 'Renaming Geographic Features in the State of California to Preserve the Legacy of American Icon John Wayne', as the White House published it on 5 Dec at 01:40 UTC (a US federal work): the typeset page the reader quotes."
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-b7-signing",
+      "kind": "footage",
+      "for": "brief_7",
+      "title": "Wednesday 3 Dec: Trump signs the Bipartisan American Affordability and Jobs Act at the Department of the Interior (the White House's record of the event).",
+      "fallback": {
+        "tier": 4,
+        "text": "tier 4: the locator, Washington"
+      },
+      "candidates": [
+        {
+          "adapter": "commons",
+          "ref": "File:President Trump Signs the Bipartisan American Affordability and Jobs Act into Law.webm",
+          "tier": 1,
+          "pinned": true,
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "fit": {
+            "beat": "us-permitting-act",
+            "why": "The White House's own record of the signing at the Department of the Interior on Wednesday 3 Dec: from 2244 s Trump at the desk signs the Bipartisan American Affordability and Jobs Act with the bill's sponsors standing behind him, one continuous shot to 2304 s. The span starts after his remarks at the lectern and stops before the wide shots and the end card ('Thank you for joining', from about 2480 s). The burned-in call to action is masked under the founder's ruling of 2026-12-11 (docs/decisions/2026-12-11-p1-the-signing-videos-call-to-action-is-masked.md); the shot is alteration-marked.",
+            "in_s": 2244,
+            "out_s": 2304
+          },
+          "record_kind": {
+            "kind": "remarks",
+            "by": "verifier",
+            "at": "2026-12-11",
+            "why": "The White House's own uncut livestream, opening on a title card and closing on a sign-off card; one continuous camera from the lectern remarks through the signing (2244-2304s, no cuts, ffmpeg scene>0.2) into the post-signing handshakes; no cutaway, narration or music bed over the event."
+          },
+          "marks_checked": {
+            "marks": [
+              "TEXT \"POTUS\" TO 45470 FOR WHITE HOUSE UPDATES banner, lower third, with The White House and APP.GOV in its blue foot",
+              "QR code at the right end of the banner"
+            ],
+            "reviewed": {
+              "by": "verifier",
+              "at": "2026-12-11T19:40:00Z",
+              "frames": [
+                2244,
+                2246.5,
+                2249,
+                2251.5,
+                2254,
+                2256.5,
+                2259,
+                2261.5,
+                2264,
+                2266.5,
+                2269,
+                2271.5,
+                2274,
+                2276.5,
+                2279,
+                2281.5,
+                2284,
+                2286.5,
+                2289,
+                2291.5,
+                2294,
+                2296.5,
+                2299,
+                2301.5,
+                2304
+              ],
+              "contact_sheet": {
+                "path": "C:/omnibus-media/37/review/e37-b7-signing/contact_sheet.png",
+                "sha256": "829cd630937f0476de7fa8d813b26cf04e7ed546f4ffbdc740788cff383f22f6"
+              },
+              "cuts": {
+                "times": [],
+                "threshold": 0.2,
+                "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+                "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev",
+                "span": [
+                  2244,
+                  2304
+                ]
+              }
+            },
+            "mask": {
+              "covers": [
+                "TEXT \"POTUS\" TO 45470 FOR WHITE HOUSE UPDATES banner, lower third, with The White House and APP.GOV in its blue foot",
+                "QR code at the right end of the banner"
+              ],
+              "region": {
+                "x": 60,
+                "y": 875,
+                "w": 1800,
+                "h": 150
+              }
+            }
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-b7-release",
+      "kind": "document",
+      "for": "brief_7",
+      "title": "The White House's release on the signing of the Bipartisan American Affordability and Jobs Act, published 4 Dec at 01:39 UTC.",
+      "fallback": {
+        "tier": 5,
+        "text": "tier 5: typeset from the release"
+      },
+      "candidates": [
+        {
+          "adapter": "gov",
+          "ref": "https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/",
+          "tier": 5,
+          "pinned": true,
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "fit": {
+            "beat": "us-permitting-act",
+            "why": "The White House's release 'President Trump Signs Landmark Permitting Reform to Cut Energy Bills and Get America Building Again', published 4 Dec at 01:39 UTC (a US federal work): the record that the act was signed, for the reader; its claims are the White House's and are attributed as such."
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-lead-army-release",
+      "kind": "document",
+      "for": "lead",
+      "title": "Saturday 5 Dec: the Army's release 'Army Carries Out Lawful Sentence of Condemned Prisoner Nidal Hasan', the record of the execution in the Army's own words.",
+      "fallback": {
+        "tier": 5,
+        "text": "tier 5: typeset from the Army's release"
+      },
+      "candidates": [
+        {
+          "adapter": "gov",
+          "ref": "https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan",
+          "tier": 5,
+          "pinned": true,
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "fit": {
+            "beat": "thread-6a8aac34",
+            "why": "The Army's own release of 5 Dec (published 19:20 UTC): the Corrections Brigade carried out the sentence at Fort Hood, the time of death, the witnesses. A document for the reader, attributed to the Army; no picture, and none of the execution is shown. Founder ruling 2026-12-11 (docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md)."
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-lead-court-order",
+      "kind": "document",
+      "for": "lead",
+      "title": "Friday 5 Dec: the Supreme Court's order in Hasan v. Sergent (26-6325, 26A800) denying the stay of execution and certiorari.",
+      "fallback": {
+        "tier": 5,
+        "text": "tier 5: typeset from the Court's order"
+      },
+      "candidates": [
+        {
+          "adapter": "wayback",
+          "ref": "https://web.archive.org/web/20261206000536/https://www.supremecourt.gov/orders/ordersofthecourt/26",
+          "tier": 5,
+          "pinned": true,
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "media": "https://www.supremecourt.gov/orders/courtorders/120526zr_5h26.pdf",
+          "fit": {
+            "beat": "thread-6a8aac34",
+            "why": "The Court's miscellaneous order of 5 Dec, 'Order in pending case Hasan, Nidal M. v. Sergent, Commandant, USDB' (26-6325, 26A800): 'The application for stay of execution of sentence of death ... is denied. The petition for a writ of certiorari is denied.' Taken from supremecourt.gov; the Wayback capture of the orders page at 00:05 UTC on 6 Dec witnesses that the page named it before the cutoff. Founder ruling 2026-12-11 (docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md)."
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-b1-transcript",
+      "kind": "document",
+      "for": "brief_1",
+      "title": "Wednesday 2 Dec: the official transcript of the argument in Viramontes v. Cook County (25-238), as the Court published it.",
+      "fallback": {
+        "tier": 5,
+        "text": "tier 5: typeset from the transcript"
+      },
+      "candidates": [
+        {
+          "adapter": "wayback",
+          "ref": "https://web.archive.org/web/20261205122554/https://www.supremecourt.gov/oral_arguments/argument_transcript/2026",
+          "tier": 5,
+          "pinned": true,
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "media": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-238_jiek.pdf",
+          "fit": {
+            "beat": "scotus-ar15-bans",
+            "why": "The official transcript of the argument in Viramontes v. Cook County (25-238), argued 2 Dec: the justices' questions in their own words, for the reader. Taken from supremecourt.gov; the capture of the transcripts page at 12:25 UTC on 5 Dec witnesses it was public before the cutoff (the PDF's Last-Modified is 3 Dec 15:18 UTC). Founder ruling 2026-12-11 (docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md)."
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-b1-audio",
+      "kind": "sound",
+      "for": "brief_1",
+      "title": "Wednesday 2 Dec: the Court's own recording of the argument in Viramontes v. Cook County (25-238). The Court releases argument audio, never video.",
+      "fallback": {
+        "tier": 5,
+        "text": "tier 5: the transcript, read"
+      },
+      "candidates": [
+        {
+          "adapter": "wayback",
+          "ref": "https://web.archive.org/web/20261205112939/https://www.supremecourt.gov/oral_arguments/audio/2026/25-238",
+          "tier": 5,
+          "pinned": true,
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "media": "https://www.supremecourt.gov/media/audio/mp3files/25-238.mp3",
+          "fit": {
+            "beat": "scotus-ar15-bans",
+            "why": "The Court's own recording of the 2 Dec argument in Viramontes v. Cook County. The Court releases argument audio, never video: a brief may play a justice's question over a still or the transcript, attributed SUPREME COURT AUDIO. The capture of the case's audio page at 11:29 UTC on 5 Dec witnesses it was public before the cutoff. Founder ruling 2026-12-11 (docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md)."
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-b6-doj-release",
+      "kind": "document",
+      "for": "brief_6",
+      "title": "Friday 4 Dec: the Justice Department's release on John Bolton's sentence.",
+      "fallback": {
+        "tier": 5,
+        "text": "tier 5: typeset from the release"
+      },
+      "candidates": [
+        {
+          "adapter": "gov",
+          "ref": "https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act",
+          "tier": 5,
+          "pinned": true,
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "fit": {
+            "beat": "thread-1746d5f2",
+            "why": "The Justice Department's release of 4 Dec (20:30 UTC), 'Former U.S. National Security Advisor John R. Bolton II Sentenced for Violating Espionage Act': six months in prison and a $2.25 million fine. A document for the reader, attributed to the Justice Department. Founder ruling 2026-12-11 (docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md)."
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-p4-file-tiananmen",
+      "kind": "footage",
+      "for": "package_4",
+      "title": "File b-roll of Beijing, 2011, labelled as file (founder ruling 2026-12-11): never this week's event.",
+      "fallback": {
+        "tier": 4,
+        "text": "tier 4: the locator, Beijing"
+      },
+      "candidates": [
+        {
+          "adapter": "commons",
+          "ref": "File:Touristing the Tiananmen Square - first look around.webm",
+          "tier": 1,
+          "pinned": true,
+          "window": {
+            "from": "2000-01-01",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "fit": {
+            "beat": "thread-20885894",
+            "why": "File footage, not this week's visit: Tiananmen Square in Beijing on 29 April 2011, a tourist's handheld walk (Rose Abrams, own work, no sound). Labelled FILE FOOTAGE · BEIJING, 2011. The span stops before the first cut at 15.349 s.",
+            "in_s": 0,
+            "out_s": 15.3
+          },
+          "file_footage": {
+            "date": "2011-04-29",
+            "place": "Beijing"
+          },
+          "marks_checked": {
+            "marks": [],
+            "reviewed": {
+              "by": "verifier",
+              "at": "2026-12-11T19:40:00Z",
+              "frames": [
+                0,
+                2,
+                4,
+                6,
+                8,
+                10,
+                12,
+                14,
+                16,
+                18,
+                20,
+                22,
+                24,
+                26,
+                28
+              ],
+              "contact_sheet": {
+                "path": "C:/omnibus-media/37/review/e37-p4-file-tiananmen/contact_sheet.png",
+                "sha256": "be91ac06886a6f9d56f00ae9fbcacfd8461d041be0a69afbae3a7c2c11c0ed5e"
+              },
+              "cuts": {
+                "times": [],
+                "threshold": 0.2,
+                "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+                "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev",
+                "span": [
+                  0,
+                  15.3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-p4-file-pyongyang-drive",
+      "kind": "footage",
+      "for": "package_4",
+      "title": "File b-roll of Pyongyang, 2012, labelled as file (founder ruling 2026-12-11): never this week's event.",
+      "fallback": {
+        "tier": 4,
+        "text": "tier 4: the locator, Pyongyang"
+      },
+      "candidates": [
+        {
+          "adapter": "commons",
+          "ref": "File:Driving through Pyongyang.webm",
+          "tier": 1,
+          "pinned": true,
+          "window": {
+            "from": "2000-01-01",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "fit": {
+            "beat": "thread-20885894",
+            "why": "File footage, not this week's visit: a drive through Pyongyang on 27 October 2012 (Pedro Queiroz, CC BY 3.0, licence reviewed on Commons). Labelled FILE FOOTAGE · PYONGYANG, 2012. One shot.",
+            "in_s": 0,
+            "out_s": 28.122
+          },
+          "file_footage": {
+            "date": "2012-10-27",
+            "place": "Pyongyang"
+          },
+          "marks_checked": {
+            "marks": [],
+            "reviewed": {
+              "by": "verifier",
+              "at": "2026-12-11T19:40:00Z",
+              "frames": [
+                0,
+                2,
+                4,
+                6,
+                8,
+                10,
+                12,
+                14,
+                16,
+                18,
+                20,
+                22,
+                24,
+                26,
+                28
+              ],
+              "contact_sheet": {
+                "path": "C:/omnibus-media/37/review/e37-p4-file-pyongyang-drive/contact_sheet.png",
+                "sha256": "bfb91cfc8686aa101b01e48d193467413de9f507507db2e40b4787f701562b19"
+              },
+              "cuts": {
+                "times": [],
+                "threshold": 0.2,
+                "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+                "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev",
+                "span": [
+                  0,
+                  28.122
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-p4-file-pyongyang-streets",
+      "kind": "footage",
+      "for": "package_4",
+      "title": "File b-roll of Pyongyang, 2017, labelled as file (founder ruling 2026-12-11): never this week's event.",
+      "fallback": {
+        "tier": 4,
+        "text": "tier 4: the locator, Pyongyang"
+      },
+      "candidates": [
+        {
+          "adapter": "commons",
+          "ref": "File:Donny Ferguson - Streets of Pyongyang, North Korea 1 of 2.webm",
+          "tier": 1,
+          "pinned": true,
+          "window": {
+            "from": "2000-01-01",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "fit": {
+            "beat": "thread-20885894",
+            "why": "File footage, not this week's visit: streets of Pyongyang on 27 February 2017 (Donny Ferguson, CC BY 3.0). Labelled FILE FOOTAGE · PYONGYANG, 2017. One shot.",
+            "in_s": 0,
+            "out_s": 14.864
+          },
+          "file_footage": {
+            "date": "2017-02-27",
+            "place": "Pyongyang"
+          },
+          "marks_checked": {
+            "marks": [],
+            "reviewed": {
+              "by": "verifier",
+              "at": "2026-12-11T19:40:00Z",
+              "frames": [
+                0,
+                2,
+                4,
+                6,
+                8,
+                10,
+                12,
+                14
+              ],
+              "contact_sheet": {
+                "path": "C:/omnibus-media/37/review/e37-p4-file-pyongyang-streets/contact_sheet.png",
+                "sha256": "1f1b876a0fac316de6d1637a17c31cde08f8bbe0a064de7b9b7a1af129fc86b8"
+              },
+              "cuts": {
+                "times": [],
+                "threshold": 0.2,
+                "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+                "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev",
+                "span": [
+                  0,
+                  14.864
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-b5-file-kinshasa",
+      "kind": "footage",
+      "for": "brief_5",
+      "title": "File b-roll of Kinshasa, 2020, labelled as file (founder ruling 2026-12-11): never this week's event.",
+      "fallback": {
+        "tier": 4,
+        "text": "tier 4: the locator, Kinshasa"
+      },
+      "candidates": [
+        {
+          "adapter": "commons",
+          "ref": "File:Hyperlapse Kinshasa mars 2020.webm",
+          "tier": 1,
+          "pinned": true,
+          "window": {
+            "from": "2000-01-01",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "fit": {
+            "beat": "drc-ebola",
+            "why": "File footage, not this week's outbreak: a hyperlapse over Kinshasa at dusk on 7 March 2020 (Mamadou sacko, own work, CC BY-SA 4.0, Wiki Loves Africa 2020). Kinshasa is the DRC's capital, not Ituri where the outbreak is: the label says so. Labelled FILE FOOTAGE · KINSHASA, 2020. The span stops at 6 s, before the frame goes dark.",
+            "in_s": 0,
+            "out_s": 6
+          },
+          "file_footage": {
+            "date": "2020-03-07",
+            "place": "Kinshasa"
+          }
+        }
+      ],
+      "not_fetched": []
+    },
+    {
+      "id": "e37-b9-file-riyadh",
+      "kind": "footage",
+      "for": "brief_9",
+      "title": "File b-roll of Riyadh, 2015, labelled as file (founder ruling 2026-12-11): never this week's event.",
+      "fallback": {
+        "tier": 4,
+        "text": "tier 4: the locator, Riyadh"
+      },
+      "candidates": [
+        {
+          "adapter": "commons",
+          "ref": "File:Wadi hanifah - Riyadh - ksa.webm",
+          "tier": 1,
+          "pinned": true,
+          "window": {
+            "from": "2000-01-01",
+            "to": "2026-12-06T09:06:29Z"
+          },
+          "fit": {
+            "beat": "thread-f7a0b136",
+            "why": "File footage, not this week's interceptions: Wadi Hanifah in Riyadh on 24 August 2015 (Abdulkwi, CC BY 3.0 from Vimeo, licence reviewed on Commons). Labelled FILE FOOTAGE · RIYADH, 2015. One shot.",
+            "in_s": 0,
+            "out_s": 30.809
+          },
+          "file_footage": {
+            "date": "2015-08-24",
+            "place": "Riyadh"
+          },
+          "marks_checked": {
+            "marks": [],
+            "reviewed": {
+              "by": "verifier",
+              "at": "2026-12-11T19:40:00Z",
+              "frames": [
+                0,
+                2,
+                4,
+                6,
+                8,
+                10,
+                12,
+                14,
+                16,
+                18,
+                20,
+                22,
+                24,
+                26,
+                28,
+                30
+              ],
+              "contact_sheet": {
+                "path": "C:/omnibus-media/37/review/e37-b9-file-riyadh/contact_sheet.png",
+                "sha256": "5ba1f6252b04f9bed535b2d4286e3827d2e4f6b17cc037b0f166d4de962e6352"
+              },
+              "cuts": {
+                "times": [],
+                "threshold": 0.2,
+                "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+                "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev",
+                "span": [
+                  0,
+                  30.809
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "not_fetched": []
+    }
+  ]
+}

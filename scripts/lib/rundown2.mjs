@@ -433,6 +433,13 @@ export function footageByStory(groups, { ledger = null, pool = null } = {}) {
         rec.no_duration.push(it.id);
         continue;
       }
+      // Labelled file b-roll never sets a story's shape (founder ruling 2026-12-11,
+      // docs/decisions/2026-12-11-file-footage-never-sets-a-story-s-shape.md): it is listed apart, as cutaways.
+      if (it.file_footage) {
+        (rec.file_footage ??= []).push({ id: it.id, seconds: s });
+        rec.file_seconds = round6((rec.file_seconds ?? 0) + s);
+        continue;
+      }
       rec.items.push({ id: it.id, seconds: s });
       rec.seconds = round6(rec.seconds + s);
     }
@@ -501,7 +508,9 @@ export function buildRundown({ desk, archive, briefs, edit = null, ledger = null
       entities,
       primary_sources: [...(e.primary_sources ?? [])],
       footage_cleared_s: f.seconds,
-      footage: { items: f.items, refused: f.refused, unconfirmed: f.unconfirmed, no_duration: f.no_duration },
+      // Labelled file b-roll, apart from the count that sets the shape; present only when a story has any.
+      ...(f.file_footage ? { file_footage_s: f.file_seconds } : {}),
+      footage: { items: f.items, refused: f.refused, unconfirmed: f.unconfirmed, no_duration: f.no_duration, ...(f.file_footage ? { file_footage: f.file_footage } : {}) },
       mechanisms: [...(e.mechanisms ?? [])],
       coi: coi.length > 0,
       ...(coi.length ? { coi_match: coi } : {}),

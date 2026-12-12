@@ -154,6 +154,12 @@ async function resolvePin(pin, step, { http, echoPick }) {
     if (!String(pin.dot_label?.text ?? "").trim() || !String(pin.dot_label?.why ?? "").trim()) throw new Error(`pin ${pin.ref}: dot_label must be { text, why }`);
     c.dot_label = { text: clip(String(pin.dot_label.text), 120), why: clip(String(pin.dot_label.why), 600) };
   }
+  // Labelled file b-roll (P1, founder ruling 2026-12-11): the footage's own date and place; the file-footage lint holds it.
+  if (pin.file_footage !== undefined) {
+    const ff = pin.file_footage;
+    if (!/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(String(ff?.date ?? "")) || !String(ff?.place ?? "").trim()) throw new Error(`pin ${pin.ref}: file_footage must be { date, place } (the footage's own date, YYYY[-MM[-DD]], and place)`);
+    c.file_footage = { date: String(ff.date), place: clip(String(ff.place), 120) };
+  }
   // Whether the file shows bodies, and the seconds that do, which the fit must leave out (CoS ruling, rights fix round 4).
   if (pin.shows_bodies !== undefined) {
     if (typeof pin.shows_bodies !== "boolean") throw new Error(`pin ${pin.ref}: shows_bodies must be true or false`);

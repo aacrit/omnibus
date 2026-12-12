@@ -74,13 +74,17 @@ export function witnessOf(captureUrl) {
   };
 }
 
-/** Pure: the candidate a captured page describes. */
-export function parseCapturePage(html, { ref, kind, capturedAt }) {
+/**
+ * Pure: the candidate a captured page describes. media, when pinned, is a file the captured federal page names
+ * on the same body's host (a Court transcript its listing links): it is taken from that host, and the capture
+ * witnesses that the page named it by the capture time (P1, 2026-12-11).
+ */
+export function parseCapturePage(html, { ref, kind, capturedAt, media = null }) {
   const witness = witnessOf(ref);
   if (!witness) return { status: "not_found", reason: `"${clip(ref, 120)}" is not a dated Wayback capture address` };
   const host = hostOf(witness.original_url);
   if (isFederalHost(host)) {
-    const r = parseFederalPage(html, { pageUrl: witness.original_url, kind, capturedAt, witness });
+    const r = parseFederalPage(html, { pageUrl: witness.original_url, kind, capturedAt, witness, media });
     if (r.status === "ok") r.candidate.ref = ref;
     return r;
   }
@@ -120,10 +124,10 @@ export function parseCapturePage(html, { ref, kind, capturedAt }) {
   };
 }
 
-export async function lookup(ref, { http, now = () => new Date(), kind = "document" }) {
+export async function lookup(ref, { http, now = () => new Date(), kind = "document", candidate = {} }) {
   const witness = witnessOf(ref);
   if (!witness) return { status: "not_found", reason: `"${clip(ref, 120)}" is not a dated Wayback capture address` };
   const page = await http.getText(witness.raw_url);
   if (page.status !== "ok") return { status: "not_found", reason: `not captured: the Wayback Machine holds no capture at ${witness.capture_url}` };
-  return parseCapturePage(page.text, { ref, kind, capturedAt: isoSecond(now().toISOString()) });
+  return parseCapturePage(page.text, { ref, kind, capturedAt: isoSecond(now().toISOString()), media: candidate.media ?? null });
 }

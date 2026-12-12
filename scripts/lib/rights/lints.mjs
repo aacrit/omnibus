@@ -11,7 +11,7 @@
 
 import { isAllowedUrl, isOwnUrl } from "./http.mjs";
 import { EDITORIAL_USE, FAIR_USE, MARKS_REVIEWERS, OGL, OWN_ADAPTER, OWN_PROPERTY, aiSignals, deniedBy, bodiesProblems, licenceProblems, marksProblems } from "./licences.mjs";
-import { ledgerTranscriptProblems, partyLabelProblems, recordKindProblems } from "./records.mjs";
+import { fileFootageProblems, ledgerTranscriptProblems, partyLabelProblems, recordKindProblems } from "./records.mjs";
 import { sourceRefusals } from "./sources.mjs";
 import { STATE_TERMS } from "./state-terms.mjs";
 import { validateLedger } from "./ledger.mjs";
@@ -19,7 +19,7 @@ import { captureProblems } from "./own-pages.mjs";
 import { buildDisputePacket, serialisePacket } from "./disputes.mjs";
 import { DOW_DISCLOSURE, RESTRICTIONS_PAGE } from "./adapters/dvids.mjs";
 
-export const RULES = ["rights-ledger-schema", "licence-allowlist", "licence-evidence", "ai-generated-share-zero", "fair-use-refused", "published-by-edition", "record-kind", "party-label-recorded", "transcript-class", "disputes-generated"];
+export const RULES = ["rights-ledger-schema", "licence-allowlist", "licence-evidence", "ai-generated-share-zero", "fair-use-refused", "published-by-edition", "record-kind", "party-label-recorded", "transcript-class", "file-footage", "disputes-generated"];
 
 /** A recorded address: https, or plain http on kremlin.ru's hosts (http.mjs PLAIN_HTTP_HOSTS). */
 export const RECORD_URL = /^(?:https:\/\/\S+|http:\/\/(?:en\.|static\.)?kremlin\.ru\/\S+)$/;
@@ -49,6 +49,14 @@ export function stateTermsProblems(it, { terms = STATE_TERMS } = {}) {
 /** record-kind (T5): every footage item states its kind; a kind that may not feed SOT airs muted. */
 export function lintRecordKind(ledger) {
   return ledger.items.flatMap((it) => recordKindProblems(it, { issue: ledger.issue }).map((m) => f("record-kind", it.id, m)));
+}
+
+/**
+ * file-footage (P1, founder ruling 2026-12-11): labelled file b-roll carries its own date and place, a date on the
+ * record, a date before the week's window (when the episode's window is known), and a fit that says file.
+ */
+export function lintFileFootage(ledger, { window = null } = {}) {
+  return ledger.items.flatMap((it) => fileFootageProblems(it, { window }).map((m) => f("file-footage", it.id, m)));
 }
 
 /** party-label-recorded (T5): a state channel's item names its releasing body, and every label reads RELEASED BY <body>. */
@@ -232,10 +240,10 @@ export function lintAiGeneratedShareZero(ledger, { shots = [] } = {}) {
 }
 
 /** Every finding for one episode: schema first (the other lints need a valid ledger), then the three rights lints and the packet. */
-export function lintEpisode({ ledger, ledgerText, disputesText, now, shots }) {
+export function lintEpisode({ ledger, ledgerText, disputesText, now, shots, window = null }) {
   const schema = validateLedger(ledger).map((p) => f("rights-ledger-schema", "-", p));
   if (schema.length) return schema;
-  const out = [...lintLicenceAllowlist(ledger), ...lintLicenceEvidence(ledger, { now }), ...lintAiGeneratedShareZero(ledger, { shots }), ...lintFairUseRefused(ledger), ...lintPublishedByEdition(ledger), ...lintRecordKind(ledger), ...lintPartyLabelRecorded(ledger), ...lintTranscripts(ledger)];
+  const out = [...lintLicenceAllowlist(ledger), ...lintLicenceEvidence(ledger, { now }), ...lintAiGeneratedShareZero(ledger, { shots }), ...lintFairUseRefused(ledger), ...lintPublishedByEdition(ledger), ...lintRecordKind(ledger), ...lintPartyLabelRecorded(ledger), ...lintTranscripts(ledger), ...lintFileFootage(ledger, { window })];
   const expected = serialisePacket(buildDisputePacket(ledger, ledgerText));
   if (disputesText == null) out.push(f("disputes-generated", "-", "disputes.json is missing; run node scripts/rights.mjs packet <issue>"));
   else if (disputesText.replace(/\r\n/g, "\n") !== expected) {

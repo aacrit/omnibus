@@ -1,0 +1,84 @@
+{
+  "schema": "omnibus.asset-candidates/1",
+  "issue": 37,
+  "source": "p1-sourcing-37",
+  "story": "thread-f7a0b136",
+  "note": "Sourcing pass P1 (issue 37), read 2026-12-11 against the pin 7401726 (cutoff 2026-12-06T09:06:29Z). Searches: the capture artifacts of the 23 runs from 30 Nov 02:56 to 8 Dec 16:57 UTC (index and report only; R2 is not configured, so there is no pool for issue 37), Wikimedia Commons uploads from 29 Nov to the cutoff by title, DVIDS images and video published 30 Nov to the cutoff, whitehouse.gov's presidential actions, releases, statements and videos feeds, VOA as captured, kremlin.ru's search. Fit first: a pin names the story key as its beat, why the item shows it, and the span that may air. Nothing here is a rights decision; the fetcher checks every candidate. A picture published after the cutoff is refused for a news part (decision 2026-11-22-t9a-rundown-assets-for-a-v2-rundown), and so is a picture of an event before the week (no FILMED exception yet).",
+  "pins": {
+    "e37-b9-file-riyadh": [
+      {
+        "tier": 1,
+        "adapter": "commons",
+        "ref": "File:Wadi hanifah - Riyadh - ksa.webm",
+        "fit": {
+          "beat": "thread-f7a0b136",
+          "why": "File footage, not this week's interceptions: Wadi Hanifah in Riyadh on 24 August 2015 (Abdulkwi, CC BY 3.0 from Vimeo, licence reviewed on Commons). Labelled FILE FOOTAGE · RIYADH, 2015. One shot.",
+          "in_s": 0,
+          "out_s": 30.809
+        },
+        "file_footage": {
+          "date": "2015-08-24",
+          "place": "Riyadh"
+        },
+        "marks_checked": {
+          "marks": [],
+          "reviewed": {
+            "by": "verifier",
+            "at": "2026-12-11T19:40:00Z",
+            "frames": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30
+            ],
+            "contact_sheet": {
+              "path": "C:/omnibus-media/37/review/e37-b9-file-riyadh/contact_sheet.png",
+              "sha256": "5ba1f6252b04f9bed535b2d4286e3827d2e4f6b17cc037b0f166d4de962e6352"
+            },
+            "cuts": {
+              "times": [],
+              "threshold": 0.2,
+              "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+              "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev",
+              "span": [
+                0,
+                30.809
+              ]
+            }
+          }
+        },
+        "marks_note": "the verifier's review of 2026-12-11, relayed by the coordinator and recorded as given; the sourcer signed nothing"
+      }
+    ]
+  },
+  "not_taken": [
+    {
+      "ref": "File:Riyadh's Al Faisaliah Tower damaged by drone December 6, 2026.webp",
+      "why": "Credited to SPA (the Saudi Press Agency) under CC BY-SA 4.0 by its uploader; state media without reviewed terms, and uploaded 8 Dec, after the cutoff. Not pinned."
+    }
+  ],
+  "searched": [
+    "Commons by title: Riyadh, Houthi, Saudi: one SPA photograph uploaded after the cutoff.",
+    "Capture artifacts (23 runs, 30 Nov to 8 Dec): no item for this story.",
+    "DVIDS (with the API key), images and video published 30 Nov to the cutoff: nothing of this story."
+  ],
+  "gaps": [
+    "No free picture of the interceptions on a fetcher host by the cutoff."
+  ],
+  "file_footage_pass": {
+    "at": "2026-12-11",
+    "decision": "docs/decisions/2026-12-11-p1-file-footage-is-labelled-b-roll.md"
+  }
+}

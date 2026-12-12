@@ -33,16 +33,31 @@ export function parseShowinfo(stderr) {
 }
 
 /**
+ * ffmpeg's arguments for the scene filter over [fromS, toS]. seek (the default, CoS go-ahead 2026-12-11,
+ * docs/decisions/2026-12-11-p1-scene-cuts-seek-on-input.md): decoding starts at the keyframe before fromS
+ * (`-ss` on input) instead of at 0, so a late span of a long file is read in seconds; `-copyts -start_at_zero`
+ * keeps every frame on the clock the decode-from-0 path uses (seconds into the file, the file's start at 0),
+ * and trim=start still drops the frames before fromS, so the scene filter sees the same frames and the same
+ * first frame. seek false is the decode-from-0 path, kept for the equivalence tests.
+ */
+export function cutArgs(file, { fromS = 0, toS = null, threshold = SCENE_THRESHOLD, seek = true } = {}) {
+  const from = Number(fromS) || 0;
+  // Gentle on the laptop: two decode threads, one process at a time (spawnSync), only the aired span.
+  const args = ["-hide_banner", "-nostats", "-v", "info", "-threads", "2"];
+  if (seek && from > 0) args.push("-ss", String(from), "-copyts", "-start_at_zero");
+  if (Number.isFinite(toS)) args.push("-to", String(toS));
+  args.push("-i", String(file), "-an", "-sn", "-threads", "2", "-filter_threads", "1", "-vf", `trim=start=${from},select='gt(scene,${threshold})',showinfo`, "-f", "null", "-");
+  return args;
+}
+
+/**
  * The cuts of `file` inside [fromS, toS] (toS null: the end of the file), found by ffmpeg.
  * Returns { times, threshold, method, ffmpeg, span } or throws with ffmpeg's own words.
  */
-export function detectCuts(file, { fromS = 0, toS = null, threshold = SCENE_THRESHOLD, env = process.env } = {}) {
+export function detectCuts(file, { fromS = 0, toS = null, threshold = SCENE_THRESHOLD, env = process.env, seek = true } = {}) {
   const version = ffmpegVersion(env);
   if (!version) throw new Error(`ffmpeg cannot be run (${ffmpegBin(env)}); set DOCUMENT_FFMPEG`);
-  // Gentle on the laptop: two decode threads, one process at a time (spawnSync), only the aired span.
-  const args = ["-hide_banner", "-nostats", "-v", "info", "-threads", "2"];
-  if (Number.isFinite(toS)) args.push("-to", String(toS));
-  args.push("-i", String(file), "-an", "-sn", "-threads", "2", "-filter_threads", "1", "-vf", `trim=start=${Number(fromS) || 0},select='gt(scene,${threshold})',showinfo`, "-f", "null", "-");
+  const args = cutArgs(file, { fromS, toS, threshold, seek });
   const r = spawnSync(ffmpegBin(env), args, { encoding: "utf8", timeout: 600000, windowsHide: true, maxBuffer: 64 * 1024 * 1024 });
   if (r.error || r.status !== 0) throw new Error(`ffmpeg scene detection failed: ${String(r.error?.message ?? r.stderr).trim().split(/\r?\n/).slice(-1)[0]?.slice(0, 300)}`);
   const times = parseShowinfo(r.stderr).filter((t) => t > (Number(fromS) || 0) + 1e-6 && (!Number.isFinite(toS) || t < toS - 1e-6));

@@ -592,6 +592,16 @@
             "why": { "type": "string", "minLength": 1, "maxLength": 600 }
           }
         },
+        "file_footage": {
+          "description": "P1 (founder ruling 2026-12-11): labelled file b-roll, never this week's event. The footage's own date and place; the file-footage lint holds them to the record and to a date before the week.",
+          "type": "object",
+          "required": ["date", "place"],
+          "additionalProperties": false,
+          "properties": {
+            "date": { "type": "string", "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$" },
+            "place": { "type": "string", "minLength": 1, "maxLength": 120 }
+          }
+        },
         "record_kind": {
           "description": "T5 (bible v2 section n): what kind of record the footage is. Only the first seven may feed SOT; any other kind airs muted (audio.mode muted).",
           "enum": [

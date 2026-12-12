@@ -231,6 +231,23 @@ describe("footage: the rights ledger and the capture pool", () => {
     expect(by["zenda-rail-strike"].footage_cleared_s).toBe(47.5);
   });
 
+  it("never lets labelled file footage set a story's shape (founder ruling 2026-12-11): listed apart, document shape kept", () => {
+    const l = ledger();
+    // 33 s of labelled file b-roll for the contra story, past the 30 s cap on its own.
+    l.items.push(tmpl(1, { id: "v-file", sha256: hex("9"), date: "2019-05-01", file_footage: { date: "2019-05-01", place: "Strelsau" }, fit: { ...items[1].fit, beat: "thread-t-contra", why: "File footage of Strelsau, 2019, never this week." } }));
+    const { rundown } = synthetic({ ledger: l });
+    expect(rundownProblems(rundown)).toEqual([]);
+    const contra = rundown.stories.find((s: any) => s.key === "thread-t-contra");
+    expect(contra.shape).toBe("document");
+    expect(contra.footage_cleared_s).toBe(0);
+    expect(contra.file_footage_s).toBe(33);
+    expect(contra.footage.file_footage).toEqual([{ id: "v-file", seconds: 33 }]);
+    expect(contra.footage.items).toEqual([]);
+    // A story with no file footage carries neither field: records without it serialise as before.
+    const water = rundown.stories.find((s: any) => s.key === "thread-t-water");
+    expect("file_footage_s" in water || "file_footage" in water.footage).toBe(false);
+  });
+
   it("is zero for every story without a ledger, and says so", () => {
     const { rundown } = synthetic({ ledger: null });
     expect(rundown.stories.every((s: any) => s.footage_cleared_s === 0)).toBe(true);

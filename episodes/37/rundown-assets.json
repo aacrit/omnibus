@@ -1,0 +1,300 @@
+{
+  "schema": "omnibus.rundown-assets/1",
+  "issue": 37,
+  "written": "2026-12-11",
+  "by": "P1 sourcing pass for issue 37 (Forge builder): one request per item, ladders that name the file or page, for the slots of rundown.json at the pin 7401726 (cutoff 2026-12-06T09:06:29Z); ruling 1 of 2026-12-11 (supremecourt.gov, army.mil, justice.gov); ruling 4 of 2026-12-11 (labelled file b-roll)",
+  "asset_requests": [
+    {
+      "id": "e37-lead-colonel",
+      "for": "lead",
+      "kind": "footage",
+      "purpose": "Friday 5 Dec: a US Army colonel's statement to the press after Nidal Hasan's execution, at the lectern.",
+      "must_show": "the colonel at the lectern; no execution imagery; no station bug, ticker or call to action",
+      "ladder": [
+        {
+          "tier": 1,
+          "host": "commons.wikimedia.org",
+          "adapter": "commons",
+          "query": "File:Colonel provides update following the execution of Nidal Hasan.webm",
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 4: the locator, Fort Hood; the narrator attributes"
+    },
+    {
+      "id": "e37-p3-echo-map",
+      "for": "package_3",
+      "kind": "document",
+      "purpose": "Monday 30 Nov: the European Commission's ECHO Daily Map of the EU's civil protection and humanitarian aid response in Gaza.",
+      "ladder": [
+        {
+          "tier": 5,
+          "host": "commons.wikimedia.org",
+          "adapter": "commons",
+          "query": "File:20261130 Gaza UCPM EU humanitarian aid response DM.pdf",
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 4: the locator, Gaza; the narrator attributes"
+    },
+    {
+      "id": "e37-b3-order",
+      "for": "brief_3",
+      "kind": "document",
+      "purpose": "Thursday 4 Dec (US time): the executive order renaming geographic features in California for John Wayne, as the White House published it.",
+      "ladder": [
+        {
+          "tier": 5,
+          "host": "whitehouse.gov",
+          "adapter": "gov-federal",
+          "query": "the executive order page",
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 5: typeset from the text the White House published"
+    },
+    {
+      "id": "e37-b7-signing",
+      "for": "brief_7",
+      "kind": "footage",
+      "purpose": "Wednesday 3 Dec: Trump signs the Bipartisan American Affordability and Jobs Act at the Department of the Interior (the White House's record of the event).",
+      "must_show": "the signing at the desk, the bill's sponsors around it; no call to action on screen",
+      "ladder": [
+        {
+          "tier": 1,
+          "host": "commons.wikimedia.org",
+          "adapter": "commons",
+          "query": "File:President Trump Signs the Bipartisan American Affordability and Jobs Act into Law.webm",
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 4: the locator, Washington"
+    },
+    {
+      "id": "e37-b7-release",
+      "for": "brief_7",
+      "kind": "document",
+      "purpose": "The White House's release on the signing of the Bipartisan American Affordability and Jobs Act, published 4 Dec at 01:39 UTC.",
+      "ladder": [
+        {
+          "tier": 5,
+          "host": "whitehouse.gov",
+          "adapter": "gov-federal",
+          "query": "the release page",
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 5: typeset from the release"
+    },
+    {
+      "id": "e37-lead-army-release",
+      "for": "lead",
+      "kind": "document",
+      "purpose": "Saturday 5 Dec: the Army's release 'Army Carries Out Lawful Sentence of Condemned Prisoner Nidal Hasan', the record of the execution in the Army's own words.",
+      "ladder": [
+        {
+          "tier": 5,
+          "host": "army.mil",
+          "adapter": "gov-federal",
+          "query": "the pinned page",
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 5: typeset from the Army's release"
+    },
+    {
+      "id": "e37-lead-court-order",
+      "for": "lead",
+      "kind": "document",
+      "purpose": "Friday 5 Dec: the Supreme Court's order in Hasan v. Sergent (26-6325, 26A800) denying the stay of execution and certiorari.",
+      "ladder": [
+        {
+          "tier": 5,
+          "host": "web.archive.org",
+          "adapter": "wayback-date-witness",
+          "query": "a capture of the Court's orders page inside the week",
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 5: typeset from the Court's order"
+    },
+    {
+      "id": "e37-b1-transcript",
+      "for": "brief_1",
+      "kind": "document",
+      "purpose": "Wednesday 2 Dec: the official transcript of the argument in Viramontes v. Cook County (25-238), as the Court published it.",
+      "ladder": [
+        {
+          "tier": 5,
+          "host": "web.archive.org",
+          "adapter": "wayback-date-witness",
+          "query": "a capture of the Court's transcripts page inside the week",
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 5: typeset from the transcript"
+    },
+    {
+      "id": "e37-b1-audio",
+      "for": "brief_1",
+      "kind": "sound",
+      "purpose": "Wednesday 2 Dec: the Court's own recording of the argument in Viramontes v. Cook County (25-238). The Court releases argument audio, never video.",
+      "ladder": [
+        {
+          "tier": 5,
+          "host": "web.archive.org",
+          "adapter": "wayback-date-witness",
+          "query": "a capture of the case's audio page inside the week",
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 5: the transcript, read"
+    },
+    {
+      "id": "e37-b6-doj-release",
+      "for": "brief_6",
+      "kind": "document",
+      "purpose": "Friday 4 Dec: the Justice Department's release on John Bolton's sentence.",
+      "ladder": [
+        {
+          "tier": 5,
+          "host": "justice.gov",
+          "adapter": "gov-federal",
+          "query": "the pinned page",
+          "window": {
+            "from": "2026-11-30",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 5: typeset from the release"
+    },
+    {
+      "id": "e37-p4-file-tiananmen",
+      "for": "package_4",
+      "kind": "footage",
+      "purpose": "File b-roll of Beijing, 2011, labelled as file (founder ruling 2026-12-11): never this week's event.",
+      "must_show": "Beijing; a date on the record; no mark of a third party",
+      "ladder": [
+        {
+          "tier": 1,
+          "host": "commons.wikimedia.org",
+          "adapter": "commons",
+          "query": "File:Touristing the Tiananmen Square - first look around.webm",
+          "window": {
+            "from": "2000-01-01",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 4: the locator, Beijing"
+    },
+    {
+      "id": "e37-p4-file-pyongyang-drive",
+      "for": "package_4",
+      "kind": "footage",
+      "purpose": "File b-roll of Pyongyang, 2012, labelled as file (founder ruling 2026-12-11): never this week's event.",
+      "must_show": "Pyongyang; a date on the record; no mark of a third party",
+      "ladder": [
+        {
+          "tier": 1,
+          "host": "commons.wikimedia.org",
+          "adapter": "commons",
+          "query": "File:Driving through Pyongyang.webm",
+          "window": {
+            "from": "2000-01-01",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 4: the locator, Pyongyang"
+    },
+    {
+      "id": "e37-p4-file-pyongyang-streets",
+      "for": "package_4",
+      "kind": "footage",
+      "purpose": "File b-roll of Pyongyang, 2017, labelled as file (founder ruling 2026-12-11): never this week's event.",
+      "must_show": "Pyongyang; a date on the record; no mark of a third party",
+      "ladder": [
+        {
+          "tier": 1,
+          "host": "commons.wikimedia.org",
+          "adapter": "commons",
+          "query": "File:Donny Ferguson - Streets of Pyongyang, North Korea 1 of 2.webm",
+          "window": {
+            "from": "2000-01-01",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 4: the locator, Pyongyang"
+    },
+    {
+      "id": "e37-b5-file-kinshasa",
+      "for": "brief_5",
+      "kind": "footage",
+      "purpose": "File b-roll of Kinshasa, 2020, labelled as file (founder ruling 2026-12-11): never this week's event.",
+      "must_show": "Kinshasa; a date on the record; no mark of a third party",
+      "ladder": [
+        {
+          "tier": 1,
+          "host": "commons.wikimedia.org",
+          "adapter": "commons",
+          "query": "File:Hyperlapse Kinshasa mars 2020.webm",
+          "window": {
+            "from": "2000-01-01",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 4: the locator, Kinshasa"
+    },
+    {
+      "id": "e37-b9-file-riyadh",
+      "for": "brief_9",
+      "kind": "footage",
+      "purpose": "File b-roll of Riyadh, 2015, labelled as file (founder ruling 2026-12-11): never this week's event.",
+      "must_show": "Riyadh; a date on the record; no mark of a third party",
+      "ladder": [
+        {
+          "tier": 1,
+          "host": "commons.wikimedia.org",
+          "adapter": "commons",
+          "query": "File:Wadi hanifah - Riyadh - ksa.webm",
+          "window": {
+            "from": "2000-01-01",
+            "to": "2026-12-06T09:06:29Z"
+          }
+        }
+      ],
+      "fallback": "tier 4: the locator, Riyadh"
+    }
+  ]
+}

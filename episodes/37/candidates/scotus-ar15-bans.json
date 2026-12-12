@@ -1,0 +1,47 @@
+{
+  "schema": "omnibus.asset-candidates/1",
+  "issue": 37,
+  "source": "p1-sourcing-37",
+  "story": "scotus-ar15-bans",
+  "note": "Sourcing pass P1 (issue 37), read 2026-12-11 against the pin 7401726 (cutoff 2026-12-06T09:06:29Z). Searches: the capture artifacts of the 23 runs from 30 Nov 02:56 to 8 Dec 16:57 UTC (index and report only; R2 is not configured, so there is no pool for issue 37), Wikimedia Commons uploads from 29 Nov to the cutoff by title, DVIDS images and video published 30 Nov to the cutoff, whitehouse.gov's presidential actions, releases, statements and videos feeds, VOA as captured, kremlin.ru's search. Fit first: a pin names the story key as its beat, why the item shows it, and the span that may air. Nothing here is a rights decision; the fetcher checks every candidate. A picture published after the cutoff is refused for a news part (decision 2026-11-22-t9a-rundown-assets-for-a-v2-rundown), and so is a picture of an event before the week (no FILMED exception yet).",
+  "pins": {
+    "e37-b1-transcript": [
+      {
+        "tier": 5,
+        "adapter": "wayback",
+        "ref": "https://web.archive.org/web/20261205122554/https://www.supremecourt.gov/oral_arguments/argument_transcript/2026",
+        "media": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-238_jiek.pdf",
+        "fit": {
+          "beat": "scotus-ar15-bans",
+          "why": "The official transcript of the argument in Viramontes v. Cook County (25-238), argued 2 Dec: the justices' questions in their own words, for the reader. Taken from supremecourt.gov; the capture of the transcripts page at 12:25 UTC on 5 Dec witnesses it was public before the cutoff (the PDF's Last-Modified is 3 Dec 15:18 UTC). Founder ruling 2026-12-11 (docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md)."
+        }
+      }
+    ],
+    "e37-b1-audio": [
+      {
+        "tier": 5,
+        "adapter": "wayback",
+        "ref": "https://web.archive.org/web/20261205112939/https://www.supremecourt.gov/oral_arguments/audio/2026/25-238",
+        "media": "https://www.supremecourt.gov/media/audio/mp3files/25-238.mp3",
+        "fit": {
+          "beat": "scotus-ar15-bans",
+          "why": "The Court's own recording of the 2 Dec argument in Viramontes v. Cook County. The Court releases argument audio, never video: a brief may play a justice's question over a still or the transcript, attributed SUPREME COURT AUDIO. The capture of the case's audio page at 11:29 UTC on 5 Dec witnesses it was public before the cutoff. Founder ruling 2026-12-11 (docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md)."
+        }
+      }
+    ]
+  },
+  "searched": [
+    "Commons by title: Supreme Court, AR-15, assault weapons: no upload of the arguments by the cutoff.",
+    "Senator Blumenthal's releases (senate.gov), pages 1 to 4: no 1 Dec statement on the Court.",
+    "Capture artifacts (23 runs, 30 Nov to 8 Dec): no item for this story.",
+    "DVIDS (with the API key), images and video published 30 Nov to the cutoff: nothing of this story."
+  ],
+  "gaps": [],
+  "ruling_1": {
+    "at": "2026-12-11",
+    "decision": "docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md",
+    "searched": [
+      "supremecourt.gov: Viramontes v. Cook County (25-238), argued 2 Dec, the only AR-15 case on the November-December session's list; its transcript and audio are pinned. The Court publishes no video of argument."
+    ]
+  }
+}

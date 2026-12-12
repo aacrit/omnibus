@@ -1,0 +1,860 @@
+{
+  "schema": "omnibus.rights-ledger/1",
+  "issue": 37,
+  "items": [
+    {
+      "id": "e37-b3-order",
+      "request_id": "e37-b3-order",
+      "kind": "document",
+      "adapter": "gov",
+      "title": "RENAMING GEOGRAPHIC FEATURES IN THE STATE OF CALIFORNIA TO PRESERVE THE LEGACY OF AMERICAN ICON JOHN WAYNE",
+      "licence": "pd-us-federal",
+      "licence_evidence": {
+        "url": "https://www.whitehouse.gov/presidential-actions/2026/12/renaming-geographic-features-in-the-state-of-california-to-preserve-the-legacy-of-american-icon-john-wayne-5f4c/",
+        "captured_text": "Read from the page https://www.whitehouse.gov/presidential-actions/2026/12/renaming-geographic-features-in-the-state-of-california-to-preserve-the-legacy-of-american-icon-john-wayne-5f4c/.\nHost www.whitehouse.gov belongs to The White House, a body of the US federal government.\nThe page names it: \"The White House\"; og:site_name \"The White House\".\nCredits stated on the page: (none).\nEmbeds from other hosts: (none).\nNo credit outside The White House: a work of the US federal government, public domain (17 U.S.C. 105).",
+        "captured_at": "2026-12-12T01:19:30Z"
+      },
+      "basis": "Published on www.whitehouse.gov by The White House, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it",
+      "rights_checked": {
+        "date": "2026-12-12",
+        "by": "void omnibus fetcher, metadata checks (scripts/rights.mjs)"
+      },
+      "item_url": "https://www.whitehouse.gov/presidential-actions/2026/12/renaming-geographic-features-in-the-state-of-california-to-preserve-the-legacy-of-american-icon-john-wayne-5f4c/",
+      "media_url": "https://www.whitehouse.gov/presidential-actions/2026/12/renaming-geographic-features-in-the-state-of-california-to-preserve-the-legacy-of-american-icon-john-wayne-5f4c/",
+      "file": "e37-b3-order.html",
+      "mime": "text/html; charset=UTF-8",
+      "sha256": "2053a70a67b3d176a9bfb7ae8b2b86f763ab1b205bdf04b130ed0a2eb3b4ea2c",
+      "bytes": 304631,
+      "credit": "The White House",
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T01:40:31Z",
+      "content_date": null,
+      "source_tier": 5,
+      "ai_provenance_check": {
+        "status": "clear",
+        "method": "metadata",
+        "checked": [
+          "title",
+          "description",
+          "page-credits",
+          "embeds",
+          "xmp-digital-source-type",
+          "c2pa-label"
+        ],
+        "findings": [],
+        "vision": "pending"
+      },
+      "laundering_check": {
+        "status": "not_applicable",
+        "findings": []
+      },
+      "fit": {
+        "beat": "thread-12df5baf",
+        "why": "The executive order itself, 'Renaming Geographic Features in the State of California to Preserve the Legacy of American Icon John Wayne', as the White House published it on 5 Dec at 01:40 UTC (a US federal work): the typeset page the reader quotes."
+      },
+      "released_by": "The White House",
+      "party_label": "RELEASED BY THE WHITE HOUSE"
+    },
+    {
+      "id": "e37-b7-release",
+      "request_id": "e37-b7-release",
+      "kind": "document",
+      "adapter": "gov",
+      "title": "President Trump Signs Landmark Permitting Reform to Cut Energy Bills and Get America Building Again",
+      "licence": "pd-us-federal",
+      "licence_evidence": {
+        "url": "https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/",
+        "captured_text": "Read from the page https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/.\nHost www.whitehouse.gov belongs to The White House, a body of the US federal government.\nThe page names it: \"The White House\"; og:site_name \"The White House\".\nCredits stated on the page: (none).\nEmbeds from other hosts: (none).\nNo credit outside The White House: a work of the US federal government, public domain (17 U.S.C. 105).",
+        "captured_at": "2026-12-12T01:19:30Z"
+      },
+      "basis": "Published on www.whitehouse.gov by The White House, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it",
+      "rights_checked": {
+        "date": "2026-12-12",
+        "by": "void omnibus fetcher, metadata checks (scripts/rights.mjs)"
+      },
+      "item_url": "https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/",
+      "media_url": "https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/",
+      "file": "e37-b7-release.html",
+      "mime": "text/html; charset=UTF-8",
+      "sha256": "d9a8b91194709c92dc9fa9e82b9228f17240103941094832cdae95ccd00c8812",
+      "bytes": 362026,
+      "credit": "The White House",
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T01:39:15Z",
+      "content_date": null,
+      "source_tier": 5,
+      "ai_provenance_check": {
+        "status": "clear",
+        "method": "metadata",
+        "checked": [
+          "title",
+          "description",
+          "page-credits",
+          "embeds",
+          "xmp-digital-source-type",
+          "c2pa-label"
+        ],
+        "findings": [],
+        "vision": "pending"
+      },
+      "laundering_check": {
+        "status": "not_applicable",
+        "findings": []
+      },
+      "fit": {
+        "beat": "us-permitting-act",
+        "why": "The White House's release 'President Trump Signs Landmark Permitting Reform to Cut Energy Bills and Get America Building Again', published 4 Dec at 01:39 UTC (a US federal work): the record that the act was signed, for the reader; its claims are the White House's and are attributed as such."
+      },
+      "released_by": "The White House",
+      "party_label": "RELEASED BY THE WHITE HOUSE"
+    },
+    {
+      "id": "e37-lead-army-release",
+      "request_id": "e37-lead-army-release",
+      "kind": "document",
+      "adapter": "gov",
+      "title": "Army Carries Out Lawful Sentence of Condemned Prisoner Nidal Hasan",
+      "licence": "pd-us-federal",
+      "licence_evidence": {
+        "url": "https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan",
+        "captured_text": "Read from the page https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan.\nHost www.army.mil belongs to the US Army, a body of the US federal government.\nThe page names it: \"United States Army\"; og:site_name \"www.army.mil\".\nCredits stated on the page: (none).\nEmbeds from other hosts: (none).\nNo credit outside the US Army: a work of the US federal government, public domain (17 U.S.C. 105).",
+        "captured_at": "2026-12-12T02:24:04Z"
+      },
+      "basis": "Published on www.army.mil by the US Army, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it",
+      "rights_checked": {
+        "date": "2026-12-12",
+        "by": "void omnibus fetcher, metadata checks (scripts/rights.mjs)"
+      },
+      "item_url": "https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan",
+      "media_url": "https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan",
+      "file": "e37-lead-army-release.html",
+      "mime": "text/html; charset=utf-8",
+      "sha256": "f1b3b05b5f25963a9d13502607fa0adfa821d7edb815b816c765e5d04196a3df",
+      "bytes": 17867,
+      "credit": "US Army",
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T19:20:08Z",
+      "content_date": null,
+      "source_tier": 5,
+      "ai_provenance_check": {
+        "status": "clear",
+        "method": "metadata",
+        "checked": [
+          "title",
+          "description",
+          "page-credits",
+          "embeds",
+          "xmp-digital-source-type",
+          "c2pa-label"
+        ],
+        "findings": [],
+        "vision": "pending"
+      },
+      "laundering_check": {
+        "status": "not_applicable",
+        "findings": []
+      },
+      "fit": {
+        "beat": "thread-6a8aac34",
+        "why": "The Army's own release of 5 Dec (published 19:20 UTC): the Corrections Brigade carried out the sentence at Fort Hood, the time of death, the witnesses. A document for the reader, attributed to the Army; no picture, and none of the execution is shown. Founder ruling 2026-12-11 (docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md)."
+      },
+      "released_by": "the US Army",
+      "party_label": "RELEASED BY THE US ARMY"
+    },
+    {
+      "id": "e37-b6-doj-release",
+      "request_id": "e37-b6-doj-release",
+      "kind": "document",
+      "adapter": "gov",
+      "title": "Former U.S. National Security Advisor John R. Bolton II Sentenced for Violating the Espionage Act",
+      "licence": "pd-us-federal",
+      "licence_evidence": {
+        "url": "https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act",
+        "captured_text": "Read from the page https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act.\nHost www.justice.gov belongs to the US Department of Justice, a body of the US federal government.\nThe page names it: \"Department of Justice\".\nCredits stated on the page: (none).\nEmbeds from other hosts: (none).\nNo credit outside the US Department of Justice: a work of the US federal government, public domain (17 U.S.C. 105).",
+        "captured_at": "2026-12-12T02:24:26Z"
+      },
+      "basis": "Published on www.justice.gov by the US Department of Justice, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it",
+      "rights_checked": {
+        "date": "2026-12-12",
+        "by": "void omnibus fetcher, metadata checks (scripts/rights.mjs)"
+      },
+      "item_url": "https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act",
+      "media_url": "https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act",
+      "file": "e37-b6-doj-release.html",
+      "mime": "text/html; charset=UTF-8",
+      "sha256": "aa09e681a2ffaa6ee1aa813cf3f96bff84ef60415dedf77fd0414aad5cbb48e0",
+      "bytes": 93905,
+      "credit": "US Department of Justice",
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T20:30:14Z",
+      "content_date": null,
+      "source_tier": 5,
+      "ai_provenance_check": {
+        "status": "clear",
+        "method": "metadata",
+        "checked": [
+          "title",
+          "description",
+          "page-credits",
+          "embeds",
+          "xmp-digital-source-type",
+          "c2pa-label"
+        ],
+        "findings": [],
+        "vision": "pending"
+      },
+      "laundering_check": {
+        "status": "not_applicable",
+        "findings": []
+      },
+      "fit": {
+        "beat": "thread-1746d5f2",
+        "why": "The Justice Department's release of 4 Dec (20:30 UTC), 'Former U.S. National Security Advisor John R. Bolton II Sentenced for Violating Espionage Act': six months in prison and a $2.25 million fine. A document for the reader, attributed to the Justice Department. Founder ruling 2026-12-11 (docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md)."
+      },
+      "released_by": "the US Department of Justice",
+      "party_label": "RELEASED BY THE US DEPARTMENT OF JUSTICE"
+    },
+    {
+      "id": "e37-p4-file-tiananmen",
+      "request_id": "e37-p4-file-tiananmen",
+      "kind": "footage",
+      "adapter": "commons",
+      "title": "Touristing the Tiananmen Square - first look around",
+      "licence": "cc-by-4.0",
+      "licence_evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Touristing_the_Tiananmen_Square_-_first_look_around.webm",
+        "captured_text": "Read from the Wikimedia Commons API (imageinfo extmetadata) for this file page.\nLicenseShortName: CC BY 4.0\nLicense: cc-by-4.0\nLicenseUrl: https://creativecommons.org/licenses/by/4.0\nUsageTerms: Creative Commons Attribution 4.0\nArtist: Rose Abrams\nCredit: Own work",
+        "captured_at": "2026-12-12T02:55:15Z"
+      },
+      "basis": "Wikimedia Commons file page: CC BY 4.0 (Creative Commons Attribution 4.0)",
+      "rights_checked": {
+        "date": "2026-12-12",
+        "by": "void omnibus fetcher, metadata checks (scripts/rights.mjs)"
+      },
+      "item_url": "https://commons.wikimedia.org/wiki/File:Touristing_the_Tiananmen_Square_-_first_look_around.webm",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Touristing_the_Tiananmen_Square_-_first_look_around.webm",
+      "file": "e37-p4-file-tiananmen.webm",
+      "mime": "video/webm",
+      "sha256": "80811c56964435df7e01242adf13999af827a7531ccb06493d918898dbc6b889",
+      "bytes": 16356536,
+      "credit": "Rose Abrams, via Wikimedia Commons",
+      "date": "2011-04-29",
+      "published_at": "2026-03-16T17:48:40Z",
+      "content_date": null,
+      "source_tier": 1,
+      "ai_provenance_check": {
+        "status": "clear",
+        "method": "metadata",
+        "checked": [
+          "commons-categories",
+          "title",
+          "description",
+          "credit",
+          "licence",
+          "xmp-digital-source-type",
+          "c2pa-label"
+        ],
+        "findings": [],
+        "vision": "pending"
+      },
+      "laundering_check": {
+        "status": "clear",
+        "findings": []
+      },
+      "audio": {
+        "mode": "muted",
+        "reason": "record_kind unknown: not shown to be an unedited event record, so its own sound never airs (bible v2 section e, sot-raw-source); mute B-roll only"
+      },
+      "fit": {
+        "beat": "thread-20885894",
+        "why": "File footage, not this week's visit: Tiananmen Square in Beijing on 29 April 2011, a tourist's handheld walk (Rose Abrams, own work, no sound). Labelled FILE FOOTAGE · BEIJING, 2011. The span stops before the first cut at 15.349 s.",
+        "in_s": 0,
+        "out_s": 15.3
+      },
+      "youtube_source": "category \"Uploaded with video2commons\"",
+      "marks_checked": {
+        "marks": [],
+        "reviewed": {
+          "by": "verifier",
+          "at": "2026-12-11T19:40:00Z",
+          "frames": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28
+          ],
+          "contact_sheet": {
+            "path": "C:/omnibus-media/37/review/e37-p4-file-tiananmen/contact_sheet.png",
+            "sha256": "be91ac06886a6f9d56f00ae9fbcacfd8461d041be0a69afbae3a7c2c11c0ed5e"
+          },
+          "cuts": {
+            "times": [],
+            "threshold": 0.2,
+            "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+            "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+            "span": [
+              0,
+              15.3
+            ]
+          }
+        }
+      },
+      "file_footage": {
+        "date": "2011-04-29",
+        "place": "Beijing"
+      },
+      "record_kind": "unknown",
+      "record_kind_evidence": {
+        "source": "adapter",
+        "text": "the source's own record does not state what kind of record this is, and no checking role has reviewed it"
+      }
+    },
+    {
+      "id": "e37-p4-file-pyongyang-drive",
+      "request_id": "e37-p4-file-pyongyang-drive",
+      "kind": "footage",
+      "adapter": "commons",
+      "title": "Driving through Pyongyang",
+      "licence": "cc-by-3.0",
+      "licence_evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Driving_through_Pyongyang.webm",
+        "captured_text": "Read from the Wikimedia Commons API (imageinfo extmetadata) for this file page.\nLicenseShortName: CC BY 3.0\nLicense: cc-by-3.0\nLicenseUrl: https://creativecommons.org/licenses/by/3.0\nUsageTerms: Creative Commons Attribution 3.0\nArtist: Pedro Queiroz\nCredit: YouTube: Driving through Pyongyang – View/save archived versions on archive.org",
+        "captured_at": "2026-12-12T02:55:20Z"
+      },
+      "basis": "Wikimedia Commons file page: CC BY 3.0 (Creative Commons Attribution 3.0)",
+      "rights_checked": {
+        "date": "2026-12-12",
+        "by": "void omnibus fetcher, metadata checks (scripts/rights.mjs)"
+      },
+      "item_url": "https://commons.wikimedia.org/wiki/File:Driving_through_Pyongyang.webm",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Driving_through_Pyongyang.webm",
+      "file": "e37-p4-file-pyongyang-drive.webm",
+      "mime": "video/webm",
+      "sha256": "cbaf14bb56e95584cf83ffe27a9cbe032b42aea580bde4fe0fb76685cf5fa6cd",
+      "bytes": 34589711,
+      "credit": "Pedro Queiroz, via Wikimedia Commons",
+      "date": "2012-10-27",
+      "published_at": "2017-12-26T12:20:04Z",
+      "content_date": null,
+      "source_tier": 1,
+      "ai_provenance_check": {
+        "status": "clear",
+        "method": "metadata",
+        "checked": [
+          "commons-categories",
+          "title",
+          "description",
+          "credit",
+          "licence",
+          "xmp-digital-source-type",
+          "c2pa-label"
+        ],
+        "findings": [],
+        "vision": "pending"
+      },
+      "laundering_check": {
+        "status": "clear",
+        "findings": []
+      },
+      "audio": {
+        "mode": "muted",
+        "reason": "record_kind unknown: not shown to be an unedited event record, so its own sound never airs (bible v2 section e, sot-raw-source); mute B-roll only"
+      },
+      "fit": {
+        "beat": "thread-20885894",
+        "why": "File footage, not this week's visit: a drive through Pyongyang on 27 October 2012 (Pedro Queiroz, CC BY 3.0, licence reviewed on Commons). Labelled FILE FOOTAGE · PYONGYANG, 2012. One shot.",
+        "in_s": 0,
+        "out_s": 28.122
+      },
+      "youtube_source": "category \"Uploaded with video2commons\"",
+      "marks_checked": {
+        "marks": [],
+        "reviewed": {
+          "by": "verifier",
+          "at": "2026-12-11T19:40:00Z",
+          "frames": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28
+          ],
+          "contact_sheet": {
+            "path": "C:/omnibus-media/37/review/e37-p4-file-pyongyang-drive/contact_sheet.png",
+            "sha256": "bfb91cfc8686aa101b01e48d193467413de9f507507db2e40b4787f701562b19"
+          },
+          "cuts": {
+            "times": [],
+            "threshold": 0.2,
+            "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+            "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+            "span": [
+              0,
+              28.122
+            ]
+          }
+        }
+      },
+      "file_footage": {
+        "date": "2012-10-27",
+        "place": "Pyongyang"
+      },
+      "record_kind": "unknown",
+      "record_kind_evidence": {
+        "source": "adapter",
+        "text": "the source's own record does not state what kind of record this is, and no checking role has reviewed it"
+      }
+    },
+    {
+      "id": "e37-p4-file-pyongyang-streets",
+      "request_id": "e37-p4-file-pyongyang-streets",
+      "kind": "footage",
+      "adapter": "commons",
+      "title": "Donny Ferguson - Streets of Pyongyang, North Korea 1 of 2",
+      "licence": "cc-by-3.0",
+      "licence_evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Donny_Ferguson_-_Streets_of_Pyongyang,_North_Korea_1_of_2.webm",
+        "captured_text": "Read from the Wikimedia Commons API (imageinfo extmetadata) for this file page.\nLicenseShortName: CC BY 3.0\nLicense: cc-by-3.0\nLicenseUrl: https://creativecommons.org/licenses/by/3.0\nUsageTerms: Creative Commons Attribution 3.0\nArtist: Donny Ferguson\nCredit: https://www.youtube.com/playlist?list=PLKvBRWfeEHDoil4HGWZbDkdm0HChstJ-C",
+        "captured_at": "2026-12-12T02:55:27Z"
+      },
+      "basis": "Wikimedia Commons file page: CC BY 3.0 (Creative Commons Attribution 3.0)",
+      "rights_checked": {
+        "date": "2026-12-12",
+        "by": "void omnibus fetcher, metadata checks (scripts/rights.mjs)"
+      },
+      "item_url": "https://commons.wikimedia.org/wiki/File:Donny_Ferguson_-_Streets_of_Pyongyang,_North_Korea_1_of_2.webm",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Donny_Ferguson_-_Streets_of_Pyongyang%2C_North_Korea_1_of_2.webm",
+      "file": "e37-p4-file-pyongyang-streets.webm",
+      "mime": "video/webm",
+      "sha256": "2104a99e8e2bdfb26cf72b5819298fa46523f34c96847103c832e1ddbb6c2abb",
+      "bytes": 4237321,
+      "credit": "Donny Ferguson, via Wikimedia Commons",
+      "date": "2017-02-27",
+      "published_at": "2025-04-04T10:09:55Z",
+      "content_date": null,
+      "source_tier": 1,
+      "ai_provenance_check": {
+        "status": "clear",
+        "method": "metadata",
+        "checked": [
+          "commons-categories",
+          "title",
+          "description",
+          "credit",
+          "licence",
+          "xmp-digital-source-type",
+          "c2pa-label"
+        ],
+        "findings": [],
+        "vision": "pending"
+      },
+      "laundering_check": {
+        "status": "clear",
+        "findings": []
+      },
+      "audio": {
+        "mode": "muted",
+        "reason": "record_kind unknown: not shown to be an unedited event record, so its own sound never airs (bible v2 section e, sot-raw-source); mute B-roll only"
+      },
+      "fit": {
+        "beat": "thread-20885894",
+        "why": "File footage, not this week's visit: streets of Pyongyang on 27 February 2017 (Donny Ferguson, CC BY 3.0). Labelled FILE FOOTAGE · PYONGYANG, 2017. One shot.",
+        "in_s": 0,
+        "out_s": 14.864
+      },
+      "youtube_source": "category \"Videos from YouTube\"",
+      "marks_checked": {
+        "marks": [],
+        "reviewed": {
+          "by": "verifier",
+          "at": "2026-12-11T19:40:00Z",
+          "frames": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "contact_sheet": {
+            "path": "C:/omnibus-media/37/review/e37-p4-file-pyongyang-streets/contact_sheet.png",
+            "sha256": "1f1b876a0fac316de6d1637a17c31cde08f8bbe0a064de7b9b7a1af129fc86b8"
+          },
+          "cuts": {
+            "times": [],
+            "threshold": 0.2,
+            "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+            "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+            "span": [
+              0,
+              14.864
+            ]
+          }
+        }
+      },
+      "file_footage": {
+        "date": "2017-02-27",
+        "place": "Pyongyang"
+      },
+      "record_kind": "unknown",
+      "record_kind_evidence": {
+        "source": "adapter",
+        "text": "the source's own record does not state what kind of record this is, and no checking role has reviewed it"
+      }
+    },
+    {
+      "id": "e37-b9-file-riyadh",
+      "request_id": "e37-b9-file-riyadh",
+      "kind": "footage",
+      "adapter": "commons",
+      "title": "Wadi hanifah - Riyadh - ksa",
+      "licence": "cc-by-3.0",
+      "licence_evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Wadi_hanifah_-_Riyadh_-_ksa.webm",
+        "captured_text": "Read from the Wikimedia Commons API (imageinfo extmetadata) for this file page.\nLicenseShortName: CC BY 3.0\nLicense: cc-by-3.0\nLicenseUrl: https://creativecommons.org/licenses/by/3.0\nUsageTerms: Creative Commons Attribution 3.0\nArtist: Abdulkwi\nCredit: Vimeo: wadi hanifah - Riyadh - ksa (view archived source)",
+        "captured_at": "2026-12-12T02:55:30Z"
+      },
+      "basis": "Wikimedia Commons file page: CC BY 3.0 (Creative Commons Attribution 3.0)",
+      "rights_checked": {
+        "date": "2026-12-12",
+        "by": "void omnibus fetcher, metadata checks (scripts/rights.mjs)"
+      },
+      "item_url": "https://commons.wikimedia.org/wiki/File:Wadi_hanifah_-_Riyadh_-_ksa.webm",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Wadi_hanifah_-_Riyadh_-_ksa.webm",
+      "file": "e37-b9-file-riyadh.webm",
+      "mime": "video/webm",
+      "sha256": "e6f38c1a0c6545d56e38848cd5e8cca8ec664114634b323a437f93f1cca7c93f",
+      "bytes": 11507410,
+      "credit": "Abdulkwi, via Wikimedia Commons",
+      "date": "2015-08-24",
+      "published_at": "2016-08-27T07:43:13Z",
+      "content_date": null,
+      "source_tier": 1,
+      "ai_provenance_check": {
+        "status": "clear",
+        "method": "metadata",
+        "checked": [
+          "commons-categories",
+          "title",
+          "description",
+          "credit",
+          "licence",
+          "xmp-digital-source-type",
+          "c2pa-label"
+        ],
+        "findings": [],
+        "vision": "pending"
+      },
+      "laundering_check": {
+        "status": "clear",
+        "findings": []
+      },
+      "audio": {
+        "mode": "muted",
+        "reason": "record_kind unknown: not shown to be an unedited event record, so its own sound never airs (bible v2 section e, sot-raw-source); mute B-roll only"
+      },
+      "fit": {
+        "beat": "thread-f7a0b136",
+        "why": "File footage, not this week's interceptions: Wadi Hanifah in Riyadh on 24 August 2015 (Abdulkwi, CC BY 3.0 from Vimeo, licence reviewed on Commons). Labelled FILE FOOTAGE · RIYADH, 2015. One shot.",
+        "in_s": 0,
+        "out_s": 30.809
+      },
+      "youtube_source": "category \"Uploaded with video2commons\"",
+      "marks_checked": {
+        "marks": [],
+        "reviewed": {
+          "by": "verifier",
+          "at": "2026-12-11T19:40:00Z",
+          "frames": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30
+          ],
+          "contact_sheet": {
+            "path": "C:/omnibus-media/37/review/e37-b9-file-riyadh/contact_sheet.png",
+            "sha256": "5ba1f6252b04f9bed535b2d4286e3827d2e4f6b17cc037b0f166d4de962e6352"
+          },
+          "cuts": {
+            "times": [],
+            "threshold": 0.2,
+            "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+            "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+            "span": [
+              0,
+              30.809
+            ]
+          }
+        }
+      },
+      "file_footage": {
+        "date": "2015-08-24",
+        "place": "Riyadh"
+      },
+      "record_kind": "unknown",
+      "record_kind_evidence": {
+        "source": "adapter",
+        "text": "the source's own record does not state what kind of record this is, and no checking role has reviewed it"
+      }
+    },
+    {
+      "id": "e37-b7-signing",
+      "request_id": "e37-b7-signing",
+      "kind": "footage",
+      "adapter": "commons",
+      "title": "President Trump Signs the Bipartisan American Affordability and Jobs Act into Law",
+      "licence": "pd-us-federal",
+      "licence_evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:President_Trump_Signs_the_Bipartisan_American_Affordability_and_Jobs_Act_into_Law.webm",
+        "captured_text": "Read from the Wikimedia Commons API (imageinfo extmetadata) for this file page.\nLicenseShortName: Public domain\nLicense: pd\nLicenseUrl: (none)\nUsageTerms: Public domain\nArtist: The White House\nCredit: YouTube: President Trump Signs the Bipartisan American Affordability and Jobs Act into Law – View/save archived versions on archive.org\nBasis category: PD-USGov missing SDC copyright status",
+        "captured_at": "2026-12-12T03:08:48Z"
+      },
+      "basis": "Wikimedia Commons marks the file public domain (category \"PD-USGov missing SDC copyright status\"): a work of the US federal government (17 U.S.C. 105)",
+      "rights_checked": {
+        "date": "2026-12-12",
+        "by": "void omnibus fetcher, metadata checks (scripts/rights.mjs)"
+      },
+      "item_url": "https://commons.wikimedia.org/wiki/File:President_Trump_Signs_the_Bipartisan_American_Affordability_and_Jobs_Act_into_Law.webm",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/President_Trump_Signs_the_Bipartisan_American_Affordability_and_Jobs_Act_into_Law.webm",
+      "file": "e37-b7-signing.webm",
+      "mime": "video/webm",
+      "sha256": "051cddb1a72bb2dc9f57dea7adcc453296583a955c50a22fb1f60aa184cc1563",
+      "bytes": 675879035,
+      "credit": "The White House, via Wikimedia Commons",
+      "date": "2026-12-03",
+      "published_at": "2026-12-06T07:49:39Z",
+      "content_date": null,
+      "source_tier": 1,
+      "ai_provenance_check": {
+        "status": "clear",
+        "method": "metadata",
+        "checked": [
+          "commons-categories",
+          "title",
+          "description",
+          "credit",
+          "licence",
+          "xmp-digital-source-type",
+          "c2pa-label"
+        ],
+        "findings": [],
+        "vision": "pending"
+      },
+      "laundering_check": {
+        "status": "clear",
+        "findings": []
+      },
+      "fit": {
+        "beat": "us-permitting-act",
+        "why": "The White House's own record of the signing at the Department of the Interior on Wednesday 3 Dec: from 2244 s Trump at the desk signs the Bipartisan American Affordability and Jobs Act with the bill's sponsors standing behind him, one continuous shot to 2304 s. The span starts after his remarks at the lectern and stops before the wide shots and the end card ('Thank you for joining', from about 2480 s). The burned-in call to action is masked under the founder's ruling of 2026-12-11 (docs/decisions/2026-12-11-p1-the-signing-videos-call-to-action-is-masked.md); the shot is alteration-marked.",
+        "in_s": 2244,
+        "out_s": 2304
+      },
+      "youtube_source": "category \"Uploaded with video2commons\"",
+      "marks_checked": {
+        "marks": [
+          "TEXT \"POTUS\" TO 45470 FOR WHITE HOUSE UPDATES banner, lower third, with The White House and APP.GOV in its blue foot",
+          "QR code at the right end of the banner"
+        ],
+        "reviewed": {
+          "by": "verifier",
+          "at": "2026-12-11T19:40:00Z",
+          "frames": [
+            2244,
+            2246.5,
+            2249,
+            2251.5,
+            2254,
+            2256.5,
+            2259,
+            2261.5,
+            2264,
+            2266.5,
+            2269,
+            2271.5,
+            2274,
+            2276.5,
+            2279,
+            2281.5,
+            2284,
+            2286.5,
+            2289,
+            2291.5,
+            2294,
+            2296.5,
+            2299,
+            2301.5,
+            2304
+          ],
+          "contact_sheet": {
+            "path": "C:/omnibus-media/37/review/e37-b7-signing/contact_sheet.png",
+            "sha256": "829cd630937f0476de7fa8d813b26cf04e7ed546f4ffbdc740788cff383f22f6"
+          },
+          "cuts": {
+            "times": [],
+            "threshold": 0.2,
+            "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+            "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+            "span": [
+              2244,
+              2304
+            ]
+          }
+        },
+        "mask": {
+          "covers": [
+            "TEXT \"POTUS\" TO 45470 FOR WHITE HOUSE UPDATES banner, lower third, with The White House and APP.GOV in its blue foot",
+            "QR code at the right end of the banner"
+          ],
+          "region": {
+            "x": 60,
+            "y": 875,
+            "w": 1800,
+            "h": 150
+          }
+        }
+      },
+      "record_kind": "remarks",
+      "record_kind_evidence": {
+        "source": "review",
+        "by": "verifier",
+        "at": "2026-12-11",
+        "text": "The White House's own uncut livestream, opening on a title card and closing on a sign-off card; one continuous camera from the lectern remarks through the signing (2244-2304s, no cuts, ffmpeg scene>0.2) into the post-signing handshakes; no cutaway, narration or music bed over the event."
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "request_id": "e37-p3-echo-map",
+      "adapter": "commons",
+      "ref": "File:20261130 Gaza UCPM EU humanitarian aid response DM.pdf",
+      "reasons": [
+        "dated only 2026, too coarse to place inside its window 2026-11-30 to 2026-12-06T09:06:29Z",
+        "licence \"Public domain\" is not on the allowlist (public domain with no basis category (US federal, by age or by dedication))"
+      ]
+    },
+    {
+      "request_id": "e37-lead-court-order",
+      "adapter": "wayback",
+      "ref": "https://web.archive.org/web/20261206000536/https://www.supremecourt.gov/orders/ordersofthecourt/26",
+      "reasons": [
+        "lookup failed: https://web.archive.org/web/20261206000536id_/https://www.supremecourt.gov/orders/ordersofthecourt/26 answered 429"
+      ]
+    },
+    {
+      "request_id": "e37-b1-transcript",
+      "adapter": "wayback",
+      "ref": "https://web.archive.org/web/20261205122554/https://www.supremecourt.gov/oral_arguments/argument_transcript/2026",
+      "reasons": [
+        "lookup failed: https://web.archive.org/web/20261205122554id_/https://www.supremecourt.gov/oral_arguments/argument_transcript/2026 answered 429"
+      ]
+    },
+    {
+      "request_id": "e37-b1-audio",
+      "adapter": "wayback",
+      "ref": "https://web.archive.org/web/20261205112939/https://www.supremecourt.gov/oral_arguments/audio/2026/25-238",
+      "reasons": [
+        "lookup failed: https://web.archive.org/web/20261205112939id_/https://www.supremecourt.gov/oral_arguments/audio/2026/25-238 answered 429"
+      ]
+    },
+    {
+      "request_id": "e37-b5-file-kinshasa",
+      "adapter": "commons",
+      "ref": "File:Hyperlapse Kinshasa mars 2020.webm",
+      "reasons": [
+        "laundering suspicion: claimed as own work by an account 0 days old at upload with 4 edits"
+      ]
+    }
+  ],
+  "dropped": [
+    {
+      "request_id": "e37-lead-colonel",
+      "kind": "footage",
+      "fallback_tier": 4,
+      "fallback": "tier 4: the locator, Fort Hood; the narrator attributes",
+      "reasons": [
+        "tier 1 commons: excluded on review: File:Colonel provides update following the execution of Nidal Hasan.webm: a broadcaster's copy, not the Army's release: the sourcing pass's contact sheet (30 frames, one every 14 s over 0 to 411 s) shows KXXV 25 ABC's bug, its weather panel, a news ticker and QR-code calls to action in every frame. The Commons page credits 'COL' and a YouTube upload (vq3imBzTwxY); the ..."
+      ]
+    },
+    {
+      "request_id": "e37-p3-echo-map",
+      "kind": "document",
+      "fallback_tier": 4,
+      "fallback": "tier 4: the locator, Gaza; the narrator attributes",
+      "reasons": [
+        "tier 5 commons File:20261130 Gaza UCPM EU humanitarian aid response DM.pdf: dated only 2026, too coarse to place inside its window 2026-11-30 to 2026-12-06T09:06:29Z; licence \"Public domain\" is not on the allowlist (public domain with no basis category (US federal, by age or by dedication))"
+      ]
+    },
+    {
+      "request_id": "e37-lead-court-order",
+      "kind": "document",
+      "fallback_tier": 5,
+      "fallback": "tier 5: typeset from the Court's order",
+      "reasons": [
+        "tier 5 wayback https://web.archive.org/web/20261206000536/https://www.supremecourt.gov/orders/ordersofthecourt/26: lookup failed: https://web.archive.org/web/20261206000536id_/https://www.supremecourt.gov/orders/ordersofthecourt/26 answered 429"
+      ]
+    },
+    {
+      "request_id": "e37-b1-transcript",
+      "kind": "document",
+      "fallback_tier": 5,
+      "fallback": "tier 5: typeset from the transcript",
+      "reasons": [
+        "tier 5 wayback https://web.archive.org/web/20261205122554/https://www.supremecourt.gov/oral_arguments/argument_transcript/2026: lookup failed: https://web.archive.org/web/20261205122554id_/https://www.supremecourt.gov/oral_arguments/argument_transcript/2026 answered 429"
+      ]
+    },
+    {
+      "request_id": "e37-b1-audio",
+      "kind": "sound",
+      "fallback_tier": 5,
+      "fallback": "tier 5: the transcript, read",
+      "reasons": [
+        "tier 5 wayback https://web.archive.org/web/20261205112939/https://www.supremecourt.gov/oral_arguments/audio/2026/25-238: lookup failed: https://web.archive.org/web/20261205112939id_/https://www.supremecourt.gov/oral_arguments/audio/2026/25-238 answered 429"
+      ]
+    },
+    {
+      "request_id": "e37-b5-file-kinshasa",
+      "kind": "footage",
+      "fallback_tier": 4,
+      "fallback": "tier 4: the locator, Kinshasa",
+      "reasons": [
+        "tier 1 commons File:Hyperlapse Kinshasa mars 2020.webm: laundering suspicion: claimed as own work by an account 0 days old at upload with 4 edits"
+      ]
+    }
+  ]
+}
