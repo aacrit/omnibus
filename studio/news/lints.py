@@ -1699,6 +1699,24 @@ def title_lines_checks(play: dict, inputs: dict) -> list[dict]:
     return out
 
 
+CARD_CLEAR_OF_CUTS = "v2-card-clear-of-cuts"
+
+
+def card_cut_checks(play: dict) -> list[dict]:
+    """``v2-card-clear-of-cuts`` (design/spec-info-graphics.md 1): a v2 card (a slate, an SOT super, a brief strip)
+    starts and ends at least 12 frames clear of any cut, a slate or super sits inside one shot of 2.4 s or more,
+    and a slate holds at most 4 s. The same rule ``studio.graphics.render.render_episode`` refuses to draw on
+    (``studio.graphics.motion.overlay_timing_problems``), so the lint never passes a card the renderer refuses. The
+    frozen issue 33's v1 lower thirds are not v2 cards."""
+    if SC.spine(play) is not SC.V2:
+        return [_check(CARD_CLEAR_OF_CUTS, True, evidence={"checked": 0, "why": "v1 lower thirds are not v2 cards"})]
+    from studio.graphics import motion as GM      # pure: frame math, no browser
+    probs = GM.overlay_timing_problems(play)
+    found = [_check(CARD_CLEAR_OF_CUTS, False, unit=p.split(":", 1)[0], evidence={
+        "why": p, "fix": "move the card's start_s/end_s at least 0.4 s (12 frames) clear of the cut"}) for p in probs]
+    return _summary(CARD_CLEAR_OF_CUTS, found, sum(1 for p in play.get("parts") or [] for _ in p.get("text") or []))
+
+
 def deferred_checks() -> list[dict]:
     return [_check(rule, True, severity="not_implemented", evidence={"deferred_to": to, "what": what})
             for rule, (to, what) in DEFERRED.items()]
@@ -1750,6 +1768,7 @@ def checks(play: dict, assets: dict | None = None, *, film: Path | None = None, 
     out += _guarded("tour-window-inside", tour_checks, play, assets, inputs)
     out += _guarded(RS.RULE, RS.shape_checks, play, inputs)   # T2: a part's shape is its rundown/2 story's
     out += _guarded(TITLE_LINES_FROM_RUNDOWN, title_lines_checks, play, inputs)   # T7: the title, from the rundown
+    out += _guarded(CARD_CLEAR_OF_CUTS, card_cut_checks, play)   # P1: the v2 cards, 12 frames clear of a cut
     return out + deferred_checks()
 
 
@@ -1759,7 +1778,7 @@ RULES = (RS.RULE, "show-profile", "news-fields", "segment-spine", "package-count
          FAIR_USE_REFUSED, DOT_LABEL_CARRIED, "never-tell", "hindsight-language", "no-outlet-characterisation",
          "no-bridge", "counts-match", "quote-verbatim", "no-music-under-news", "no-music-under-quote",
          "echo-bed-ending", "narration-ceiling", "voice-disclosed", "voice-scope", "one-narrator", "black-share",
-         "tour-window-inside", TITLE_LINES_FROM_RUNDOWN, *DEFERRED)
+         "tour-window-inside", TITLE_LINES_FROM_RUNDOWN, CARD_CLEAR_OF_CUTS, *DEFERRED)
 ADVISORY = ("narration-share",)          # bible v2 o: advisory rules this module checks (a warning, never a block)
 V1_ONLY = ("narration-ceiling",)         # the frozen issue 33's; a v2 screenplay is never held to them
 # Show bible v2 section o's die list, gone from every screenplay (the frozen issue 33 included): never a rule here.

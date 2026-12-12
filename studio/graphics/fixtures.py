@@ -116,7 +116,8 @@ END_BOARD = EndBoardSpec(issue=32, roman_year="MMXXVI", licence="CC BY-SA 4.0", 
 # (`studio/tests/test_graphics_render_episode.py` asserts the two match, so
 # they can never drift apart). It exercises every subtype this ticket
 # draws: a bumper with no year (briefs) and with one (the Echo), a locator
-# with one place and with two, an sot_super with a third line and without,
+# alone and with a highlighted country (one marker each: spec-info-graphics
+# 9), an sot_super with a third line and without,
 # and two brief strips.
 # ===========================================================================
 
@@ -146,10 +147,10 @@ EPISODE_V2_FIXTURE = {
                 {"id": "G-BUMPER-BRIEFS", "kind": "graphic", "subtype": "bumper", "mark": "DRAWN", "dur_s": 1.8,
                  "shows": {"lines": ["AROUND THE WORLD", "ISSUE 900   16 TO 21 NOV 2026"]}},
                 {"id": "G-LOC-2", "kind": "graphic", "subtype": "locator", "mark": "DRAWN", "dur_s": 4.0,
-                 "locator": {"places": [{"name": "Kerch Strait", "lat": 45.36, "lon": 36.47},
-                                         {"name": "Kyiv", "lat": 50.45, "lon": 30.52}], "scale_km": 200,
+                 "locator": {"places": [{"name": "Kerch Strait", "lat": 45.36, "lon": 36.47}],
+                             "countries": [{"adm0": "UKR", "focus": True}], "scale_km": 200,
                              "push_s": [1.0, 2.5]},
-                 "shows": {"lines": ["Kerch Strait", "Kyiv"]}},
+                 "shows": {"lines": ["Kerch Strait"]}},
             ],
             "text": [
                 {"id": "G-BSTRIP-2", "kind": "graphic", "subtype": "brief_strip", "start_s": 4.0, "end_s": 12.0,
