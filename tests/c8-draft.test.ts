@@ -13,7 +13,7 @@ import {
   BUCKET, MANIFEST_SCHEMA, buildManifest, citedIn, manifestProblems, notPublic, outputsRoute, renderBudget,
   sha256File, statOrNull, verifyFiles,
 } from "../scripts/lib/draft-outputs.mjs";
-import { citedUnusable, describe as describeRun, dirtyRefusal, landing, localLedger, pickRun, sliceRefusal, wholeFilmRefusal } from "../scripts/pull-render.mjs";
+import { citedUnusable, describe as describeRun, dirtyRefusal, dRefusal, landing, localLedger, pickRun, sliceRefusal, wholeFilmRefusal } from "../scripts/pull-render.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
@@ -231,6 +231,17 @@ describe("pull-render", () => {
     expect(dirtyRefusal("/home/x", { platform: "linux" })).toBe(null);
   });
 
+  it("refuses a destination on D: outright (any case, either slash, or drive-relative), citing the decision", () => {
+    for (const d of ["D:/omnibus-media", "d:/omnibus-media", "D:\\omnibus-media\\33", "D:omnibus-media", "d:other"]) {
+      const why = dRefusal(d);
+      expect(why).toMatch(/docs\/decisions\/2026-12-11-omnibus-media-on-c-only-d-off\.md/);
+      expect(why).toMatch(/D:/);
+    }
+    expect(dRefusal("C:/omnibus-media")).toBe(null);
+    expect(dRefusal("E:/omnibus-media")).toBe(null);
+    expect(dRefusal("/mnt/omnibus-media")).toBe(null);
+  });
+
   it("writes the run's graphics ledger for the laptop, changing only each output_path", () => {
     const text = '[\n  {\n    "id": "credits",\n    "output_path": "/home/runner/stage/graphics/media/credits.mov",\n    "hold_s": 12.0\n  }\n]\n';
     const { text: out, rows } = localLedger(text, "D:\\omnibus-media\\33\\graphics", { win: true });
@@ -368,6 +379,23 @@ describe("unusable items and pull refusals", () => {
     const r = cli(["scripts/pull-render.mjs", "33", "--from", "r2", "--dest", path.join(tmp(), "render")]);
     expect(r.status).toBe(1);
     expect(r.stderr).toMatch(/C9-r2-route/);
+  });
+
+  it("pull-render refuses a --dest on D: before touching the network, citing the decision", () => {
+    const r = cli(["scripts/pull-render.mjs", "33", "--dest", "D:/omnibus-media/33/render"]);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toMatch(/docs\/decisions\/2026-12-11-omnibus-media-on-c-only-d-off\.md/);
+    const r2 = cli(["scripts/pull-render.mjs", "33", "--dest", "d:\\omnibus-media\\33\\render"]);
+    expect(r2.status).toBe(1);
+    expect(r2.stderr).toMatch(/docs\/decisions\/2026-12-11-omnibus-media-on-c-only-d-off\.md/);
+  });
+
+  it("pull-render refuses OMNIBUS_MEDIA_ROOT set to D: before touching the network, citing the decision", () => {
+    const rd = spawnSync(process.execPath, ["scripts/pull-render.mjs", "33"], {
+      cwd: ROOT, encoding: "utf8", env: { ...process.env, OMNIBUS_MEDIA_ROOT: "D:/omnibus-media" },
+    });
+    expect(rd.status).toBe(1);
+    expect(rd.stderr).toMatch(/docs\/decisions\/2026-12-11-omnibus-media-on-c-only-d-off\.md/);
   });
 
   it("a failed own-pages download fails the sources step (no warning fallback)", () => {

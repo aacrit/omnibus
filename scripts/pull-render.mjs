@@ -11,10 +11,12 @@
 //   replace a whole-film render at <dest>.
 // --from r2: render/<issue>/<run>/ (--run required) in the private bucket omnibus-capture, through `npx wrangler r2 object get --remote`
 //   (needs CLOUDFLARE_API_TOKEN), the manifest first, then each file it lists.
-// --dest: default <OMNIBUS_MEDIA_ROOT or D:/omnibus-media>/<issue>/render. The download lands beside it
+// --dest: default <OMNIBUS_MEDIA_ROOT or C:/omnibus-media>/<issue>/render. The download lands beside it
 //   (<dest>.incoming), is verified there, and only then replaces <dest> (which must be absent or empty unless
-//   --replace). A destination on a non-system Windows volume is refused when its dirty bit is set or cannot be read
-//   (the exFAT D: of 2026-10-10).
+//   --replace). A destination on D: is refused outright (any case, either slash, or drive-relative:
+//   docs/decisions/2026-12-11-omnibus-media-on-c-only-d-off.md says D: is not read or written until a new drive
+//   arrives, or the cable or port is proven). A destination on another non-system Windows volume is refused when
+//   its dirty bit is set or cannot be read (the exFAT D: of 2026-10-10, before that ruling).
 // --graphics: the run's graphics are the authoritative ones (Actions renders every week-<n> graphic afresh): its
 //   .mov files are copied into <root>/<issue>/graphics (where the screenplay's graphics ledger reference points), and
 //   its graphics-ledger.json is written to episodes/<issue>/graphics-ledger.json in this checkout, each output_path
@@ -74,7 +76,21 @@ export function sliceRefusal(prev, next, slice) {
   return null;
 }
 
-/** Why writing under `dir` is refused on this machine, or null. */
+const D_DRIVE_DECISION = "docs/decisions/2026-12-11-omnibus-media-on-c-only-d-off.md";
+
+/**
+ * Why `dir` is refused as a media destination because it names D:, or null (pure). Matches any case, either slash,
+ * or a drive-relative form (`D:foo`, no slash at all): the founder's 2026-12-11 ruling refuses D: outright, not
+ * only when its dirty bit is set.
+ */
+export function dRefusal(dir) {
+  return /^[Dd]:/.test(String(dir))
+    ? `${dir} names D:, refused while ${D_DRIVE_DECISION} stands (D: is not read or written until a new drive arrives, or the cable or port is proven)`
+    : null;
+}
+
+/** Why writing under `dir` is refused on this machine for a reason other than naming D: (dirtyRefusal still runs
+ * for every other non-system Windows volume), or null. */
 export function dirtyRefusal(dir, { platform = process.platform, env = process.env, run = execFileSync } = {}) {
   if (platform !== "win32") return null;
   const drive = path.win32.parse(path.win32.resolve(dir)).root.slice(0, 2).toUpperCase();
@@ -197,8 +213,11 @@ async function main(argv) {
   const from = flag("from") ?? "artifact";
   if (!["artifact", "r2"].includes(from)) throw new Error(`--from is artifact or r2, not ${from}`);
   if (from === "r2") throw new Error("--from r2 is refused: the R2 route is off until docs/tickets/C9-r2-route.md is done");
-  const root = process.env.OMNIBUS_MEDIA_ROOT || "D:/omnibus-media";
-  const dest = path.resolve(flag("dest") ?? path.join(root, String(issue), "render"));
+  const root = process.env.OMNIBUS_MEDIA_ROOT || "C:/omnibus-media";
+  const destInput = flag("dest") ?? path.join(root, String(issue), "render");
+  const dWhy = dRefusal(destInput);
+  if (dWhy) throw new Error(dWhy);
+  const dest = path.resolve(destInput);
   const rel = path.relative(repoRoot, dest);
   if (!rel.startsWith("..") && !path.isAbsolute(rel)) throw new Error(`${dest} is inside the repo; media never goes in git (rule 8)`);
   const why = dirtyRefusal(dest);

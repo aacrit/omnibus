@@ -73,7 +73,7 @@ STRUCTURE_MIN = 16.0                # ... and at least this many 8-bit levels of
                                     # three records keep 32 (C20-METAR-0851), 56 (S-16928) and 99 (S-130): 2x and more)
 DISPLAY_DEFAULTS = {"display_device": "sRGB", "gamma": 1.0, "use_curve_mapping": False}   # what this check reproduces
 
-BLENDER_DIR = "D:/document-media/tools/blender-4.4.3-windows-x64"
+BLENDER_DIR = "C:/document-media/tools/blender-4.4.3-windows-x64"   # never D: (docs/decisions/2026-12-11-omnibus-media-on-c-only-d-off.md)
 BLENDER_VERSION = "4.4"
 PINS = {                            # Blender 4.4.3's colour management, as The Run was rendered through it
     "config.ocio": "5915e3a94f199d819dc15c8c7a6ffc501094f1cc81117387221bdb1889a704b2",

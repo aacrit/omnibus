@@ -65,7 +65,7 @@ from pathlib import Path
 
 LOCK_PATH = Path(__file__).resolve().parents[1] / "kokoro.lock.json"
 WORKER = Path(__file__).resolve().parent / "kokoro_worker.py"
-DEFAULT_MODEL_DIR = Path("D:/document-media/models/kokoro")
+DEFAULT_MODEL_DIR = Path("C:/document-media/models/kokoro")   # never D: (docs/decisions/2026-12-11-omnibus-media-on-c-only-d-off.md)
 MANIFEST = Path("audio") / "voice.json"
 WORKER_VERSION = 1                  # bump when the worker's output for the same input changes
 # void on air's pace: void--news pipeline/briefing/onair_producer.py at 775cc33 says "0.95 from 2026-09-19 to rev 5;
