@@ -29,7 +29,7 @@
     },
     "rights_ledger": {
       "path": "episodes/37/rights-ledger.json",
-      "sha256": "15d3e72e753e8e750179c35f86c99469b63ffb1fb035547c91a4be1dd10ae826"
+      "sha256": "8eb0d9a2280131d3b2fe2599a104145b6a24065ec4a556e8ec2c53b575769664"
     },
     "capture_pool": null,
     "desk_sha256": "b7bd2d289415a371d7fa05390fb4c41bf34bbe5ba7167f1ce68cf700062aced0"

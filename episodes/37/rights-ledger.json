@@ -107,6 +107,112 @@
       },
       "released_by": "The White House",
       "party_label": "RELEASED BY THE WHITE HOUSE"
+    },
+    {
+      "id": "e37-lead-army-release",
+      "request_id": "e37-lead-army-release",
+      "kind": "document",
+      "adapter": "gov",
+      "title": "Army Carries Out Lawful Sentence of Condemned Prisoner Nidal Hasan",
+      "licence": "pd-us-federal",
+      "licence_evidence": {
+        "url": "https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan",
+        "captured_text": "Read from the page https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan.\nHost www.army.mil belongs to the US Army, a body of the US federal government.\nThe page names it: \"United States Army\"; og:site_name \"www.army.mil\".\nCredits stated on the page: (none).\nEmbeds from other hosts: (none).\nNo credit outside the US Army: a work of the US federal government, public domain (17 U.S.C. 105).",
+        "captured_at": "2026-12-12T02:24:04Z"
+      },
+      "basis": "Published on www.army.mil by the US Army, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it",
+      "rights_checked": {
+        "date": "2026-12-12",
+        "by": "void omnibus fetcher, metadata checks (scripts/rights.mjs)"
+      },
+      "item_url": "https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan",
+      "media_url": "https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan",
+      "file": "e37-lead-army-release.html",
+      "mime": "text/html; charset=utf-8",
+      "sha256": "f1b3b05b5f25963a9d13502607fa0adfa821d7edb815b816c765e5d04196a3df",
+      "bytes": 17867,
+      "credit": "US Army",
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T19:20:08Z",
+      "content_date": null,
+      "source_tier": 5,
+      "ai_provenance_check": {
+        "status": "clear",
+        "method": "metadata",
+        "checked": [
+          "title",
+          "description",
+          "page-credits",
+          "embeds",
+          "xmp-digital-source-type",
+          "c2pa-label"
+        ],
+        "findings": [],
+        "vision": "pending"
+      },
+      "laundering_check": {
+        "status": "not_applicable",
+        "findings": []
+      },
+      "fit": {
+        "beat": "thread-6a8aac34",
+        "why": "The Army's own release of 5 Dec (published 19:20 UTC): the Corrections Brigade carried out the sentence at Fort Hood, the time of death, the witnesses. A document for the reader, attributed to the Army; no picture, and none of the execution is shown. Founder ruling 2026-12-11 (docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md)."
+      },
+      "released_by": "the US Army",
+      "party_label": "RELEASED BY THE US ARMY"
+    },
+    {
+      "id": "e37-b6-doj-release",
+      "request_id": "e37-b6-doj-release",
+      "kind": "document",
+      "adapter": "gov",
+      "title": "Former U.S. National Security Advisor John R. Bolton II Sentenced for Violating the Espionage Act",
+      "licence": "pd-us-federal",
+      "licence_evidence": {
+        "url": "https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act",
+        "captured_text": "Read from the page https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act.\nHost www.justice.gov belongs to the US Department of Justice, a body of the US federal government.\nThe page names it: \"Department of Justice\".\nCredits stated on the page: (none).\nEmbeds from other hosts: (none).\nNo credit outside the US Department of Justice: a work of the US federal government, public domain (17 U.S.C. 105).",
+        "captured_at": "2026-12-12T02:24:26Z"
+      },
+      "basis": "Published on www.justice.gov by the US Department of Justice, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it",
+      "rights_checked": {
+        "date": "2026-12-12",
+        "by": "void omnibus fetcher, metadata checks (scripts/rights.mjs)"
+      },
+      "item_url": "https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act",
+      "media_url": "https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act",
+      "file": "e37-b6-doj-release.html",
+      "mime": "text/html; charset=UTF-8",
+      "sha256": "aa09e681a2ffaa6ee1aa813cf3f96bff84ef60415dedf77fd0414aad5cbb48e0",
+      "bytes": 93905,
+      "credit": "US Department of Justice",
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T20:30:14Z",
+      "content_date": null,
+      "source_tier": 5,
+      "ai_provenance_check": {
+        "status": "clear",
+        "method": "metadata",
+        "checked": [
+          "title",
+          "description",
+          "page-credits",
+          "embeds",
+          "xmp-digital-source-type",
+          "c2pa-label"
+        ],
+        "findings": [],
+        "vision": "pending"
+      },
+      "laundering_check": {
+        "status": "not_applicable",
+        "findings": []
+      },
+      "fit": {
+        "beat": "thread-1746d5f2",
+        "why": "The Justice Department's release of 4 Dec (20:30 UTC), 'Former U.S. National Security Advisor John R. Bolton II Sentenced for Violating Espionage Act': six months in prison and a $2.25 million fine. A document for the reader, attributed to the Justice Department. Founder ruling 2026-12-11 (docs/decisions/2026-12-11-p1-supremecourt-army-justice-are-federal-hosts.md)."
+      },
+      "released_by": "the US Department of Justice",
+      "party_label": "RELEASED BY THE US DEPARTMENT OF JUSTICE"
     }
   ],
   "rejected": [
@@ -117,6 +223,78 @@
       "reasons": [
         "dated only 2026, too coarse to place inside its window 2026-11-30 to 2026-12-06T09:06:29Z",
         "licence \"Public domain\" is not on the allowlist (public domain with no basis category (US federal, by age or by dedication))"
+      ]
+    },
+    {
+      "request_id": "e37-b7-signing",
+      "adapter": "commons",
+      "ref": "File:President Trump Signs the Bipartisan American Affordability and Jobs Act into Law.webm",
+      "reasons": [
+        "a YouTube copy (category \"Uploaded with video2commons\") needs a reviewed marks_checked record (the on-screen marks in its frames) until a frame reader exists"
+      ]
+    },
+    {
+      "request_id": "e37-lead-court-order",
+      "adapter": "wayback",
+      "ref": "https://web.archive.org/web/20261206000536/https://www.supremecourt.gov/orders/ordersofthecourt/26",
+      "reasons": [
+        "lookup failed: https://web.archive.org/web/20261206000536id_/https://www.supremecourt.gov/orders/ordersofthecourt/26 answered 429"
+      ]
+    },
+    {
+      "request_id": "e37-b1-transcript",
+      "adapter": "wayback",
+      "ref": "https://web.archive.org/web/20261205122554/https://www.supremecourt.gov/oral_arguments/argument_transcript/2026",
+      "reasons": [
+        "lookup failed: https://web.archive.org/web/20261205122554id_/https://www.supremecourt.gov/oral_arguments/argument_transcript/2026 answered 429"
+      ]
+    },
+    {
+      "request_id": "e37-b1-audio",
+      "adapter": "wayback",
+      "ref": "https://web.archive.org/web/20261205112939/https://www.supremecourt.gov/oral_arguments/audio/2026/25-238",
+      "reasons": [
+        "lookup failed: https://web.archive.org/web/20261205112939id_/https://www.supremecourt.gov/oral_arguments/audio/2026/25-238 answered 429"
+      ]
+    },
+    {
+      "request_id": "e37-p4-file-tiananmen",
+      "adapter": "commons",
+      "ref": "File:Touristing the Tiananmen Square - first look around.webm",
+      "reasons": [
+        "a YouTube copy (category \"Uploaded with video2commons\") needs a reviewed marks_checked record (the on-screen marks in its frames) until a frame reader exists"
+      ]
+    },
+    {
+      "request_id": "e37-p4-file-pyongyang-drive",
+      "adapter": "commons",
+      "ref": "File:Driving through Pyongyang.webm",
+      "reasons": [
+        "a YouTube copy (category \"Uploaded with video2commons\") needs a reviewed marks_checked record (the on-screen marks in its frames) until a frame reader exists"
+      ]
+    },
+    {
+      "request_id": "e37-p4-file-pyongyang-streets",
+      "adapter": "commons",
+      "ref": "File:Donny Ferguson - Streets of Pyongyang, North Korea 1 of 2.webm",
+      "reasons": [
+        "a YouTube copy (category \"Videos from YouTube\") needs a reviewed marks_checked record (the on-screen marks in its frames) until a frame reader exists"
+      ]
+    },
+    {
+      "request_id": "e37-b5-file-kinshasa",
+      "adapter": "commons",
+      "ref": "File:Hyperlapse Kinshasa mars 2020.webm",
+      "reasons": [
+        "laundering suspicion: claimed as own work by an account 0 days old at upload with 4 edits"
+      ]
+    },
+    {
+      "request_id": "e37-b9-file-riyadh",
+      "adapter": "commons",
+      "ref": "File:Wadi hanifah - Riyadh - ksa.webm",
+      "reasons": [
+        "a YouTube copy (category \"Uploaded with video2commons\") needs a reviewed marks_checked record (the on-screen marks in its frames) until a frame reader exists"
       ]
     }
   ],
@@ -145,7 +323,79 @@
       "fallback_tier": 4,
       "fallback": "tier 4: the locator, Washington",
       "reasons": [
-        "tier 1 commons: excluded on review: File:President Trump Signs the Bipartisan American Affordability and Jobs Act into Law.webm: every sampled frame (a contact sheet of 31 frames, one every 80 s over 0 to 2488 s, read from Commons' 480p transcode) carries the burned-in call to action 'TEXT \"POTUS\" TO 45470 FOR WHITE HOUSE UPDATES' and a QR code, which bible n refuses unless masked and alteration-marked. Masking it is a rul..."
+        "tier 1 commons File:President Trump Signs the Bipartisan American Affordability and Jobs Act into Law.webm: a YouTube copy (category \"Uploaded with video2commons\") needs a reviewed marks_checked record (the on-screen marks in its frames) until a frame reader exists"
+      ]
+    },
+    {
+      "request_id": "e37-lead-court-order",
+      "kind": "document",
+      "fallback_tier": 5,
+      "fallback": "tier 5: typeset from the Court's order",
+      "reasons": [
+        "tier 5 wayback https://web.archive.org/web/20261206000536/https://www.supremecourt.gov/orders/ordersofthecourt/26: lookup failed: https://web.archive.org/web/20261206000536id_/https://www.supremecourt.gov/orders/ordersofthecourt/26 answered 429"
+      ]
+    },
+    {
+      "request_id": "e37-b1-transcript",
+      "kind": "document",
+      "fallback_tier": 5,
+      "fallback": "tier 5: typeset from the transcript",
+      "reasons": [
+        "tier 5 wayback https://web.archive.org/web/20261205122554/https://www.supremecourt.gov/oral_arguments/argument_transcript/2026: lookup failed: https://web.archive.org/web/20261205122554id_/https://www.supremecourt.gov/oral_arguments/argument_transcript/2026 answered 429"
+      ]
+    },
+    {
+      "request_id": "e37-b1-audio",
+      "kind": "sound",
+      "fallback_tier": 5,
+      "fallback": "tier 5: the transcript, read",
+      "reasons": [
+        "tier 5 wayback https://web.archive.org/web/20261205112939/https://www.supremecourt.gov/oral_arguments/audio/2026/25-238: lookup failed: https://web.archive.org/web/20261205112939id_/https://www.supremecourt.gov/oral_arguments/audio/2026/25-238 answered 429"
+      ]
+    },
+    {
+      "request_id": "e37-p4-file-tiananmen",
+      "kind": "footage",
+      "fallback_tier": 4,
+      "fallback": "tier 4: the locator, Beijing",
+      "reasons": [
+        "tier 1 commons File:Touristing the Tiananmen Square - first look around.webm: a YouTube copy (category \"Uploaded with video2commons\") needs a reviewed marks_checked record (the on-screen marks in its frames) until a frame reader exists"
+      ]
+    },
+    {
+      "request_id": "e37-p4-file-pyongyang-drive",
+      "kind": "footage",
+      "fallback_tier": 4,
+      "fallback": "tier 4: the locator, Pyongyang",
+      "reasons": [
+        "tier 1 commons File:Driving through Pyongyang.webm: a YouTube copy (category \"Uploaded with video2commons\") needs a reviewed marks_checked record (the on-screen marks in its frames) until a frame reader exists"
+      ]
+    },
+    {
+      "request_id": "e37-p4-file-pyongyang-streets",
+      "kind": "footage",
+      "fallback_tier": 4,
+      "fallback": "tier 4: the locator, Pyongyang",
+      "reasons": [
+        "tier 1 commons File:Donny Ferguson - Streets of Pyongyang, North Korea 1 of 2.webm: a YouTube copy (category \"Videos from YouTube\") needs a reviewed marks_checked record (the on-screen marks in its frames) until a frame reader exists"
+      ]
+    },
+    {
+      "request_id": "e37-b5-file-kinshasa",
+      "kind": "footage",
+      "fallback_tier": 4,
+      "fallback": "tier 4: the locator, Kinshasa",
+      "reasons": [
+        "tier 1 commons File:Hyperlapse Kinshasa mars 2020.webm: laundering suspicion: claimed as own work by an account 0 days old at upload with 4 edits"
+      ]
+    },
+    {
+      "request_id": "e37-b9-file-riyadh",
+      "kind": "footage",
+      "fallback_tier": 4,
+      "fallback": "tier 4: the locator, Riyadh",
+      "reasons": [
+        "tier 1 commons File:Wadi hanifah - Riyadh - ksa.webm: a YouTube copy (category \"Uploaded with video2commons\") needs a reviewed marks_checked record (the on-screen marks in its frames) until a frame reader exists"
       ]
     }
   ]

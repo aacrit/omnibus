@@ -3,7 +3,7 @@
   "issue": 37,
   "generated_by": "node scripts/rights.mjs packet <issue>",
   "note": "Generated from rights-ledger.json. Never edited by hand: the gate regenerates it and fails on any difference.",
-  "ledger_sha256": "15d3e72e753e8e750179c35f86c99469b63ffb1fb035547c91a4be1dd10ae826",
+  "ledger_sha256": "8eb0d9a2280131d3b2fe2599a104145b6a24065ec4a556e8ec2c53b575769664",
   "credit_disclosures": [],
   "assets": [
     {
@@ -55,6 +55,56 @@
       "out_point": null,
       "placement": "Not placed yet: in and out points are filled from the master's edit list when the episode is rendered.",
       "dispute": "This episode uses \"President Trump Signs Landmark Permitting Reform to Cut Energy Bills and Get America Building Again\" from https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/. It is in the public domain: Published on www.whitehouse.gov by The White House, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it. The licence was read at https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/ on 2026-12-12, and the text read is kept with this packet. The file used has the SHA-256 fingerprint d9a8b91194709c92dc9fa9e82b9228f17240103941094832cdae95ccd00c8812. Its in and out points in the episode are listed in this packet once the episode is rendered. We are entitled to use it and ask that the claim be released."
+    },
+    {
+      "id": "e37-lead-army-release",
+      "title": "Army Carries Out Lawful Sentence of Condemned Prisoner Nidal Hasan",
+      "source_url": "https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan",
+      "media_url": "https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan",
+      "sha256": "f1b3b05b5f25963a9d13502607fa0adfa821d7edb815b816c765e5d04196a3df",
+      "credit": "US Army",
+      "licence": {
+        "id": "pd-us-federal",
+        "name": "Public domain (US federal government work)",
+        "deed_url": "https://www.copyright.gov/title17/92chap1.html#105",
+        "legalcode_url": "https://www.law.cornell.edu/uscode/text/17/105",
+        "terms": "A work prepared by an officer or employee of the United States Government as part of their official duties is not protected by copyright in the United States (17 U.S.C. 105)."
+      },
+      "licence_evidence": {
+        "url": "https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan",
+        "captured_text": "Read from the page https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan.\nHost www.army.mil belongs to the US Army, a body of the US federal government.\nThe page names it: \"United States Army\"; og:site_name \"www.army.mil\".\nCredits stated on the page: (none).\nEmbeds from other hosts: (none).\nNo credit outside the US Army: a work of the US federal government, public domain (17 U.S.C. 105).",
+        "captured_at": "2026-12-12T02:24:04Z"
+      },
+      "basis": "Published on www.army.mil by the US Army, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it",
+      "in_point": null,
+      "out_point": null,
+      "placement": "Not placed yet: in and out points are filled from the master's edit list when the episode is rendered.",
+      "dispute": "This episode uses \"Army Carries Out Lawful Sentence of Condemned Prisoner Nidal Hasan\" from https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan. It is in the public domain: Published on www.army.mil by the US Army, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it. The licence was read at https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan on 2026-12-12, and the text read is kept with this packet. The file used has the SHA-256 fingerprint f1b3b05b5f25963a9d13502607fa0adfa821d7edb815b816c765e5d04196a3df. Its in and out points in the episode are listed in this packet once the episode is rendered. We are entitled to use it and ask that the claim be released."
+    },
+    {
+      "id": "e37-b6-doj-release",
+      "title": "Former U.S. National Security Advisor John R. Bolton II Sentenced for Violating the Espionage Act",
+      "source_url": "https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act",
+      "media_url": "https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act",
+      "sha256": "aa09e681a2ffaa6ee1aa813cf3f96bff84ef60415dedf77fd0414aad5cbb48e0",
+      "credit": "US Department of Justice",
+      "licence": {
+        "id": "pd-us-federal",
+        "name": "Public domain (US federal government work)",
+        "deed_url": "https://www.copyright.gov/title17/92chap1.html#105",
+        "legalcode_url": "https://www.law.cornell.edu/uscode/text/17/105",
+        "terms": "A work prepared by an officer or employee of the United States Government as part of their official duties is not protected by copyright in the United States (17 U.S.C. 105)."
+      },
+      "licence_evidence": {
+        "url": "https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act",
+        "captured_text": "Read from the page https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act.\nHost www.justice.gov belongs to the US Department of Justice, a body of the US federal government.\nThe page names it: \"Department of Justice\".\nCredits stated on the page: (none).\nEmbeds from other hosts: (none).\nNo credit outside the US Department of Justice: a work of the US federal government, public domain (17 U.S.C. 105).",
+        "captured_at": "2026-12-12T02:24:26Z"
+      },
+      "basis": "Published on www.justice.gov by the US Department of Justice, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it",
+      "in_point": null,
+      "out_point": null,
+      "placement": "Not placed yet: in and out points are filled from the master's edit list when the episode is rendered.",
+      "dispute": "This episode uses \"Former U.S. National Security Advisor John R. Bolton II Sentenced for Violating the Espionage Act\" from https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act. It is in the public domain: Published on www.justice.gov by the US Department of Justice, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it. The licence was read at https://www.justice.gov/opa/pr/former-us-national-security-advisor-john-r-bolton-ii-sentenced-violating-espionage-act on 2026-12-12, and the text read is kept with this packet. The file used has the SHA-256 fingerprint aa09e681a2ffaa6ee1aa813cf3f96bff84ef60415dedf77fd0414aad5cbb48e0. Its in and out points in the episode are listed in this packet once the episode is rendered. We are entitled to use it and ask that the claim be released."
     }
   ]
 }
