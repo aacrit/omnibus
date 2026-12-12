@@ -73,12 +73,15 @@ GAP_LUFS = -32.0                    # the delivered .mix.wav's level, played, an
 UNDER_VOICE_LUFS = -39.0            # the founder's level under the narrator
 DUCK_DB = GAP_LUFS - UNDER_VOICE_LUFS    # 7 dB
 DUCK_HOLD_S, LIFT_S, DUCK_LEAD_S = 1.2, 1.5, 0.25
-LEVEL_TOL_DB = 2.0                  # the founder's +-2 around -39, and the gap's ceiling over -32
+LEVEL_TOL_DB = 2.0                  # NEWS-BED.md section 3's +-2 around -39 (the music director's spec of the
+                                    # founder's -39), and this builder's gap ceiling: -32 + 2 LU momentary
 # "Holds still" (section 3 left the threshold to this ticket): at least half of the 3 s windows under the narrator,
 # where the gate is fully open and before the ending, within +-2 dB of -39. The measured placements held 89.4% (the
 # record), 78.8% (the ledger) and 50% (the tease, whose few windows the door in cut into); this engine measures only
-# where the gate is fully open, so the tease's door no longer counts against it.
-HOLDS_STILL_SHARE = 0.5
+# where the gate is fully open, so the tease's door no longer counts against it, and holds every span to 75%
+# (review of PR #58). No window to judge is a warning, never a silent pass.
+HOLDS_STILL_SHARE = 0.75
+GAP_LIFT_MIN_DB = 0.5               # this builder's: in a gap of 1.2 s or more the duck lifts by more than this
 OPEN_SHARE_MIN = 0.5                # the run has no bed when its open briefs hold under half its narrator time
 WAIVED_EXITS = {"record": (150.0,)}  # W3: the record's last exit joins 2.09 LU up; the placement never takes it
 EPS = 1e-6
@@ -195,6 +198,9 @@ def violence_problems(play: dict, segments: list) -> list[dict]:
     brief."""
     out = []
     for p, seg in zip(play.get("parts") or [], segments):
+        for ln in p.get("lines") or []:
+            if isinstance(ln, dict) and "violence" in ln and not isinstance(ln["violence"], bool):
+                out.append({"unit": ln.get("id"), "why": f"a line's violence is true or false, not {ln['violence']!r}"})
         if seg in ("lead", "package") and not isinstance(p.get("violence"), bool):
             out.append({"unit": f"part {p.get('id')}", "why": "a lead or package part states violence: true or false"})
         key = UNIT_KEYS.get(seg)
@@ -300,9 +306,12 @@ def _span(cue: dict, p: dict, seg: str, durations: dict | None, lib: dict, progr
             sp["units"].append({"id": u.get("id"), "from_s": a, "to_s": b, "closed": bool(why), "reasons": why,
                                 "narrator_s": round(vo_s, 3)})
             if why:
-                first = min((x["from_s"] for x in lines if a - EPS <= x["from_s"] < b), default=None)
+                own = [x for x in lines if a - EPS <= x["from_s"] < b]
+                first = min((x["from_s"] for x in own), default=None)
                 lead = a if first is None else min(a, first - QUOTE_LEAD_S)
-                closures.append({"from_s": lead, "to_s": b, "reasons": why, "what": [u.get("id")]})
+                # a line of the closed unit that runs past its cut keeps the bed out until 0.5 s after its last word
+                tail = max([b] + [x["to_s"] + QUOTE_TAIL_S for x in own])
+                closures.append({"from_s": lead, "to_s": tail, "reasons": why, "what": [u.get("id")]})
     else:
         sp["units"].append({"id": p.get("id"), "from_s": t0, "to_s": t1, "closed": p.get("violence") is True,
                             "reasons": ["account of violence"] if p.get("violence") is True else [],
@@ -326,6 +335,11 @@ def _span(cue: dict, p: dict, seg: str, durations: dict | None, lib: dict, progr
     # ends on the first narrator word
     first = min(a for a, _ in sp["narrator"])
     open_from = t0 if seg == "tease" else max(t0, first - DOOR_S)
+    if seg == "briefs":                                # the run's door in never starts over its bumper (the sting)
+        bump = [float(x.get("start_s") or 0.0) + _shot_dur(x) for x in p.get("shots") or []
+                if x.get("kind") == "graphic" and x.get("subtype") == "bumper"]
+        if bump:
+            open_from = max(open_from, min(bump))
     close_at = t1
     stretches, cur = [], open_from
     for c in sp["closures"]:
@@ -352,11 +366,13 @@ def _span(cue: dict, p: dict, seg: str, durations: dict | None, lib: dict, progr
     endings = (beds.get(bed) or {}).get("endings") or []
     if not (isinstance(ending_i, int) and not isinstance(ending_i, bool) and 1 <= ending_i <= len(endings)):
         sp["dropped"] = f"the bed {bed!r} has no ending {ending_i!r}"
+        sp["ending_problem"] = True
         return sp
     end = endings[ending_i - 1]
     sp["ending"], sp["ending_niente_s"] = end["cue"], end["niente_s"]
     if end["niente_s"] is None:
         sp["dropped"] = f"the take record holds no time to -60 dBFS for {end['cue']}"
+        sp["ending_problem"] = True
         return sp
     need_s = end["niente_s"] + DOOR_S
     sp["fit_needs_s"] = round(need_s, 3)
@@ -605,7 +621,7 @@ def ring_out(y: np.ndarray, rate: int = RATE) -> dict:
 
 
 def measure(sp: dict, y: np.ndarray, voice: list[tuple[float, float]] | None = None, narrator=None,
-            rate: int = RATE) -> list[dict]:
+            rate: int = RATE, own: np.ndarray | None = None) -> list[dict]:
     """The mix's checks of one placed span, on the bed bus over the span's window (``y``, from its first sample):
     news-bed-under-voice, news-bed-gap, news-bed-ending, and digital zero in every closure (by its reason:
     no-music-under-archival, no-music-under-quote, news-bed-violence). ``voice`` is every voice as placed (for the
@@ -641,9 +657,9 @@ def measure(sp: dict, y: np.ndarray, voice: list[tuple[float, float]] | None = N
               "windows": len(under), "within_2db_share": round(share, 3), "target": UNDER_VOICE_LUFS,
               "tol_db": LEVEL_TOL_DB, "holds_still_share_min": HOLDS_STILL_SHARE}
     else:
-        ok, ev = True, {"windows": 0, "judged": False, "why": "no 3 s of narrator with the gate fully open before the "
+        ok, ev = False, {"windows": 0, "judged": False, "why": "no 3 s of narrator with the gate fully open before the "
                                                            "ending: nothing to judge"}
-    out.append(_check("news-bed-under-voice", ok, unit=unit, evidence=ev))
+    out.append(_check("news-bed-under-voice", ok, unit=unit, evidence=ev, severity="block" if under else "warn"))
     # the gaps: the gain never above the gap level; in a gap of DUCK_HOLD_S or more, fully open, the bed lifts toward
     # the gap level and its momentary level stays within LEVEL_TOL_DB over it
     gaps = []
@@ -658,7 +674,7 @@ def measure(sp: dict, y: np.ndarray, voice: list[tuple[float, float]] | None = N
         lift_db = 20 * math.log10(max(float(duck[ia:ib].max()), 1e-12)) + DUCK_DB
         row = {"from_s": round(b0, 3), "gap_s": round(a1 - b0, 3), "momentary_max_lufs": round(float(mom.max()), 1),
                "lift_db": round(lift_db, 2)}
-        row["ok"] = row["momentary_max_lufs"] <= GAP_LUFS + LEVEL_TOL_DB and lift_db > 0.5
+        row["ok"] = row["momentary_max_lufs"] <= GAP_LUFS + LEVEL_TOL_DB and lift_db > GAP_LIFT_MIN_DB
         gap_ok = gap_ok and row["ok"]
         gaps.append(row)
     out.append(_check("news-bed-gap", gap_ok, unit=unit, evidence={
@@ -695,10 +711,11 @@ def measure(sp: dict, y: np.ndarray, voice: list[tuple[float, float]] | None = N
     _, e = env_dbfs(y, rate=rate)
     over = np.flatnonzero(e > NIENTE_DBFS)
     t_n = t0 + (float(over[-1] + 1) * 0.05 if len(over) else 0.0)
+    reached = not len(over) or int(over[-1]) < len(e) - 1     # the window's last 50 ms are under -60 dBFS
     ro = ring_out(y[max(0, end_i):], rate)
-    ok = t_n <= sp["niente_by_s"] + NIENTE_TOL_S and ro.get("ok", False)
+    ok = reached and t_n <= sp["niente_by_s"] + NIENTE_TOL_S and ro.get("ok", False)
     out.append(_check("news-bed-ending", ok, unit=unit, evidence={
-        "niente_s": round(t_n, 3), "niente_by_s": round(sp["niente_by_s"], 3), "ring_out": ro,
+        "niente_s": round(t_n, 3), "reached_in_window": reached, "niente_by_s": round(sp["niente_by_s"], 3), "ring_out": ro,
         "ending": sp.get("ending"), "exit_s": sp.get("exit_s")}))
     # digital zero wherever the gate is shut: in every closure and after the bed's last stretch
     rule_of = {"archival sound": "no-music-under-archival", "quote": "no-music-under-quote", "a bite": "no-music-under-quote",
@@ -713,6 +730,13 @@ def measure(sp: dict, y: np.ndarray, voice: list[tuple[float, float]] | None = N
             found.setdefault(rule_of[r], []).append({"from_s": round(c["from_s"], 3), "to_s": round(c["to_s"], 3),
                                                      "what": c["what"], "digital_zero": pk == 0.0,
                                                      "peak_dbfs": None if pk == 0 else round(20 * math.log10(pk), 1)})
+    if own is not None:
+        # every sample where a clip's own sound (nat or sot, its A36 edges included) is placed: the bed is digital zero
+        both = (np.asarray(own[:m]) != 0) & (y[: len(own)] != 0)
+        for a, b in _runs(both):
+            found.setdefault("no-music-under-archival", []).append({
+                "from_s": round(t0 + a / rate, 3), "to_s": round(t0 + b / rate, 3), "what": ["clips+sot bus"],
+                "digital_zero": False, "peak_dbfs": round(20 * math.log10(float(np.max(np.abs(y[a:b])))), 1)})
     for rule in ("no-music-under-archival", "no-music-under-quote", "news-bed-violence"):
         rows = found.get(rule, [])
         out.append(_check(rule, all(r["digital_zero"] for r in rows), unit=unit,
@@ -788,6 +812,10 @@ def checks(play: dict, durations: dict | None = None, lib: dict | None = None, s
                 "ending_at_s": sp.get("pinned_ending_at_s"), "why": sp["pin_problem"],
                 "fix": "move ending_at_s into an open stretch that holds the ending whole, or drop the pin and let the "
                        "engine place it"}))
+        elif sp.get("ending_problem"):
+            out.append(_check("news-bed-ending-fit", False, unit=sp["cue"], evidence={
+                "why": sp["dropped"], "fix": "an ending the bed has (1 or 2; the open has 1), with its take's measured "
+                                            "time to -60 dBFS"}))
         elif sp["dropped"] and sp["dropped"].startswith("no open stretch fits"):
             out.append(_check("news-bed-ending-fit", False, unit=sp["cue"], severity="warn", evidence={
                 "dropped": sp["dropped"], "fit_needs_s": sp.get("fit_needs_s")}))

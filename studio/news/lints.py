@@ -1278,7 +1278,36 @@ def news_bed_checks(play: dict, durations: dict | None, inputs: dict | None = No
     issue 33, whose spine has no news bed."""
     if SC.spine(play) is SC.V1:
         return []
-    return NB.checks(play, durations, bed_library(inputs), SC.segments(play), music=music_cues(play))
+    out = NB.checks(play, durations, bed_library(inputs), SC.segments(play), music=music_cues(play))
+    return out + conflict_checks(play, inputs)
+
+
+def conflict_checks(play: dict, inputs: dict | None) -> list[dict]:
+    """A warning (never a block, never a guess) where the rundown files a story under ``category: conflict`` and the
+    writer states ``violence: false``: the lead and packages by their slot (rundown_shape.slots), the k-th brief by
+    the rundown's ``briefs_order``."""
+    rundown = (inputs or {}).get("rundown") or {}
+    stories = [x for x in rundown.get("stories") or [] if isinstance(x, dict)]
+    by_slot = {x.get("slot"): x for x in stories}
+    by_slug = {x.get("slug"): x for x in stories}
+    out = []
+    for part, slot in RS.slots(play):
+        st = by_slot.get(slot) or {}
+        if st.get("category") == "conflict" and part.get("violence") is False:
+            out.append(_check("news-bed-violence", False, unit=f"part {part.get('id')}", severity="warn", evidence={
+                "slot": slot, "category": "conflict", "why": "the rundown files this story under conflict and the part "
+                                                             "says violence: false; the writer confirms it"}))
+    order = rundown.get("briefs_order") or []
+    for p, seg in parts(play):
+        if seg != "briefs":
+            continue
+        for k, u in enumerate(p.get("briefs") or []):
+            st = by_slug.get(order[k]) if k < len(order) else None
+            if isinstance(u, dict) and (st or {}).get("category") == "conflict" and u.get("violence") is False:
+                out.append(_check("news-bed-violence", False, unit=u.get("id"), severity="warn", evidence={
+                    "brief": order[k], "category": "conflict", "why": "the rundown files this brief under conflict and "
+                                                                     "it says violence: false; the writer confirms it"}))
+    return out
 
 
 def echo_bed_ending_checks(play: dict) -> list[dict]:

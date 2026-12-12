@@ -4187,6 +4187,8 @@ def build_plan(film: Path, *, W: int, H: int, burn_subtitles: bool, journal: Jou
     if prof["news"]:
         for c in NL.checks(NL.SC.news_play(play), assets, film=film, durations={v["id"]: v["dur"] for v in vl}):
             lint(c["rule"], c["ok"], unit=c["unit"], severity=c["severity"], evidence=c["evidence"], grammar=c["grammar"])
+    if lint_fail:
+        raise Refused("lint failed: " + "; ".join(lint_fail))
     # P1: the news bed's cue sheet (NEWS-BED.md section 6, step 5), from the screenplay as written and each line's
     # measured length; the frozen issue 33 (v1) has none
     news_beds = []
@@ -4201,8 +4203,6 @@ def build_plan(film: Path, *, W: int, H: int, burn_subtitles: bool, journal: Jou
                              evidence={k: sp.get(k) for k in ("part", "segment", "bed", "ending", "exit_s", "body_from_s",
                                                                "ending_at_s", "niente_by_s", "closures", "stretches",
                                                                "dropped")})
-    if lint_fail:
-        raise Refused("lint failed: " + "; ".join(lint_fail))
 
     # A19: where digital silence is meant (a shot, a part, a cue or a top-level moment marked silence: intended)
     silences = []
@@ -8056,6 +8056,8 @@ def build_mix(plan: dict, film: Path, journal: Journal, *, draft: bool = False,
     mix = (voice + clips + sot + music * duck + amb_bed).astype(np.float32)
     final: dict | None = {} if bus_capture is not None else None
     own_sound = (clips + sot).astype(np.float32)   # held fixed across every voice-ceiling pass, like clips alone was
+    if bed is not None and stems is not None:
+        stems["own_sound"] = own_sound              # P1: no-music-under-archival, digital zero wherever it sounds
     lifted = voice_ceiling_pass(mix, parts, own_sound, music, amb_bed, placed, journal, draft=draft, work=work, duck=duck,
                                 capture=final)
     if bus_capture is not None:
@@ -8148,12 +8150,15 @@ def news_bed_lints(journal: Journal, plan: dict, stems: dict, *, draft: bool = F
     bad = []
     for r in rows:
         sp = r["span"]
-        got = {c["rule"]: c for c in NB.measure(sp, bed[r["i0"]:r["i0"] + r["len"]], r["voice"], r["narrator"])}
+        own = stems.get("own_sound")
+        got = {c["rule"]: c for c in NB.measure(sp, bed[r["i0"]:r["i0"] + r["len"]], r["voice"], r["narrator"],
+                                                own=None if own is None else own[r["i0"]:r["i0"] + r["len"]])}
         for rule, c in got.items():
-            if not c["ok"]:
+            if not c["ok"] and c["severity"] == "block":
                 bad.append(f"{rule} ({sp['cue']})")
         c = got["news-bed-under-voice"]
-        journal.lint("news-bed-under-voice", c["ok"], stage="assembly", phase="preflight", unit=sp["cue"], severity=sev,
+        journal.lint("news-bed-under-voice", c["ok"], stage="assembly", phase="preflight", unit=sp["cue"],
+                     severity=sev if c["severity"] == "block" else "warn",
                      grammar=NB.GRAMMAR, evidence=c["evidence"])
         c = got["news-bed-gap"]
         journal.lint("news-bed-gap", c["ok"], stage="assembly", phase="preflight", unit=sp["cue"], severity=sev,
@@ -8743,8 +8748,13 @@ def plan_edges(segs: list[dict], plan: dict, film: Path) -> None:
         tk = c.get("_take")              # A29 take: the take plays music only in its spans; its rests are the room
         music += [(s["start_s"], s["end_s"]) for s in tk["spans"]] if tk else [(float(c["start_s"]), float(c["end_s"]))]
 
+    # P1: the news bed's open stretches are placed sound too, so a clip's own sound never carries past its cut under
+    # the bed's door (the bed is room tone over every clip with its own sound, edges included)
+    beds = [(st["from_s"], sp["niente_by_s"] if st.get("ends_bed") else st["to_s"])
+            for sp in plan.get("news_beds") or [] if not sp.get("dropped") for st in sp.get("stretches") or []]
+
     def others(g: dict) -> list[tuple[float, float]]:
-        return [(v[0], v[1]) for v in voices] + [(h["t_in"], h["t_out"]) for h in segs if h is not g]
+        return [(v[0], v[1]) for v in voices] + [(h["t_in"], h["t_out"]) for h in segs if h is not g] + beds
 
     def quiet(a: float, b: float, g: dict) -> bool:
         return not any(x0 < b and x1 > a for x0, x1 in others(g) + music)

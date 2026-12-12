@@ -471,6 +471,112 @@ def test_the_engine_mixes_the_bed_from_its_takes_and_journals_the_mix_lints(libr
     assert R.news_bed_bus({"news_beds": []}, tmp_path, j, 10, placed) is None     # no bed: the mix is as before
 
 
+# --------------------------------------------------------------------------- review of PR #58
+
+def _nat_seg(t_in, t_out, seed=11):
+    """A36's segment of a nat clip whose reel is quiet (no speech) either side of its cut: its edge would carry."""
+    x = _noise(t_out - t_in + 2 * R_PAD, seed).astype(np.float32) * np.float32(0.05)
+    return {"id": "V1", "kind": "own", "asset": "v-1", "src_in": R_PAD, "src_out": R_PAD + t_out - t_in,
+            "t_in": t_in, "t_out": t_out, "x": x, "x0": 0.0, "runs": [], "x_end": len(x) / RATE,
+            "head": None, "tail": None}
+
+
+R_PAD = 1.6
+
+
+def test_a_nat_clips_edge_stops_at_the_beds_door(library, tmp_path):
+    from studio.engine import render as R
+    pkg = _package(shots=[_clip("V1", 0, 8), _still("S1", 8, 44)])
+    sp = NB.sheet(_play(pkg), None, library[0], ["package"])["spans"][0]
+    assert sp["stretches"][0]["from_s"] == pytest.approx(8.0)           # the bed's door in starts on the clip's cut
+    alone = [_nat_seg(0.0, 8.0)]
+    R.plan_edges(alone, {"lines": [], "cues": []}, tmp_path)
+    assert alone[0]["tail"]["ext"] == pytest.approx(R.EDGE_LONG_S)        # quiet: the reel would carry 1.5 s on
+    seg = [_nat_seg(0.0, 8.0)]
+    R.plan_edges(seg, {"lines": [], "cues": [], "news_beds": [sp]}, tmp_path)
+    assert seg[0]["tail"]["ext"] == 0.0 and seg[0]["tail"]["limited_by"] == "another sound is placed"
+    # placed as the mix places it: the clip's own sound and the bed never sound in the same sample
+    def placed(g):                                  # as build_mix places it: from t_in less its head's carry
+        y_g, h, _ = R.segment_audio(g)
+        bus = np.zeros(int(44 * RATE), np.float32)
+        y_g = y_g[h:]                               # its head carries before 0 s, off the programme
+        bus[:len(y_g)] = y_g
+        return bus
+
+    own = placed(seg[0])
+    lib, audio = library
+    i0, y, _ = NB.render_span(sp, audio["record"], audio["record-end-1"])
+    assert not np.any((own[i0:i0 + len(y)] != 0) & (y != 0))
+    got = _rules(NB.measure(sp, y, own=own[i0:i0 + len(y)]))
+    assert got["no-music-under-archival"]["ok"]
+    # the old edge, carried 1.5 s past the cut, is caught on the bus wherever both sound
+    old = placed(alone[0])
+    bad = _rules(NB.measure(sp, y, own=old[i0:i0 + len(y)]))["no-music-under-archival"]
+    assert not bad["ok"] and any(r["what"] == ["clips+sot bus"] for r in bad["evidence"]["closures"])
+
+
+def test_a_line_violence_that_is_not_a_boolean_is_refused():
+    pkg = _package()
+    pkg["lines"][0]["violence"] = "true"
+    got = NB.violence_problems(_play(pkg), ["package"])
+    assert [g["unit"] for g in got] == ["L1"]
+
+
+def test_a_violent_briefs_line_running_past_its_cut_keeps_the_bed_out(library):
+    run, end = _briefs(violent={2})
+    b2 = next(u for u in run["briefs"] if u["id"] == "B2")
+    b2.update(start_s=15.0, end_s=27.0)
+    run["briefs"] = [u for u in run["briefs"] if u["id"] in ("B1", "B2")] + [
+        u for u in run["briefs"] if u["id"] not in ("B1", "B2") and u["start_s"] >= 27.0]
+    run["lines"] = [ln for ln in run["lines"] if ln["id"] != "L-B2"] + [_vo("L-B2", 15.3, 29.5)]
+    sp = NB.sheet(_play(run, _echo(end)), None, library[0], ["briefs", "echo"])["spans"][0]
+    c = next(c for c in sp["closures"] if "B2" in c["what"])
+    assert c["to_s"] >= 29.5 + NB.QUOTE_TAIL_S - 1e-9
+    assert not NB.sounds(sp, 27.0, 30.0)
+
+
+def test_the_run_opens_after_its_bumper(library):
+    run, end = _briefs(word_at=0.4)
+    run["shots"][0] = {"id": "BUMP", "kind": "graphic", "subtype": "bumper", "start_s": 0.0, "dur_s": 2.0}
+    run["lines"][0] = _vo("L-B1", 2.4, 11.2)                       # the first word 0.4 s after the bumper
+    sp = NB.sheet(_play(run, _echo(end)), None, library[0], ["briefs", "echo"])["spans"][0]
+    assert sp["stretches"][0]["from_s"] >= 2.0
+
+
+def test_an_ending_the_bed_lacks_fails_the_fit():
+    t = _tease()
+    t["cues"][0]["ending"] = 2                                     # the open has one ending
+    got = [c for c in NB.checks(_play(t, _title()), None, NB.library(), ["tease", "title"])
+           if c["rule"] == "news-bed-ending-fit"]
+    assert [(c["ok"], c["severity"]) for c in got] == [(False, "block")]
+
+
+def test_an_ending_still_sounding_at_the_windows_end_fails(library):
+    sh, [(sp, y)] = _place(_play(_package()), library)
+    loud = y.copy()
+    loud[-int(0.05 * RATE):] = 0.1
+    assert not _rules(NB.measure(sp, loud))["news-bed-ending"]["ok"]
+
+
+def test_no_window_to_judge_under_the_voice_warns(library):
+    sh, [(sp, y)] = _place(_play(_package()), library)
+    c = _rules(NB.measure(sp, y, narrator=[]))["news-bed-under-voice"]
+    assert (c["ok"], c["severity"]) == (False, "warn")
+
+
+def test_a_conflict_story_said_not_violent_warns():
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "fixture_news"))
+    import episode_v2 as EP2
+    from studio.news import lints as NL
+    play, assets, inputs = EP2.episode()
+    next(s for s in inputs["rundown"]["stories"] if s["slot"] == "package_3")["category"] = "conflict"
+    res = NL.checks(play, assets, inputs=inputs)
+    w = [c for c in res if c["rule"] == "news-bed-violence" and c["severity"] == "warn"]
+    assert [c["unit"] for c in w] == ["part p-pkg-3"] and not w[0]["ok"]
+    assert not [c for c in res if not c["ok"] and c["severity"] == "block"]
+
+
 # --------------------------------------------------------------------------- the library's takes, and the journal
 
 def test_the_bed_library_is_checked_by_sha256_and_decoded_sha256(tmp_path):
