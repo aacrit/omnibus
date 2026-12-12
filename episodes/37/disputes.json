@@ -1,0 +1,60 @@
+{
+  "schema": "omnibus.disputes/1",
+  "issue": 37,
+  "generated_by": "node scripts/rights.mjs packet <issue>",
+  "note": "Generated from rights-ledger.json. Never edited by hand: the gate regenerates it and fails on any difference.",
+  "ledger_sha256": "15d3e72e753e8e750179c35f86c99469b63ffb1fb035547c91a4be1dd10ae826",
+  "credit_disclosures": [],
+  "assets": [
+    {
+      "id": "e37-b3-order",
+      "title": "RENAMING GEOGRAPHIC FEATURES IN THE STATE OF CALIFORNIA TO PRESERVE THE LEGACY OF AMERICAN ICON JOHN WAYNE",
+      "source_url": "https://www.whitehouse.gov/presidential-actions/2026/12/renaming-geographic-features-in-the-state-of-california-to-preserve-the-legacy-of-american-icon-john-wayne-5f4c/",
+      "media_url": "https://www.whitehouse.gov/presidential-actions/2026/12/renaming-geographic-features-in-the-state-of-california-to-preserve-the-legacy-of-american-icon-john-wayne-5f4c/",
+      "sha256": "2053a70a67b3d176a9bfb7ae8b2b86f763ab1b205bdf04b130ed0a2eb3b4ea2c",
+      "credit": "The White House",
+      "licence": {
+        "id": "pd-us-federal",
+        "name": "Public domain (US federal government work)",
+        "deed_url": "https://www.copyright.gov/title17/92chap1.html#105",
+        "legalcode_url": "https://www.law.cornell.edu/uscode/text/17/105",
+        "terms": "A work prepared by an officer or employee of the United States Government as part of their official duties is not protected by copyright in the United States (17 U.S.C. 105)."
+      },
+      "licence_evidence": {
+        "url": "https://www.whitehouse.gov/presidential-actions/2026/12/renaming-geographic-features-in-the-state-of-california-to-preserve-the-legacy-of-american-icon-john-wayne-5f4c/",
+        "captured_text": "Read from the page https://www.whitehouse.gov/presidential-actions/2026/12/renaming-geographic-features-in-the-state-of-california-to-preserve-the-legacy-of-american-icon-john-wayne-5f4c/.\nHost www.whitehouse.gov belongs to The White House, a body of the US federal government.\nThe page names it: \"The White House\"; og:site_name \"The White House\".\nCredits stated on the page: (none).\nEmbeds from other hosts: (none).\nNo credit outside The White House: a work of the US federal government, public domain (17 U.S.C. 105).",
+        "captured_at": "2026-12-12T01:19:30Z"
+      },
+      "basis": "Published on www.whitehouse.gov by The White House, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it",
+      "in_point": null,
+      "out_point": null,
+      "placement": "Not placed yet: in and out points are filled from the master's edit list when the episode is rendered.",
+      "dispute": "This episode uses \"RENAMING GEOGRAPHIC FEATURES IN THE STATE OF CALIFORNIA TO PRESERVE THE LEGACY OF AMERICAN ICON JOHN WAYNE\" from https://www.whitehouse.gov/presidential-actions/2026/12/renaming-geographic-features-in-the-state-of-california-to-preserve-the-legacy-of-american-icon-john-wayne-5f4c/. It is in the public domain: Published on www.whitehouse.gov by The White House, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it. The licence was read at https://www.whitehouse.gov/presidential-actions/2026/12/renaming-geographic-features-in-the-state-of-california-to-preserve-the-legacy-of-american-icon-john-wayne-5f4c/ on 2026-12-12, and the text read is kept with this packet. The file used has the SHA-256 fingerprint 2053a70a67b3d176a9bfb7ae8b2b86f763ab1b205bdf04b130ed0a2eb3b4ea2c. Its in and out points in the episode are listed in this packet once the episode is rendered. We are entitled to use it and ask that the claim be released."
+    },
+    {
+      "id": "e37-b7-release",
+      "title": "President Trump Signs Landmark Permitting Reform to Cut Energy Bills and Get America Building Again",
+      "source_url": "https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/",
+      "media_url": "https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/",
+      "sha256": "d9a8b91194709c92dc9fa9e82b9228f17240103941094832cdae95ccd00c8812",
+      "credit": "The White House",
+      "licence": {
+        "id": "pd-us-federal",
+        "name": "Public domain (US federal government work)",
+        "deed_url": "https://www.copyright.gov/title17/92chap1.html#105",
+        "legalcode_url": "https://www.law.cornell.edu/uscode/text/17/105",
+        "terms": "A work prepared by an officer or employee of the United States Government as part of their official duties is not protected by copyright in the United States (17 U.S.C. 105)."
+      },
+      "licence_evidence": {
+        "url": "https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/",
+        "captured_text": "Read from the page https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/.\nHost www.whitehouse.gov belongs to The White House, a body of the US federal government.\nThe page names it: \"The White House\"; og:site_name \"The White House\".\nCredits stated on the page: (none).\nEmbeds from other hosts: (none).\nNo credit outside The White House: a work of the US federal government, public domain (17 U.S.C. 105).",
+        "captured_at": "2026-12-12T01:19:30Z"
+      },
+      "basis": "Published on www.whitehouse.gov by The White House, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it",
+      "in_point": null,
+      "out_point": null,
+      "placement": "Not placed yet: in and out points are filled from the master's edit list when the episode is rendered.",
+      "dispute": "This episode uses \"President Trump Signs Landmark Permitting Reform to Cut Energy Bills and Get America Building Again\" from https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/. It is in the public domain: Published on www.whitehouse.gov by The White House, a body of the US federal government (17 U.S.C. 105); the page names it and states no credit outside it. The licence was read at https://www.whitehouse.gov/releases/2026/12/president-trump-signs-landmark-permitting-reform-to-cut-energy-bills-and-get-america-building-again/ on 2026-12-12, and the text read is kept with this packet. The file used has the SHA-256 fingerprint d9a8b91194709c92dc9fa9e82b9228f17240103941094832cdae95ccd00c8812. Its in and out points in the episode are listed in this packet once the episode is rendered. We are entitled to use it and ask that the claim be released."
+    }
+  ]
+}
