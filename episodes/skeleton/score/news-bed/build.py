@@ -274,10 +274,60 @@ def samples_record(m: dict, insts: dict, lib: dict) -> list:
     return out
 
 
+def rerender_cue(name: str, m: dict, insts: dict, out: Path, prev: dict, t0: float) -> int:
+    """One ending performed again, at the gain its bed's body set when the library was rendered (the take record's
+    `beds.<bed>.gain_db`), so a join stays level-true without touching the body. Only that cue's two files and its
+    rows in the take record change; the rest of the record is kept as it was."""
+    bed = next((k for k, b in m["beds"].items() if name in b["endings"]), None)
+    if bed is None:
+        raise SystemExit(f"{name}: --cue re-renders an ending only (a body sets its bed's gain)")
+    g_db = float(prev["beds"][bed]["gain_db"])
+    need_gb = float(m["cues"][name]["length_s"]) * RATE * 2 * 3 * 2 / 1e9
+    if free_gb(out) - need_gb < MIN_FREE_GB:
+        raise SystemExit(f"refused: C: would fall under {MIN_FREE_GB} GB free ({free_gb(out):.2f} GB now)")
+    print(f"  performing {name} ...", flush=True)
+    raw, row = perform(m, insts, name)
+    g = 10 ** (g_db / 20)
+    before = {k: dict(v) for k, v in prev["outputs"].items() if v.get("cue") == name}
+    for suffix, x in (("", raw * g), (".mix", shape(raw) * g)):
+        pk = 20 * math.log10(float(np.max(np.abs(x))) + 1e-20)
+        if pk > -1.0:
+            raise SystemExit(f"{name}{suffix}: peak {pk:.1f} dBFS")
+        p = out / f"{name}{suffix}.wav"
+        sf.write(str(p), x.astype(np.float32), RATE, subtype="PCM_24")
+        prev["outputs"][p.name] = {"sha256": sha_file(p), "decoded_sha256": decoded_sha(p), "samples": int(len(x)),
+                                   "seconds": round(len(x) / RATE, 3), "cue": name, "shaped": bool(suffix),
+                                   "loudness": {k: (None if v is None else round(v, 2)) for k, v in loudness(x).items()},
+                                   "peak_dbfs": round(pk, 2)}
+    perf = row.pop("_record")
+    cue = m["cues"][name]
+    prev["cues"][name] = {"role": cue["role"], "bed": bed, "tempo_bpm": cue["tempo_bpm"], "length_s": cue["length_s"],
+                          "seed": cue["seed"], "notes": len(cue["notes"]), "what": cue.get("what"),
+                          "seats": row["seats"], "layout": row["layout"], "room": row["room"],
+                          "players": row["players"], "gain_db": round(g_db, 2), "hall_check_ok": row["hall_check_ok"],
+                          "hall_check_problems": row["hall_check_problems"],
+                          "performance": {k: v for k, v in perf.items() if k != "players"},
+                          "rerendered": {"at": time.strftime("%Y-%m-%d %H:%M:%S"), "seconds": round(time.time() - t0, 1),
+                                         "why": "rings out over 1.5 s on the mono mid as PR #58's engine plays it",
+                                         "gain_from": f"beds.{bed}.gain_db (the body's, unchanged)",
+                                         "replaced": {k: {"sha256": v["sha256"], "decoded_sha256": v["decoded_sha256"]}
+                                                      for k, v in before.items()},
+                                         "pins": {"score.yaml": {"source": "omnibus:episodes/skeleton/score/news-bed/score.yaml",
+                                                                 "sha256": sha_file(SCORE)},
+                                                  "build.py": {"source": "omnibus:episodes/skeleton/score/news-bed/build.py",
+                                                               "sha256": sha_file(Path(__file__))}}}}
+    TAKE.write_text(json.dumps(prev, indent=1, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
+    print(f"  {name}: gain {g_db:+.2f} dB  corr {row['correlation']}  fold {row['fold_loss_db']}  "
+          f"{prev['outputs'][name + '.mix.wav']['loudness']}; wrote {TAKE} ({time.time() - t0:.0f} s)", flush=True)
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=OUT_DEFAULT)
     ap.add_argument("--only", default="", help="beds to render (record,ledger,open); all when empty")
+    ap.add_argument("--cue", default="", help="re-render one ending alone at its bed's recorded gain (the body and "
+                                              "the other cues untouched)")
     a = ap.parse_args(argv)
     t0 = time.time()
     m = yaml.safe_load(SCORE.read_text(encoding="utf-8"))
@@ -295,6 +345,8 @@ def main(argv=None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     only = {s for s in a.only.split(",") if s}
     prev = json.loads(TAKE.read_text(encoding="utf-8")) if TAKE.exists() else {}
+    if a.cue:
+        return rerender_cue(a.cue, m, insts, out, prev, t0)
     rec = {"what": "void omnibus: the news bed library (founder ruling 2026-12-10), performed in stereo",
            "rate": RATE, "format": "WAV, stereo, PCM 24-bit", "media_dir": str(out).replace("\\", "/"),
            "levels": {"bed_lowmid_hz": LOWMID_HZ, "gap_lufs": GAP_LUFS, "under_voice_lufs": UNDER_VOICE_LUFS, "duck_db": GAP_LUFS - UNDER_VOICE_LUFS,
