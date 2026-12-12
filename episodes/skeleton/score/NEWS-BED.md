@@ -2,7 +2,7 @@
 
 Music director, 2026-12-11. This implements the founder's ruling of 2026-12-10 (`docs/decisions/2026-12-10-a-low-bed-under-news-narration.md`): a low music bed under news narration that is not a quote, at about -39 LUFS short-term under the voice, dropping to room tone under every quote and under all archival sound. The ruling supersedes show bible v2 section c's "No music" for the tease and the "news" half of section j. The "quotes" half stands.
 
-This document composes and spots. It does not wire the engine. `no-music-under-news` (`studio/news/lints.py`) keeps blocking every music cue over a news part until the implementing ticket retires it and puts the checks of section 9 in its place. `no-music-under-quote` stays as it is.
+This document composes and spots. The engine wires it in `studio/news/newsbed.py` (P1, `docs/decisions/2026-12-11-p1-the-news-bed-in-the-engine.md`): `no-music-under-news` is retired for v2 and the checks of section 9 hold the bed. `no-music-under-quote` stays.
 
 The note data, the renderer and the audit are in `news-bed/` beside this file. The measured take record is `news-bed/news-bed.take.json`. Issue 37's spotting, the first application, is `episodes/37/score/SPOTTING.md`.
 

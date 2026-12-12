@@ -5,13 +5,18 @@ own-score-<issue> prerelease), before any frame is rendered:
 1. every file ``episodes/<n>/score/score.take.json`` lists under ``outputs`` is in the score folder and hashes to the
    sha256 the take records, and its decoded samples hash to the take's ``decoded_sha256`` (required on every output) (the score is never re-composed here; the engine reads the finished takes);
 2. every music cue the screenplay plays names a WAV that exists on this machine (its path read under
-   ``OMNIBUS_MEDIA_ROOT``), so the engine's warn-and-play-silence path for a missing cue is never taken.
+   ``OMNIBUS_MEDIA_ROOT``), so the engine's warn-and-play-silence path for a missing cue is never taken;
+3. when the screenplay places a news bed (a cue with ``role: news_bed``, P1), every file the bed library's take record
+   (``episodes/skeleton/score/news-bed/news-bed.take.json``) lists is in its media folder and hashes to its sha256 and
+   its decoded sha256 (``"<rate>:<channels>:"`` and the samples as float32, interleaved, as the library's build.py
+   records it).
 
 Any failure exits 1: the draft never falls back to a silent score.
 
 After the render, ``--journal`` reads the run's journal and requires the founder's silence rules to have run and
-passed: ``no-music-under-quote`` (the score is silent under every quote) and ``no-music-under-news``, and no
-duck or silence lint failing at block severity.
+passed: ``no-music-under-quote`` (the score is silent under every quote), and ``no-music-under-news`` for the frozen
+issue 33 or, for every v2 programme (where the news bed retired it), ``no-music-under-archival`` and
+``news-bed-violence``; and no duck, silence, no-music or news-bed lint failing at block severity.
 
     python -m studio.news.score_check episodes/<n> [--report <file.json>]
     python -m studio.news.score_check --journal <run journal.jsonl>
@@ -58,7 +63,51 @@ def _decoded(p: Path) -> str:
     return decoded_sha(x, rate)
 
 
-def check(film: Path, env=None, sha=_sha, decoded=_decoded, takes_only: bool = False) -> dict:
+def _decoded_channels(p: Path) -> str:
+    """The news bed library's decoded hash (its build.py's decoded_sha): "<rate>:<channels>:" and the samples as
+    float32 as soundfile reads them, interleaved."""
+    import numpy as np
+    import soundfile as sf
+    x, rate = sf.read(str(p), dtype="float32", always_2d=True)
+    return hashlib.sha256(f"{rate}:{x.shape[1]}:".encode() + np.ascontiguousarray(x).tobytes()).hexdigest()
+
+
+def bed_check(env=None, sha=_sha, decoded=_decoded_channels, take_path=None) -> dict:
+    """The news bed library's takes against its take record: every output in its media folder (read under
+    ``OMNIBUS_MEDIA_ROOT``), with its sha256 and its decoded sha256."""
+    from studio.news import newsbed as NB
+    take_path = Path(take_path or NB.LIBRARY_PATH)
+    take = json.loads(take_path.read_text(encoding="utf-8"))
+    media = Path(MR.remap(take["media_dir"], env))
+    problems, files = [], []
+    for name, rec in (take.get("outputs") or {}).items():
+        p = media / name
+        want, dwant = rec.get("sha256"), rec.get("decoded_sha256")
+        if not want or not dwant:
+            problems.append(f"news bed {name}: the take record holds no sha256 and decoded_sha256")
+            continue
+        got = sha(p) if p.is_file() else None
+        row = {"file": name, "sha256": got, "ok": got == want}
+        files.append(row)
+        if got is None:
+            problems.append(f"news bed {name}: missing from {media.as_posix()}")
+        elif got != want:
+            problems.append(f"news bed {name}: sha256 {got[:12]} is not the take's {want[:12]}")
+        elif decoded is not None:
+            row["decoded_sha256"] = d = decoded(p)
+            if d != dwant:
+                problems.append(f"news bed {name}: decoded samples {d[:12]} are not the take's {dwant[:12]}")
+    if not take.get("outputs"):
+        problems.append("news-bed.take.json lists no outputs")
+    return {"ok": not problems, "media_dir": media.as_posix(), "files": files, "problems": problems}
+
+
+def has_news_bed(play: dict) -> bool:
+    from studio.news import newsbed as NB
+    return any(NB.is_bed_cue(c) for p in play.get("parts") or [] if isinstance(p, dict) for c in p.get("cues") or [])
+
+
+def check(film: Path, env=None, sha=_sha, decoded=_decoded, takes_only: bool = False, bed_decoded=_decoded_channels) -> dict:
     film = Path(film)
     take = json.loads((film / "score" / "score.take.json").read_text(encoding="utf-8"))
     score_dir = Path(MR.remap(take["media_dir"], env))
@@ -87,8 +136,13 @@ def check(film: Path, env=None, sha=_sha, decoded=_decoded, takes_only: bool = F
         problems.append("score.take.json lists no outputs")
     play = MR.remap_tree(json.loads((film / "screenplay.json").read_text(encoding="utf-8")), env)
     cues = []
+    bed = None
+    if has_news_bed(play):                     # P1: the news bed's library, checked before any frame renders
+        bed = bed_check(env, sha=sha, decoded=bed_decoded)
+        problems += bed["problems"]
     if takes_only:
-        return {"ok": not problems, "score_dir": score_dir.as_posix(), "files": files, "cues": cues, "problems": problems}
+        return {"ok": not problems, "score_dir": score_dir.as_posix(), "files": files, "cues": cues, "news_bed": bed,
+                "problems": problems}
     hashed = {(score_dir / n).as_posix().lower() for n, r in (take.get("outputs") or {}).items() if r.get("sha256")}
     for c in music_cues(play):
         wav = Path(c["wav"]) if Path(c["wav"]).is_absolute() else film / c["wav"]
@@ -100,10 +154,14 @@ def check(film: Path, env=None, sha=_sha, decoded=_decoded, takes_only: bool = F
         if under and wav.as_posix().lower() not in hashed:
             problems.append(f"music cue {c.get('id')}: {wav.name} is in the score folder but is not an output "
                             "score.take.json hashes")
-    return {"ok": not problems, "score_dir": score_dir.as_posix(), "files": files, "cues": cues, "problems": problems}
+    return {"ok": not problems, "score_dir": score_dir.as_posix(), "files": files, "cues": cues, "news_bed": bed,
+            "problems": problems}
 
 
-REQUIRED_SILENCE = ("no-music-under-quote", "no-music-under-news")
+REQUIRED_SILENCE = ("no-music-under-quote",)
+REQUIRED_V1 = ("no-music-under-news",)     # the frozen issue 33's: no music over its news parts
+REQUIRED_V2 = ("no-music-under-archival", "news-bed-violence")   # P1: the news bed's closures, retiring the rule above
+BLOCKING_FAMILIES = ("duck", "silence", "no-music", "news-bed")
 
 
 def journal_check(events: list[dict]) -> dict:
@@ -112,7 +170,8 @@ def journal_check(events: list[dict]) -> dict:
     block severity."""
     lints = [e for e in events if e.get("type") == "lint" or e.get("kind") == "lint" or "rule" in e]
     problems = []
-    for rule in REQUIRED_SILENCE:
+    v1 = any(e.get("rule") == "no-music-under-news" for e in lints)
+    for rule in REQUIRED_SILENCE + (REQUIRED_V1 if v1 else REQUIRED_V2):
         got = [e for e in lints if e.get("rule") == rule]
         if not got:
             problems.append(f"{rule} never ran in this render")
@@ -121,9 +180,9 @@ def journal_check(events: list[dict]) -> dict:
                 problems.append(f"{rule} is {e.get('status')!r}, not 'pass' ({e.get('unit')})")
     for e in lints:
         r = str(e.get("rule") or "")
-        if ("duck" in r or "silence" in r) and e.get("status") == "fail" and e.get("severity") == "block":
+        if any(k in r for k in BLOCKING_FAMILIES) and e.get("status") == "fail" and e.get("severity") == "block":
             problems.append(f"{r} failed ({e.get('unit')})")
-    seen = sorted({str(e.get("rule")) for e in lints if any(k in str(e.get("rule")) for k in ("duck", "silence", "no-music"))})
+    seen = sorted({str(e.get("rule")) for e in lints if any(k in str(e.get("rule")) for k in BLOCKING_FAMILIES)})
     return {"ok": not problems, "checked": seen, "problems": problems}
 
 
