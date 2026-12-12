@@ -631,6 +631,131 @@
         "source": "adapter",
         "text": "the source's own record does not state what kind of record this is, and no checking role has reviewed it"
       }
+    },
+    {
+      "id": "e37-b7-signing",
+      "request_id": "e37-b7-signing",
+      "kind": "footage",
+      "adapter": "commons",
+      "title": "President Trump Signs the Bipartisan American Affordability and Jobs Act into Law",
+      "licence": "pd-us-federal",
+      "licence_evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:President_Trump_Signs_the_Bipartisan_American_Affordability_and_Jobs_Act_into_Law.webm",
+        "captured_text": "Read from the Wikimedia Commons API (imageinfo extmetadata) for this file page.\nLicenseShortName: Public domain\nLicense: pd\nLicenseUrl: (none)\nUsageTerms: Public domain\nArtist: The White House\nCredit: YouTube: President Trump Signs the Bipartisan American Affordability and Jobs Act into Law – View/save archived versions on archive.org\nBasis category: PD-USGov missing SDC copyright status",
+        "captured_at": "2026-12-12T03:08:48Z"
+      },
+      "basis": "Wikimedia Commons marks the file public domain (category \"PD-USGov missing SDC copyright status\"): a work of the US federal government (17 U.S.C. 105)",
+      "rights_checked": {
+        "date": "2026-12-12",
+        "by": "void omnibus fetcher, metadata checks (scripts/rights.mjs)"
+      },
+      "item_url": "https://commons.wikimedia.org/wiki/File:President_Trump_Signs_the_Bipartisan_American_Affordability_and_Jobs_Act_into_Law.webm",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/President_Trump_Signs_the_Bipartisan_American_Affordability_and_Jobs_Act_into_Law.webm",
+      "file": "e37-b7-signing.webm",
+      "mime": "video/webm",
+      "sha256": "051cddb1a72bb2dc9f57dea7adcc453296583a955c50a22fb1f60aa184cc1563",
+      "bytes": 675879035,
+      "credit": "The White House, via Wikimedia Commons",
+      "date": "2026-12-03",
+      "published_at": "2026-12-06T07:49:39Z",
+      "content_date": null,
+      "source_tier": 1,
+      "ai_provenance_check": {
+        "status": "clear",
+        "method": "metadata",
+        "checked": [
+          "commons-categories",
+          "title",
+          "description",
+          "credit",
+          "licence",
+          "xmp-digital-source-type",
+          "c2pa-label"
+        ],
+        "findings": [],
+        "vision": "pending"
+      },
+      "laundering_check": {
+        "status": "clear",
+        "findings": []
+      },
+      "fit": {
+        "beat": "us-permitting-act",
+        "why": "The White House's own record of the signing at the Department of the Interior on Wednesday 3 Dec: from 2244 s Trump at the desk signs the Bipartisan American Affordability and Jobs Act with the bill's sponsors standing behind him, one continuous shot to 2304 s. The span starts after his remarks at the lectern and stops before the wide shots and the end card ('Thank you for joining', from about 2480 s). The burned-in call to action is masked under the founder's ruling of 2026-12-11 (docs/decisions/2026-12-11-p1-the-signing-videos-call-to-action-is-masked.md); the shot is alteration-marked.",
+        "in_s": 2244,
+        "out_s": 2304
+      },
+      "youtube_source": "category \"Uploaded with video2commons\"",
+      "marks_checked": {
+        "marks": [
+          "TEXT \"POTUS\" TO 45470 FOR WHITE HOUSE UPDATES banner, lower third, with The White House and APP.GOV in its blue foot",
+          "QR code at the right end of the banner"
+        ],
+        "reviewed": {
+          "by": "verifier",
+          "at": "2026-12-11T19:40:00Z",
+          "frames": [
+            2244,
+            2246.5,
+            2249,
+            2251.5,
+            2254,
+            2256.5,
+            2259,
+            2261.5,
+            2264,
+            2266.5,
+            2269,
+            2271.5,
+            2274,
+            2276.5,
+            2279,
+            2281.5,
+            2284,
+            2286.5,
+            2289,
+            2291.5,
+            2294,
+            2296.5,
+            2299,
+            2301.5,
+            2304
+          ],
+          "contact_sheet": {
+            "path": "C:/omnibus-media/37/review/e37-b7-signing/contact_sheet.png",
+            "sha256": "829cd630937f0476de7fa8d813b26cf04e7ed546f4ffbdc740788cff383f22f6"
+          },
+          "cuts": {
+            "times": [],
+            "threshold": 0.2,
+            "method": "ffmpeg select=gt(scene,0.2) over the aired span, null output",
+            "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+            "span": [
+              2244,
+              2304
+            ]
+          }
+        },
+        "mask": {
+          "covers": [
+            "TEXT \"POTUS\" TO 45470 FOR WHITE HOUSE UPDATES banner, lower third, with The White House and APP.GOV in its blue foot",
+            "QR code at the right end of the banner"
+          ],
+          "region": {
+            "x": 60,
+            "y": 875,
+            "w": 1800,
+            "h": 150
+          }
+        }
+      },
+      "record_kind": "remarks",
+      "record_kind_evidence": {
+        "source": "review",
+        "by": "verifier",
+        "at": "2026-12-11",
+        "text": "The White House's own uncut livestream, opening on a title card and closing on a sign-off card; one continuous camera from the lectern remarks through the signing (2244-2304s, no cuts, ffmpeg scene>0.2) into the post-signing handshakes; no cutaway, narration or music bed over the event."
+      }
     }
   ],
   "rejected": [
@@ -641,14 +766,6 @@
       "reasons": [
         "dated only 2026, too coarse to place inside its window 2026-11-30 to 2026-12-06T09:06:29Z",
         "licence \"Public domain\" is not on the allowlist (public domain with no basis category (US federal, by age or by dedication))"
-      ]
-    },
-    {
-      "request_id": "e37-b7-signing",
-      "adapter": "commons",
-      "ref": "File:President Trump Signs the Bipartisan American Affordability and Jobs Act into Law.webm",
-      "reasons": [
-        "the video's cuts could not be found in the file: ffmpeg scene detection failed: spawnSync ffmpeg ETIMEDOUT"
       ]
     },
     {
@@ -701,15 +818,6 @@
       "fallback": "tier 4: the locator, Gaza; the narrator attributes",
       "reasons": [
         "tier 5 commons File:20261130 Gaza UCPM EU humanitarian aid response DM.pdf: dated only 2026, too coarse to place inside its window 2026-11-30 to 2026-12-06T09:06:29Z; licence \"Public domain\" is not on the allowlist (public domain with no basis category (US federal, by age or by dedication))"
-      ]
-    },
-    {
-      "request_id": "e37-b7-signing",
-      "kind": "footage",
-      "fallback_tier": 4,
-      "fallback": "tier 4: the locator, Washington",
-      "reasons": [
-        "tier 1 commons File:President Trump Signs the Bipartisan American Affordability and Jobs Act into Law.webm: the video's cuts could not be found in the file: ffmpeg scene detection failed: spawnSync ffmpeg ETIMEDOUT"
       ]
     },
     {

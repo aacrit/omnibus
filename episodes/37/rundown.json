@@ -29,7 +29,7 @@
     },
     "rights_ledger": {
       "path": "episodes/37/rights-ledger.json",
-      "sha256": "eb883c0211ea0adba76cb8393d88652f1f44c446ab3bcb297f1bb38fcf1bf6b4"
+      "sha256": "d3115293357394355fd4430d3f41896c65bd4a11990e09f9a589ab65baa4e591"
     },
     "capture_pool": null,
     "desk_sha256": "b7bd2d289415a371d7fa05390fb4c41bf34bbe5ba7167f1ce68cf700062aced0"
@@ -722,9 +722,14 @@
       "parties": [],
       "entities": [],
       "primary_sources": [],
-      "footage_cleared_s": 0,
+      "footage_cleared_s": 60,
       "footage": {
-        "items": [],
+        "items": [
+          {
+            "id": "e37-b7-signing",
+            "seconds": 60
+          }
+        ],
         "refused": [],
         "unconfirmed": [],
         "no_duration": []

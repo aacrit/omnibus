@@ -3,7 +3,7 @@
   "issue": 37,
   "generated_by": "node scripts/rights.mjs packet <issue>",
   "note": "Generated from rights-ledger.json. Never edited by hand: the gate regenerates it and fails on any difference.",
-  "ledger_sha256": "eb883c0211ea0adba76cb8393d88652f1f44c446ab3bcb297f1bb38fcf1bf6b4",
+  "ledger_sha256": "d3115293357394355fd4430d3f41896c65bd4a11990e09f9a589ab65baa4e591",
   "credit_disclosures": [],
   "assets": [
     {
@@ -221,6 +221,31 @@
       "out_point": null,
       "placement": "Not placed yet: in and out points are filled from the master's edit list when the episode is rendered.",
       "dispute": "This episode uses \"Wadi hanifah - Riyadh - ksa\" from https://commons.wikimedia.org/wiki/File:Wadi_hanifah_-_Riyadh_-_ksa.webm. It is published under the CC BY 3.0 licence (https://creativecommons.org/licenses/by/3.0/), which permits reuse, including commercial reuse, with attribution. The credit it requires is \"Abdulkwi, via Wikimedia Commons\". The licence was read at https://commons.wikimedia.org/wiki/File:Wadi_hanifah_-_Riyadh_-_ksa.webm on 2026-12-12, and the text read is kept with this packet. The file used has the SHA-256 fingerprint e6f38c1a0c6545d56e38848cd5e8cca8ec664114634b323a437f93f1cca7c93f. Its in and out points in the episode are listed in this packet once the episode is rendered. We are entitled to use it and ask that the claim be released."
+    },
+    {
+      "id": "e37-b7-signing",
+      "title": "President Trump Signs the Bipartisan American Affordability and Jobs Act into Law",
+      "source_url": "https://commons.wikimedia.org/wiki/File:President_Trump_Signs_the_Bipartisan_American_Affordability_and_Jobs_Act_into_Law.webm",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/President_Trump_Signs_the_Bipartisan_American_Affordability_and_Jobs_Act_into_Law.webm",
+      "sha256": "051cddb1a72bb2dc9f57dea7adcc453296583a955c50a22fb1f60aa184cc1563",
+      "credit": "The White House, via Wikimedia Commons",
+      "licence": {
+        "id": "pd-us-federal",
+        "name": "Public domain (US federal government work)",
+        "deed_url": "https://www.copyright.gov/title17/92chap1.html#105",
+        "legalcode_url": "https://www.law.cornell.edu/uscode/text/17/105",
+        "terms": "A work prepared by an officer or employee of the United States Government as part of their official duties is not protected by copyright in the United States (17 U.S.C. 105)."
+      },
+      "licence_evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:President_Trump_Signs_the_Bipartisan_American_Affordability_and_Jobs_Act_into_Law.webm",
+        "captured_text": "Read from the Wikimedia Commons API (imageinfo extmetadata) for this file page.\nLicenseShortName: Public domain\nLicense: pd\nLicenseUrl: (none)\nUsageTerms: Public domain\nArtist: The White House\nCredit: YouTube: President Trump Signs the Bipartisan American Affordability and Jobs Act into Law – View/save archived versions on archive.org\nBasis category: PD-USGov missing SDC copyright status",
+        "captured_at": "2026-12-12T03:08:48Z"
+      },
+      "basis": "Wikimedia Commons marks the file public domain (category \"PD-USGov missing SDC copyright status\"): a work of the US federal government (17 U.S.C. 105)",
+      "in_point": null,
+      "out_point": null,
+      "placement": "Not placed yet: in and out points are filled from the master's edit list when the episode is rendered.",
+      "dispute": "This episode uses \"President Trump Signs the Bipartisan American Affordability and Jobs Act into Law\" from https://commons.wikimedia.org/wiki/File:President_Trump_Signs_the_Bipartisan_American_Affordability_and_Jobs_Act_into_Law.webm. It is in the public domain: Wikimedia Commons marks the file public domain (category \"PD-USGov missing SDC copyright status\"): a work of the US federal government (17 U.S.C. 105). The licence was read at https://commons.wikimedia.org/wiki/File:President_Trump_Signs_the_Bipartisan_American_Affordability_and_Jobs_Act_into_Law.webm on 2026-12-12, and the text read is kept with this packet. The file used has the SHA-256 fingerprint 051cddb1a72bb2dc9f57dea7adcc453296583a955c50a22fb1f60aa184cc1563. Its in and out points in the episode are listed in this packet once the episode is rendered. We are entitled to use it and ask that the claim be released."
     }
   ]
 }
