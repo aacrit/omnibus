@@ -513,37 +513,20 @@ def _existing(p: Path) -> Path:
     return p
 
 
-_HEALTH = {0: "Healthy", 1: "Warning", 2: "Unhealthy", 5: "Unknown"}
-_OPSTATUS = {2: "OK", 0: "Unknown", 53264: "Online"}
-
-
-def volume_health(letter: str) -> dict | None:
-    """``Get-Volume`` health of a drive letter, read without elevation (fsutil's
-    dirty query needs an elevated shell). None when it cannot be read."""
-    cmd = f"Get-Volume -DriveLetter {letter} | Select-Object HealthStatus,OperationalStatus | ConvertTo-Json -Compress"
-    for exe in ("powershell.exe", "pwsh"):
-        if not shutil.which(exe):
-            continue
-        try:
-            r = subprocess.run([exe, "-NoProfile", "-NonInteractive", "-Command", cmd], capture_output=True, text=True, timeout=30)
-            data = json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else None
-        except Exception:
-            data = None
-        if isinstance(data, dict):
-            hs, op = data.get("HealthStatus"), data.get("OperationalStatus")
-            hs = _HEALTH.get(hs, hs) if isinstance(hs, int) else hs
-            if isinstance(op, list):
-                op = op[0] if op else None
-            op = _OPSTATUS.get(op, op) if isinstance(op, int) else op
-            return {"health": str(hs), "operational": str(op), "via": exe}
-    return None
+D_DRIVE_DECISION = "docs/decisions/2026-12-11-omnibus-media-on-c-only-d-off.md"
 
 
 def preflight(out: Path, journal: Journal, *, min_free_gb: float = MIN_FREE_GB, disk_usage=shutil.disk_usage,
-              health=volume_health, drive: str | None = None, allow_unverified: bool | None = None) -> dict:
-    """Refuse a render that would fill the output drive, or that writes to a D:
-    whose volume is not Healthy and OK. An unreadable D: is refused too unless
-    DOCUMENT_ALLOW_UNVERIFIED_DISK=1 (journaled as a human override)."""
+              drive: str | None = None) -> dict:
+    """Refuse a render that would fill the output drive, or that writes to D: at all: D: stands refused
+    outright while ``D_DRIVE_DECISION`` stands (not only when unhealthy), checked from ``drive`` or ``out``'s
+    own text before either is resolved or stat'd, so a dead D: is never touched."""
+    checked = drive if drive is not None else str(out)
+    if drive_letter(checked) == "D:":
+        journal.lint("preflight-d-refused", False, stage="scout", unit="preflight", phase="preflight",
+                     evidence={"drive": "D:"})
+        raise Refused(f"output drive D: is refused while {D_DRIVE_DECISION} stands (D: is not read or written "
+                      "until a new drive arrives, or the cable or port is proven)")
     root = _existing(out)
     drive = drive or root.anchor
     floor = drive_floor_gb(drive, min_free_gb)
@@ -556,26 +539,7 @@ def preflight(out: Path, journal: Journal, *, min_free_gb: float = MIN_FREE_GB, 
     if floor < MIN_FREE_GB:
         journal.human("scout", f"free-disk floor lowered to {floor:g} GB from {MIN_FREE_GB:g} GB", unit="preflight",
                       override="min_free_gb")
-    result = {"drive": drive, "free_gb": round(free_gb, 2), "volume": None}
-    if drive_letter(drive) == "D:":
-        if allow_unverified is None:
-            allow_unverified = os.environ.get("DOCUMENT_ALLOW_UNVERIFIED_DISK") == "1"
-        v = health("D")
-        result["volume"] = v
-        healthy = bool(v) and v["health"] == "Healthy" and v["operational"] == "OK"
-        if v is None and allow_unverified:
-            journal.lint("preflight-d-health", False, stage="scout", unit="preflight", severity="warn", phase="preflight",
-                         evidence={"volume": None, "override": "DOCUMENT_ALLOW_UNVERIFIED_DISK=1"})
-            journal.human("scout", "rendered to D: with its volume health unverified", unit="preflight",
-                          override="DOCUMENT_ALLOW_UNVERIFIED_DISK=1")
-            return result
-        journal.lint("preflight-d-health", healthy, stage="scout", unit="preflight", evidence={"volume": v}, phase="preflight")
-        if v is None:
-            raise Refused("D: volume health could not be read (Get-Volume); set DOCUMENT_ALLOW_UNVERIFIED_DISK=1 to "
-                          "render anyway, or run chkdsk D: first")
-        if not healthy:
-            raise Refused(f"D: is {v['health']} / {v['operational']}; run chkdsk D: /f before rendering to it")
-    return result
+    return {"drive": drive, "free_gb": round(free_gb, 2)}
 
 
 def decodes_a_frame(path: Path | str) -> str | None:

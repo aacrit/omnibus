@@ -31,12 +31,25 @@ def _norm(s: str) -> str:
     return s.replace("\\", "/").rstrip("/")
 
 
+def _strip_device_prefix(s: str) -> str:
+    """``s`` with a leading extended-length/device prefix stripped, as studio/engine/render.py's ``drive_letter``
+    does for the backslash form; by the time this runs ``s`` has already gone through ``_norm``, so the prefix is
+    always the forward-slash form ``//?/`` or ``//./`` (pure)."""
+    return s[4:] if s[:4] in ("//?/", "//./") else s
+
+
 def _refuse_if_d(to: str) -> None:
-    """Raise when ``to`` (what a run would resolve media under) names D:, in any case, either slash, or
-    drive-relative (pure: raises, writes nothing)."""
-    if re.match(r"^[Dd]:", to):
+    """Raise when ``to`` (what a run would resolve media under) names D:, in any case, either slash,
+    drive-relative, an extended-length/device path (``\\\\?\\D:\\...``), or a UNC admin share for D:
+    (``\\\\host\\D$``, any host) (pure: raises, writes nothing)."""
+    s = _strip_device_prefix(to)
+    if re.match(r"^[Dd]:", s):
         raise ValueError(f"OMNIBUS_MEDIA_ROOT resolves to {to}, on D:, refused while {D_DRIVE_DECISION} stands "
                           "(D: is not read or written until a new drive arrives, or the cable or port is proven)")
+    if re.match(r"^//[^/]+/[Dd]\$(?:/|$)", s):
+        raise ValueError(f"OMNIBUS_MEDIA_ROOT resolves to {to}, an admin share for D:, refused while "
+                          f"{D_DRIVE_DECISION} stands (D: is not read or written until a new drive arrives, or "
+                          "the cable or port is proven)")
 
 
 def roots(env=None) -> tuple[str, str]:

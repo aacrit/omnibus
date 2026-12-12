@@ -1,5 +1,5 @@
 {
-  "_note": "The narrator's text-to-speech model, pinned (founder ruling 2026-11-07, docs/DECISIONS.md). Ported from aacrit/void--news pipeline/briefing/kokoro.lock.json at 775cc33481f72a955e7f6fa6c29b03a17bc7fe39. The files live outside git, under DOCUMENT_KOKORO_DIR (default D:/document-media/models/kokoro); studio/engine/narrator.py checks each file's size and sha256 before any use and refuses a mismatch. Founder ruling 2026-11-07: models and software that make our sound are tools, not source inputs; Apache-2.0 is fine with credit; source inputs keep the current licence allowlist.",
+  "_note": "The narrator's text-to-speech model, pinned (founder ruling 2026-11-07, docs/DECISIONS.md). Ported from aacrit/void--news pipeline/briefing/kokoro.lock.json at 775cc33481f72a955e7f6fa6c29b03a17bc7fe39. The files live outside git, under DOCUMENT_KOKORO_DIR (default C:/document-media/models/kokoro; never D:, docs/decisions/2026-12-11-omnibus-media-on-c-only-d-off.md); studio/engine/narrator.py checks each file's size and sha256 before any use and refuses a mismatch. Founder ruling 2026-11-07: models and software that make our sound are tools, not source inputs; Apache-2.0 is fine with credit; source inputs keep the current licence allowlist.",
   "model": "hexgrad/Kokoro-82M",
   "model_name": "Kokoro-82M (hexgrad)",
   "license": "Apache-2.0",

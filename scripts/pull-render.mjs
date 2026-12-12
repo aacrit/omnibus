@@ -78,15 +78,28 @@ export function sliceRefusal(prev, next, slice) {
 
 const D_DRIVE_DECISION = "docs/decisions/2026-12-11-omnibus-media-on-c-only-d-off.md";
 
+/** `dir` with a leading device prefix (`\\?\`, `\\.\`, `//?/`, `//./`) and leading spaces stripped, as
+ * studio/engine/render.py's `drive_letter` does (pure). */
+function stripDevicePrefix(dir) {
+  const s = String(dir).replace(/^\s+/, "");
+  return /^(\\\\\?\\|\/\/\?\/|\\\\\.\\|\/\/\.\/)/.test(s) ? s.slice(4) : s;
+}
+
 /**
  * Why `dir` is refused as a media destination because it names D:, or null (pure). Matches any case, either slash,
- * or a drive-relative form (`D:foo`, no slash at all): the founder's 2026-12-11 ruling refuses D: outright, not
- * only when its dirty bit is set.
+ * a drive-relative form (`D:foo`, no slash at all), an extended-length or device path (`\\?\D:\...`, `\\.\D:\...`),
+ * leading spaces, and a UNC admin share for D: (`\\host\D$`, any host): the founder's 2026-12-11 ruling refuses D:
+ * outright, not only when its dirty bit is set.
  */
 export function dRefusal(dir) {
-  return /^[Dd]:/.test(String(dir))
-    ? `${dir} names D:, refused while ${D_DRIVE_DECISION} stands (D: is not read or written until a new drive arrives, or the cable or port is proven)`
-    : null;
+  const s = stripDevicePrefix(dir);
+  if (/^[Dd]:/.test(s)) {
+    return `${dir} names D:, refused while ${D_DRIVE_DECISION} stands (D: is not read or written until a new drive arrives, or the cable or port is proven)`;
+  }
+  if (/^(\\\\|\/\/)[^\\/]+[\\/][Dd]\$(?:[\\/]|$)/.test(s)) {
+    return `${dir} is an admin share for D:, refused while ${D_DRIVE_DECISION} stands (D: is not read or written until a new drive arrives, or the cable or port is proven)`;
+  }
+  return null;
 }
 
 /** Why writing under `dir` is refused on this machine for a reason other than naming D: (dirtyRefusal still runs
@@ -214,6 +227,10 @@ async function main(argv) {
   if (!["artifact", "r2"].includes(from)) throw new Error(`--from is artifact or r2, not ${from}`);
   if (from === "r2") throw new Error("--from r2 is refused: the R2 route is off until docs/tickets/C9-r2-route.md is done");
   const root = process.env.OMNIBUS_MEDIA_ROOT || "C:/omnibus-media";
+  // Checked before any work, not only --dest: --graphics installs under <root>/<issue>/graphics and commits that
+  // path regardless of --dest, so OMNIBUS_MEDIA_ROOT itself must never resolve to D: either.
+  const rootWhy = dRefusal(root);
+  if (rootWhy) throw new Error(rootWhy);
   const destInput = flag("dest") ?? path.join(root, String(issue), "render");
   const dWhy = dRefusal(destInput);
   if (dWhy) throw new Error(dWhy);

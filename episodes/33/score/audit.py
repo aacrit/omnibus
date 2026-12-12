@@ -1,6 +1,6 @@
 """void omnibus issue 33, E8: the score's self-audit, measured with the engine's own functions.
 
-    python episodes/33/score/audit.py --engine <document studio/engine/score.py> [--media D:/omnibus-media/33/score]
+    python episodes/33/score/audit.py --engine <document studio/engine/score.py> [--media C:/omnibus-media/33/score]
 
 The checks are document's studio/engine/score.py (A29 and A29 refined) applied to the delivered WAVs, the way
 render.build_mix places them: a featured cue (the theme, the credits theme) levelled to FEATURE_LUFS; the bed shaped by
@@ -39,10 +39,12 @@ import build as B  # noqa: E402  (planned_voice, READER_GATE, reader_gate)
 import wio  # noqa: E402
 
 RATE = 48000
-STAND_IN = {"narrator": ["D:/document-media/narrator-audition/final/kokoro-af_aoede__L1.wav",
-                         "D:/document-media/narrator-audition/final/kokoro-af_aoede__L2.wav",
-                         "D:/document-media/narrator-audition/final/kokoro-af_aoede__L3.wav"],
-            "reader": ["D:/document-media/partition-v3/auditions/kokoro_am_michael.wav"]}
+# Never D: (docs/decisions/2026-12-11-omnibus-media-on-c-only-d-off.md): DOCUMENT_MEDIA_ROOT, default C:/document-media.
+DOCUMENT_MEDIA_ROOT = os.environ.get("DOCUMENT_MEDIA_ROOT", "C:/document-media")
+STAND_IN = {"narrator": [f"{DOCUMENT_MEDIA_ROOT}/narrator-audition/final/kokoro-af_aoede__L1.wav",
+                         f"{DOCUMENT_MEDIA_ROOT}/narrator-audition/final/kokoro-af_aoede__L2.wav",
+                         f"{DOCUMENT_MEDIA_ROOT}/narrator-audition/final/kokoro-af_aoede__L3.wav"],
+            "reader": [f"{DOCUMENT_MEDIA_ROOT}/partition-v3/auditions/kokoro_am_michael.wav"]}
 SEGMENTS = {
     "theme": [("T1 1958 clip", 0.0, 3.0), ("T2 the macro prints", 3.0, 14.4), ("T3 lockup", 14.4, 18.0)],
     "credits": [("A the cell, cellos", 0.0, 14.0), ("B the turn: C, then D", 14.0, 28.0),
@@ -175,7 +177,7 @@ def duck_curve(n: int, spans, depth_db: float, hold_s: float, ramp_s: float = 0.
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--engine", type=Path, required=True)
-    ap.add_argument("--media", type=Path, default=Path("D:/omnibus-media/33/score"))
+    ap.add_argument("--media", type=Path, default=Path(os.environ.get("OMNIBUS_MEDIA_ROOT", "C:/omnibus-media")) / "33" / "score")
     a = ap.parse_args(argv)
     SC = load_engine(a.engine)
     take = json.loads((a.media / "score.take.json").read_text(encoding="utf-8"))

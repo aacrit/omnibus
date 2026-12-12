@@ -22,15 +22,22 @@ def test_unset_defaults_to_c_never_the_laptops_old_d_root():
 
 def test_a_root_that_resolves_to_d_is_refused():
     import pytest
-    for to in ("D:/omnibus-media", "d:/omnibus-media", "D:\\omnibus-media", "D:omnibus-media", "d:other"):
+    for to in (
+        "D:/omnibus-media", "d:/omnibus-media", "D:\\omnibus-media", "D:omnibus-media", "d:other",
+        "\\\\?\\D:\\omnibus-media", "\\\\.\\d:\\omnibus-media", "  D:/omnibus-media",
+        "\\\\localhost\\D$", "\\\\localhost\\D$\\omnibus-media", "\\\\SOME-HOST\\d$\\x",
+    ):
         with pytest.raises(ValueError, match="D:"):
             MR.roots({"OMNIBUS_MEDIA_ROOT": to})
     with pytest.raises(ValueError, match="2026-12-11-omnibus-media-on-c-only-d-off"):
         MR.remap("x", {"OMNIBUS_MEDIA_ROOT": "D:/omnibus-media"})
     with pytest.raises(ValueError):
         MR.remap_tree({"a": "x"}, {"OMNIBUS_MEDIA_ROOT": "D:/omnibus-media"})
-    # a root on another drive, or the default, is fine
+    # a root on another drive, or the default, is fine; so is an admin share or device path for another drive
     assert MR.roots({"OMNIBUS_MEDIA_ROOT": "E:/omnibus-media"}) == ("D:/omnibus-media", "E:/omnibus-media")
+    assert MR.roots({"OMNIBUS_MEDIA_ROOT": "\\\\?\\C:\\omnibus-media"}) == ("D:/omnibus-media", "//?/C:/omnibus-media")
+    assert MR.roots({"OMNIBUS_MEDIA_ROOT": "\\\\localhost\\C$"}) == ("D:/omnibus-media", "//localhost/C$")
+    assert MR.roots({"OMNIBUS_MEDIA_ROOT": "\\\\?\\UNC\\srv\\share\\x"}) == ("D:/omnibus-media", "//?/UNC/srv/share/x")
 
 
 def test_remaps_under_the_laptop_root_only():

@@ -32,9 +32,15 @@ by the reviewer on the PR named, and each tightens a check that already blocks t
    `studio/engine/mediaroot.py` default to D:. Change the default destination to `C:/omnibus-media`, refuse D: as a
    destination while `docs/decisions/2026-12-11-omnibus-media-on-c-only-d-off.md` stands, and keep reading committed
    JSON that names `D:/omnibus-media` through the existing remap (`OMNIBUS_MEDIA_ROOT_FROM`). Also moved off D: by the
-   same ruling: `studio/engine/narrator.py`'s Kokoro model dir, `studio/engine/sheets.py`'s contact-sheet output, and
-   `studio/engine/viewxf.py`'s Blender tool dir (each a `document-media` default, unrelated to `OMNIBUS_MEDIA_ROOT`,
-   moved from D: to C: in place).
+   same ruling: `studio/engine/narrator.py`'s Kokoro model dir, `studio/engine/sheets.py`'s contact-sheet output,
+   `studio/engine/viewxf.py`'s Blender tool dir, `studio/vision-models.json`'s `model_dir`, and
+   `episodes/33/score/audit.py`/`build.py`'s `STAND_IN`/`--media`/`--out` defaults (each a `document-media` or
+   `omnibus-media` default, unrelated to `OMNIBUS_MEDIA_ROOT`, moved from D: to C: in place, or (`audit.py`) read
+   through a new `DOCUMENT_MEDIA_ROOT` env var defaulting to C:). Review of #59 at d8cbb8c: `dRefusal`/`roots()` now
+   also check `OMNIBUS_MEDIA_ROOT` itself (not only `--dest`), strip extended-length/device prefixes
+   (`\\?\`, `\\.\`) and leading spaces before the drive test, and refuse a UNC admin share for D: (`\\host\D$`);
+   `studio/engine/render.py`'s `preflight` now refuses D: outright (never stat'd), replacing the old
+   floor/health-check branch.
 9. **A master's second copy.** Nothing copies a finished master off the laptop, and files the laptop writes are never
    hashed. Record each master's sha256 in the QC step right after the Resolve export, and copy it off C: at release (the C9 R2
    route or the release step).

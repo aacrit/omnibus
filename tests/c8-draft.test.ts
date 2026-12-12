@@ -231,15 +231,22 @@ describe("pull-render", () => {
     expect(dirtyRefusal("/home/x", { platform: "linux" })).toBe(null);
   });
 
-  it("refuses a destination on D: outright (any case, either slash, or drive-relative), citing the decision", () => {
-    for (const d of ["D:/omnibus-media", "d:/omnibus-media", "D:\\omnibus-media\\33", "D:omnibus-media", "d:other"]) {
+  it("refuses a destination on D: outright (any case, either slash, drive-relative, device path, or admin share), citing the decision", () => {
+    for (const d of [
+      "D:/omnibus-media", "d:/omnibus-media", "D:\\omnibus-media\\33", "D:omnibus-media", "d:other",
+      "\\\\?\\D:\\omnibus-media", "\\\\.\\d:\\omnibus-media", "//?/D:/omnibus-media", "  D:/omnibus-media",
+      "\\\\localhost\\D$", "\\\\localhost\\D$\\omnibus-media", "\\\\SOME-HOST\\d$\\x",
+    ]) {
       const why = dRefusal(d);
-      expect(why).toMatch(/docs\/decisions\/2026-12-11-omnibus-media-on-c-only-d-off\.md/);
-      expect(why).toMatch(/D:/);
+      expect(String(why)).toMatch(/docs\/decisions\/2026-12-11-omnibus-media-on-c-only-d-off\.md/);
+      expect(String(why)).toMatch(/D:/);
     }
     expect(dRefusal("C:/omnibus-media")).toBe(null);
     expect(dRefusal("E:/omnibus-media")).toBe(null);
     expect(dRefusal("/mnt/omnibus-media")).toBe(null);
+    expect(dRefusal("\\\\?\\C:\\omnibus-media")).toBe(null);
+    expect(dRefusal("\\\\localhost\\C$")).toBe(null);
+    expect(dRefusal("\\\\?\\UNC\\srv\\share\\x")).toBe(null);
   });
 
   it("writes the run's graphics ledger for the laptop, changing only each output_path", () => {
@@ -396,6 +403,17 @@ describe("unusable items and pull refusals", () => {
     });
     expect(rd.status).toBe(1);
     expect(rd.stderr).toMatch(/docs\/decisions\/2026-12-11-omnibus-media-on-c-only-d-off\.md/);
+  });
+
+  it("refuses OMNIBUS_MEDIA_ROOT on D: even when --dest is on C: (--graphics writes under root, not dest)", () => {
+    // Review of PR #59 at d8cbb8c: dRefusal only checked --dest, so --graphics (which installs under
+    // <root>/<issue>/graphics and commits that path, independent of --dest) could still land on D:.
+    const rd = spawnSync(process.execPath, [
+      "scripts/pull-render.mjs", "33", "--dest", path.join(tmp(), "render"), "--graphics",
+    ], { cwd: ROOT, encoding: "utf8", env: { ...process.env, OMNIBUS_MEDIA_ROOT: "D:/omnibus-media" } });
+    expect(rd.status).toBe(1);
+    expect(rd.stderr).toMatch(/docs\/decisions\/2026-12-11-omnibus-media-on-c-only-d-off\.md/);
+    expect(rd.stderr).not.toMatch(/gh |ENOENT/);           // refused before any gh call, not a missing-binary error
   });
 
   it("a failed own-pages download fails the sources step (no warning fallback)", () => {
