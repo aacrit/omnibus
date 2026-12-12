@@ -352,7 +352,16 @@ def _card(sub, s, e, **kw):
 def test_a_card_waits_12_frames_after_the_cut_and_leaves_12_before_the_next():
     assert motion.overlay_timing_problems(_play(SHOTS, [_card("lower_third", 10.4, 14.56)])) == []
     probs = motion.overlay_timing_problems(_play(SHOTS, [_card("lower_third", 10.2, 14.8)]))
-    assert any("after the cut at 10" in p for p in probs) and any("before the cut at 15" in p for p in probs)
+    assert any("starts 0.20 s from the cut at 10" in p for p in probs)
+    assert any("ends 0.20 s from the cut at 15" in p for p in probs)
+
+
+def test_a_strip_starting_just_before_a_cut_or_ending_just_after_one_is_refused():
+    # the strip may cross its brief's cuts, but not begin or end within 12 frames of one, either side
+    probs = motion.overlay_timing_problems(_play(SHOTS, [_card("brief_strip", 14.9, 20.0)]))
+    assert any("starts 0.10 s from the cut at 15" in p for p in probs)
+    probs = motion.overlay_timing_problems(_play(SHOTS, [_card("brief_strip", 10.5, 16.6)]))
+    assert any("ends 0.10 s from the cut at 16.5" in p for p in probs)
 
 
 def test_a_slate_or_super_stays_in_one_shot_of_2_4_s_and_a_slate_holds_4_s():

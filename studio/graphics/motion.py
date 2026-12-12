@@ -339,14 +339,16 @@ def overlay_timing_problems(play: dict) -> list[str]:
             if x.get("start_s") is None or x.get("end_s") is None:
                 continue
             s, e, gid = float(x["start_s"]), float(x["end_s"]), x.get("id")
-            near = [c for c in cuts if s - CUT_CLEAR_S + eps < c <= s + eps]
+            # Either side of a cut: a card that begins just before one would rise across it, and one that ends just
+            # after one would settle across it; both share a frame boundary with the retro grammar.
+            near = [c for c in cuts if abs(c - s) < CUT_CLEAR_S - eps]
             if near:
-                out.append(f"{gid}: starts {s - near[-1]:.2f} s after the cut at {near[-1]:g} s; a v2 graphic waits "
-                           f"{CUT_CLEAR_S} s (12 frames)")
-            near = [c for c in cuts if e - eps <= c < e + CUT_CLEAR_S - eps]
+                out.append(f"{gid}: starts {abs(s - near[0]):.2f} s from the cut at {near[0]:g} s; a v2 graphic starts "
+                           f"at least {CUT_CLEAR_S} s (12 frames) clear of a cut")
+            near = [c for c in cuts if abs(c - e) < CUT_CLEAR_S - eps]
             if near:
-                out.append(f"{gid}: is gone {near[0] - e:.2f} s before the cut at {near[0]:g} s; it must be gone "
-                           f"{CUT_CLEAR_S} s (12 frames) before")
+                out.append(f"{gid}: ends {abs(e - near[0]):.2f} s from the cut at {near[0]:g} s; it must be gone "
+                           f"at least {CUT_CLEAR_S} s (12 frames) clear of a cut")
             if x["subtype"] in ("lower_third", "sot_super"):
                 inside = [c for c in cuts if s + eps < c < e - eps]
                 if inside:
