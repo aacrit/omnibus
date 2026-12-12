@@ -27,7 +27,10 @@
       "path": "episodes/37/rundown-edit.json",
       "sha256": "5873b501561436445b8559712fec3e8fb0a656a7d240e9a8101240769338345a"
     },
-    "rights_ledger": null,
+    "rights_ledger": {
+      "path": "episodes/37/rights-ledger.json",
+      "sha256": "15d3e72e753e8e750179c35f86c99469b63ffb1fb035547c91a4be1dd10ae826"
+    },
     "capture_pool": null,
     "desk_sha256": "b7bd2d289415a371d7fa05390fb4c41bf34bbe5ba7167f1ce68cf700062aced0"
   },
@@ -2234,7 +2237,6 @@
     "lead thread-6a8aac34: 0 s of cleared moving picture, under the 30 s cap; a document package at its rank",
     "package_2 israel-coalition: 0 s of cleared moving picture, under the 30 s cap; a document package at its rank",
     "package_3 gaza-stabilization-force: 0 s of cleared moving picture, under the 30 s cap; a document package at its rank",
-    "package_4 thread-20885894: 0 s of cleared moving picture, under the 30 s cap; a document package at its rank",
-    "no rights ledger yet: footage_cleared_s is 0 for every story until scripts/rights.mjs writes one"
+    "package_4 thread-20885894: 0 s of cleared moving picture, under the 30 s cap; a document package at its rank"
   ]
 }
