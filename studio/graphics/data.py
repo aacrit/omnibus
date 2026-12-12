@@ -618,7 +618,7 @@ class LocatorCountry:
 
 @dataclass(frozen=True)
 class LocatorSpec:
-    places: tuple[LocatorPlace, ...]            # the hero place first; a second place is drawn as a plain pin
+    places: tuple[LocatorPlace, ...]            # exactly one: the hero place (spec 9, one marker)
     scale_km: float
     push_s: tuple[float, float] = (1.0, 2.5)     # the rostrum push window, seconds into the shot (section i)
     countries: tuple[LocatorCountry, ...] = ()  # countries the story names (spec 5: shown as a country, not a pin)
@@ -677,8 +677,13 @@ def locator_spec(shot: dict) -> LocatorSpec:
     if not isinstance(loc, dict):
         raise ValueError("locator: the shot names its places (shot.locator: {places, scale_km})")
     raw_places = loc.get("places")
-    if not isinstance(raw_places, list) or not 1 <= len(raw_places) <= 2:
-        raise ValueError("locator: one or two places (locator.places)")
+    if not isinstance(raw_places, list) or not raw_places:
+        raise ValueError("locator: the shot names its place (locator.places: one place)")
+    if len(raw_places) > 1:
+        raise ValueError(
+            f"locator: {len(raw_places)} places named, but the locator draws one marker (design/spec-info-graphics.md "
+            "5, 9): a story with two places uses two locator shots, or names the second as a highlighted country "
+            "(locator.countries: {adm0, focus: true})")
     places = []
     for p in raw_places:
         if not isinstance(p, dict) or not str(p.get("name") or "").strip():

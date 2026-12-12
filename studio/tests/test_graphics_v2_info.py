@@ -172,8 +172,7 @@ def test_a_hostile_string_through_each_renderer_stays_inert(name):
     elif isinstance(spec, data.BriefStripSpec):
         spec = data.BriefStripSpec(place=XSS, date=XSS, position=(1, 2))
     else:
-        spec = data.LocatorSpec(places=(data.LocatorPlace(name=XSS, lat=39.9, lon=116.4),
-                                        data.LocatorPlace(name=XSS, lat=39.0, lon=125.7)), scale_km=200.0,
+        spec = data.LocatorSpec(places=(data.LocatorPlace(name=XSS, lat=39.9, lon=116.4),), scale_km=200.0,
                                 countries=(data.LocatorCountry(adm0="PRK", name=XSS, focus=True),))
     html = fn(spec, **CSS)
     assert "<img" not in html and "onerror=alert(1)>" not in html.replace("&gt;", "")

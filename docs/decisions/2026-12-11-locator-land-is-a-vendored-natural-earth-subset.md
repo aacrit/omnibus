@@ -8,7 +8,7 @@
 
 **Borders:** each land border keeps Natural Earth's FEATURECLA. The locator draws only `International boundary (verify)` lines, dashed. A disputed line, a line of control, an indefinite or unrecognised frontier, a lease or an overlay limit is kept in the file with its class but never drawn as a border: a dashed line there would assert a border the record does not.
 
-**Deviation from spec 5 and 9 ("one marker"):** a locator whose shot names two places draws the second as a plain white pin with its name on a small Barlow plate, and no chrome ring; the ring, the leader and the Playfair plate are the hero's alone. The spec defines one hero place and shows a second place the record names only as a country as that country (`locator.countries`), which the build does. The second-place pin exists because `data.locator_spec` already accepted two places (issue 900's fixture: Kerch Strait and Kyiv); to be put to the designer, and removed if the spec's one-marker rule is to hold literally.
+**One marker (spec 5 and 9):** the Chief of Staff applied the signed-off spec (2026-12-11): a locator draws one marker, the hero place. A shot that names a second place is refused (`data.locator_spec`), with a message naming the two ways to show it: two locator shots, or the second named as a highlighted country (`locator.countries: {adm0, focus: true}`). Issue 900's fixture locator, which named Kerch Strait and Kyiv, now names Kerch Strait with Ukraine highlighted.
 
 **Not hand-traced:** the mock's placeholder outline never enters an episode. A locator draws only what this file holds, and it names Natural Earth on its source line (GeoNames too, when a place's position is GeoNames').
 

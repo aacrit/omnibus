@@ -339,12 +339,22 @@ def test_locator_spec_one_place():
     assert spec.push_s == (1.0, 2.5)
 
 
-def test_locator_spec_two_places():
+def test_locator_spec_refuses_a_second_place_one_marker():
+    # design/spec-info-graphics.md 9 (CoS ruling 2026-12-11): the locator draws one marker
     shot = {"locator": {"places": [{"name": "Kerch Strait", "lat": 45.36, "lon": 36.47},
                                    {"name": "Kyiv", "lat": 50.45, "lon": 30.52}], "scale_km": 200},
             "shows": {"lines": ["Kerch Strait", "Kyiv"]}}
+    with pytest.raises(ValueError, match="one marker.*two locator shots.*highlighted country"):
+        data.locator_spec(shot)
+
+
+def test_locator_spec_names_the_second_as_a_highlighted_country():
+    shot = {"locator": {"places": [{"name": "Kerch Strait", "lat": 45.36, "lon": 36.47}], "scale_km": 200,
+                        "countries": [{"adm0": "UKR", "focus": True}]},
+            "shows": {"lines": ["Kerch Strait"]}}
     spec = data.locator_spec(shot)
-    assert [p.name for p in spec.places] == ["Kerch Strait", "Kyiv"]
+    assert [p.name for p in spec.places] == ["Kerch Strait"]
+    assert spec.countries == (data.LocatorCountry(adm0="UKR", name="", focus=True),)
 
 
 def test_locator_spec_rejects_three_places():

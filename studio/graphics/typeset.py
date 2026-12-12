@@ -668,7 +668,7 @@ def country_name(c, nc: dict) -> str:
 
 def locator_view(spec: LocatorSpec, doc: dict) -> geodata.View:
     """Spec 5's regional plate carree. The shot may fix its centre and span; else the centre falls between the
-    hero place and the other things the story names (a second place, the named countries' label points), and
+    hero place and the other things the story names (the named countries' label points), and
     the span is 3.4 times their spread in longitude, 12 degrees at least."""
     pts = [(p.lon, p.lat) for p in spec.places]
     for c in spec.countries:
@@ -690,7 +690,7 @@ def locator_view(spec: LocatorSpec, doc: dict) -> geodata.View:
 
 
 def locator_layout(spec: LocatorSpec, view: geodata.View, doc: dict) -> dict:
-    """Where the marks go, in frame pixels: the hero, its leader and label side, the second place, each country
+    """Where the marks go, in frame pixels: the hero, its leader and label side, each country
     name's lines. Pure, so the gate tests it."""
     hx, hy = view.xy(spec.hero.lon, spec.hero.lat)
     others = [view.xy(p.lon, p.lat)[0] for p in spec.places[1:]]
@@ -709,15 +709,14 @@ def locator_layout(spec: LocatorSpec, view: geodata.View, doc: dict) -> dict:
     sy = 1.0 if hy < 108 + 200 else -1.0
     start = (hx + dx * (RING_R - 2), hy + sy * 10)
     end = (start[0] + dx * LEADER_DX, start[1] + sy * LEADER_DY)
-    second = [dict(zip(("x", "y"), view.xy(p.lon, p.lat)), name=p.name) for p in spec.places[1:]]
-    return {"hero": (hx, hy), "leader": (start, end), "side": dx, "second": second, "countries": countries}
+    return {"hero": (hx, hy), "leader": (start, end), "side": dx, "countries": countries}
 
 
 def locator_html(spec: LocatorSpec, *, tokens_css: str, frame_css: str, graphics_css: str = "",
                  doc: dict | None = None) -> str:
     """Spec 5, full bleed: sea, Natural Earth 1:10m land with its coastline (the vendored subset,
     `geodata.VENDORED`), the focus country in --color-land-focus, land borders dashed; the hero place a white
-    pin in a chrome ring with a leader to its Playfair name on a plate; a second place a plain pin with its name;
+    pin in a chrome ring with a leader to its Playfair name on a plate, the one marker (spec 9);
     each named country in Barlow caps (cream on the focus country); a scale bar true at the hero's latitude
     and the source line. No graticule, no relief, no globe."""
     doc = doc if doc is not None else geodata.load()
@@ -730,8 +729,6 @@ def locator_html(spec: LocatorSpec, *, tokens_css: str, frame_css: str, graphics
     borders = geodata.lines_path(geodata.border_lines(doc), view)
     parts = ['<rect class="sea" width="1920" height="1080"/>', f'<path class="land" d="{land}"/>', focus_svg,
              f'<path class="border" d="{borders}"/>' if borders else ""]
-    for s in lay["second"]:
-        parts.append(f'<circle class="pin" cx="{s["x"]:.1f}" cy="{s["y"]:.1f}" r="{PIN_R}"/>')
     for c in lay["countries"]:
         n = len(c["words"])
         tspans = "".join(
@@ -746,9 +743,6 @@ def locator_html(spec: LocatorSpec, *, tokens_css: str, frame_css: str, graphics
     parts.append(f'<g class="hero mark"><line class="leader" x1="{sx:.1f}" y1="{sy:.1f}" x2="{ex:.1f}" y2="{ey:.1f}"/></g>')
     side = (f"right:{view.width - ex:.1f}px" if lay["side"] < 0 else f"left:{ex:.1f}px")
     hero_html = f'<div class="v2-map-place hero mark" style="{side}; top:{ey:.1f}px">{mono_digits(spec.hero.name)}</div>'
-    second_html = "".join(
-        f'<div class="v2-map-place second" style="left:{s["x"] + 16:.1f}px; top:{s["y"]:.1f}px">{mono_digits(s["name"])}</div>'
-        for s in lay["second"])
     # True on the settled frame: the map is pushed to motion.ROSTRUM_ZOOM before the scale is shown, and the scale
     # itself is laid on after the push (compose.locator_frames), so it is never magnified twice.
     bar_px = spec.scale_km / view.km_per_px(spec.hero.lat) * motion.ROSTRUM_ZOOM
@@ -763,7 +757,7 @@ def locator_html(spec: LocatorSpec, *, tokens_css: str, frame_css: str, graphics
         _head(f"Locator, {named}", tokens_css=tokens_css, frame_css=frame_css, graphics_css=graphics_css)
         + f'<div class="frame" role="img" aria-label="{esc(label)}">'
         + f'<svg class="v2-map" viewBox="0 0 1920 1080" aria-hidden="true">{"".join(parts)}</svg>'
-        + hero_html + second_html + scale + source + "</div>\n" + _TAIL
+        + hero_html + scale + source + "</div>\n" + _TAIL
     )
 
 
@@ -791,8 +785,6 @@ def v2_texts(spec) -> dict[str, str]:
         doc = geodata.load()
         out = {".v2-map-place.hero": spec.hero.name, ".v2-scale-label": f"{spec.scale_km:g} km",
                ".v2-source": " · ".join(spec.sources)}
-        if len(spec.places) > 1:
-            out[".v2-map-place.second"] = spec.places[1].name
         for c in spec.countries:
             nc = _country(spec, c, doc)
             out[f'.country[data-adm0="{c.adm0}"]'] = "".join(country_name(c, nc).upper().split())

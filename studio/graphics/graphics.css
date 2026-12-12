@@ -127,8 +127,6 @@ body.macro, body.macro .frame { background: var(--o-paper); }
   border-top: 1px solid var(--color-plate-rule); border-radius: var(--radius-plate); padding: 10px 22px 12px;
   font-family: var(--font-board); font-weight: 600; font-size: var(--bc2-map-place); line-height: 1.05;
   letter-spacing: -0.015em; color: var(--o-white); white-space: nowrap; }
-.v2-map-place.second { font-family: var(--font-caps); font-size: var(--bc2-map-country); letter-spacing: 0.08em;
-  text-transform: uppercase; line-height: 1.2; padding: 6px 14px 8px; }
 .v2-scale { position: absolute; left: 192px; bottom: 108px; display: flex; flex-direction: column; gap: 8px; }
 .v2-scale-bar { display: block; height: 4px; background: var(--o-grey-2); }
 .v2-scale-label, .v2-source { font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: var(--bc2-source);

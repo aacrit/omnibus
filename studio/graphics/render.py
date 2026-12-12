@@ -592,8 +592,6 @@ def _render_locator(run: "Run", g: dict, PH: dict) -> None:
         for i, el in enumerate(page.page.query_selector_all(".country")):
             b = el.bounding_box()
             boxes[f"country {i}"] = (round(b["x"]), round(b["y"]), round(b["width"]), round(b["height"]))
-        if len(spec.places) > 1:
-            boxes["second"] = page.box(".v2-map-place.second")
         # Every label but the scale and source rides the push: hold it where it lands on the settled frame.
         boxes = {k: (v if k in ("scale", "source") else pushed_box(v)) for k, v in boxes.items()}
         problems = _boxes_problems(boxes, where=gid)

@@ -320,12 +320,13 @@ def test_locator_html_one_place_has_a_ring_a_leader_a_hero_plate_and_a_scale_bar
     assert clean.find_spectrum_tokens(html) == []
 
 
-def test_locator_html_two_places_marks_the_hero_and_pins_the_second():
-    spec = data.LocatorSpec(places=(data.LocatorPlace(name="Kerch Strait", lat=45.36, lon=36.47),
-                                     data.LocatorPlace(name="Kyiv", lat=50.45, lon=30.52)), scale_km=200.0)
+def test_locator_html_draws_one_marker_and_the_highlighted_country():
+    spec = data.LocatorSpec(places=(data.LocatorPlace(name="Kerch Strait", lat=45.36, lon=36.47),), scale_km=200.0,
+                            countries=(data.LocatorCountry(adm0="UKR", name="", focus=True),))
     html = typeset.locator_html(spec, **CSS)
-    assert html.count('class="ring"') == 1 and html.count('class="pin"') == 2
-    assert ">Kerch Strait<" in html and ">Kyiv<" in html
+    assert html.count('class="ring"') == 1 and html.count('class="pin"') == 1     # spec 9: one marker
+    assert '<path class="land-focus"' in html and ">UKRAINE<" in html
+    assert "v2-map-place second" not in html
 
 
 def test_locator_html_draws_natural_earth_land_and_no_graticule_or_globe():
@@ -339,8 +340,7 @@ def test_locator_html_draws_natural_earth_land_and_no_graticule_or_globe():
 
 
 def test_locator_html_escapes_a_hostile_place_name():
-    spec = data.LocatorSpec(places=(data.LocatorPlace(name=XSS, lat=0.0, lon=0.0),
-                                     data.LocatorPlace(name=XSS, lat=1.0, lon=1.0)), scale_km=500.0,
+    spec = data.LocatorSpec(places=(data.LocatorPlace(name=XSS, lat=0.0, lon=0.0),), scale_km=500.0,
                             countries=(data.LocatorCountry(adm0="GHA", name=XSS),))
     html = typeset.locator_html(spec, **CSS)
     _assert_inert(html)
