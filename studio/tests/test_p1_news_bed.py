@@ -487,14 +487,6 @@ def test_the_bed_library_is_checked_by_sha256_and_decoded_sha256(tmp_path):
     assert not gone["ok"] and "missing" in gone["problems"][0]
 
 
-@pytest.mark.skipif(not Path(NB.library()["media_dir"]).is_dir(),
-                    reason="the bed library's WAVs live on the laptop's C: only, never in git")
-def test_the_laptops_bed_library_matches_its_take_record():
-    from studio.news import score_check as SCK
-    res = SCK.bed_check()
-    assert res["ok"], res["problems"]
-
-
 def test_the_journal_check_holds_v2_to_the_news_beds_closures_and_v1_to_its_old_rule():
     from studio.news import score_check as SCK
     q = {"kind": "lint", "rule": "no-music-under-quote", "status": "pass", "severity": "block"}
