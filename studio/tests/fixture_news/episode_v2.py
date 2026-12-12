@@ -83,7 +83,7 @@ def bed_library() -> dict:
              "open": [10.0, 18.75, 37.5, 50.0]}
     ends = {"record": ["record-end-1", "record-end-2"], "ledger": ["ledger-end-1", "ledger-end-2"], "open": ["open-end"]}
     return {"path": "fixture", "media_dir": None, "files": {},
-            "beds": {b: {"body": b, "exits_s": exits[b], "endings": [{"cue": e, "niente_s": 3.0} for e in ends[b]]}
+            "beds": {b: {"body": b, "exits_s": exits[b], "endings": [{"cue": e, "niente_s": 3.0, "ring_s": 2.0} for e in ends[b]]}
                      for b in exits}}
 
 

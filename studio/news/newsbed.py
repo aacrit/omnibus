@@ -83,7 +83,9 @@ LEVEL_TOL_DB = 2.0                  # NEWS-BED.md section 3's +-2 around -39 (th
 HOLDS_STILL_SHARE = 0.75
 GAP_LIFT_MIN_DB = 0.5               # this builder's: in a gap of 1.2 s or more the duck lifts by more than this
 OPEN_SHARE_MIN = 0.5                # the run has no bed when its open briefs hold under half its narrator time
-WAIVED_EXITS = {"record": (150.0,)}  # W3: the record's last exit joins 2.09 LU up; the placement never takes it
+# W3: the record's last exit joins 2.09 LU up, the ledger's at 68.9 s 2.01 LU up (founder ruling 2026-12-11: never
+# used); the placement never takes either
+WAIVED_EXITS = {"record": (150.0,), "ledger": (68.889,)}
 EPS = 1e-6
 
 # judged on the screenplay (studio/news/lints.py journals them at plan time)
@@ -106,8 +108,9 @@ def is_bed_cue(c) -> bool:
 
 def library(path: Path | str = LIBRARY_PATH) -> dict:
     """The bed library as the placement reads it, from its take record (news-bed.take.json): each bed's exits (W3's
-    waived exit removed), its endings with their measured time to -60 dBFS (the audit's ring-out, unducked from the
-    ending's first sample), and each delivered file's name and played-minus-mid offset."""
+    waived exits removed), its endings with their measured time to -60 dBFS and their ring-out (the audit's, on the
+    ending itself, unducked from its first sample; a ``ring_out_mid`` the record carries, measured on the mono mid the
+    engine plays, wins where present), and each delivered file's name and played-minus-mid offset."""
     take = json.loads(Path(path).read_text(encoding="utf-8"))
     ring = ((take.get("audit") or {}).get("cues") or {})
     beds = {}
@@ -115,8 +118,12 @@ def library(path: Path | str = LIBRARY_PATH) -> dict:
         exits = [float(e) for e in b.get("exits_s") or [] if float(e) not in WAIVED_EXITS.get(name, ())]
         endings = []
         for cue in b.get("endings") or []:
-            t = ((ring.get(cue) or {}).get("ring_out") or {}).get("t_minus60_s")
-            endings.append({"cue": cue, "niente_s": None if t is None else float(t)})
+            rec = ring.get(cue) or {}
+            ro = rec.get("ring_out_mid") or rec.get("ring_out") or {}
+            t, r = ro.get("t_minus60_s"), ro.get("ring_s")
+            endings.append({"cue": cue, "niente_s": None if t is None else float(t),
+                            "ring_s": None if r is None else float(r),
+                            "ring_from": "ring_out_mid" if rec.get("ring_out_mid") else "ring_out"})
         beds[name] = {"body": b.get("body"), "exits_s": exits, "endings": endings}
     files = {}
     for fn, o in (take.get("outputs") or {}).items():
@@ -370,6 +377,7 @@ def _span(cue: dict, p: dict, seg: str, durations: dict | None, lib: dict, progr
         return sp
     end = endings[ending_i - 1]
     sp["ending"], sp["ending_niente_s"] = end["cue"], end["niente_s"]
+    sp["ending_ring_s"], sp["ending_ring_from"] = end.get("ring_s"), end.get("ring_from")
     if end["niente_s"] is None:
         sp["dropped"] = f"the take record holds no time to -60 dBFS for {end['cue']}"
         sp["ending_problem"] = True
@@ -499,7 +507,8 @@ def gate_curve(sp: dict, rate: int = RATE) -> np.ndarray:
     d = int(round(DOOR_S * rate))
     for s in sp.get("stretches") or []:
         a = max(0, int(round(s["from_s"] * rate)) - i0)
-        b = min(m, int(round(s["to_s"] * rate)) - i0)
+        end = min(s["to_s"], sp["niente_by_s"]) if s.get("ends_bed") and sp.get("niente_by_s") is not None else s["to_s"]
+        b = min(m, int(round(end * rate)) - i0)
         if b <= a:
             continue
         g[a:b] = 1.0
@@ -707,13 +716,18 @@ def measure(sp: dict, y: np.ndarray, voice: list[tuple[float, float]] | None = N
     out.append(_check("news-bed-doors", not door_probs, unit=unit, evidence={
         "door_s": DOOR_S, "min_open_s": MIN_OPEN_S, "hold_closed_s": HOLD_CLOSED_GAP_S, "open_runs": len(runs),
         "problems": door_probs}))
-    # the ending: -60 dBFS by its deadline, and a performed ring-out
+    # the ending: -60 dBFS by its deadline, on the bus as placed; and a performed ring-out, measured on the ending
+    # itself from its own unducked closing level (founder ruling 2026-12-11: the duck is a level change, not part of the
+    # ending's decay; NEWS-BED.md W2 fix (b)), read from the library's take record
     _, e = env_dbfs(y, rate=rate)
     over = np.flatnonzero(e > NIENTE_DBFS)
     t_n = t0 + (float(over[-1] + 1) * 0.05 if len(over) else 0.0)
     reached = not len(over) or int(over[-1]) < len(e) - 1     # the window's last 50 ms are under -60 dBFS
-    ro = ring_out(y[max(0, end_i):], rate)
-    ok = reached and t_n <= sp["niente_by_s"] + NIENTE_TOL_S and ro.get("ok", False)
+    ring_s = sp.get("ending_ring_s")
+    ro = {"judged": ring_s is not None, "ring_s": ring_s, "measured_on": "the ending unducked (take record "
+          f"{sp.get('ending_ring_from') or 'ring_out'})", "ok": ring_s is not None and ring_s >= RING_MIN_S - EPS,
+          "placed_bus": ring_out(y[max(0, end_i):], rate)}
+    ok = reached and t_n <= sp["niente_by_s"] + NIENTE_TOL_S and ro["ok"]
     out.append(_check("news-bed-ending", ok, unit=unit, evidence={
         "niente_s": round(t_n, 3), "reached_in_window": reached, "niente_by_s": round(sp["niente_by_s"], 3), "ring_out": ro,
         "ending": sp.get("ending"), "exit_s": sp.get("exit_s")}))
