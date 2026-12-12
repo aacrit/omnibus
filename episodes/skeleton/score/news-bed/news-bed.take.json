@@ -1,0 +1,4093 @@
+{
+ "what": "void omnibus: the news bed library (founder ruling 2026-12-10), performed in stereo",
+ "rate": 48000,
+ "format": "WAV, stereo, PCM 24-bit",
+ "media_dir": "C:/omnibus-media/score/news-bed",
+ "levels": {
+  "bed_lowmid_hz": 500.0,
+  "gap_lufs": -32.0,
+  "under_voice_lufs": -39.0,
+  "duck_db": 7.0,
+  "reading": "played: the engine's stereo programme of a WAV (mean of the channels' K-weighted power, BS.1770 gated); sum: the raw file on a two-channel meter (3 dB over played for a centred cue); mid: (L+R)/2"
+ },
+ "outputs": {
+  "record.wav": {
+   "sha256": "f3ba17793ba2efc984a7b20007410bcd7ca4731d380a73877659d3058d72422c",
+   "decoded_sha256": "461447982222514f6014d94f1c6628a7e115e2c6db3174e15636a7aed5b4d8a6",
+   "samples": 7392000,
+   "seconds": 154.0,
+   "cue": "record",
+   "shaped": false,
+   "loudness": {
+    "played": -26.5,
+    "mid": -26.83,
+    "sum": -23.49
+   },
+   "peak_dbfs": -12.97
+  },
+  "record.mix.wav": {
+   "sha256": "06afcaf6eb980c78407e16ed3e154cd5b740334e416610e2f0e2d96245de80c5",
+   "decoded_sha256": "97a0826de015aed32db23e97db9f1bff508ca35ef113978c21fbb08a8b116e02",
+   "samples": 7392000,
+   "seconds": 154.0,
+   "cue": "record",
+   "shaped": true,
+   "loudness": {
+    "played": -32.0,
+    "mid": -32.53,
+    "sum": -28.99
+   },
+   "peak_dbfs": -16.36
+  },
+  "record-end-1.wav": {
+   "sha256": "d2cbdba66aea18d30ec5f3f39dce6367e8006a2b8160036d159d51ed81afbe94",
+   "decoded_sha256": "c5ca4aa8ab558666ea0b7df921dc43f0db76a838949becc4ac9fc5786754482a",
+   "samples": 960000,
+   "seconds": 20.0,
+   "cue": "record-end-1",
+   "shaped": false,
+   "loudness": {
+    "played": -27.79,
+    "mid": -28.02,
+    "sum": -24.78
+   },
+   "peak_dbfs": -15.83
+  },
+  "record-end-1.mix.wav": {
+   "sha256": "2128a020e43fe72ab302207e355edceef95399ba5c523a27548ee59e3efb91e8",
+   "decoded_sha256": "01273e5649801ad56f629eb2911d9c83ada1b7ed5b5a2cc5ba515b748b99bec8",
+   "samples": 960000,
+   "seconds": 20.0,
+   "cue": "record-end-1",
+   "shaped": true,
+   "loudness": {
+    "played": -33.32,
+    "mid": -33.71,
+    "sum": -30.31
+   },
+   "peak_dbfs": -19.72
+  },
+  "record-end-2.wav": {
+   "sha256": "18d197df66874b16f742fd5a517d8ba245bd944a697cb04f66e06cf40dcaee66",
+   "decoded_sha256": "2599f61e334a1b1fd56d9fddba53309ac9a1ac8af1bcbd14a6d51fbbc761ceb2",
+   "samples": 960000,
+   "seconds": 20.0,
+   "cue": "record-end-2",
+   "shaped": false,
+   "loudness": {
+    "played": -27.8,
+    "mid": -28.05,
+    "sum": -24.79
+   },
+   "peak_dbfs": -15.75
+  },
+  "record-end-2.mix.wav": {
+   "sha256": "e4e086a3978bbd5f6a15ac95633f1c8406930427d9a73c42b277143f45713e58",
+   "decoded_sha256": "e930d249d250e2278041e2084074102e43eb865d41c5d3128da026fa4ea7375a",
+   "samples": 960000,
+   "seconds": 20.0,
+   "cue": "record-end-2",
+   "shaped": true,
+   "loudness": {
+    "played": -33.29,
+    "mid": -33.72,
+    "sum": -30.28
+   },
+   "peak_dbfs": -20.12
+  },
+  "ledger.wav": {
+   "sha256": "4955fa039f49b826609cbf0269d56b06bb44c68877ded7ae8a710e24a1da6270",
+   "decoded_sha256": "d57d03526c75c8fb859ca076260136151341d54b3c962fe7cc9c4f1457d2fc0b",
+   "samples": 5952000,
+   "seconds": 124.0,
+   "cue": "ledger",
+   "shaped": false,
+   "loudness": {
+    "played": -29.34,
+    "mid": -30.61,
+    "sum": -26.33
+   },
+   "peak_dbfs": -14.42
+  },
+  "ledger.mix.wav": {
+   "sha256": "130139bb9c7532889151b361bdb4008b6e5cb20b7ab3e106f43bd56dbadaa8e5",
+   "decoded_sha256": "167398ecd93d0d9e6fb7860cd9d11f0302a57e278f069cb8250385ac94ae116b",
+   "samples": 5952000,
+   "seconds": 124.0,
+   "cue": "ledger",
+   "shaped": true,
+   "loudness": {
+    "played": -32.0,
+    "mid": -32.97,
+    "sum": -28.99
+   },
+   "peak_dbfs": -17.5
+  },
+  "ledger-end-1.wav": {
+   "sha256": "418ad925a5ee76b2174a9e8389ce604b6283374b708c7e7816c83634beec9447",
+   "decoded_sha256": "8bc5979e6be5f5f372d86b557d0b8470e70388fbea5b5bfae479d009ed97c60c",
+   "samples": 864000,
+   "seconds": 18.0,
+   "cue": "ledger-end-1",
+   "shaped": false,
+   "loudness": {
+    "played": -32.55,
+    "mid": -33.98,
+    "sum": -29.54
+   },
+   "peak_dbfs": -17.8
+  },
+  "ledger-end-1.mix.wav": {
+   "sha256": "2c6f310e8d67e212bcd391b413be44a227364a43075e5de7b9e79f54933a3a1a",
+   "decoded_sha256": "c9a7ac76cf7801272dc30a82ab5e4f8bcb90e1dad50de8131093ade9c0a3f0fe",
+   "samples": 864000,
+   "seconds": 18.0,
+   "cue": "ledger-end-1",
+   "shaped": true,
+   "loudness": {
+    "played": -34.75,
+    "mid": -35.8,
+    "sum": -31.73
+   },
+   "peak_dbfs": -20.97
+  },
+  "ledger-end-2.wav": {
+   "sha256": "1fe43d4e249028d6aa008e7396355288149d4803df45048d55c21f37dc557e91",
+   "decoded_sha256": "09ddce57faa9de5a9290ea139c4c58a9f768df970b60b89218956e07f5e878aa",
+   "samples": 864000,
+   "seconds": 18.0,
+   "cue": "ledger-end-2",
+   "shaped": false,
+   "loudness": {
+    "played": -32.42,
+    "mid": -33.74,
+    "sum": -29.41
+   },
+   "peak_dbfs": -16.8
+  },
+  "ledger-end-2.mix.wav": {
+   "sha256": "9c675c579cbb7c50a8fbc52aef6bdb83aca846aa27f85031b4977ab0070e6543",
+   "decoded_sha256": "cf2e74c94f5aef46a8a7f27ee7fee05d4975ab7fb61cfe927fe9d74a25bafa41",
+   "samples": 864000,
+   "seconds": 18.0,
+   "cue": "ledger-end-2",
+   "shaped": true,
+   "loudness": {
+    "played": -34.71,
+    "mid": -35.71,
+    "sum": -31.7
+   },
+   "peak_dbfs": -20.0
+  },
+  "open.wav": {
+   "sha256": "4935deab87fa36874d679fc059df4a70c014bb8c0fbd0625ee0d89b782f55cea",
+   "decoded_sha256": "b53c89a0753df3bc9a4837bc8651f1d77cb4ea23120a013160d216759ffdae35",
+   "samples": 2592000,
+   "seconds": 54.0,
+   "cue": "open",
+   "shaped": false,
+   "loudness": {
+    "played": -29.9,
+    "mid": -30.52,
+    "sum": -26.89
+   },
+   "peak_dbfs": -15.99
+  },
+  "open.mix.wav": {
+   "sha256": "3145021d13a68cec7a4d456a21e54802608ca81e50b8548c6c0f390903f3f356",
+   "decoded_sha256": "805333953882898d91ead358a5eb930c2324e894a92ec8445ca80772345cb79a",
+   "samples": 2592000,
+   "seconds": 54.0,
+   "cue": "open",
+   "shaped": true,
+   "loudness": {
+    "played": -32.0,
+    "mid": -32.75,
+    "sum": -28.99
+   },
+   "peak_dbfs": -17.5
+  },
+  "open-end.wav": {
+   "sha256": "d20a92df8ac696f6558455d9fa1312edf82a25949239d2fbb7f617e986a464e6",
+   "decoded_sha256": "c6cf638d2db707738b5d83aef1d7aefd720e5fa8389617e3d41feb45d4baaa8c",
+   "samples": 768000,
+   "seconds": 16.0,
+   "cue": "open-end",
+   "shaped": false,
+   "loudness": {
+    "played": -31.53,
+    "mid": -31.97,
+    "sum": -28.52
+   },
+   "peak_dbfs": -17.71
+  },
+  "open-end.mix.wav": {
+   "sha256": "4a3251750c49fd93c87fd07766663f02293c92500830847454000f795920a2ec",
+   "decoded_sha256": "65dc8bdb884de649c1d54ba78016986e72bd5924dddf83e770367135671663be",
+   "samples": 768000,
+   "seconds": 16.0,
+   "cue": "open-end",
+   "shaped": true,
+   "loudness": {
+    "played": -33.08,
+    "mid": -33.64,
+    "sum": -30.07
+   },
+   "peak_dbfs": -19.48
+  }
+ },
+ "cues": {
+  "record": {
+   "role": "bed",
+   "bed": "record",
+   "tempo_bpm": 48,
+   "length_s": 154.0,
+   "seed": 3701,
+   "notes": 58,
+   "what": null,
+   "sections": [
+    [
+     0,
+     33,
+     "establish: the pedal, then the violas' octave, then the violins' fifth; the cell stated once in the cellos (12.5); the turn to F and back"
+    ],
+    [
+     33,
+     76,
+     "carry: the cell up a fourth in the violins (35); G and D excursions; the cell fragmented to its step in the violas (54)"
+    ],
+    [
+     76,
+     100,
+     "the widening: the cell augmented in the cellos (76), the violins' A5 over it, then F with the violins' G5, the bed's highest sustained moment"
+    ],
+    [
+     100,
+     122,
+     "settle: the cell's fall completes in the cellos (100); G touched once; home"
+    ]
+   ],
+   "seats": {
+    "basses": [
+     "bass"
+    ],
+    "cellos": [
+     "cello"
+    ],
+    "violas": [
+     "viola"
+    ],
+    "violins_1": [
+     "violins"
+    ]
+   },
+   "layout": "chamber",
+   "room": "chamber",
+   "players": {
+    "basses": {
+     "x": 0.0,
+     "d": 3.4,
+     "z": 1.3,
+     "from": "declared",
+     "azimuth_deg": 0.0,
+     "distance_m": 5.12,
+     "ild_db": 0.0,
+     "itd_us": 0.0
+    },
+    "cellos": {
+     "x": 1.5,
+     "d": 1.8,
+     "z": 1.0,
+     "from": "declared",
+     "azimuth_deg": 23.81,
+     "distance_m": 3.971,
+     "ild_db": -3.549,
+     "itd_us": -187.06
+    },
+    "violas": {
+     "x": -1.5,
+     "d": 1.8,
+     "z": 1.2,
+     "from": "declared",
+     "azimuth_deg": -23.81,
+     "distance_m": 3.905,
+     "ild_db": 3.624,
+     "itd_us": 190.23
+    },
+    "violins_1": {
+     "x": -2.1,
+     "d": 3.0,
+     "z": 1.2,
+     "from": "declared",
+     "azimuth_deg": -24.54,
+     "distance_m": 5.197,
+     "ild_db": 3.789,
+     "itd_us": 200.13
+    }
+   },
+   "gain_db": 23.03,
+   "hall_check_ok": true,
+   "hall_check_problems": [],
+   "performance": {
+    "model": "hall-1",
+    "layout": "chamber",
+    "room": {
+     "name": "chamber",
+     "dims_m": [
+      14.0,
+      22.0,
+      8.0
+     ],
+     "floor": "seats_light",
+     "walls": "wood_panel",
+     "ceiling": "plaster_ceiling",
+     "what": "a recital room, 14 x 22 x 8 m (2,464 m3), RT60 about 1.5 s at 1 kHz",
+     "volume_m3": 2464.0,
+     "surface_m2": 1192.0,
+     "mean_free_path_m": 8.268,
+     "rt60_s": {
+      "125": 1.468,
+      "250": 1.531,
+      "500": 1.539,
+      "1000": 1.508,
+      "2000": 1.46,
+      "4000": 1.278,
+      "8000": 0.833
+     },
+     "mixing_time_s": 0.0496,
+     "critical_distance_m": 2.288
+    },
+    "mic": {
+     "spacing_m": 0.17,
+     "angle_deg": 110.0,
+     "pattern": "cardioid",
+     "place": {
+      "back": 1.6,
+      "h": 2.4,
+      "aim": [
+       0.0,
+       2.5,
+       1.2
+      ]
+     }
+    },
+    "air": {
+     "standard": "ISO 9613-1",
+     "temp_c": 20.0,
+     "rh_pct": 50.0
+    },
+    "tail": {
+     "kind": "fdn",
+     "lines": 16,
+     "delays": [
+      701,
+      743,
+      797,
+      853,
+      907,
+      967,
+      1031,
+      1097,
+      1171,
+      1259,
+      1361,
+      1427,
+      1523,
+      1627,
+      1733,
+      1861
+     ],
+     "matrix": "Hadamard 16 / 4",
+     "absorption": "3-tap linear-phase FIR per line, RT60 matched at 500 Hz and 4 kHz",
+     "coherence": "ORTF diffuse-field: (3 + cos 110 deg) / 4 x sinc(k d), d = 0.17 m",
+     "start_s": 0.057,
+     "seconds": 1.846
+    },
+    "lead_removed_s": 0.0099,
+    "rate": 48000
+   }
+  },
+  "record-end-1": {
+   "role": "ending",
+   "bed": "record",
+   "tempo_bpm": 48,
+   "length_s": 20.0,
+   "seed": 3702,
+   "notes": 5,
+   "what": "settles: after the join, the cellos fall D5, B4 to the octave A4 and hold it into the room; the pedal goes first",
+   "sections": null,
+   "seats": {
+    "basses": [
+     "bass_rel5p0"
+    ],
+    "cellos": [
+     "cello",
+     "cello_rel6p5"
+    ],
+    "violas": [
+     "viola_rel4p5"
+    ]
+   },
+   "layout": "chamber",
+   "room": "chamber",
+   "players": {
+    "basses": {
+     "x": 0.0,
+     "d": 3.4,
+     "z": 1.3,
+     "from": "declared",
+     "azimuth_deg": 0.0,
+     "distance_m": 5.12,
+     "ild_db": 0.0,
+     "itd_us": 0.0
+    },
+    "cellos": {
+     "x": 1.5,
+     "d": 1.8,
+     "z": 1.0,
+     "from": "declared",
+     "azimuth_deg": 23.81,
+     "distance_m": 3.971,
+     "ild_db": -3.549,
+     "itd_us": -187.06
+    },
+    "violas": {
+     "x": -1.5,
+     "d": 1.8,
+     "z": 1.2,
+     "from": "declared",
+     "azimuth_deg": -23.81,
+     "distance_m": 3.905,
+     "ild_db": 3.624,
+     "itd_us": 190.23
+    }
+   },
+   "gain_db": 23.03,
+   "hall_check_ok": true,
+   "hall_check_problems": [],
+   "performance": {
+    "model": "hall-1",
+    "layout": "chamber",
+    "room": {
+     "name": "chamber",
+     "dims_m": [
+      14.0,
+      22.0,
+      8.0
+     ],
+     "floor": "seats_light",
+     "walls": "wood_panel",
+     "ceiling": "plaster_ceiling",
+     "what": "a recital room, 14 x 22 x 8 m (2,464 m3), RT60 about 1.5 s at 1 kHz",
+     "volume_m3": 2464.0,
+     "surface_m2": 1192.0,
+     "mean_free_path_m": 8.268,
+     "rt60_s": {
+      "125": 1.468,
+      "250": 1.531,
+      "500": 1.539,
+      "1000": 1.508,
+      "2000": 1.46,
+      "4000": 1.278,
+      "8000": 0.833
+     },
+     "mixing_time_s": 0.0496,
+     "critical_distance_m": 2.288
+    },
+    "mic": {
+     "spacing_m": 0.17,
+     "angle_deg": 110.0,
+     "pattern": "cardioid",
+     "place": {
+      "back": 1.6,
+      "h": 2.4,
+      "aim": [
+       0.0,
+       2.5,
+       1.2
+      ]
+     }
+    },
+    "air": {
+     "standard": "ISO 9613-1",
+     "temp_c": 20.0,
+     "rh_pct": 50.0
+    },
+    "tail": {
+     "kind": "fdn",
+     "lines": 16,
+     "delays": [
+      701,
+      743,
+      797,
+      853,
+      907,
+      967,
+      1031,
+      1097,
+      1171,
+      1259,
+      1361,
+      1427,
+      1523,
+      1627,
+      1733,
+      1861
+     ],
+     "matrix": "Hadamard 16 / 4",
+     "absorption": "3-tap linear-phase FIR per line, RT60 matched at 500 Hz and 4 kHz",
+     "coherence": "ORTF diffuse-field: (3 + cos 110 deg) / 4 x sinc(k d), d = 0.17 m",
+     "start_s": 0.057,
+     "seconds": 1.846
+    },
+    "lead_removed_s": 0.0099,
+    "rate": 48000
+   }
+  },
+  "record-end-2": {
+   "role": "ending",
+   "bed": "record",
+   "tempo_bpm": 48,
+   "length_s": 20.0,
+   "seed": 3703,
+   "notes": 5,
+   "what": "stays open: after the join, the cellos rise D5 to E5 and the fall never comes; the violins' E5 outlasts the pedal",
+   "sections": null,
+   "seats": {
+    "basses": [
+     "bass_rel4p5"
+    ],
+    "cellos": [
+     "cello",
+     "cello_rel4p5"
+    ],
+    "violas": [
+     "viola_rel4p0"
+    ],
+    "violins_1": [
+     "violins_rel6p5"
+    ]
+   },
+   "layout": "chamber",
+   "room": "chamber",
+   "players": {
+    "basses": {
+     "x": 0.0,
+     "d": 3.4,
+     "z": 1.3,
+     "from": "declared",
+     "azimuth_deg": 0.0,
+     "distance_m": 5.12,
+     "ild_db": 0.0,
+     "itd_us": 0.0
+    },
+    "cellos": {
+     "x": 1.5,
+     "d": 1.8,
+     "z": 1.0,
+     "from": "declared",
+     "azimuth_deg": 23.81,
+     "distance_m": 3.971,
+     "ild_db": -3.549,
+     "itd_us": -187.06
+    },
+    "violas": {
+     "x": -1.5,
+     "d": 1.8,
+     "z": 1.2,
+     "from": "declared",
+     "azimuth_deg": -23.81,
+     "distance_m": 3.905,
+     "ild_db": 3.624,
+     "itd_us": 190.23
+    },
+    "violins_1": {
+     "x": -2.1,
+     "d": 3.0,
+     "z": 1.2,
+     "from": "declared",
+     "azimuth_deg": -24.54,
+     "distance_m": 5.197,
+     "ild_db": 3.789,
+     "itd_us": 200.13
+    }
+   },
+   "gain_db": 23.03,
+   "hall_check_ok": true,
+   "hall_check_problems": [],
+   "performance": {
+    "model": "hall-1",
+    "layout": "chamber",
+    "room": {
+     "name": "chamber",
+     "dims_m": [
+      14.0,
+      22.0,
+      8.0
+     ],
+     "floor": "seats_light",
+     "walls": "wood_panel",
+     "ceiling": "plaster_ceiling",
+     "what": "a recital room, 14 x 22 x 8 m (2,464 m3), RT60 about 1.5 s at 1 kHz",
+     "volume_m3": 2464.0,
+     "surface_m2": 1192.0,
+     "mean_free_path_m": 8.268,
+     "rt60_s": {
+      "125": 1.468,
+      "250": 1.531,
+      "500": 1.539,
+      "1000": 1.508,
+      "2000": 1.46,
+      "4000": 1.278,
+      "8000": 0.833
+     },
+     "mixing_time_s": 0.0496,
+     "critical_distance_m": 2.288
+    },
+    "mic": {
+     "spacing_m": 0.17,
+     "angle_deg": 110.0,
+     "pattern": "cardioid",
+     "place": {
+      "back": 1.6,
+      "h": 2.4,
+      "aim": [
+       0.0,
+       2.5,
+       1.2
+      ]
+     }
+    },
+    "air": {
+     "standard": "ISO 9613-1",
+     "temp_c": 20.0,
+     "rh_pct": 50.0
+    },
+    "tail": {
+     "kind": "fdn",
+     "lines": 16,
+     "delays": [
+      701,
+      743,
+      797,
+      853,
+      907,
+      967,
+      1031,
+      1097,
+      1171,
+      1259,
+      1361,
+      1427,
+      1523,
+      1627,
+      1733,
+      1861
+     ],
+     "matrix": "Hadamard 16 / 4",
+     "absorption": "3-tap linear-phase FIR per line, RT60 matched at 500 Hz and 4 kHz",
+     "coherence": "ORTF diffuse-field: (3 + cos 110 deg) / 4 x sinc(k d), d = 0.17 m",
+     "start_s": 0.057,
+     "seconds": 1.846
+    },
+    "lead_removed_s": 0.0099,
+    "rate": 48000
+   }
+  },
+  "ledger": {
+   "role": "bed",
+   "bed": "ledger",
+   "tempo_bpm": 54,
+   "length_s": 124.0,
+   "seed": 3711,
+   "notes": 62,
+   "what": null,
+   "sections": [
+    [
+     0,
+     31,
+     "establish: the pedal and the violas' C; the cell in the piano (11); G touched"
+    ],
+    [
+     31,
+     73,
+     "carry: the cell's Lydian form (A5 B5 F#5) in the piano (33); B-flat and F excursions; the step alone in the violas (55)"
+    ],
+    [
+     73,
+     96,
+     "the widening: the violins' G5 and A5, the cell augmented (75) then the Lydian form again over the violins (86)"
+    ],
+    [
+     96,
+     110,
+     "settle"
+    ]
+   ],
+   "seats": {
+    "basses": [
+     "bass"
+    ],
+    "piano": [
+     "piano"
+    ],
+    "violas": [
+     "viola"
+    ],
+    "violins_1": [
+     "violins"
+    ]
+   },
+   "layout": "chamber",
+   "room": "chamber",
+   "players": {
+    "basses": {
+     "x": 0.0,
+     "d": 3.4,
+     "z": 1.3,
+     "from": "declared",
+     "azimuth_deg": 0.0,
+     "distance_m": 5.12,
+     "ild_db": 0.0,
+     "itd_us": 0.0
+    },
+    "piano": {
+     "x": 1.9,
+     "d": 3.8,
+     "z": 1.1,
+     "from": "declared",
+     "azimuth_deg": 19.38,
+     "distance_m": 5.87,
+     "ild_db": -2.973,
+     "itd_us": -160.31
+    },
+    "violas": {
+     "x": -1.5,
+     "d": 1.8,
+     "z": 1.2,
+     "from": "declared",
+     "azimuth_deg": -23.81,
+     "distance_m": 3.905,
+     "ild_db": 3.624,
+     "itd_us": 190.23
+    },
+    "violins_1": {
+     "x": -2.1,
+     "d": 3.0,
+     "z": 1.2,
+     "from": "declared",
+     "azimuth_deg": -24.54,
+     "distance_m": 5.197,
+     "ild_db": 3.789,
+     "itd_us": 200.13
+    }
+   },
+   "gain_db": 21.69,
+   "hall_check_ok": true,
+   "hall_check_problems": [],
+   "performance": {
+    "model": "hall-1",
+    "layout": "chamber",
+    "room": {
+     "name": "chamber",
+     "dims_m": [
+      14.0,
+      22.0,
+      8.0
+     ],
+     "floor": "seats_light",
+     "walls": "wood_panel",
+     "ceiling": "plaster_ceiling",
+     "what": "a recital room, 14 x 22 x 8 m (2,464 m3), RT60 about 1.5 s at 1 kHz",
+     "volume_m3": 2464.0,
+     "surface_m2": 1192.0,
+     "mean_free_path_m": 8.268,
+     "rt60_s": {
+      "125": 1.468,
+      "250": 1.531,
+      "500": 1.539,
+      "1000": 1.508,
+      "2000": 1.46,
+      "4000": 1.278,
+      "8000": 0.833
+     },
+     "mixing_time_s": 0.0496,
+     "critical_distance_m": 2.288
+    },
+    "mic": {
+     "spacing_m": 0.17,
+     "angle_deg": 110.0,
+     "pattern": "cardioid",
+     "place": {
+      "back": 1.6,
+      "h": 2.4,
+      "aim": [
+       0.0,
+       2.5,
+       1.2
+      ]
+     }
+    },
+    "air": {
+     "standard": "ISO 9613-1",
+     "temp_c": 20.0,
+     "rh_pct": 50.0
+    },
+    "tail": {
+     "kind": "fdn",
+     "lines": 16,
+     "delays": [
+      701,
+      743,
+      797,
+      853,
+      907,
+      967,
+      1031,
+      1097,
+      1171,
+      1259,
+      1361,
+      1427,
+      1523,
+      1627,
+      1733,
+      1861
+     ],
+     "matrix": "Hadamard 16 / 4",
+     "absorption": "3-tap linear-phase FIR per line, RT60 matched at 500 Hz and 4 kHz",
+     "coherence": "ORTF diffuse-field: (3 + cos 110 deg) / 4 x sinc(k d), d = 0.17 m",
+     "start_s": 0.057,
+     "seconds": 1.846
+    },
+    "lead_removed_s": 0.0099,
+    "rate": 48000
+   }
+  },
+  "ledger-end-1": {
+   "role": "ending",
+   "bed": "ledger",
+   "tempo_bpm": 54,
+   "length_s": 18.0,
+   "seed": 3712,
+   "notes": 4,
+   "what": "settles: after the join, the piano steps A5 down to G5, the fifth, and the violas' C rings out over the pedal's release",
+   "sections": null,
+   "seats": {
+    "basses": [
+     "bass_rel5p0"
+    ],
+    "piano": [
+     "piano",
+     "piano_rel1p5"
+    ],
+    "violas": [
+     "viola_rel6p5"
+    ]
+   },
+   "layout": "chamber",
+   "room": "chamber",
+   "players": {
+    "basses": {
+     "x": 0.0,
+     "d": 3.4,
+     "z": 1.3,
+     "from": "declared",
+     "azimuth_deg": 0.0,
+     "distance_m": 5.12,
+     "ild_db": 0.0,
+     "itd_us": 0.0
+    },
+    "piano": {
+     "x": 1.9,
+     "d": 3.8,
+     "z": 1.1,
+     "from": "declared",
+     "azimuth_deg": 19.38,
+     "distance_m": 5.87,
+     "ild_db": -2.973,
+     "itd_us": -160.31
+    },
+    "violas": {
+     "x": -1.5,
+     "d": 1.8,
+     "z": 1.2,
+     "from": "declared",
+     "azimuth_deg": -23.81,
+     "distance_m": 3.905,
+     "ild_db": 3.624,
+     "itd_us": 190.23
+    }
+   },
+   "gain_db": 21.69,
+   "hall_check_ok": true,
+   "hall_check_problems": [],
+   "performance": {
+    "model": "hall-1",
+    "layout": "chamber",
+    "room": {
+     "name": "chamber",
+     "dims_m": [
+      14.0,
+      22.0,
+      8.0
+     ],
+     "floor": "seats_light",
+     "walls": "wood_panel",
+     "ceiling": "plaster_ceiling",
+     "what": "a recital room, 14 x 22 x 8 m (2,464 m3), RT60 about 1.5 s at 1 kHz",
+     "volume_m3": 2464.0,
+     "surface_m2": 1192.0,
+     "mean_free_path_m": 8.268,
+     "rt60_s": {
+      "125": 1.468,
+      "250": 1.531,
+      "500": 1.539,
+      "1000": 1.508,
+      "2000": 1.46,
+      "4000": 1.278,
+      "8000": 0.833
+     },
+     "mixing_time_s": 0.0496,
+     "critical_distance_m": 2.288
+    },
+    "mic": {
+     "spacing_m": 0.17,
+     "angle_deg": 110.0,
+     "pattern": "cardioid",
+     "place": {
+      "back": 1.6,
+      "h": 2.4,
+      "aim": [
+       0.0,
+       2.5,
+       1.2
+      ]
+     }
+    },
+    "air": {
+     "standard": "ISO 9613-1",
+     "temp_c": 20.0,
+     "rh_pct": 50.0
+    },
+    "tail": {
+     "kind": "fdn",
+     "lines": 16,
+     "delays": [
+      701,
+      743,
+      797,
+      853,
+      907,
+      967,
+      1031,
+      1097,
+      1171,
+      1259,
+      1361,
+      1427,
+      1523,
+      1627,
+      1733,
+      1861
+     ],
+     "matrix": "Hadamard 16 / 4",
+     "absorption": "3-tap linear-phase FIR per line, RT60 matched at 500 Hz and 4 kHz",
+     "coherence": "ORTF diffuse-field: (3 + cos 110 deg) / 4 x sinc(k d), d = 0.17 m",
+     "start_s": 0.057,
+     "seconds": 1.846
+    },
+    "lead_removed_s": 0.0099,
+    "rate": 48000
+   }
+  },
+  "ledger-end-2": {
+   "role": "ending",
+   "bed": "ledger",
+   "tempo_bpm": 54,
+   "length_s": 18.0,
+   "seed": 3713,
+   "notes": 5,
+   "what": "stays open: after the join, the piano rises C5 to D5 and stops there; the violins' G5 outlasts the pedal",
+   "sections": null,
+   "seats": {
+    "basses": [
+     "bass_rel4p5"
+    ],
+    "piano": [
+     "piano",
+     "piano_rel1p5"
+    ],
+    "violas": [
+     "viola_rel3p0"
+    ],
+    "violins_1": [
+     "violins_rel6p5"
+    ]
+   },
+   "layout": "chamber",
+   "room": "chamber",
+   "players": {
+    "basses": {
+     "x": 0.0,
+     "d": 3.4,
+     "z": 1.3,
+     "from": "declared",
+     "azimuth_deg": 0.0,
+     "distance_m": 5.12,
+     "ild_db": 0.0,
+     "itd_us": 0.0
+    },
+    "piano": {
+     "x": 1.9,
+     "d": 3.8,
+     "z": 1.1,
+     "from": "declared",
+     "azimuth_deg": 19.38,
+     "distance_m": 5.87,
+     "ild_db": -2.973,
+     "itd_us": -160.31
+    },
+    "violas": {
+     "x": -1.5,
+     "d": 1.8,
+     "z": 1.2,
+     "from": "declared",
+     "azimuth_deg": -23.81,
+     "distance_m": 3.905,
+     "ild_db": 3.624,
+     "itd_us": 190.23
+    },
+    "violins_1": {
+     "x": -2.1,
+     "d": 3.0,
+     "z": 1.2,
+     "from": "declared",
+     "azimuth_deg": -24.54,
+     "distance_m": 5.197,
+     "ild_db": 3.789,
+     "itd_us": 200.13
+    }
+   },
+   "gain_db": 21.69,
+   "hall_check_ok": true,
+   "hall_check_problems": [],
+   "performance": {
+    "model": "hall-1",
+    "layout": "chamber",
+    "room": {
+     "name": "chamber",
+     "dims_m": [
+      14.0,
+      22.0,
+      8.0
+     ],
+     "floor": "seats_light",
+     "walls": "wood_panel",
+     "ceiling": "plaster_ceiling",
+     "what": "a recital room, 14 x 22 x 8 m (2,464 m3), RT60 about 1.5 s at 1 kHz",
+     "volume_m3": 2464.0,
+     "surface_m2": 1192.0,
+     "mean_free_path_m": 8.268,
+     "rt60_s": {
+      "125": 1.468,
+      "250": 1.531,
+      "500": 1.539,
+      "1000": 1.508,
+      "2000": 1.46,
+      "4000": 1.278,
+      "8000": 0.833
+     },
+     "mixing_time_s": 0.0496,
+     "critical_distance_m": 2.288
+    },
+    "mic": {
+     "spacing_m": 0.17,
+     "angle_deg": 110.0,
+     "pattern": "cardioid",
+     "place": {
+      "back": 1.6,
+      "h": 2.4,
+      "aim": [
+       0.0,
+       2.5,
+       1.2
+      ]
+     }
+    },
+    "air": {
+     "standard": "ISO 9613-1",
+     "temp_c": 20.0,
+     "rh_pct": 50.0
+    },
+    "tail": {
+     "kind": "fdn",
+     "lines": 16,
+     "delays": [
+      701,
+      743,
+      797,
+      853,
+      907,
+      967,
+      1031,
+      1097,
+      1171,
+      1259,
+      1361,
+      1427,
+      1523,
+      1627,
+      1733,
+      1861
+     ],
+     "matrix": "Hadamard 16 / 4",
+     "absorption": "3-tap linear-phase FIR per line, RT60 matched at 500 Hz and 4 kHz",
+     "coherence": "ORTF diffuse-field: (3 + cos 110 deg) / 4 x sinc(k d), d = 0.17 m",
+     "start_s": 0.057,
+     "seconds": 1.846
+    },
+    "lead_removed_s": 0.0099,
+    "rate": 48000
+   }
+  },
+  "open": {
+   "role": "bed",
+   "bed": "open",
+   "tempo_bpm": 48,
+   "length_s": 54.0,
+   "seed": 3721,
+   "notes": 22,
+   "what": null,
+   "sections": [
+    [
+     0,
+     15,
+     "establish: the pedal, the violas' B, the bowed vibraphone's F#5; the cell in the vibraphone (8.5)"
+    ],
+    [
+     15,
+     30,
+     "carry: G and home; the cell up a fourth (22.5)"
+    ],
+    [
+     30,
+     42,
+     "settle: E under the vibraphone's F#5, home on the open fifth"
+    ]
+   ],
+   "seats": {
+    "basses": [
+     "bass"
+    ],
+    "vibes": [
+     "vibes"
+    ],
+    "violas": [
+     "viola"
+    ]
+   },
+   "layout": "chamber",
+   "room": "chamber",
+   "players": {
+    "basses": {
+     "x": 0.0,
+     "d": 3.4,
+     "z": 1.3,
+     "from": "declared",
+     "azimuth_deg": 0.0,
+     "distance_m": 5.12,
+     "ild_db": 0.0,
+     "itd_us": 0.0
+    },
+    "vibes": {
+     "x": 2.0,
+     "d": 3.6,
+     "z": 1.2,
+     "from": "declared",
+     "azimuth_deg": 21.04,
+     "distance_m": 5.699,
+     "ild_db": -3.247,
+     "itd_us": -173.81
+    },
+    "violas": {
+     "x": -1.5,
+     "d": 1.8,
+     "z": 1.2,
+     "from": "declared",
+     "azimuth_deg": -23.81,
+     "distance_m": 3.905,
+     "ild_db": 3.624,
+     "itd_us": 190.23
+    }
+   },
+   "gain_db": 19.66,
+   "hall_check_ok": true,
+   "hall_check_problems": [],
+   "performance": {
+    "model": "hall-1",
+    "layout": "chamber",
+    "room": {
+     "name": "chamber",
+     "dims_m": [
+      14.0,
+      22.0,
+      8.0
+     ],
+     "floor": "seats_light",
+     "walls": "wood_panel",
+     "ceiling": "plaster_ceiling",
+     "what": "a recital room, 14 x 22 x 8 m (2,464 m3), RT60 about 1.5 s at 1 kHz",
+     "volume_m3": 2464.0,
+     "surface_m2": 1192.0,
+     "mean_free_path_m": 8.268,
+     "rt60_s": {
+      "125": 1.468,
+      "250": 1.531,
+      "500": 1.539,
+      "1000": 1.508,
+      "2000": 1.46,
+      "4000": 1.278,
+      "8000": 0.833
+     },
+     "mixing_time_s": 0.0496,
+     "critical_distance_m": 2.288
+    },
+    "mic": {
+     "spacing_m": 0.17,
+     "angle_deg": 110.0,
+     "pattern": "cardioid",
+     "place": {
+      "back": 1.6,
+      "h": 2.4,
+      "aim": [
+       0.0,
+       2.5,
+       1.2
+      ]
+     }
+    },
+    "air": {
+     "standard": "ISO 9613-1",
+     "temp_c": 20.0,
+     "rh_pct": 50.0
+    },
+    "tail": {
+     "kind": "fdn",
+     "lines": 16,
+     "delays": [
+      701,
+      743,
+      797,
+      853,
+      907,
+      967,
+      1031,
+      1097,
+      1171,
+      1259,
+      1361,
+      1427,
+      1523,
+      1627,
+      1733,
+      1861
+     ],
+     "matrix": "Hadamard 16 / 4",
+     "absorption": "3-tap linear-phase FIR per line, RT60 matched at 500 Hz and 4 kHz",
+     "coherence": "ORTF diffuse-field: (3 + cos 110 deg) / 4 x sinc(k d), d = 0.17 m",
+     "start_s": 0.057,
+     "seconds": 1.846
+    },
+    "lead_removed_s": 0.0099,
+    "rate": 48000
+   }
+  },
+  "open-end": {
+   "role": "ending",
+   "bed": "open",
+   "tempo_bpm": 48,
+   "length_s": 16.0,
+   "seed": 3722,
+   "notes": 3,
+   "what": "the open fifth B and F#, left ringing: the dominant of the title's E, which the hard cut to the title answers",
+   "sections": null,
+   "seats": {
+    "basses": [
+     "bass_rel4p5"
+    ],
+    "vibes": [
+     "vibes_rel6p0"
+    ],
+    "violas": [
+     "viola_rel5p0"
+    ]
+   },
+   "layout": "chamber",
+   "room": "chamber",
+   "players": {
+    "basses": {
+     "x": 0.0,
+     "d": 3.4,
+     "z": 1.3,
+     "from": "declared",
+     "azimuth_deg": 0.0,
+     "distance_m": 5.12,
+     "ild_db": 0.0,
+     "itd_us": 0.0
+    },
+    "vibes": {
+     "x": 2.0,
+     "d": 3.6,
+     "z": 1.2,
+     "from": "declared",
+     "azimuth_deg": 21.04,
+     "distance_m": 5.699,
+     "ild_db": -3.247,
+     "itd_us": -173.81
+    },
+    "violas": {
+     "x": -1.5,
+     "d": 1.8,
+     "z": 1.2,
+     "from": "declared",
+     "azimuth_deg": -23.81,
+     "distance_m": 3.905,
+     "ild_db": 3.624,
+     "itd_us": 190.23
+    }
+   },
+   "gain_db": 19.66,
+   "hall_check_ok": true,
+   "hall_check_problems": [],
+   "performance": {
+    "model": "hall-1",
+    "layout": "chamber",
+    "room": {
+     "name": "chamber",
+     "dims_m": [
+      14.0,
+      22.0,
+      8.0
+     ],
+     "floor": "seats_light",
+     "walls": "wood_panel",
+     "ceiling": "plaster_ceiling",
+     "what": "a recital room, 14 x 22 x 8 m (2,464 m3), RT60 about 1.5 s at 1 kHz",
+     "volume_m3": 2464.0,
+     "surface_m2": 1192.0,
+     "mean_free_path_m": 8.268,
+     "rt60_s": {
+      "125": 1.468,
+      "250": 1.531,
+      "500": 1.539,
+      "1000": 1.508,
+      "2000": 1.46,
+      "4000": 1.278,
+      "8000": 0.833
+     },
+     "mixing_time_s": 0.0496,
+     "critical_distance_m": 2.288
+    },
+    "mic": {
+     "spacing_m": 0.17,
+     "angle_deg": 110.0,
+     "pattern": "cardioid",
+     "place": {
+      "back": 1.6,
+      "h": 2.4,
+      "aim": [
+       0.0,
+       2.5,
+       1.2
+      ]
+     }
+    },
+    "air": {
+     "standard": "ISO 9613-1",
+     "temp_c": 20.0,
+     "rh_pct": 50.0
+    },
+    "tail": {
+     "kind": "fdn",
+     "lines": 16,
+     "delays": [
+      701,
+      743,
+      797,
+      853,
+      907,
+      967,
+      1031,
+      1097,
+      1171,
+      1259,
+      1361,
+      1427,
+      1523,
+      1627,
+      1733,
+      1861
+     ],
+     "matrix": "Hadamard 16 / 4",
+     "absorption": "3-tap linear-phase FIR per line, RT60 matched at 500 Hz and 4 kHz",
+     "coherence": "ORTF diffuse-field: (3 + cos 110 deg) / 4 x sinc(k d), d = 0.17 m",
+     "start_s": 0.057,
+     "seconds": 1.846
+    },
+    "lead_removed_s": 0.0099,
+    "rate": 48000
+   }
+  }
+ },
+ "beds": {
+  "record": {
+   "title": "the record",
+   "home": "A",
+   "mode": "A, open fifths and ninths, Dorian sixth in passing; pedal A1 (55 Hz)",
+   "use": "the lead and the longer packages",
+   "body": "record",
+   "endings": [
+    "record-end-1",
+    "record-end-2"
+   ],
+   "gain_db": 23.03,
+   "exits_s": [
+    13.75,
+    26.25,
+    41.25,
+    53.75,
+    67.5,
+    82.5,
+    95.0,
+    110.0,
+    125.0,
+    138.75,
+    150.0
+   ]
+  },
+  "ledger": {
+   "title": "the ledger",
+   "home": "C",
+   "mode": "C, open fifths, Lydian F-sharp for its one bright turn; pedal C2 (65 Hz)",
+   "use": "packages, alternating with the record so that two packages in a row never share a home",
+   "body": "ledger",
+   "endings": [
+    "ledger-end-1",
+    "ledger-end-2"
+   ],
+   "gain_db": 21.69,
+   "exits_s": [
+    22.222,
+    34.444,
+    45.556,
+    57.778,
+    68.889,
+    81.111,
+    94.444,
+    106.667,
+    120.0
+   ]
+  },
+  "open": {
+   "title": "the open",
+   "home": "B",
+   "mode": "B, open fifths; pedal B1 (62 Hz); it ends on B and F-sharp, the dominant of the title's E",
+   "use": "the tease only",
+   "body": "open",
+   "endings": [
+    "open-end"
+   ],
+   "gain_db": 19.66,
+   "exits_s": [
+    10.0,
+    18.75,
+    37.5,
+    50.0
+   ]
+  }
+ },
+ "seating": {
+  "layout": "chamber",
+  "room": "chamber",
+  "players": {
+   "basses": {
+    "x": 0.0,
+    "d": 3.4,
+    "z": 1.3
+   },
+   "violas": {
+    "x": -1.5,
+    "d": 1.8,
+    "z": 1.2
+   },
+   "cellos": {
+    "x": 1.5,
+    "d": 1.8,
+    "z": 1.0
+   },
+   "violins_1": {
+    "x": -2.1,
+    "d": 3.0,
+    "z": 1.2
+   },
+   "piano": {
+    "x": 1.9,
+    "d": 3.8,
+    "z": 1.1
+   },
+   "vibes": {
+    "x": 2.0,
+    "d": 3.6,
+    "z": 1.2
+   }
+  },
+  "why": "a small string group in an arc with the contrabass behind it at the centre; the piano and the vibraphone (never in the same bed) take the right rear so the violins' left rear is answered"
+ },
+ "room_eq": {
+  "basses": {
+   "taps": 4097,
+   "ref_hz": [
+    1600.0,
+    4000.0
+   ],
+   "limits_db": [
+    -9.0,
+    3.0
+   ],
+   "correction_db": {
+    "31.5": -1.62,
+    "63": -4.41,
+    "125": -2.38,
+    "250": -1.99,
+    "500": -1.24,
+    "1000": -1.08,
+    "2000": -0.58,
+    "4000": 0.39,
+    "8000": 2.52,
+    "16000": 3.0
+   },
+   "what": "the modelled room's long-term colouring at the mid for this seat, equalised out before the room"
+  },
+  "cellos": {
+   "taps": 4097,
+   "ref_hz": [
+    1600.0,
+    4000.0
+   ],
+   "limits_db": [
+    -9.0,
+    3.0
+   ],
+   "correction_db": {
+    "31.5": -3.43,
+    "63": -7.15,
+    "125": -4.55,
+    "250": -4.0,
+    "500": -2.61,
+    "1000": -2.73,
+    "2000": -0.75,
+    "4000": -0.1,
+    "8000": 3.0,
+    "16000": 3.0
+   },
+   "what": "the modelled room's long-term colouring at the mid for this seat, equalised out before the room"
+  },
+  "violas": {
+   "taps": 4097,
+   "ref_hz": [
+    1600.0,
+    4000.0
+   ],
+   "limits_db": [
+    -9.0,
+    3.0
+   ],
+   "correction_db": {
+    "31.5": -3.23,
+    "63": -6.69,
+    "125": -4.12,
+    "250": -4.79,
+    "500": -3.66,
+    "1000": -2.63,
+    "2000": -0.23,
+    "4000": -0.16,
+    "8000": 3.0,
+    "16000": 3.0
+   },
+   "what": "the modelled room's long-term colouring at the mid for this seat, equalised out before the room"
+  },
+  "violins_1": {
+   "taps": 4097,
+   "ref_hz": [
+    1600.0,
+    4000.0
+   ],
+   "limits_db": [
+    -9.0,
+    3.0
+   ],
+   "correction_db": {
+    "31.5": -3.33,
+    "63": -6.8,
+    "125": -4.91,
+    "250": -3.31,
+    "500": -3.14,
+    "1000": -2.38,
+    "2000": -0.25,
+    "4000": -0.49,
+    "8000": 3.0,
+    "16000": 3.0
+   },
+   "what": "the modelled room's long-term colouring at the mid for this seat, equalised out before the room"
+  },
+  "piano": {
+   "taps": 4097,
+   "ref_hz": [
+    1600.0,
+    4000.0
+   ],
+   "limits_db": [
+    -9.0,
+    3.0
+   ],
+   "correction_db": {
+    "31.5": -3.91,
+    "63": -7.4,
+    "125": -4.35,
+    "250": -3.46,
+    "500": -3.28,
+    "1000": -1.66,
+    "2000": -0.58,
+    "4000": 0.83,
+    "8000": 3.0,
+    "16000": 3.0
+   },
+   "what": "the modelled room's long-term colouring at the mid for this seat, equalised out before the room"
+  },
+  "vibes": {
+   "taps": 4097,
+   "ref_hz": [
+    1600.0,
+    4000.0
+   ],
+   "limits_db": [
+    -9.0,
+    3.0
+   ],
+   "correction_db": {
+    "31.5": -3.6,
+    "63": -7.16,
+    "125": -4.02,
+    "250": -2.72,
+    "500": -2.85,
+    "1000": -1.85,
+    "2000": -0.57,
+    "4000": 0.36,
+    "8000": 3.0,
+    "16000": 3.0
+   },
+   "what": "the modelled room's long-term colouring at the mid for this seat, equalised out before the room"
+  }
+ },
+ "sample_pitch_check": [
+  {
+   "instrument": "cello",
+   "file": "vsco2ce/Strings/Cello Section/susvib/susvib_G3_v1_1.wav",
+   "note": "G4",
+   "want_hz": 392.0,
+   "estimator_hz": 392.0,
+   "peak_hz": 393.1,
+   "cents_off": {
+    "estimator": 0.0,
+    "peak": 5.1
+   },
+   "ok": true
+  },
+  {
+   "instrument": "cello",
+   "file": "vsco2ce/Strings/Cello Section/susvib/susvib_B3_v1_1.wav",
+   "note": "B4",
+   "want_hz": 493.9,
+   "estimator_hz": 494.9,
+   "peak_hz": 496.4,
+   "cents_off": {
+    "estimator": 3.5,
+    "peak": 8.9
+   },
+   "ok": true
+  },
+  {
+   "instrument": "cello",
+   "file": "vsco2ce/Strings/Cello Section/susvib/susvib_D4_v1_1.wav",
+   "note": "D5",
+   "want_hz": 587.3,
+   "estimator_hz": 586.1,
+   "peak_hz": 585.4,
+   "cents_off": {
+    "estimator": -3.5,
+    "peak": -5.6
+   },
+   "ok": true
+  },
+  {
+   "instrument": "viola",
+   "file": "vsco2ce/Strings/Viola Section/susvib/ViolaEns_susvib_C4_v1_1.wav",
+   "note": "C5",
+   "want_hz": 523.3,
+   "estimator_hz": 523.5,
+   "peak_hz": 522.0,
+   "cents_off": {
+    "estimator": 0.8,
+    "peak": -4.1
+   },
+   "ok": true
+  },
+  {
+   "instrument": "violins",
+   "file": "vsco2ce/Strings/Violin Section/susVib/VlnEns_susVib_A3_v1.wav",
+   "note": "A4",
+   "want_hz": 440.0,
+   "estimator_hz": 438.4,
+   "peak_hz": 438.9,
+   "cents_off": {
+    "estimator": -6.4,
+    "peak": -4.3
+   },
+   "ok": true
+  },
+  {
+   "instrument": "violins",
+   "file": "vsco2ce/Strings/Violin Section/susVib/VlnEns_susVib_E4_v1.wav",
+   "note": "E5",
+   "want_hz": 659.3,
+   "estimator_hz": 661.0,
+   "peak_hz": 660.0,
+   "cents_off": {
+    "estimator": 4.6,
+    "peak": 1.8
+   },
+   "ok": true
+  },
+  {
+   "instrument": "violins",
+   "file": "vsco2ce/Strings/Violin Section/susVib/VlnEns_susVib_G4_v1.wav",
+   "note": "G5",
+   "want_hz": 784.0,
+   "estimator_hz": 786.6,
+   "peak_hz": 785.0,
+   "cents_off": {
+    "estimator": 5.8,
+    "peak": 2.1
+   },
+   "ok": true
+  },
+  {
+   "instrument": "piano",
+   "file": "vsco2ce/Keys/Upright Piano/Player_dyn1_rr1_026.wav",
+   "note": "C#5",
+   "want_hz": 554.4,
+   "estimator_hz": 99.9,
+   "peak_hz": 556.0,
+   "cents_off": {
+    "estimator": -2967.1,
+    "peak": 5.1
+   },
+   "ok": true
+  },
+  {
+   "instrument": "piano",
+   "file": "vsco2ce/Keys/Upright Piano/Player_dyn1_rr1_028.wav",
+   "note": "F5",
+   "want_hz": 698.5,
+   "estimator_hz": 49.8,
+   "peak_hz": 700.3,
+   "cents_off": {
+    "estimator": -4573.7,
+    "peak": 4.6
+   },
+   "ok": true
+  },
+  {
+   "instrument": "piano",
+   "file": "vsco2ce/Keys/Upright Piano/Player_dyn1_rr1_030.wav",
+   "note": "A5",
+   "want_hz": 880.0,
+   "estimator_hz": 99.9,
+   "peak_hz": 882.4,
+   "cents_off": {
+    "estimator": -3767.1,
+    "peak": 4.6
+   },
+   "ok": true
+  },
+  {
+   "instrument": "vibes",
+   "file": "vcsl/Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_G3_rr1_Main.wav",
+   "note": "G4",
+   "want_hz": 392.0,
+   "estimator_hz": 391.8,
+   "peak_hz": 391.8,
+   "cents_off": {
+    "estimator": -1.1,
+    "peak": -0.8
+   },
+   "ok": true
+  },
+  {
+   "instrument": "vibes",
+   "file": "vcsl/Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_D4_rr1_Main.wav",
+   "note": "D5",
+   "want_hz": 587.3,
+   "estimator_hz": 587.1,
+   "peak_hz": 587.1,
+   "cents_off": {
+    "estimator": -0.6,
+    "peak": -0.6
+   },
+   "ok": true
+  }
+ ],
+ "samples": [
+  {
+   "instrument": "bass",
+   "library_block": "bass",
+   "file": "vsco2ce/Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_E0_v1_rr1.wav",
+   "sounding_note": "E1",
+   "sha256": "b510c6c2eb4fb0acba5eaaaa703ebe19025cad3749f645c41f883e4217b338fa",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/SusNV/BKCtbss_SusNV_E0_v1_rr1.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "bass",
+   "library_block": "bass",
+   "file": "vsco2ce/Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_C1_v1_rr1.wav",
+   "sounding_note": "C2",
+   "sha256": "c930941735e707b109878f4734110412ebe26b983c2b3e300510175aedf5e61c",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/SusNV/BKCtbss_SusNV_C1_v1_rr1.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "bass",
+   "library_block": "bass",
+   "file": "vsco2ce/Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_E1_v1_rr1.wav",
+   "sounding_note": "E2",
+   "sha256": "90428ce30d89c2eab94187a2d2c589758bc7027b8f0c8d3e2cce165972f60e21",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/SusNV/BKCtbss_SusNV_E1_v1_rr1.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "cello",
+   "library_block": "cello",
+   "file": "vsco2ce/Strings/Cello Section/susvib/susvib_E1_v1_1.wav",
+   "sounding_note": "E2",
+   "sha256": "de31a61b02d4e1d5a79b8bc432b0f35fe2e434290ad34402cc0f2dd7dc278cde",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/susvib/susvib_E1_v1_1.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "cello",
+   "library_block": "cello",
+   "file": "vsco2ce/Strings/Cello Section/susvib/susvib_G1_v1_1.wav",
+   "sounding_note": "G2",
+   "sha256": "9e5d24e8e28d6c7f650f9bb2b33d43c13e341a8bd33124c64e23881378b181ba",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/susvib/susvib_G1_v1_1.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "cello",
+   "library_block": "cello",
+   "file": "vsco2ce/Strings/Cello Section/susvib/susvib_C1_v1_1.wav",
+   "sounding_note": "C3",
+   "sha256": "abdcea431f384e135c469b0f3e4ac2a437f282f521dc5bcbe22abc221536e8de",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/susvib/susvib_C1_v1_1.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "cello",
+   "library_block": "cello",
+   "file": "vsco2ce/Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+   "sounding_note": "D3",
+   "sha256": "e8640dec9febc6e39fcf06b19d2c95a85d5ff8c38f13c9879e69f551eaf38ab8",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/susvib/susvib_D2_v1_1.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "cello",
+   "library_block": "cello",
+   "file": "vsco2ce/Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+   "sounding_note": "A3",
+   "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/susvib/susvib_A2_v1_1.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "cello",
+   "library_block": "cello",
+   "file": "vsco2ce/Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+   "sounding_note": "C4",
+   "sha256": "a614ee7ca821b44660236e47b89620cf914ec6ad27a99bc0d9764f47dbe512e1",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/susvib/susvib_C3_v1_1.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "cello",
+   "library_block": "cello",
+   "file": "vsco2ce/Strings/Cello Section/susvib/susvib_E3_v1_1.wav",
+   "sounding_note": "E4",
+   "sha256": "d2f961e30bf64021cf4acbd88e0e7a1fd1840943ae78c62a711bcce3d109216e",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/susvib/susvib_E3_v1_1.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "cello",
+   "library_block": "cello",
+   "file": "vsco2ce/Strings/Cello Section/susvib/susvib_G3_v1_1.wav",
+   "sounding_note": "G4",
+   "sha256": "8d658346b8d2054fd534b3222b5d7a23196d22a83a68c3a04ffb76b21853a3db",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/susvib/susvib_G3_v1_1.wav",
+   "pinned_in": "score.yaml (add_samples)",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "cello",
+   "library_block": "cello",
+   "file": "vsco2ce/Strings/Cello Section/susvib/susvib_B3_v1_1.wav",
+   "sounding_note": "B4",
+   "sha256": "bd25d66c1c4e73f5827bf3b931244e51ec8388594d8004529a762be81258097f",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/susvib/susvib_B3_v1_1.wav",
+   "pinned_in": "score.yaml (add_samples)",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "cello",
+   "library_block": "cello",
+   "file": "vsco2ce/Strings/Cello Section/susvib/susvib_D4_v1_1.wav",
+   "sounding_note": "D5",
+   "sha256": "b4aa3a7fec1f0e783fa560f493868c17045feb271738e3d6834d1b00594b1c38",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/susvib/susvib_D4_v1_1.wav",
+   "pinned_in": "score.yaml (add_samples)",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "viola",
+   "library_block": "viola",
+   "file": "vsco2ce/Strings/Viola Section/susvib/ViolaEns_susvib_E2_v1_1.wav",
+   "sounding_note": "E3",
+   "sha256": "5c4c636583ce43b694583e8cbf7a14d1f3efcb0e871fe7dedff8a6b354c432bf",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Viola%20Section/susvib/ViolaEns_susvib_E2_v1_1.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "viola",
+   "library_block": "viola",
+   "file": "vsco2ce/Strings/Viola Section/susvib/ViolaEns_susvib_B2_v1_1.wav",
+   "sounding_note": "B3",
+   "sha256": "ad96d747c5125adec8f069c49091ee3ba937efd4a5b909d3c4938f17e3c8513d",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Viola%20Section/susvib/ViolaEns_susvib_B2_v1_1.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "viola",
+   "library_block": "viola",
+   "file": "vsco2ce/Strings/Viola Section/susvib/ViolaEns_susvib_D3_v1_1.wav",
+   "sounding_note": "D4",
+   "sha256": "61ab4cfc0ea90c683433a7c50b3bb4fa86a81c9d4854589562707d54ed028349",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Viola%20Section/susvib/ViolaEns_susvib_D3_v1_1.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "viola",
+   "library_block": "viola",
+   "file": "vsco2ce/Strings/Viola Section/susvib/ViolaEns_susvib_F3_v1_1.wav",
+   "sounding_note": "F4",
+   "sha256": "7a37f00ecb58fcaa5c32427a5ffb30950787b40c247409a8e18cfe0880955fd8",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Viola%20Section/susvib/ViolaEns_susvib_F3_v1_1.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "viola",
+   "library_block": "viola",
+   "file": "vsco2ce/Strings/Viola Section/susvib/ViolaEns_susvib_A3_v1_1.wav",
+   "sounding_note": "A4",
+   "sha256": "7cea6482a8f67536e3108f01b688d54d198e5820ffcd0ac5a49652d38f6ec065",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Viola%20Section/susvib/ViolaEns_susvib_A3_v1_1.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "viola",
+   "library_block": "viola",
+   "file": "vsco2ce/Strings/Viola Section/susvib/ViolaEns_susvib_C4_v1_1.wav",
+   "sounding_note": "C5",
+   "sha256": "144ec7666be1b3b4da50937db4b1fc3675ca34bc2e871264707d83b8a0d526e6",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Viola%20Section/susvib/ViolaEns_susvib_C4_v1_1.wav",
+   "pinned_in": "score.yaml (add_samples)",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "violins",
+   "library_block": "violins",
+   "file": "vsco2ce/Strings/Violin Section/susVib/VlnEns_susVib_B2_v1.wav",
+   "sounding_note": "B3",
+   "sha256": "1a873970a86da78ed8c9aa068303958496c34eee6fa94fcab39d499dbdfb7826",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/susVib/VlnEns_susVib_B2_v1.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "violins",
+   "library_block": "violins",
+   "file": "vsco2ce/Strings/Violin Section/susVib/VlnEns_susVib_D3_v1.wav",
+   "sounding_note": "D4",
+   "sha256": "583e660bc5daa4e094aef5fc014fbb92751040be8741ed7a16847306a1fe0a99",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/susVib/VlnEns_susVib_D3_v1.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "violins",
+   "library_block": "violins",
+   "file": "vsco2ce/Strings/Violin Section/susVib/VlnEns_susVib_F#3_v1.wav",
+   "sounding_note": "F#4",
+   "sha256": "8dc13d197373f0d1fe1b0744de57796800bde372906d3667398c55d473a383ea",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/susVib/VlnEns_susVib_F%233_v1.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "violins",
+   "library_block": "violins",
+   "file": "vsco2ce/Strings/Violin Section/susVib/VlnEns_susVib_C4_v1.wav",
+   "sounding_note": "C5",
+   "sha256": "c07edd5b2119fa1da2207aba996961b50dd616f69bbcf2300ab271bc6c16239f",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/susVib/VlnEns_susVib_C4_v1.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "violins",
+   "library_block": "violins",
+   "file": "vsco2ce/Strings/Violin Section/susVib/VlnEns_susVib_A3_v1.wav",
+   "sounding_note": "A4",
+   "sha256": "72817a53dfd2eb61eca94658c14e1cab6017629ca2f27bab8e394c6675bfaad7",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/susVib/VlnEns_susVib_A3_v1.wav",
+   "pinned_in": "score.yaml (add_samples)",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "violins",
+   "library_block": "violins",
+   "file": "vsco2ce/Strings/Violin Section/susVib/VlnEns_susVib_E4_v1.wav",
+   "sounding_note": "E5",
+   "sha256": "787fb4bcfb47d5c88ee1573c8db15f32d345386301be4a8eea6a825847413ae2",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/susVib/VlnEns_susVib_E4_v1.wav",
+   "pinned_in": "score.yaml (add_samples)",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "violins",
+   "library_block": "violins",
+   "file": "vsco2ce/Strings/Violin Section/susVib/VlnEns_susVib_G4_v1.wav",
+   "sounding_note": "G5",
+   "sha256": "ed2a89cf254432d2af073699fa43ebfa16cfbc5552c7fc964a184fc434eaaa39",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/susVib/VlnEns_susVib_G4_v1.wav",
+   "pinned_in": "score.yaml (add_samples)",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Versilian Studios and Sam Gossner, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "piano",
+   "library_block": "piano",
+   "file": "vsco2ce/Keys/Upright Piano/Player_dyn1_rr1_008.wav",
+   "sounding_note": "C#2",
+   "sha256": "3b4cdd096b01b23a81b2ad8ad880c409c8a78d69cd0306fe9bf66795cd62acca",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Keys/Upright%20Piano/Player_dyn1_rr1_008.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Simon Dalzell of Ivy Audio and Versilian Studios, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "piano",
+   "library_block": "piano",
+   "file": "vsco2ce/Keys/Upright Piano/Player_dyn1_rr1_012.wav",
+   "sounding_note": "A2",
+   "sha256": "16be23a8378185f1b392600d3fa800a206945543866548640f7573534f76faf2",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Keys/Upright%20Piano/Player_dyn1_rr1_012.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Simon Dalzell of Ivy Audio and Versilian Studios, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "piano",
+   "library_block": "piano",
+   "file": "vsco2ce/Keys/Upright Piano/Player_dyn1_rr1_014.wav",
+   "sounding_note": "C#3",
+   "sha256": "f3d00b63bb178680fdd4d9ed7ea43d1df1cf29e00b567ccb022c2bd411a20607",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Keys/Upright%20Piano/Player_dyn1_rr1_014.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Simon Dalzell of Ivy Audio and Versilian Studios, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "piano",
+   "library_block": "piano",
+   "file": "vsco2ce/Keys/Upright Piano/Player_dyn1_rr1_016.wav",
+   "sounding_note": "F3",
+   "sha256": "f1a3a542cf70a13aa865ce130d50d72cd735449e605d1c5a45dc06b5a60b27fd",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Keys/Upright%20Piano/Player_dyn1_rr1_016.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Simon Dalzell of Ivy Audio and Versilian Studios, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "piano",
+   "library_block": "piano",
+   "file": "vsco2ce/Keys/Upright Piano/Player_dyn1_rr1_018.wav",
+   "sounding_note": "A3",
+   "sha256": "01387cb5318c5abf11410ae8e2f4ef6aa83ec03254b4bccfe865aba262a2e412",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Keys/Upright%20Piano/Player_dyn1_rr1_018.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Simon Dalzell of Ivy Audio and Versilian Studios, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "piano",
+   "library_block": "piano",
+   "file": "vsco2ce/Keys/Upright Piano/Player_dyn1_rr1_020.wav",
+   "sounding_note": "C#4",
+   "sha256": "08242e8d1c865c8cdc794cc7921d3d9663bedb5a12bfefe0de13aaa86fd23133",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Keys/Upright%20Piano/Player_dyn1_rr1_020.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Simon Dalzell of Ivy Audio and Versilian Studios, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "piano",
+   "library_block": "piano",
+   "file": "vsco2ce/Keys/Upright Piano/Player_dyn1_rr1_022.wav",
+   "sounding_note": "F4",
+   "sha256": "660e57ad8fd868ed9c56fe36e4862a6aff1cb65b7838a568d4c4f2f0865ad1ab",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Keys/Upright%20Piano/Player_dyn1_rr1_022.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Simon Dalzell of Ivy Audio and Versilian Studios, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "piano",
+   "library_block": "piano",
+   "file": "vsco2ce/Keys/Upright Piano/Player_dyn1_rr1_024.wav",
+   "sounding_note": "A4",
+   "sha256": "916c3ec2d61fb421e74fb4866ef75d3ef17e9d88e9dc858da24159846489d33f",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Keys/Upright%20Piano/Player_dyn1_rr1_024.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Simon Dalzell of Ivy Audio and Versilian Studios, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "piano",
+   "library_block": "piano",
+   "file": "vsco2ce/Keys/Upright Piano/Player_dyn1_rr1_026.wav",
+   "sounding_note": "C#5",
+   "sha256": "254be5d34270e5eb78bbda3f7425c3e82b9596845db2c065b13179f23c23196b",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Keys/Upright%20Piano/Player_dyn1_rr1_026.wav",
+   "pinned_in": "score.yaml (add_samples)",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Simon Dalzell of Ivy Audio and Versilian Studios, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "piano",
+   "library_block": "piano",
+   "file": "vsco2ce/Keys/Upright Piano/Player_dyn1_rr1_028.wav",
+   "sounding_note": "F5",
+   "sha256": "a9fbd1af0703b294d3267f8f88fca4b4366e3b772f7d780acf2de1cbf2056355",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Keys/Upright%20Piano/Player_dyn1_rr1_028.wav",
+   "pinned_in": "score.yaml (add_samples)",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Simon Dalzell of Ivy Audio and Versilian Studios, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "piano",
+   "library_block": "piano",
+   "file": "vsco2ce/Keys/Upright Piano/Player_dyn1_rr1_030.wav",
+   "sounding_note": "A5",
+   "sha256": "d3d47e12108098d25a490fbac30cbbf29dfac801bbebd62b969cc1fe7a8342e5",
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Keys/Upright%20Piano/Player_dyn1_rr1_030.wav",
+   "pinned_in": "score.yaml (add_samples)",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE",
+   "credit_line": "Simon Dalzell of Ivy Audio and Versilian Studios, VSCO 2 Community Edition (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)"
+  },
+  {
+   "instrument": "vibes",
+   "library_block": "vibes_bowed",
+   "file": "vcsl/Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_E3_rr1_Main.wav",
+   "sounding_note": "E4",
+   "sha256": "bd41a203f16bf090677d8cc3ec0778c0f8865ae965cb0e5fe37c0a08ece8e09f",
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Bowed/Vibes_bowed_E3_rr1_Main.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VCSL/blob/master/LICENSE",
+   "credit_line": "Versilian Studios, Versilian Community Sample Library (https://github.com/sgossner/VCSL)"
+  },
+  {
+   "instrument": "vibes",
+   "library_block": "vibes_bowed",
+   "file": "vcsl/Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_A4_rr1_Main.wav",
+   "sounding_note": "A5",
+   "sha256": "78be0c9d01f464cb76a46a398b3ae7ed412e9ae3d573f76c99a6821a1a04279f",
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Bowed/Vibes_bowed_A4_rr1_Main.wav",
+   "pinned_in": "score-tools library.yaml",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VCSL/blob/master/LICENSE",
+   "credit_line": "Versilian Studios, Versilian Community Sample Library (https://github.com/sgossner/VCSL)"
+  },
+  {
+   "instrument": "vibes",
+   "library_block": "vibes_bowed",
+   "file": "vcsl/Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_G3_rr1_Main.wav",
+   "sounding_note": "G4",
+   "sha256": "4b566300ee58c75de89e97278607f710ba0a807622582118d9f2e451d8bf573c",
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Bowed/Vibes_bowed_G3_rr1_Main.wav",
+   "pinned_in": "score.yaml (add_samples)",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VCSL/blob/master/LICENSE",
+   "credit_line": "Versilian Studios, Versilian Community Sample Library (https://github.com/sgossner/VCSL)"
+  },
+  {
+   "instrument": "vibes",
+   "library_block": "vibes_bowed",
+   "file": "vcsl/Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_D4_rr1_Main.wav",
+   "sounding_note": "D5",
+   "sha256": "b5a6ab0a6c51b446832bc3686e27a62489f3169182ad4c872698912536d1ece6",
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Bowed/Vibes_bowed_D4_rr1_Main.wav",
+   "pinned_in": "score.yaml (add_samples)",
+   "licence": "CC0 1.0 Universal",
+   "licence_source": "https://github.com/sgossner/VCSL/blob/master/LICENSE",
+   "credit_line": "Versilian Studios, Versilian Community Sample Library (https://github.com/sgossner/VCSL)"
+  }
+ ],
+ "licence": {
+  "work": "our own composition and performance, CC BY-SA 4.0 (the programme's licence)",
+  "samples": "CC0 1.0 only (VSCO 2 Community Edition; Versilian Community Sample Library)",
+  "room": "studio/engine/hall.py's modelled room: image-source reflections and an FDN tail, our own synthesis; no impulse response, no recording",
+  "room_tone": "none baked in: omnibus's amb bus carries the room-tone floor (bible j)"
+ },
+ "pins": {
+  "score.yaml": {
+   "sha256": "997a6db1a036881feba45995db76199a99c9aa637ed66ac17b02b7a1240d710f",
+   "source": "omnibus@ec29bed:episodes/skeleton/score/news-bed/score.yaml"
+  },
+  "build.py": {
+   "sha256": "3683b44cb743e5abd352a3ea3182b8e88ae2ce3645666da7ced92d3b6cf23b5f",
+   "source": "omnibus@ec29bed:episodes/skeleton/score/news-bed/build.py"
+  },
+  "notecheck.py": {
+   "sha256": "3973c1d5910b875ae099da4103320af05621d82625c4d5d01b384f23a41f8fac",
+   "source": "omnibus@ec29bed:episodes/skeleton/score/news-bed/notecheck.py"
+  },
+  "score-tools cues_stereo.py": {
+   "sha256": "4918b88266dac2005c9920602aeb95061cfb11819eb76cd069ace2fddef4536b",
+   "source": "score-tools (C:/Users/aacri/document-work/score-tools, not in git; pinned by sha256)"
+  },
+  "score-tools stereo_score.py": {
+   "sha256": "7150b55b9515a3480cdd0f7cf31696c577b325b17380378bcad200ac9f42310f",
+   "source": "score-tools (C:/Users/aacri/document-work/score-tools, not in git; pinned by sha256)"
+  },
+  "score-tools render.py": {
+   "sha256": "11e18a933a712fb4be9a76a00b60415c1a95749d2d6392141af9e730de44ed37",
+   "source": "score-tools (C:/Users/aacri/document-work/score-tools, not in git; pinned by sha256)"
+  },
+  "score-tools paths.py": {
+   "sha256": "2f6b090ccb3fec02b11089d04c56ffdbe0c7cc0a89623ff4925cbd047937c970",
+   "source": "score-tools (C:/Users/aacri/document-work/score-tools, not in git; pinned by sha256)"
+  },
+  "score-tools library.yaml": {
+   "sha256": "38f08cb4412208c2ab00e7364662c7e27ccdb45ca9ee9ebb9662cd0025aabc25",
+   "source": "score-tools (C:/Users/aacri/document-work/score-tools, not in git; pinned by sha256)"
+  },
+  "document engine hall.py": {
+   "sha256": "ce758b79561c676b2a6903360ddc03942b3e3c1f8812bf93b3b57def834f1465",
+   "source": "document@4c1f399bee4c7a2ce9312dbad548126d1e6585cb:studio/engine/hall.py"
+  },
+  "document engine stereo.py": {
+   "sha256": "e7fc2a7fe92e6a9fcf3ecbc879c83abe75e71e584d9af8222413d3deed6d4cc6",
+   "source": "document@4c1f399bee4c7a2ce9312dbad548126d1e6585cb:studio/engine/stereo.py"
+  },
+  "document engine score.py": {
+   "sha256": "611d8bfad0d43a9d963465ef5792c398e9a58362052c78c9c076a2f0058d4369",
+   "source": "document@4c1f399bee4c7a2ce9312dbad548126d1e6585cb:studio/engine/score.py"
+  },
+  "void-history score.py": {
+   "sha256": "e2414745c48ef4a4abccdd47da87155c748d882b84a5a6d3e2e182505c87f11e",
+   "source": "voidnews@faece40b39fae079f1414f6b1f65e96b1d6871f2:pipeline/history/score.py"
+  },
+  "omnibus engine score.py": {
+   "sha256": "6baead88d42869ca9ab3940e95067268a59faed9971f045400d4bfa96b468487",
+   "source": "omnibus@30f4640:studio/engine/score.py"
+  }
+ },
+ "rendered": {
+  "at": "2026-12-11 14:36:38",
+  "seconds": 130.9,
+  "python": "3.12.10",
+  "numpy": "2.5.4"
+ },
+ "audit": {
+  "files": {
+   "record.wav": {
+    "loudness": {
+     "played": -26.5,
+     "mid": -26.83,
+     "sum": -23.49
+    },
+    "true_peak_dbtp": -12.97,
+    "sample_peak_dbfs": -12.97
+   },
+   "record.mix.wav": {
+    "loudness": {
+     "played": -32.0,
+     "mid": -32.53,
+     "sum": -28.99
+    },
+    "true_peak_dbtp": -16.36,
+    "sample_peak_dbfs": -16.36
+   },
+   "record-end-1.wav": {
+    "loudness": {
+     "played": -27.79,
+     "mid": -28.02,
+     "sum": -24.78
+    },
+    "true_peak_dbtp": -15.82,
+    "sample_peak_dbfs": -15.83
+   },
+   "record-end-1.mix.wav": {
+    "loudness": {
+     "played": -33.32,
+     "mid": -33.71,
+     "sum": -30.31
+    },
+    "true_peak_dbtp": -19.71,
+    "sample_peak_dbfs": -19.72
+   },
+   "record-end-2.wav": {
+    "loudness": {
+     "played": -27.8,
+     "mid": -28.05,
+     "sum": -24.79
+    },
+    "true_peak_dbtp": -15.74,
+    "sample_peak_dbfs": -15.75
+   },
+   "record-end-2.mix.wav": {
+    "loudness": {
+     "played": -33.29,
+     "mid": -33.72,
+     "sum": -30.28
+    },
+    "true_peak_dbtp": -20.12,
+    "sample_peak_dbfs": -20.12
+   },
+   "ledger.wav": {
+    "loudness": {
+     "played": -29.34,
+     "mid": -30.61,
+     "sum": -26.33
+    },
+    "true_peak_dbtp": -14.42,
+    "sample_peak_dbfs": -14.42
+   },
+   "ledger.mix.wav": {
+    "loudness": {
+     "played": -32.0,
+     "mid": -32.97,
+     "sum": -28.99
+    },
+    "true_peak_dbtp": -17.49,
+    "sample_peak_dbfs": -17.5
+   },
+   "ledger-end-1.wav": {
+    "loudness": {
+     "played": -32.55,
+     "mid": -33.98,
+     "sum": -29.54
+    },
+    "true_peak_dbtp": -17.79,
+    "sample_peak_dbfs": -17.8
+   },
+   "ledger-end-1.mix.wav": {
+    "loudness": {
+     "played": -34.75,
+     "mid": -35.8,
+     "sum": -31.73
+    },
+    "true_peak_dbtp": -20.96,
+    "sample_peak_dbfs": -20.97
+   },
+   "ledger-end-2.wav": {
+    "loudness": {
+     "played": -32.42,
+     "mid": -33.74,
+     "sum": -29.41
+    },
+    "true_peak_dbtp": -16.8,
+    "sample_peak_dbfs": -16.8
+   },
+   "ledger-end-2.mix.wav": {
+    "loudness": {
+     "played": -34.71,
+     "mid": -35.71,
+     "sum": -31.7
+    },
+    "true_peak_dbtp": -20.0,
+    "sample_peak_dbfs": -20.0
+   },
+   "open.wav": {
+    "loudness": {
+     "played": -29.9,
+     "mid": -30.52,
+     "sum": -26.89
+    },
+    "true_peak_dbtp": -15.99,
+    "sample_peak_dbfs": -15.99
+   },
+   "open.mix.wav": {
+    "loudness": {
+     "played": -32.0,
+     "mid": -32.75,
+     "sum": -28.99
+    },
+    "true_peak_dbtp": -17.49,
+    "sample_peak_dbfs": -17.5
+   },
+   "open-end.wav": {
+    "loudness": {
+     "played": -31.53,
+     "mid": -31.97,
+     "sum": -28.52
+    },
+    "true_peak_dbtp": -17.71,
+    "sample_peak_dbfs": -17.71
+   },
+   "open-end.mix.wav": {
+    "loudness": {
+     "played": -33.08,
+     "mid": -33.64,
+     "sum": -30.07
+    },
+    "true_peak_dbtp": -19.47,
+    "sample_peak_dbfs": -19.48
+   }
+  },
+  "cues": {
+   "record": {
+    "bands": {
+     "lowmid_share": 0.0347,
+     "treble_share": 0.0002,
+     "sub_share": 0.3587,
+     "ok": true
+    },
+    "short_term_3s": {
+     "median": -31.76,
+     "p10": -35.19,
+     "p90": -30.87,
+     "within_2db_share": 0.826
+    },
+    "stereo": {
+     "ok": true,
+     "problems": [],
+     "correlation": 0.8354,
+     "fold_loss_db": 0.412,
+     "sections_min_corr": 0.8163,
+     "sections_max_fold_db": 0.461,
+     "floors": []
+    }
+   },
+   "record-end-1": {
+    "bands": {
+     "lowmid_share": 0.0305,
+     "treble_share": 0.0,
+     "sub_share": 0.3177,
+     "ok": true
+    },
+    "stereo": {
+     "ok": true,
+     "problems": [],
+     "correlation": 0.8713,
+     "fold_loss_db": 0.349,
+     "sections_min_corr": 0.8713,
+     "sections_max_fold_db": 0.349,
+     "floors": [
+      {
+       "id": "after",
+       "floor_dbfs": -300.0
+      }
+     ]
+    },
+    "ring_out": {
+     "judged": true,
+     "closing_dbfs": -34.4,
+     "t_close_s": 12.62,
+     "t_minus60_s": 14.78,
+     "ring_s": 2.15,
+     "ok": true,
+     "ends_before_file_end": true
+    }
+   },
+   "record-end-2": {
+    "bands": {
+     "lowmid_share": 0.0302,
+     "treble_share": 0.0001,
+     "sub_share": 0.3149,
+     "ok": true
+    },
+    "stereo": {
+     "ok": true,
+     "problems": [],
+     "correlation": 0.8562,
+     "fold_loss_db": 0.38,
+     "sections_min_corr": 0.8562,
+     "sections_max_fold_db": 0.38,
+     "floors": [
+      {
+       "id": "after",
+       "floor_dbfs": -300.0
+      }
+     ]
+    },
+    "ring_out": {
+     "judged": true,
+     "closing_dbfs": -43.5,
+     "t_close_s": 12.08,
+     "t_minus60_s": 14.48,
+     "ring_s": 2.4,
+     "ok": true,
+     "ends_before_file_end": true
+    }
+   },
+   "ledger": {
+    "bands": {
+     "lowmid_share": 0.0533,
+     "treble_share": 0.0037,
+     "sub_share": 0.9162,
+     "ok": true
+    },
+    "short_term_3s": {
+     "median": -31.62,
+     "p10": -34.34,
+     "p90": -31.0,
+     "within_2db_share": 0.868
+    },
+    "stereo": {
+     "ok": true,
+     "problems": [],
+     "correlation": 0.7201,
+     "fold_loss_db": 0.741,
+     "sections_min_corr": 0.6996,
+     "sections_max_fold_db": 0.799,
+     "floors": []
+    }
+   },
+   "ledger-end-1": {
+    "bands": {
+     "lowmid_share": 0.0305,
+     "treble_share": 0.002,
+     "sub_share": 0.912,
+     "ok": true
+    },
+    "stereo": {
+     "ok": true,
+     "problems": [],
+     "correlation": 0.7005,
+     "fold_loss_db": 0.793,
+     "sections_min_corr": 0.7005,
+     "sections_max_fold_db": 0.793,
+     "floors": [
+      {
+       "id": "after",
+       "floor_dbfs": -300.0
+      }
+     ]
+    },
+    "ring_out": {
+     "judged": true,
+     "closing_dbfs": -32.3,
+     "t_close_s": 9.43,
+     "t_minus60_s": 11.28,
+     "ring_s": 1.85,
+     "ok": true,
+     "ends_before_file_end": true
+    }
+   },
+   "ledger-end-2": {
+    "bands": {
+     "lowmid_share": 0.0322,
+     "treble_share": 0.011,
+     "sub_share": 0.9169,
+     "ok": true
+    },
+    "stereo": {
+     "ok": true,
+     "problems": [],
+     "correlation": 0.7097,
+     "fold_loss_db": 0.772,
+     "sections_min_corr": 0.7097,
+     "sections_max_fold_db": 0.772,
+     "floors": [
+      {
+       "id": "after",
+       "floor_dbfs": -145.89
+      }
+     ]
+    },
+    "ring_out": {
+     "judged": true,
+     "closing_dbfs": -45.2,
+     "t_close_s": 12.48,
+     "t_minus60_s": 14.12,
+     "ring_s": 1.65,
+     "ok": true,
+     "ends_before_file_end": true
+    }
+   },
+   "open": {
+    "bands": {
+     "lowmid_share": 0.0086,
+     "treble_share": 0.0003,
+     "sub_share": 0.8337,
+     "ok": true
+    },
+    "short_term_3s": {
+     "median": -31.76,
+     "p10": -35.98,
+     "p90": -29.98,
+     "within_2db_share": 0.727
+    },
+    "stereo": {
+     "ok": true,
+     "problems": [],
+     "correlation": 0.8425,
+     "fold_loss_db": 0.444,
+     "sections_min_corr": 0.7603,
+     "sections_max_fold_db": 0.614,
+     "floors": []
+    }
+   },
+   "open-end": {
+    "bands": {
+     "lowmid_share": 0.0026,
+     "treble_share": 0.0002,
+     "sub_share": 0.8623,
+     "ok": true
+    },
+    "stereo": {
+     "ok": true,
+     "problems": [],
+     "correlation": 0.8761,
+     "fold_loss_db": 0.394,
+     "sections_min_corr": 0.8761,
+     "sections_max_fold_db": 0.394,
+     "floors": [
+      {
+       "id": "after",
+       "floor_dbfs": -300.0
+      }
+     ]
+    },
+    "ring_out": {
+     "judged": true,
+     "closing_dbfs": -32.5,
+     "t_close_s": 9.62,
+     "t_minus60_s": 11.68,
+     "ring_s": 2.05,
+     "ok": true,
+     "ends_before_file_end": true
+    }
+   }
+  },
+  "joins": {
+   "record + record-end-1": [
+    {
+     "exit_s": 13.75,
+     "pre_lufs": -31.14,
+     "join_momentary_min_lu": -4.94,
+     "join_momentary_max_lu": 0.03,
+     "ring_s": 2.15,
+     "ring_ok": true,
+     "total_s": 31.75
+    },
+    {
+     "exit_s": 26.25,
+     "pre_lufs": -31.15,
+     "join_momentary_min_lu": -1.54,
+     "join_momentary_max_lu": -0.02,
+     "ring_s": 2.15,
+     "ring_ok": true,
+     "total_s": 44.25
+    },
+    {
+     "exit_s": 41.25,
+     "pre_lufs": -31.31,
+     "join_momentary_min_lu": -3.12,
+     "join_momentary_max_lu": -0.72,
+     "ring_s": 2.15,
+     "ring_ok": true,
+     "total_s": 59.25
+    },
+    {
+     "exit_s": 53.75,
+     "pre_lufs": -31.96,
+     "join_momentary_min_lu": -1.43,
+     "join_momentary_max_lu": 0.46,
+     "ring_s": 2.15,
+     "ring_ok": true,
+     "total_s": 71.75
+    },
+    {
+     "exit_s": 67.5,
+     "pre_lufs": -31.05,
+     "join_momentary_min_lu": -2.73,
+     "join_momentary_max_lu": -0.98,
+     "ring_s": 2.15,
+     "ring_ok": true,
+     "total_s": 85.5
+    },
+    {
+     "exit_s": 82.5,
+     "pre_lufs": -32.33,
+     "join_momentary_min_lu": -3.18,
+     "join_momentary_max_lu": 0.4,
+     "ring_s": 2.15,
+     "ring_ok": true,
+     "total_s": 100.5
+    },
+    {
+     "exit_s": 95.0,
+     "pre_lufs": -31.09,
+     "join_momentary_min_lu": -2.46,
+     "join_momentary_max_lu": 1.14,
+     "ring_s": 2.15,
+     "ring_ok": true,
+     "total_s": 113.0
+    },
+    {
+     "exit_s": 110.0,
+     "pre_lufs": -31.3,
+     "join_momentary_min_lu": -4.38,
+     "join_momentary_max_lu": 0.13,
+     "ring_s": 2.15,
+     "ring_ok": true,
+     "total_s": 128.0
+    },
+    {
+     "exit_s": 125.0,
+     "pre_lufs": -31.3,
+     "join_momentary_min_lu": -2.93,
+     "join_momentary_max_lu": -0.53,
+     "ring_s": 2.15,
+     "ring_ok": true,
+     "total_s": 143.0
+    },
+    {
+     "exit_s": 138.75,
+     "pre_lufs": -32.06,
+     "join_momentary_min_lu": -4.55,
+     "join_momentary_max_lu": 0.03,
+     "ring_s": 2.15,
+     "ring_ok": true,
+     "total_s": 156.75
+    },
+    {
+     "exit_s": 150.0,
+     "pre_lufs": -32.69,
+     "join_momentary_min_lu": -1.04,
+     "join_momentary_max_lu": 2.09,
+     "ring_s": 2.15,
+     "ring_ok": true,
+     "total_s": 168.0
+    }
+   ],
+   "record + record-end-2": [
+    {
+     "exit_s": 13.75,
+     "pre_lufs": -31.14,
+     "join_momentary_min_lu": -5.13,
+     "join_momentary_max_lu": 0.03,
+     "ring_s": 2.4,
+     "ring_ok": true,
+     "total_s": 31.75
+    },
+    {
+     "exit_s": 26.25,
+     "pre_lufs": -31.15,
+     "join_momentary_min_lu": -1.54,
+     "join_momentary_max_lu": -0.03,
+     "ring_s": 2.4,
+     "ring_ok": true,
+     "total_s": 44.25
+    },
+    {
+     "exit_s": 41.25,
+     "pre_lufs": -31.31,
+     "join_momentary_min_lu": -3.13,
+     "join_momentary_max_lu": -0.71,
+     "ring_s": 2.4,
+     "ring_ok": true,
+     "total_s": 59.25
+    },
+    {
+     "exit_s": 53.75,
+     "pre_lufs": -31.96,
+     "join_momentary_min_lu": -1.43,
+     "join_momentary_max_lu": 0.47,
+     "ring_s": 2.4,
+     "ring_ok": true,
+     "total_s": 71.75
+    },
+    {
+     "exit_s": 67.5,
+     "pre_lufs": -31.05,
+     "join_momentary_min_lu": -2.71,
+     "join_momentary_max_lu": -0.97,
+     "ring_s": 2.4,
+     "ring_ok": true,
+     "total_s": 85.5
+    },
+    {
+     "exit_s": 82.5,
+     "pre_lufs": -32.33,
+     "join_momentary_min_lu": -3.2,
+     "join_momentary_max_lu": 0.39,
+     "ring_s": 2.4,
+     "ring_ok": true,
+     "total_s": 100.5
+    },
+    {
+     "exit_s": 95.0,
+     "pre_lufs": -31.09,
+     "join_momentary_min_lu": -2.46,
+     "join_momentary_max_lu": 1.14,
+     "ring_s": 2.4,
+     "ring_ok": true,
+     "total_s": 113.0
+    },
+    {
+     "exit_s": 110.0,
+     "pre_lufs": -31.3,
+     "join_momentary_min_lu": -4.38,
+     "join_momentary_max_lu": 0.13,
+     "ring_s": 2.4,
+     "ring_ok": true,
+     "total_s": 128.0
+    },
+    {
+     "exit_s": 125.0,
+     "pre_lufs": -31.3,
+     "join_momentary_min_lu": -2.92,
+     "join_momentary_max_lu": -0.53,
+     "ring_s": 2.4,
+     "ring_ok": true,
+     "total_s": 143.0
+    },
+    {
+     "exit_s": 138.75,
+     "pre_lufs": -32.06,
+     "join_momentary_min_lu": -4.67,
+     "join_momentary_max_lu": 0.04,
+     "ring_s": 2.4,
+     "ring_ok": true,
+     "total_s": 156.75
+    },
+    {
+     "exit_s": 150.0,
+     "pre_lufs": -32.69,
+     "join_momentary_min_lu": -0.93,
+     "join_momentary_max_lu": 2.09,
+     "ring_s": 2.4,
+     "ring_ok": true,
+     "total_s": 168.0
+    }
+   ],
+   "ledger + ledger-end-1": [
+    {
+     "exit_s": 22.222,
+     "pre_lufs": -31.37,
+     "join_momentary_min_lu": -2.99,
+     "join_momentary_max_lu": 0.82,
+     "ring_s": 1.85,
+     "ring_ok": true,
+     "total_s": 38.22
+    },
+    {
+     "exit_s": 34.444,
+     "pre_lufs": -31.32,
+     "join_momentary_min_lu": -7.72,
+     "join_momentary_max_lu": -1.93,
+     "ring_s": 1.85,
+     "ring_ok": true,
+     "total_s": 50.44
+    },
+    {
+     "exit_s": 45.556,
+     "pre_lufs": -31.46,
+     "join_momentary_min_lu": -2.84,
+     "join_momentary_max_lu": 1.01,
+     "ring_s": 1.85,
+     "ring_ok": true,
+     "total_s": 61.56
+    },
+    {
+     "exit_s": 57.778,
+     "pre_lufs": -31.19,
+     "join_momentary_min_lu": -8.93,
+     "join_momentary_max_lu": -2.22,
+     "ring_s": 1.85,
+     "ring_ok": true,
+     "total_s": 73.78
+    },
+    {
+     "exit_s": 68.889,
+     "pre_lufs": -31.96,
+     "join_momentary_min_lu": -2.41,
+     "join_momentary_max_lu": 1.32,
+     "ring_s": 1.85,
+     "ring_ok": true,
+     "total_s": 84.89
+    },
+    {
+     "exit_s": 81.111,
+     "pre_lufs": -31.22,
+     "join_momentary_min_lu": -8.33,
+     "join_momentary_max_lu": -2.19,
+     "ring_s": 1.85,
+     "ring_ok": true,
+     "total_s": 97.11
+    },
+    {
+     "exit_s": 94.444,
+     "pre_lufs": -31.71,
+     "join_momentary_min_lu": -11.71,
+     "join_momentary_max_lu": -1.71,
+     "ring_s": 1.85,
+     "ring_ok": true,
+     "total_s": 110.44
+    },
+    {
+     "exit_s": 106.667,
+     "pre_lufs": -31.19,
+     "join_momentary_min_lu": -6.2,
+     "join_momentary_max_lu": -0.55,
+     "ring_s": 1.85,
+     "ring_ok": true,
+     "total_s": 122.67
+    },
+    {
+     "exit_s": 120.0,
+     "pre_lufs": -31.49,
+     "join_momentary_min_lu": -11.53,
+     "join_momentary_max_lu": -1.93,
+     "ring_s": 1.85,
+     "ring_ok": true,
+     "total_s": 136.0
+    }
+   ],
+   "ledger + ledger-end-2": [
+    {
+     "exit_s": 22.222,
+     "pre_lufs": -31.37,
+     "join_momentary_min_lu": -2.06,
+     "join_momentary_max_lu": 1.49,
+     "ring_s": 1.65,
+     "ring_ok": true,
+     "total_s": 38.22
+    },
+    {
+     "exit_s": 34.444,
+     "pre_lufs": -31.32,
+     "join_momentary_min_lu": -6.43,
+     "join_momentary_max_lu": -0.98,
+     "ring_s": 1.65,
+     "ring_ok": true,
+     "total_s": 50.44
+    },
+    {
+     "exit_s": 45.556,
+     "pre_lufs": -31.46,
+     "join_momentary_min_lu": -1.84,
+     "join_momentary_max_lu": 1.69,
+     "ring_s": 1.65,
+     "ring_ok": true,
+     "total_s": 61.56
+    },
+    {
+     "exit_s": 57.778,
+     "pre_lufs": -31.19,
+     "join_momentary_min_lu": -7.51,
+     "join_momentary_max_lu": -1.11,
+     "ring_s": 1.65,
+     "ring_ok": true,
+     "total_s": 73.78
+    },
+    {
+     "exit_s": 68.889,
+     "pre_lufs": -31.96,
+     "join_momentary_min_lu": -1.48,
+     "join_momentary_max_lu": 2.01,
+     "ring_s": 1.65,
+     "ring_ok": true,
+     "total_s": 84.89
+    },
+    {
+     "exit_s": 81.111,
+     "pre_lufs": -31.22,
+     "join_momentary_min_lu": -7.01,
+     "join_momentary_max_lu": -1.08,
+     "ring_s": 1.65,
+     "ring_ok": true,
+     "total_s": 97.11
+    },
+    {
+     "exit_s": 94.444,
+     "pre_lufs": -31.71,
+     "join_momentary_min_lu": -10.49,
+     "join_momentary_max_lu": -0.6,
+     "ring_s": 1.65,
+     "ring_ok": true,
+     "total_s": 110.44
+    },
+    {
+     "exit_s": 106.667,
+     "pre_lufs": -31.19,
+     "join_momentary_min_lu": -5.14,
+     "join_momentary_max_lu": -0.56,
+     "ring_s": 1.65,
+     "ring_ok": true,
+     "total_s": 122.67
+    },
+    {
+     "exit_s": 120.0,
+     "pre_lufs": -31.49,
+     "join_momentary_min_lu": -10.12,
+     "join_momentary_max_lu": -0.81,
+     "ring_s": 1.65,
+     "ring_ok": true,
+     "total_s": 136.0
+    }
+   ],
+   "open + open-end": [
+    {
+     "exit_s": 10.0,
+     "pre_lufs": -30.18,
+     "join_momentary_min_lu": -3.95,
+     "join_momentary_max_lu": 1.34,
+     "ring_s": 2.05,
+     "ring_ok": true,
+     "total_s": 24.0
+    },
+    {
+     "exit_s": 18.75,
+     "pre_lufs": -31.43,
+     "join_momentary_min_lu": -3.69,
+     "join_momentary_max_lu": 0.84,
+     "ring_s": 2.05,
+     "ring_ok": true,
+     "total_s": 32.75
+    },
+    {
+     "exit_s": 37.5,
+     "pre_lufs": -30.2,
+     "join_momentary_min_lu": -3.9,
+     "join_momentary_max_lu": 1.3,
+     "ring_s": 2.05,
+     "ring_ok": true,
+     "total_s": 51.5
+    },
+    {
+     "exit_s": 50.0,
+     "pre_lufs": -31.78,
+     "join_momentary_min_lu": -3.38,
+     "join_momentary_max_lu": 0.16,
+     "ring_s": 2.05,
+     "ring_ok": true,
+     "total_s": 64.0
+    }
+   ]
+  },
+  "repetition": {
+   "self": {
+    "record": {
+     "loop": null,
+     "best": {
+      "score": 0.6,
+      "period_s": 4.5,
+      "at_s": 42.1,
+      "chroma": 0.932,
+      "env": 0.843,
+      "onset": 0.54
+     }
+    },
+    "record-end-1": {
+     "loop": null,
+     "best": {
+      "score": 0.431,
+      "period_s": 4.4,
+      "at_s": 3.3,
+      "chroma": 0.809,
+      "env": 0.41,
+      "onset": 0.776
+     }
+    },
+    "record-end-2": {
+     "loop": null,
+     "best": {
+      "score": 0.217,
+      "period_s": 4.3,
+      "at_s": 0.0,
+      "chroma": 0.925,
+      "env": 0.867,
+      "onset": 0.195
+     }
+    },
+    "ledger": {
+     "loop": null,
+     "best": {
+      "score": 0.607,
+      "period_s": 6.7,
+      "at_s": 41.4,
+      "chroma": 0.858,
+      "env": 0.783,
+      "onset": 0.546
+     }
+    },
+    "ledger-end-1": {
+     "loop": null,
+     "best": {
+      "score": 0.344,
+      "period_s": 4.0,
+      "at_s": 2.4,
+      "chroma": 0.971,
+      "env": 0.894,
+      "onset": 0.309
+     }
+    },
+    "ledger-end-2": {
+     "loop": null,
+     "best": {
+      "score": 0.611,
+      "period_s": 4.0,
+      "at_s": 3.2,
+      "chroma": 0.75,
+      "env": 0.58,
+      "onset": 0.638
+     }
+    },
+    "open": {
+     "loop": null,
+     "best": {
+      "score": 0.493,
+      "period_s": 5.1,
+      "at_s": 26.3,
+      "chroma": 0.835,
+      "env": 0.74,
+      "onset": 0.444
+     }
+    },
+    "open-end": {
+     "loop": null,
+     "best": {
+      "score": 0.561,
+      "period_s": 4.0,
+      "at_s": 1.1,
+      "chroma": 0.586,
+      "env": 0.676,
+      "onset": 0.505
+     }
+    }
+   },
+   "cross": {
+    "ledger x ledger-end-1": {
+     "duplicate": false,
+     "score": 0.978,
+     "chroma": 0.982,
+     "env": 0.929,
+     "onset": 0.883,
+     "a_at_s": 120.0,
+     "b_at_s": 6.9
+    },
+    "ledger x ledger-end-2": {
+     "duplicate": false,
+     "score": 0.958,
+     "chroma": 0.969,
+     "env": 0.937,
+     "onset": 0.862,
+     "a_at_s": 0.0,
+     "b_at_s": 0.0
+    },
+    "ledger x open": {
+     "duplicate": false,
+     "score": 0.851,
+     "chroma": 0.839,
+     "env": 0.814,
+     "onset": 0.765,
+     "a_at_s": 1.3,
+     "b_at_s": 0.5
+    },
+    "ledger x open-end": {
+     "duplicate": false,
+     "score": 0.771,
+     "chroma": 0.785,
+     "env": 0.74,
+     "onset": 0.694,
+     "a_at_s": 78.5,
+     "b_at_s": 2.8
+    },
+    "ledger x record": {
+     "duplicate": false,
+     "score": 0.897,
+     "chroma": 0.928,
+     "env": 0.87,
+     "onset": 0.807,
+     "a_at_s": 22.6,
+     "b_at_s": 139.1
+    },
+    "ledger x record-end-1": {
+     "duplicate": false,
+     "score": 0.633,
+     "chroma": 0.625,
+     "env": 0.601,
+     "onset": 0.573,
+     "a_at_s": 73.2,
+     "b_at_s": 0.3
+    },
+    "ledger x record-end-2": {
+     "duplicate": false,
+     "score": 0.658,
+     "chroma": 0.645,
+     "env": 0.71,
+     "onset": 0.592,
+     "a_at_s": 49.7,
+     "b_at_s": 0.1
+    },
+    "ledger-end-1 x ledger-end-2": {
+     "duplicate": false,
+     "score": 0.934,
+     "chroma": 0.957,
+     "env": 0.893,
+     "onset": 0.84,
+     "a_at_s": 7.8,
+     "b_at_s": 2.8
+    },
+    "ledger-end-1 x open": {
+     "duplicate": false,
+     "score": 0.815,
+     "chroma": 0.809,
+     "env": 0.774,
+     "onset": 0.744,
+     "a_at_s": 6.1,
+     "b_at_s": 50.0
+    },
+    "ledger-end-1 x open-end": {
+     "duplicate": false,
+     "score": 0.732,
+     "chroma": 0.759,
+     "env": 0.696,
+     "onset": 0.659,
+     "a_at_s": 4.0,
+     "b_at_s": 2.7
+    },
+    "ledger-end-1 x record": {
+     "duplicate": false,
+     "score": 0.639,
+     "chroma": 0.628,
+     "env": 0.607,
+     "onset": 0.588,
+     "a_at_s": 0.2,
+     "b_at_s": 108.3
+    },
+    "ledger-end-1 x record-end-1": {
+     "duplicate": false,
+     "score": 0.511,
+     "chroma": 0.496,
+     "env": 0.623,
+     "onset": 0.517,
+     "a_at_s": 0.0,
+     "b_at_s": 0.0
+    },
+    "ledger-end-1 x record-end-2": {
+     "duplicate": false,
+     "score": 0.512,
+     "chroma": 0.496,
+     "env": 0.61,
+     "onset": 0.493,
+     "a_at_s": 0.0,
+     "b_at_s": 0.0
+    },
+    "ledger-end-2 x open": {
+     "duplicate": false,
+     "score": 0.876,
+     "chroma": 0.851,
+     "env": 0.832,
+     "onset": 0.793,
+     "a_at_s": 0.1,
+     "b_at_s": 0.2
+    },
+    "ledger-end-2 x open-end": {
+     "duplicate": false,
+     "score": 0.724,
+     "chroma": 0.706,
+     "env": 0.688,
+     "onset": 0.687,
+     "a_at_s": 4.3,
+     "b_at_s": 4.6
+    },
+    "ledger-end-2 x record": {
+     "duplicate": false,
+     "score": 0.666,
+     "chroma": 0.648,
+     "env": 0.632,
+     "onset": 0.633,
+     "a_at_s": 0.1,
+     "b_at_s": 108.6
+    },
+    "ledger-end-2 x record-end-1": {
+     "duplicate": false,
+     "score": 0.499,
+     "chroma": 0.484,
+     "env": 0.641,
+     "onset": 0.609,
+     "a_at_s": 0.0,
+     "b_at_s": 0.0
+    },
+    "ledger-end-2 x record-end-2": {
+     "duplicate": false,
+     "score": 0.499,
+     "chroma": 0.484,
+     "env": 0.628,
+     "onset": 0.471,
+     "a_at_s": 0.1,
+     "b_at_s": 0.6
+    },
+    "open x open-end": {
+     "duplicate": false,
+     "score": 0.887,
+     "chroma": 0.958,
+     "env": 0.916,
+     "onset": 0.799,
+     "a_at_s": 0.0,
+     "b_at_s": 0.0
+    },
+    "open x record": {
+     "duplicate": false,
+     "score": 0.933,
+     "chroma": 0.937,
+     "env": 0.901,
+     "onset": 0.84,
+     "a_at_s": 21.7,
+     "b_at_s": 56.7
+    },
+    "open x record-end-1": {
+     "duplicate": false,
+     "score": 0.61,
+     "chroma": 0.704,
+     "env": 0.633,
+     "onset": 0.549,
+     "a_at_s": 26.8,
+     "b_at_s": 0.3
+    },
+    "open x record-end-2": {
+     "duplicate": false,
+     "score": 0.655,
+     "chroma": 0.635,
+     "env": 0.629,
+     "onset": 0.688,
+     "a_at_s": 17.0,
+     "b_at_s": 1.5
+    },
+    "open-end x record": {
+     "duplicate": false,
+     "score": 0.68,
+     "chroma": 0.66,
+     "env": 0.726,
+     "onset": 0.618,
+     "a_at_s": 2.1,
+     "b_at_s": 35.8
+    },
+    "open-end x record-end-1": {
+     "duplicate": false,
+     "score": 0.583,
+     "chroma": 0.566,
+     "env": 0.713,
+     "onset": 0.744,
+     "a_at_s": 0.0,
+     "b_at_s": 0.0
+    },
+    "open-end x record-end-2": {
+     "duplicate": false,
+     "score": 0.586,
+     "chroma": 0.568,
+     "env": 0.717,
+     "onset": 0.681,
+     "a_at_s": 0.0,
+     "b_at_s": 0.0
+    },
+    "record x record-end-1": {
+     "duplicate": false,
+     "score": 0.946,
+     "chroma": 0.962,
+     "env": 0.899,
+     "onset": 0.864,
+     "a_at_s": 150.0,
+     "b_at_s": 8.7
+    },
+    "record x record-end-2": {
+     "duplicate": false,
+     "score": 0.921,
+     "chroma": 0.923,
+     "env": 0.88,
+     "onset": 0.829,
+     "a_at_s": 150.0,
+     "b_at_s": 8.1
+    },
+    "record-end-1 x record-end-2": {
+     "duplicate": true,
+     "score": 1.003,
+     "chroma": 0.973,
+     "env": 0.966,
+     "onset": 0.909,
+     "a_at_s": 0.0,
+     "b_at_s": 0.0
+    }
+   }
+  },
+  "arc": {
+   "record": [
+    {
+     "beats": [
+      0,
+      33
+     ],
+     "what": "establish: the pedal, then the violas' octave, then the violins' fifth; the cell stated once in the cellos (12.5); the turn to F and back",
+     "lufs": -31.86,
+     "centroid_hz": 235,
+     "rolloff90_hz": 488,
+     "top_note": "G5",
+     "voices": 3
+    },
+    {
+     "beats": [
+      33,
+      76
+     ],
+     "what": "carry: the cell up a fourth in the violins (35); G and D excursions; the cell fragmented to its step in the violas (54)",
+     "lufs": -31.85,
+     "centroid_hz": 266,
+     "rolloff90_hz": 660,
+     "top_note": "A5",
+     "voices": 3
+    },
+    {
+     "beats": [
+      76,
+      100
+     ],
+     "what": "the widening: the cell augmented in the cellos (76), the violins' A5 over it, then F with the violins' G5, the bed's highest sustained moment",
+     "lufs": -31.89,
+     "centroid_hz": 299,
+     "rolloff90_hz": 993,
+     "top_note": "A5",
+     "voices": 3
+    },
+    {
+     "beats": [
+      100,
+      122
+     ],
+     "what": "settle: the cell's fall completes in the cellos (100); G touched once; home",
+     "lufs": -32.72,
+     "centroid_hz": 246,
+     "rolloff90_hz": 585,
+     "top_note": "E5",
+     "voices": 3
+    }
+   ],
+   "ledger": [
+    {
+     "beats": [
+      0,
+      31
+     ],
+     "what": "establish: the pedal and the violas' C; the cell in the piano (11); G touched",
+     "lufs": -32.23,
+     "centroid_hz": 1117,
+     "rolloff90_hz": 2056,
+     "top_note": "G5",
+     "voices": 2
+    },
+    {
+     "beats": [
+      31,
+      73
+     ],
+     "what": "carry: the cell's Lydian form (A5 B5 F#5) in the piano (33); B-flat and F excursions; the step alone in the violas (55)",
+     "lufs": -32.31,
+     "centroid_hz": 1180,
+     "rolloff90_hz": 2087,
+     "top_note": "B5",
+     "voices": 2
+    },
+    {
+     "beats": [
+      73,
+      96
+     ],
+     "what": "the widening: the violins' G5 and A5, the cell augmented (75) then the Lydian form again over the violins (86)",
+     "lufs": -31.4,
+     "centroid_hz": 1377,
+     "rolloff90_hz": 2588,
+     "top_note": "B5",
+     "voices": 3
+    },
+    {
+     "beats": [
+      96,
+      110
+     ],
+     "what": "settle",
+     "lufs": -31.56,
+     "centroid_hz": 1366,
+     "rolloff90_hz": 2351,
+     "top_note": "G5",
+     "voices": 3
+    }
+   ],
+   "open": [
+    {
+     "beats": [
+      0,
+      15
+     ],
+     "what": "establish: the pedal, the violas' B, the bowed vibraphone's F#5; the cell in the vibraphone (8.5)",
+     "lufs": -31.26,
+     "centroid_hz": 585,
+     "rolloff90_hz": 981,
+     "top_note": "F#5",
+     "voices": 2
+    },
+    {
+     "beats": [
+      15,
+      30
+     ],
+     "what": "carry: G and home; the cell up a fourth (22.5)",
+     "lufs": -32.46,
+     "centroid_hz": 774,
+     "rolloff90_hz": 1669,
+     "top_note": "B5",
+     "voices": 2
+    },
+    {
+     "beats": [
+      30,
+      42
+     ],
+     "what": "settle: E under the vibraphone's F#5, home on the open fifth",
+     "lufs": -32.76,
+     "centroid_hz": 502,
+     "rolloff90_hz": 741,
+     "top_note": "F#5",
+     "voices": 2
+    }
+   ]
+  },
+  "placed": {
+   "package (the record, ending 1)": {
+    "timeline": [
+     {
+      "kind": "vo",
+      "file": "N1.wav",
+      "start": 2.5,
+      "end": 17.04
+     },
+     {
+      "kind": "vo",
+      "file": "N10.wav",
+      "start": 18.64,
+      "end": 25.95
+     },
+     {
+      "kind": "quote",
+      "file": "N3.wav",
+      "start": 26.95,
+      "end": 34.51
+     },
+     {
+      "kind": "vo",
+      "file": "N2.wav",
+      "start": 35.51,
+      "end": 42.71
+     },
+     {
+      "kind": "vo",
+      "file": "N4.wav",
+      "start": 43.31,
+      "end": 54.3
+     },
+     {
+      "kind": "quote",
+      "file": "N5.wav",
+      "start": 55.3,
+      "end": 66.61
+     },
+     {
+      "kind": "vo",
+      "file": "N11.wav",
+      "start": 67.61,
+      "end": 84.877
+     }
+    ],
+    "placement": {
+     "exit_s": 53.75,
+     "body_from_s": 1.018,
+     "body_seconds_used": 52.73,
+     "ending_at_s": 72.102,
+     "ending_niente_after_start_s": 14.78
+    },
+    "doors": [
+     {
+      "in_from_s": 1.0,
+      "in_s": 1.5
+     },
+     {
+      "out_to_s": 26.7,
+      "out_s": 1.5
+     },
+     {
+      "in_from_s": 35.01,
+      "in_s": 1.5
+     },
+     {
+      "out_to_s": 55.05,
+      "out_s": 1.5
+     },
+     {
+      "in_from_s": 67.11,
+      "in_s": 1.5
+     }
+    ],
+    "under_voice_short_term_lufs": {
+     "median": -39.0,
+     "min": -44.39,
+     "max": -37.36,
+     "windows": 66,
+     "within_2db_of_-39_share": 0.894
+    },
+    "gaps": [
+     {
+      "from_s": 17.04,
+      "gap_s": 1.6,
+      "momentary_max_lufs": -33.1
+     }
+    ],
+    "under_quotes": [
+     {
+      "quote_s": [
+       26.95,
+       34.51
+      ],
+      "bed_peak_dbfs": null,
+      "digital_zero": true
+     },
+     {
+      "quote_s": [
+       55.3,
+       66.61
+      ],
+      "bed_peak_dbfs": null,
+      "digital_zero": true
+     }
+    ],
+    "phone_margin_db": {
+     "min": 14.8,
+     "median": 24.5,
+     "windows": 105,
+     "ok": false
+    },
+    "ring_out": {
+     "judged": true,
+     "closing_dbfs": -39.1,
+     "t_close_s": 12.33,
+     "t_minus60_s": 13.68,
+     "ring_s": 1.35,
+     "ok": false,
+     "ends_before_file_end": true
+    },
+    "ending_niente_s": 85.78,
+    "last_word_s": 84.88,
+    "niente_after_s": 2.0,
+    "stereo_bed_bus": {
+     "ok": true,
+     "problems": [],
+     "correlation": 0.8576,
+     "fold_loss_db": 0.375,
+     "sections_min_corr": 0.5504,
+     "sections_max_fold_db": 1.106,
+     "floors": [
+      {
+       "id": "quote-0",
+       "floor_dbfs": -300.0
+      },
+      {
+       "id": "quote-1",
+       "floor_dbfs": -300.0
+      }
+     ]
+    },
+    "demo": [
+     "C:/omnibus-media/score/news-bed/demo/package-demo.wav",
+     "C:/omnibus-media/score/news-bed/demo/package-demo.bed.wav"
+    ],
+    "demo_mix_lufs": -20.0
+   },
+   "package (the ledger, ending 2)": {
+    "timeline": [
+     {
+      "kind": "vo",
+      "file": "N1.wav",
+      "start": 2.5,
+      "end": 17.04
+     },
+     {
+      "kind": "vo",
+      "file": "N10.wav",
+      "start": 18.64,
+      "end": 25.95
+     },
+     {
+      "kind": "quote",
+      "file": "N3.wav",
+      "start": 26.95,
+      "end": 34.51
+     },
+     {
+      "kind": "vo",
+      "file": "N2.wav",
+      "start": 35.51,
+      "end": 42.71
+     },
+     {
+      "kind": "vo",
+      "file": "N4.wav",
+      "start": 43.31,
+      "end": 54.3
+     },
+     {
+      "kind": "quote",
+      "file": "N5.wav",
+      "start": 55.3,
+      "end": 66.61
+     },
+     {
+      "kind": "vo",
+      "file": "N11.wav",
+      "start": 67.61,
+      "end": 84.877
+     }
+    ],
+    "placement": {
+     "exit_s": 57.778,
+     "body_from_s": 4.396,
+     "body_seconds_used": 53.38,
+     "ending_at_s": 72.752,
+     "ending_niente_after_start_s": 14.13
+    },
+    "doors": [
+     {
+      "in_from_s": 1.0,
+      "in_s": 1.5
+     },
+     {
+      "out_to_s": 26.7,
+      "out_s": 1.5
+     },
+     {
+      "in_from_s": 35.01,
+      "in_s": 1.5
+     },
+     {
+      "out_to_s": 55.05,
+      "out_s": 1.5
+     },
+     {
+      "in_from_s": 67.11,
+      "in_s": 1.5
+     }
+    ],
+    "under_voice_short_term_lufs": {
+     "median": -39.32,
+     "min": -49.26,
+     "max": -37.36,
+     "windows": 66,
+     "within_2db_of_-39_share": 0.788
+    },
+    "gaps": [
+     {
+      "from_s": 17.04,
+      "gap_s": 1.6,
+      "momentary_max_lufs": -33.1
+     }
+    ],
+    "under_quotes": [
+     {
+      "quote_s": [
+       26.95,
+       34.51
+      ],
+      "bed_peak_dbfs": null,
+      "digital_zero": true
+     },
+     {
+      "quote_s": [
+       55.3,
+       66.61
+      ],
+      "bed_peak_dbfs": null,
+      "digital_zero": true
+     }
+    ],
+    "phone_margin_db": {
+     "min": 16.8,
+     "median": 26.2,
+     "windows": 105,
+     "ok": true
+    },
+    "ring_out": {
+     "judged": true,
+     "closing_dbfs": -44.4,
+     "t_close_s": 11.03,
+     "t_minus60_s": 12.53,
+     "ring_s": 1.5,
+     "ok": true,
+     "ends_before_file_end": true
+    },
+    "ending_niente_s": 85.28,
+    "last_word_s": 84.88,
+    "niente_after_s": 2.0,
+    "stereo_bed_bus": {
+     "ok": true,
+     "problems": [],
+     "correlation": 0.7241,
+     "fold_loss_db": 0.727,
+     "sections_min_corr": 0.4943,
+     "sections_max_fold_db": 1.278,
+     "floors": [
+      {
+       "id": "quote-0",
+       "floor_dbfs": -300.0
+      },
+      {
+       "id": "quote-1",
+       "floor_dbfs": -300.0
+      }
+     ]
+    },
+    "demo": [
+     "C:/omnibus-media/score/news-bed/demo/package-demo-ledger.wav",
+     "C:/omnibus-media/score/news-bed/demo/package-demo-ledger.bed.wav"
+    ],
+    "demo_mix_lufs": -20.0
+   },
+   "tease (the open; beat 1 silent)": {
+    "timeline": [
+     {
+      "kind": "silent",
+      "file": "N10.wav",
+      "start": 1.0,
+      "end": 8.31
+     },
+     {
+      "kind": "vo",
+      "file": "N2.wav",
+      "start": 9.51,
+      "end": 16.71
+     },
+     {
+      "kind": "vo",
+      "file": "N3.wav",
+      "start": 17.91,
+      "end": 25.47
+     },
+     {
+      "kind": "vo",
+      "file": "N6.wav",
+      "start": 26.67,
+      "end": 33.52
+     }
+    ],
+    "placement": {
+     "exit_s": 18.75,
+     "body_from_s": 3.415,
+     "body_seconds_used": 15.33,
+     "ending_at_s": 22.145,
+     "ending_niente_after_start_s": 11.68
+    },
+    "doors": [
+     {
+      "in_from_s": 8.81,
+      "in_s": 1.5
+     }
+    ],
+    "under_voice_short_term_lufs": {
+     "median": -38.64,
+     "min": -45.11,
+     "max": -36.69,
+     "windows": 14,
+     "within_2db_of_-39_share": 0.5
+    },
+    "gaps": [
+     {
+      "from_s": 25.47,
+      "gap_s": 1.2,
+      "momentary_max_lufs": -35.9
+     }
+    ],
+    "under_quotes": [
+     {
+      "quote_s": [
+       1.0,
+       8.31
+      ],
+      "bed_peak_dbfs": null,
+      "digital_zero": true
+     }
+    ],
+    "phone_margin_db": {
+     "min": 16.4,
+     "median": 24.0,
+     "windows": 39,
+     "ok": true
+    },
+    "ring_out": {
+     "judged": true,
+     "closing_dbfs": -35.9,
+     "t_close_s": 9.08,
+     "t_minus60_s": 11.23,
+     "ring_s": 2.15,
+     "ok": true,
+     "ends_before_file_end": true
+    },
+    "ending_niente_s": 33.37,
+    "last_word_s": 33.52,
+    "niente_after_s": 0.3,
+    "stereo_bed_bus": {
+     "ok": true,
+     "problems": [],
+     "correlation": 0.8677,
+     "fold_loss_db": 0.415,
+     "sections_min_corr": 0.8102,
+     "sections_max_fold_db": 0.613,
+     "floors": [
+      {
+       "id": "quote-0",
+       "floor_dbfs": -300.0
+      }
+     ]
+    },
+    "demo": [
+     "C:/omnibus-media/score/news-bed/demo/tease-demo.wav",
+     "C:/omnibus-media/score/news-bed/demo/tease-demo.bed.wav"
+    ],
+    "demo_mix_lufs": -20.1
+   }
+  },
+  "ok": false,
+  "fails": [
+   "record-end-1 x record-end-2: near-duplicate",
+   "record + record-end-1 at 150.0: the join rises 2.09 LU",
+   "record + record-end-2 at 150.0: the join rises 2.09 LU",
+   "ledger + ledger-end-2 at 68.889: the join rises 2.01 LU",
+   "package (the record, ending 1): phone margin {'min': 14.8, 'median': 24.5, 'windows': 105, 'ok': False}",
+   "package (the record, ending 1): ring-out {'judged': True, 'closing_dbfs': -39.1, 't_close_s': 12.33, 't_minus60_s': 13.68, 'ring_s': 1.35, 'ok': False, 'ends_before_file_end': True}"
+  ],
+  "probe_voice": {
+   "dir": "C:/Users/aacri/document-media-c/black-sunday-narration/lines-tara",
+   "what": "a synthetic narrator's lines from another film, levelled to -20 LUFS each: a probe for the levels and the phone check only. The founder's own read is lower in pitch; re-run with --voice on issue 37's takes once they exist."
+  }
+ },
+ "pins_note": "score.yaml, build.py and notecheck.py are pinned at omnibus@ec29bed, the commit holding the versions that rendered this take (their sha256s match). build.py was edited after it (review of PR #56) only in how it writes pins sources and sample credit lines; no audio-making line changed."
+}
