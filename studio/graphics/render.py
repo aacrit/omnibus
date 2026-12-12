@@ -600,7 +600,7 @@ def _render_locator(run: "Run", g: dict, PH: dict) -> None:
                                     push_end_s=push_end),
              extra={"places": [p.name for p in spec.places], "countries": [c.adm0 for c in spec.countries],
                     "scale_km": spec.scale_km, "push_s": list(spec.push_s), "sources": list(spec.sources),
-                    "geodata": geodata.load()["provenance"]["commit"]})
+                    "geodata": geodata.load()["provenance"]["commit"], **data.locator_attribution(spec)})
 
 
 # ---------------------------------------------------------------------------

@@ -459,6 +459,29 @@ def test_the_source_line_names_geonames_only_when_a_position_is_its():
     assert plain.sources == ("Natural Earth",)
 
 
+def test_a_geonames_locator_owes_cc_by_attribution_in_the_description():
+    from studio.engine import description as D
+    from studio.news import graphics_ledger as GL
+    row = {"id": "locator-beijing", "subtype": "locator", "data_ref": "shot.locator", "class": "DRAWN",
+           "source_template_sha256": "0" * 64, "output_path": "x/locator-beijing.mov", "output_sha256": "1" * 64,
+           "frames": 120, "content_date": "2026-12-01", "content_basis": "x", **data.locator_attribution(BEIJING)}
+    items, problems = GL.adapt([row], {})
+    assert problems == [] and len(items) == 1
+    item = items[0]
+    assert item["licence_note"] == "contains GeoNames data (CC BY 4.0); Natural Earth public domain"
+    assert D.obligated(item)
+    line = D.map_attribution(item)
+    assert "GeoNames, https://www.geonames.org/, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/" in line
+    assert line.startswith("Data: Natural Earth, https://www.naturalearthdata.com/, public domain")
+
+
+def test_a_locator_without_geonames_positions_credits_natural_earth_only():
+    plain = data.LocatorSpec(places=(data.LocatorPlace(name="A", lat=0, lon=0),), scale_km=1.0)
+    att = data.locator_attribution(plain)
+    assert [d["id"] for d in att["data_sources"]] == ["Natural Earth"]
+    assert att["licence_note"] == "Natural Earth public domain"
+
+
 def test_an_unknown_country_is_refused():
     spec = data.LocatorSpec(places=(data.LocatorPlace(name="A", lat=0, lon=0),), scale_km=1.0,
                             countries=(data.LocatorCountry(adm0="ZZZ", name=""),))

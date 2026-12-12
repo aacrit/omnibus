@@ -635,6 +635,24 @@ class LocatorSpec:
         return ("Natural Earth",) + (("GeoNames",) if any(p.geonameid for p in self.places) else ())
 
 
+NATURAL_EARTH_SOURCE = {"id": "Natural Earth", "url": "https://www.naturalearthdata.com/", "licence": "public domain"}
+GEONAMES_SOURCE = {"id": "GeoNames", "url": "https://www.geonames.org/", "licence": "CC BY 4.0",
+                   "licence_url": "https://creativecommons.org/licenses/by/4.0/"}
+
+
+def locator_attribution(spec: LocatorSpec) -> dict:
+    """The ledger's attribution for a locator, as studio/engine/maps.py's `ledger_fields` writes a drawn map's: the
+    data it was drawn from (`data_sources`, so the description's `obligated` fires and its sources line names
+    each with its url and licence) and the licence note. GeoNames is CC BY 4.0: a frame whose positions are its
+    carries it on the source line and in the credits."""
+    sources = [dict(NATURAL_EARTH_SOURCE)]
+    note = "Natural Earth public domain"
+    if "GeoNames" in spec.sources:
+        sources.append(dict(GEONAMES_SOURCE))
+        note = "contains GeoNames data (CC BY 4.0); " + note
+    return {"data_sources": sources, "licence_note": note, "source_line": "Data: " + " · ".join(spec.sources)}
+
+
 ADM0 = re.compile(r"^[A-Z0-9]{3}$")
 
 
