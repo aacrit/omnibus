@@ -223,24 +223,38 @@ def free_gb(p: Path) -> float:
     return shutil.disk_usage(str(p.anchor or p)).free / 1e9
 
 
+def _git_source(repo: Path, rel: str, name: str) -> str:
+    """`<name>@<commit>:<path>` for a file in a clean git checkout; the checkout's path when it is dirty or not git."""
+    try:
+        head = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True,
+                              check=True).stdout.strip()
+        dirty = subprocess.run(["git", "-C", str(repo), "status", "--short", "--", rel], capture_output=True, text=True,
+                               check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return str(repo / rel).replace("\\", "/")
+    return f"{name}@{head}:{rel}" if not dirty else f"{str(repo / rel)} (uncommitted changes at {head})".replace("\\", "/")
+
+
 def pins(m: dict) -> dict:
+    """Every file the take depends on, by sha256, and where it comes from: `<repo>@<commit>:<path>` for git files."""
     eng = P.ENGINE
-    files = {
-        "score.yaml": SCORE, "build.py": Path(__file__), "notecheck.py": HERE / "notecheck.py",
-        "score-tools cues_stereo.py": SCORE_TOOLS / "cues_stereo.py",
-        "score-tools stereo_score.py": SCORE_TOOLS / "stereo_score.py",
-        "score-tools render.py": SCORE_TOOLS / "render.py", "score-tools paths.py": SCORE_TOOLS / "paths.py",
-        "score-tools library.yaml": SCORE_TOOLS / "library.yaml",
-        "document engine hall.py": eng / "studio" / "engine" / "hall.py",
-        "document engine stereo.py": eng / "studio" / "engine" / "stereo.py",
-        "document engine score.py": eng / "studio" / "engine" / "score.py",
-        "void-history score.py": P.VOIDNEWS / "pipeline" / "history" / "score.py",
-        "omnibus engine score.py": REPO / "studio" / "engine" / "score.py",
-    }
-    out = {k: {"path": str(v).replace("\\", "/"), "sha256": sha_file(v)} for k, v in files.items()}
-    out["document engine hall.py"]["rev"] = P.engine_rev()
-    out["document engine hall.py"]["checkout"] = str(eng).replace("\\", "/")
+    out = {}
+    for k, rel in (("score.yaml", "score.yaml"), ("build.py", "build.py"), ("notecheck.py", "notecheck.py")):
+        out[k] = {"source": f"omnibus:episodes/skeleton/score/news-bed/{rel}", "sha256": sha_file(HERE / rel)}
+    for k in ("cues_stereo.py", "stereo_score.py", "render.py", "paths.py", "library.yaml"):
+        out[f"score-tools {k}"] = {"source": f"score-tools ({str(SCORE_TOOLS).replace(chr(92), '/')}, not in git; "
+                                             "pinned by sha256)", "sha256": sha_file(SCORE_TOOLS / k)}
+    for k, repo, rel, name in (("document engine hall.py", eng, "studio/engine/hall.py", "document"),
+                               ("document engine stereo.py", eng, "studio/engine/stereo.py", "document"),
+                               ("document engine score.py", eng, "studio/engine/score.py", "document"),
+                               ("void-history score.py", P.VOIDNEWS, "pipeline/history/score.py", "voidnews"),
+                               ("omnibus engine score.py", REPO, "studio/engine/score.py", "omnibus")):
+        out[k] = {"source": _git_source(repo, rel, name), "sha256": sha_file(repo / rel)}
     return out
+
+
+HOMEPAGE = {"VSCO-2-CE": " (http://vis.versilstudios.net/vsco-community.html, as the VSCO 2 CE README gives it)",
+            "VCSL": " (https://github.com/sgossner/VCSL)"}
 
 
 def samples_record(m: dict, insts: dict, lib: dict) -> list:
@@ -255,7 +269,8 @@ def samples_record(m: dict, insts: dict, lib: dict) -> list:
                         "sounding_note": smp.get("note") or (smp.get("slices") or [{}])[0].get("note"),
                         "sha256": smp["sha256"], "url": smp["url"],
                         "pinned_in": "score.yaml (add_samples)" if smp in (blk.get("add_samples") or []) else "score-tools library.yaml",
-                        "licence": "CC0 1.0 Universal", "licence_source": b["licence_source"], "credit_line": b["credit_line"]})
+                        "licence": "CC0 1.0 Universal", "licence_source": b["licence_source"],
+                        "credit_line": b["credit_line"] + HOMEPAGE.get(b["licence_source"].split("/")[4], "")})
     return out
 
 

@@ -14,11 +14,28 @@ This is spotted at the rundown's level (`episodes/37/rundown.json`). Issue 37 ha
 | Package 3 | Gaza: the stabilization force, the floods, the strikes | `the record` from 0 (the lead used none of it) | carry | As above. Ending 2 (stays open). | Every line on the 1 Dec strikes and the 6 Dec strike on Hamas's military commander: accounts of violence. The US general's statement and every page read: quotes. The flood lines keep the bed and it never rises there. If what is left open is under 4 s between closures, it stays closed (no flutter). |
 | Package 4 | Kim Jong Un's state visit to China | `the ledger`, continuing from where package 2's span ended | carry | As above. Ending 2 (the other ending from package 2's). | Every page read and bite: quotes. |
 | Bumper, Around the world | | none (the sting) | | | |
-| Around the world | ten briefs | none | | | No bed in the brief run (NEWS-BED.md section 2). Five of the ten are accounts of violence. |
+| Around the world | ten briefs | `the record`, one span continuing from package 3's span, ending 1 (package 3 took ending 2) | carry, held still at -39 under the run | Door in (1.5 s) ending on brief 1's first word. The duck holds through the run. Ending 1 lands under brief 10 and reaches -60 dBFS by the Echo bumper's first frame. | Closed cut to cut, per the briefs rule (NEWS-BED.md section 2, a proposal); see the table below. |
 | Bumper, The Echo | | none (the sting) | | | |
 | The Echo | Suez 1956 | the Echo's own bed, not a news bed | | Enters on the dissolve | The Echo's own spotting; its bed is never under an account of violence (bible j). |
 | Room, sign-off, credits | | none; the theme under the credits | | | The 2.0 s room is declared. |
 
-**Share of the programme.** At about 30 to 45 s of narrator time per document package and about 20 s in the tease, the bed sounds for roughly two minutes of a programme of about twelve, minus its closures.
+**The briefs, brief by brief** (founder ruling 2026-12-11: a bed under the briefs; the gate is the music director's proposal). The order is `briefs_order` in `episodes/37/rundown.json`. On today's record every brief is pictured by a map or a still, so none is closed for footage sound. A brief that gains cleared footage with its sound up closes too.
 
-**What the screenplay must state for this to be checkable:** on each tease beat and narrator line that recounts violence, `silence: intended` with `why: account of violence`; on the lead, the same at the part level; and on every package, the bed span's fields (NEWS-BED.md section 6, step 5).
+| # | Brief | Bed | Why |
+|---|---|---|---|
+| 1 | The Supreme Court hears the AR-15 ban cases | open | A hearing on a law. If its line recounts a shooting, it closes. |
+| 2 | India's parliament passes the delimitation bills | open | |
+| 3 | The California forest and peak renamed for John Wayne | open | |
+| 4 | Israeli settlers attack churches and a monastery in the West Bank | closed | An account of violence (an attack). Door out over the last 1.5 s of brief 3, ending on the cut. Door in over the first 1.5 s of brief 5. |
+| 5 | The Ebola outbreak in the DRC | open, never rising | Deaths by disease are not violence (NEWS-BED.md row 23). |
+| 6 | John Bolton sentenced to six months | open | |
+| 7 | Congress passes the permitting act | open | |
+| 8 | Militants attack the Reko Diq mining camp | closed | An account of violence; eight dead. Briefs 8 and 9 make one closure. |
+| 9 | Houthi drones intercepted over Riyadh | closed | An account of violence (an attack). |
+| 10 | Five workers die in an explosion at a Russian nuclear centre | open, never rising | Deaths by accident: the music director's reading, which the founder has not ruled on. If the founder rules it violence, briefs 8 to 10 make one closure, the run's ending lands under brief 7 and reaches -60 dBFS by the cut into brief 8. |
+
+Three of the ten briefs are accounts of violence (4, 8, 9). The first draft of NEWS-BED.md said five; by its own definition that was a miscount. Seven briefs are open, which is well over half of the run's narrator time, so the run has a bed. Brief 5, the one brief left open between two closures (4 and 8 to 9), is open for at least 5 s between its doors, over the 4.0 s floor at which the gate stops fluttering.
+
+**Share of the programme.** The bed sounds for roughly three minutes of a programme of about twelve, before its closures: about 30 to 45 s of narrator time in each of packages 2 to 4, about 20 s in the tease, and about 70 s in the open briefs.
+
+**What the screenplay must state for this to be checkable:** on each tease beat and narrator line that recounts violence, `silence: intended` with `why: account of violence`; on the lead, the same at the part level; on briefs 4, 8 and 9, the same at the brief level; and on every package and the brief run, the bed span's fields (NEWS-BED.md section 6, step 5).
