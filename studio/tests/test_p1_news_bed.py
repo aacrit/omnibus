@@ -55,7 +55,8 @@ def library():
              "open": [10.0, 18.75, 37.5, 50.0]}
     ends = {"record": ["record-end-1", "record-end-2"], "ledger": ["ledger-end-1", "ledger-end-2"], "open": ["open-end"]}
     lib = {"path": "synthetic", "media_dir": None, "files": {},
-           "beds": {b: {"body": b, "exits_s": exits[b], "endings": [{"cue": e, "niente_s": _niente(audio[e])}
+           "beds": {b: {"body": b, "exits_s": exits[b], "endings": [{"cue": e, "niente_s": _niente(audio[e]),
+                                                                     "ring_s": NB.ring_out(audio[e])["ring_s"]}
                                                                     for e in ends[b]]} for b in exits}}
     return lib, audio
 
@@ -575,6 +576,61 @@ def test_a_conflict_story_said_not_violent_warns():
     w = [c for c in res if c["rule"] == "news-bed-violence" and c["severity"] == "warn"]
     assert [c["unit"] for c in w] == ["part p-pkg-3"] and not w[0]["ok"]
     assert not [c for c in res if not c["ok"] and c["severity"] == "block"]
+
+
+# --------------------------------------------------------------------------- founder rulings of 2026-12-11
+
+@pytest.mark.parametrize("bed,cue", [("ledger", "ledger-end-1"), ("record", "record-end-1")])
+def test_the_ring_out_is_the_endings_own_unducked_with_the_last_word_2s_before_the_deadline(bed, cue):
+    """Ruled: ring-out is measured from the ending's own unducked closing level (the duck is a level change). The
+    reviewer's sweep had these two at 0.90 s and 1.30 s on the ducked bus; read from the take record they pass."""
+    real = NB.library()
+    e = next(x for x in real["beds"][bed]["endings"] if x["cue"] == cue)
+    sustain = e["niente_s"] - 4.5
+    ending = _ending(sustain, 21)
+    while _niente(ending) > e["niente_s"]:                     # the synthetic ending never outlasts the real one's time
+        sustain -= 0.1
+        ending = _ending(sustain, 21)
+    lib = {**real, "beds": {bed: {**real["beds"][bed], "endings": [e]}}}
+    pkg = _package()
+    pkg["cues"][0].update(bed=bed, ending=1)
+    sp = NB.sheet(_play(pkg), None, lib, ["package"])["spans"][0]
+    assert sp["niente_by_s"] == pytest.approx(42.0)            # the last word at 40.0: 2.0 s before the deadline
+    i0, y, _ = NB.render_span(sp, _noise(130, 22), ending)
+    c = _rules(NB.measure(sp, y))["news-bed-ending"]
+    assert c["ok"], c
+    ro = c["evidence"]["ring_out"]
+    assert ro["ring_s"] == pytest.approx(e["ring_s"]) and ro["ring_s"] >= NB.RING_MIN_S
+    assert ro["measured_on"].startswith("the ending unducked")
+
+
+def test_an_ending_with_no_recorded_ring_out_fails(library):
+    sh, [(sp, y)] = _place(_play(_package()), library)
+    assert not _rules(NB.measure(dict(sp, ending_ring_s=None), y))["news-bed-ending"]["ok"]
+
+
+def test_the_ledgers_exit_at_68_9_is_never_used():
+    lib = NB.library()
+    assert 68.889 not in lib["beds"]["ledger"]["exits_s"] and 150.0 not in lib["beds"]["record"]["exits_s"]
+    assert 57.778 in lib["beds"]["ledger"]["exits_s"] and 81.111 in lib["beds"]["ledger"]["exits_s"]
+    # a span whose clock would first fit at 68.889 joins at the next exit
+    lib = {**lib, "beds": {**lib["beds"], "ledger": {**lib["beds"]["ledger"], "endings": [
+        {"cue": "ledger-end-1", "niente_s": 3.0, "ring_s": 2.0}]}}}
+    p1, p2 = _package(id="a"), _package(id="b")
+    for p in (p1, p2):
+        p["cues"][0].update(bed="ledger")
+    p2["cues"][0]["ending"] = 2
+    lib["beds"]["ledger"]["endings"].append({"cue": "ledger-end-2", "niente_s": 3.0, "ring_s": 2.0})
+    a, b = NB.sheet(_play(p1, p2), None, lib, ["package", "package"])["spans"]
+    assert b["unused_from_s"] == a["exit_s"] and b["exit_s"] != 68.889
+
+
+def test_the_ending_stretchs_gate_shuts_at_its_deadline(library):
+    sh, [(sp, y)] = _place(_play(_package()), library)
+    assert sp["stretches"][-1]["to_s"] == pytest.approx(44.0) and sp["niente_by_s"] == pytest.approx(42.0)
+    g = NB.gate_curve(sp)
+    assert g[int(41.9 * RATE)] == 1.0 and not np.any(g[int(42.0 * RATE):])
+    assert not np.any(y[int(42.0 * RATE):])                   # nothing can reach a clip's lead-in after it
 
 
 # --------------------------------------------------------------------------- the library's takes, and the journal
